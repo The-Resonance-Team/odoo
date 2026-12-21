@@ -1,0 +1,623 @@
+{
+  "provenance": {
+    "module": "l10n_dk",
+    "odooCommit": "67611077d3ee",
+    "source": "data/account_tax_report_data.xml"
+  },
+  "counts": {
+    "report": 1,
+    "columns": 1,
+    "lines": 21,
+    "expressions": 17,
+    "taxTagNames": 17,
+    "aggregationLineCodes": 12
+  },
+  "report": {
+    "xmlid": "account_tax_report_skat_dk",
+    "name": {
+      "en_US": "VAT Report",
+      "da_DK": "Momsrapport"
+    },
+    "rootReportRef": "account.generic_tax_report",
+    "countryRef": "base.dk",
+    "allowForeignVat": true,
+    "availabilityCondition": "country",
+    "sequence": 10,
+    "columns": [
+      {
+        "xmlid": "account_tax_report_skat_dk_balance",
+        "sequence": 20,
+        "name": {
+          "en_US": "Balance",
+          "da_DK": "Balance"
+        },
+        "expressionLabel": "balance",
+        "figureType": "monetary"
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "account_tax_report_line_sales_group",
+        "code": "DUE_VAT",
+        "name": {
+          "en_US": "VAT due",
+          "da_DK": "Skyldig moms"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 30,
+        "foldability": "always_unfolded",
+        "aggregationFormula": "DK_SALES_VAT.balance + REVERSE_CHARGE_MERCHANDISES_PURCHASED_OUT_DK.balance + REVERSE_CHARGE_SERVICES_PURCHASED_OUT_DK.balance",
+        "aggregationLineCodes": [
+          "DK_SALES_VAT",
+          "REVERSE_CHARGE_MERCHANDISES_PURCHASED_OUT_DK",
+          "REVERSE_CHARGE_SERVICES_PURCHASED_OUT_DK"
+        ],
+        "expressions": []
+      },
+      {
+        "xmlid": "account_tax_report_line_sales_tax",
+        "code": "DK_SALES_VAT",
+        "name": {
+          "en_US": "Sales VAT (output VAT)",
+          "da_DK": "Salgsmoms (udgående moms)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_sales_group",
+        "sequence": 40,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "aggregationLineCodes": [],
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_sales_tax_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-UM",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["UM"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_international_purchase_products",
+        "code": "REVERSE_CHARGE_MERCHANDISES_PURCHASED_OUT_DK",
+        "name": {
+          "en_US": "VAT on purchases of goods abroad (both EU and non-EU)",
+          "da_DK": "Moms af varekøb i udlandet (både EU og lande uden for EU)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_sales_group",
+        "sequence": 50,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "aggregationLineCodes": [],
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_international_purchase_products_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-MVU",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["MVU"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_international_purchase_services",
+        "code": "REVERSE_CHARGE_SERVICES_PURCHASED_OUT_DK",
+        "name": {
+          "en_US": "VAT on purchases of services abroad with reverse charge",
+          "da_DK": "Moms af ydelseskøb i udlandet med omvendt betalingspligt"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_sales_group",
+        "sequence": 60,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "aggregationLineCodes": [],
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_international_purchase_services_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-MYUOB",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["MYUOB"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_deduction_group",
+        "code": "VAT_TO_DEDUCED",
+        "name": {
+          "en_US": "Deductions",
+          "da_DK": "Fradrag"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 70,
+        "foldability": "always_unfolded",
+        "aggregationFormula": "PURCHASE_VAT.balance + OIL_AND_BOTTLED_GAS_TAX.balance + ELECTRICITY_TAX.balance + NATURAL_AND_CITY_GAS_TAX.balance + COAL_TAX.balance + CO2_TAX.balance + WATER_TAX.balance",
+        "aggregationLineCodes": [
+          "PURCHASE_VAT",
+          "OIL_AND_BOTTLED_GAS_TAX",
+          "ELECTRICITY_TAX",
+          "NATURAL_AND_CITY_GAS_TAX",
+          "COAL_TAX",
+          "CO2_TAX",
+          "WATER_TAX"
+        ],
+        "expressions": []
+      },
+      {
+        "xmlid": "account_tax_report_line_deduction_purchase_tax",
+        "code": "PURCHASE_VAT",
+        "name": {
+          "en_US": "Purchase VAT (input VAT)",
+          "da_DK": "Købsmoms (indgående moms)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_deduction_group",
+        "sequence": 80,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "aggregationLineCodes": [],
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_deduction_purchase_tax_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "KM",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KM"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_deduction_oil_bottle_tax",
+        "code": "OIL_AND_BOTTLED_GAS_TAX",
+        "name": {
+          "en_US": "Oil and cylinder gas tax",
+          "da_DK": "Olie- og flaskegasafgift"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_deduction_group",
+        "sequence": 90,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "aggregationLineCodes": [],
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_deduction_oil_bottle_tax_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "OFA",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["OFA"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_deduction_electrical_tax",
+        "code": "ELECTRICITY_TAX",
+        "name": {
+          "en_US": "Electricity Tax",
+          "da_DK": "Elafgift"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_deduction_group",
+        "sequence": 100,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "aggregationLineCodes": [],
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_deduction_electrical_tax_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "EA",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["EA"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_deduction_gas_tax",
+        "code": "NATURAL_AND_CITY_GAS_TAX",
+        "name": {
+          "en_US": "Natural gas and town gas tax",
+          "da_DK": "Naturgas- og bygasafgift"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_deduction_group",
+        "sequence": 110,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "aggregationLineCodes": [],
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_deduction_gas_tax_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "NOBA",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["NOBA"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_deduction_coal_tax",
+        "code": "COAL_TAX",
+        "name": {
+          "en_US": "Coal Tax",
+          "da_DK": "Kulafgift"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_deduction_group",
+        "sequence": 120,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "aggregationLineCodes": [],
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_deduction_coal_tax_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "KA",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["KA"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_deduction_co2_tax",
+        "code": "CO2_TAX",
+        "name": {
+          "en_US": "CO-2 tax",
+          "da_DK": "CO-2 afgift"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_deduction_group",
+        "sequence": 130,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "aggregationLineCodes": [],
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_deduction_co2_tax_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "CO2A",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["CO2A"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_deduction_water_tax",
+        "code": "WATER_TAX",
+        "name": {
+          "en_US": "Water tax",
+          "da_DK": "Vandafgift"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_deduction_group",
+        "sequence": 140,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "aggregationLineCodes": [],
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_deduction_water_tax_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "VA",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["VA"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_vat_statement",
+        "code": null,
+        "name": {
+          "en_US": "VAT declaration (positive amount = pay, negative amount = money owed)",
+          "da_DK": "Momsangivelse (positivt beløb = betale, negativt beløb = penge tilgode)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 150,
+        "foldability": "always_unfolded",
+        "aggregationFormula": "DUE_VAT.balance - VAT_TO_DEDUCED.balance",
+        "aggregationLineCodes": ["DUE_VAT", "VAT_TO_DEDUCED"],
+        "expressions": []
+      },
+      {
+        "xmlid": "account_tax_report_line_additional_info",
+        "code": null,
+        "name": {
+          "en_US": "Supplementary information",
+          "da_DK": "Supplerende oplysninger"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 160,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "aggregationLineCodes": [],
+        "expressions": []
+      },
+      {
+        "xmlid": "account_tax_report_line_section_a_products",
+        "code": null,
+        "name": {
+          "en_US": "Category A: goods (EU)",
+          "da_DK": "Rubrik A: varer (EU)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_additional_info",
+        "sequence": 170,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "aggregationLineCodes": [],
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_section_a_products_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "R-A-V",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["R-A-V"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_section_a_services",
+        "code": null,
+        "name": {
+          "en_US": "Category A = benefits (EU)",
+          "da_DK": "Rubrik A = ydelser (EU)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_additional_info",
+        "sequence": 180,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "aggregationLineCodes": [],
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_section_a_services_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "R-A-Y",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["R-A-Y"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_section_b_product_eu",
+        "code": null,
+        "name": {
+          "en_US": "Category B = Goods (To be declared for EU sales without VAT)",
+          "da_DK": "Rubrik B = varer (Indberettes til EU-salg uden moms)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_additional_info",
+        "sequence": 190,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "aggregationLineCodes": [],
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_section_b_product_eu_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-R-B-MR",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["R-B-MR"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_section_b_products_non_eu",
+        "code": null,
+        "name": {
+          "en_US": "Category B = Goods (Not to be reported for EU sales without VAT)",
+          "da_DK": "Rubrik B = varer (Indberettes ikke til EU-salg uden moms)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_additional_info",
+        "sequence": 200,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "aggregationLineCodes": [],
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_section_b_products_non_eu_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-R-B-UR",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["R-B-UR"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_section_b_services",
+        "code": null,
+        "name": {
+          "en_US": "Category B = services - (EU sales excluding VAT)",
+          "da_DK": "Rubrik B = ydelser - (EU-salg uden moms)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_additional_info",
+        "sequence": 210,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "aggregationLineCodes": [],
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_section_b_services_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-R-C-MR",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["R-C-MR"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_section_b_triangular",
+        "code": null,
+        "name": {
+          "en_US": "Category B = triangular - (EU sales excluding VAT)",
+          "da_DK": "Kategori B = trekantet - (EU-salg ekskl. moms)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_additional_info",
+        "sequence": 220,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "aggregationLineCodes": [],
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_section_b_triangular_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-R-D-MR",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["R-D-MR"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_section_c",
+        "code": null,
+        "name": {
+          "en_US": "Category C - Value of other goods and services (whatever the country)",
+          "da_DK": "Rubrik C - Værdien af andre varer og ydelser (uanset landet)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_additional_info",
+        "sequence": 230,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "aggregationLineCodes": [],
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_section_c_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-R-C-UR",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["R-C-UR"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

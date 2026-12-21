@@ -1,0 +1,998 @@
+{
+  "provenance": {
+    "source": "odoo-old (Odoo 20) commit 67611077d3ee",
+    "files": [
+      "addons/l10n_bf/data/template/account.tax.group-bf.csv",
+      "addons/l10n_bf/data/template/account.tax.group-bf_syscebnl.csv",
+      "addons/l10n_bf/data/template/account.tax-bf.csv",
+      "addons/l10n_bf/data/template/account.tax-bf_syscebnl.csv",
+      "addons/l10n_bf/data/template/account.fiscal.position-bf.csv",
+      "addons/l10n_bf/data/template/account.fiscal.position-bf_syscebnl.csv"
+    ]
+  },
+  "charts": [
+    {
+      "code": "bf",
+      "taxGroups": [
+        {
+          "xmlid": "tax_group_0",
+          "name": {
+            "en_US": "VAT 0%",
+            "fr_FR": "T.V.A. 0%"
+          },
+          "countryCode": "BF"
+        },
+        {
+          "xmlid": "tax_group_10",
+          "name": {
+            "en_US": "VAT 10%",
+            "fr_FR": "T.V.A. 10%"
+          },
+          "countryCode": "BF"
+        },
+        {
+          "xmlid": "tax_group_18",
+          "name": {
+            "en_US": "VAT 18%",
+            "fr_FR": "T.V.A. 18%"
+          },
+          "countryCode": "BF"
+        }
+      ],
+      "fiscalPositions": [
+        {
+          "xmlid": "fiscal_position_template_1",
+          "sequence": 1,
+          "name": {
+            "en_US": "National"
+          },
+          "autoApply": true,
+          "vatRequired": false,
+          "countryCode": "BF",
+          "countryGroupXmlid": null
+        },
+        {
+          "xmlid": "fiscal_position_template_2",
+          "sequence": 3,
+          "name": {
+            "en_US": "International"
+          },
+          "autoApply": true,
+          "vatRequired": false,
+          "countryCode": null,
+          "countryGroupXmlid": null
+        }
+      ],
+      "taxes": [
+        {
+          "xmlid": "tva_sale_18",
+          "name": {
+            "en_US": "18%"
+          },
+          "description": null,
+          "invoiceLabel": null,
+          "amount": "18.0",
+          "amountType": "percent",
+          "typeTaxUse": "sale",
+          "taxGroupXmlid": "tax_group_18",
+          "fiscalPositionXmlids": ["fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": ["BF_01", "BF_15_base"]
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": "pcg_4431",
+              "tagNames": ["BF_15_tax"]
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": ["BF_01", "BF_15_base"]
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": "pcg_4431",
+              "tagNames": ["BF_25"]
+            }
+          ]
+        },
+        {
+          "xmlid": "tva_sale_10",
+          "name": {
+            "en_US": "10%"
+          },
+          "description": {
+            "en_US": "10% services"
+          },
+          "invoiceLabel": null,
+          "amount": "10.0",
+          "amountType": "percent",
+          "typeTaxUse": "sale",
+          "taxGroupXmlid": "tax_group_10",
+          "fiscalPositionXmlids": ["fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": ["BF_04", "BF_16_base"]
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": "pcg_4431",
+              "tagNames": ["BF_16_tax"]
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": ["BF_04", "BF_16_base"]
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": "pcg_4431",
+              "tagNames": ["BF_25"]
+            }
+          ]
+        },
+        {
+          "xmlid": "tva_sale_self_18",
+          "name": {
+            "en_US": "18% SD",
+            "fr_FR": "18% LASM"
+          },
+          "description": {
+            "en_US": "18% Self-delivery",
+            "fr_FR": "18% Livraison à soi-même"
+          },
+          "invoiceLabel": {
+            "en_US": "False"
+          },
+          "amount": "18.0",
+          "amountType": "percent",
+          "typeTaxUse": "sale",
+          "taxGroupXmlid": "tax_group_18",
+          "fiscalPositionXmlids": ["fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": ["BF_02", "BF_15_base"]
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "-100",
+              "accountXmlid": "pcg_4452",
+              "tagNames": ["BF_20"]
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": "pcg_4431",
+              "tagNames": ["BF_15_tax"]
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": ["BF_02", "BF_15_base"]
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "-100",
+              "accountXmlid": "pcg_4452",
+              "tagNames": ["BF_25"]
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": "pcg_4431",
+              "tagNames": ["BF_20"]
+            }
+          ]
+        },
+        {
+          "xmlid": "tva_purchase_18",
+          "name": {
+            "en_US": "18%"
+          },
+          "description": null,
+          "invoiceLabel": null,
+          "amount": "18.0",
+          "amountType": "percent",
+          "typeTaxUse": "purchase",
+          "taxGroupXmlid": "tax_group_18",
+          "fiscalPositionXmlids": ["fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": "pcg_4452",
+              "tagNames": ["BF_20"]
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": "pcg_4452",
+              "tagNames": ["BF_20"]
+            }
+          ]
+        },
+        {
+          "xmlid": "tva_purchase_10",
+          "name": {
+            "en_US": "10%"
+          },
+          "description": null,
+          "invoiceLabel": null,
+          "amount": "10.0",
+          "amountType": "percent",
+          "typeTaxUse": "purchase",
+          "taxGroupXmlid": "tax_group_10",
+          "fiscalPositionXmlids": ["fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": "pcg_4452",
+              "tagNames": ["BF_20"]
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": "pcg_4452",
+              "tagNames": ["BF_20"]
+            }
+          ]
+        },
+        {
+          "xmlid": "tva_export_0",
+          "name": {
+            "en_US": "0% EX"
+          },
+          "description": {
+            "en_US": "0% (export)",
+            "fr_FR": "0% (exportation)"
+          },
+          "invoiceLabel": null,
+          "amount": "0.0",
+          "amountType": "percent",
+          "typeTaxUse": "sale",
+          "taxGroupXmlid": "tax_group_0",
+          "fiscalPositionXmlids": ["fiscal_position_template_2"],
+          "originalTaxXmlids": ["tva_sale_10", "tva_sale_18"],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": ["BF_11"]
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": ["BF_11"]
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            }
+          ]
+        },
+        {
+          "xmlid": "tva_import_0",
+          "name": {
+            "en_US": "0% EX"
+          },
+          "description": {
+            "en_US": "0% (import)",
+            "fr_FR": "0% (importation)"
+          },
+          "invoiceLabel": null,
+          "amount": "0.0",
+          "amountType": "percent",
+          "typeTaxUse": "purchase",
+          "taxGroupXmlid": "tax_group_0",
+          "fiscalPositionXmlids": ["fiscal_position_template_2"],
+          "originalTaxXmlids": ["tva_purchase_18", "tva_purchase_10"],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            }
+          ]
+        },
+        {
+          "xmlid": "tva_exempt_0",
+          "name": {
+            "en_US": "0%"
+          },
+          "description": {
+            "en_US": "0% (exempt)",
+            "fr_FR": "0% (exonéré)"
+          },
+          "invoiceLabel": null,
+          "amount": "0.0",
+          "amountType": "percent",
+          "typeTaxUse": "sale",
+          "taxGroupXmlid": "tax_group_0",
+          "fiscalPositionXmlids": ["fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": ["BF_13"]
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": ["BF_13"]
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            }
+          ]
+        },
+        {
+          "xmlid": "tva_purchase_exempt_0",
+          "name": {
+            "en_US": "0%"
+          },
+          "description": {
+            "en_US": "0% (exempt)",
+            "fr_FR": "0% (exonéré)"
+          },
+          "invoiceLabel": null,
+          "amount": "0.0",
+          "amountType": "percent",
+          "typeTaxUse": "purchase",
+          "taxGroupXmlid": "tax_group_0",
+          "fiscalPositionXmlids": ["fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "bf_syscebnl",
+      "taxGroups": [
+        {
+          "xmlid": "syscebnl_tax_group_0",
+          "name": {
+            "en_US": "VAT 0%",
+            "fr_FR": "T.V.A. 0%"
+          },
+          "countryCode": "BF"
+        },
+        {
+          "xmlid": "syscebnl_tax_group_10",
+          "name": {
+            "en_US": "VAT 10%",
+            "fr_FR": "T.V.A. 10%"
+          },
+          "countryCode": "BF"
+        },
+        {
+          "xmlid": "syscebnl_tax_group_18",
+          "name": {
+            "en_US": "VAT 18%",
+            "fr_FR": "T.V.A. 18%"
+          },
+          "countryCode": "BF"
+        }
+      ],
+      "fiscalPositions": [
+        {
+          "xmlid": "syscebnl_fiscal_position_template_1",
+          "sequence": 1,
+          "name": {
+            "en_US": "National"
+          },
+          "autoApply": true,
+          "vatRequired": false,
+          "countryCode": "BF",
+          "countryGroupXmlid": null
+        },
+        {
+          "xmlid": "syscebnl_fiscal_position_template_2",
+          "sequence": 3,
+          "name": {
+            "en_US": "International"
+          },
+          "autoApply": true,
+          "vatRequired": false,
+          "countryCode": null,
+          "countryGroupXmlid": null
+        }
+      ],
+      "taxes": [
+        {
+          "xmlid": "syscebnl_tva_sale_18",
+          "name": {
+            "en_US": "18%"
+          },
+          "description": null,
+          "invoiceLabel": null,
+          "amount": "18.0",
+          "amountType": "percent",
+          "typeTaxUse": "sale",
+          "taxGroupXmlid": "syscebnl_tax_group_18",
+          "fiscalPositionXmlids": ["syscebnl_fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": ["BF_01", "BF_15_base"]
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": "syscebnl_443",
+              "tagNames": ["BF_15_tax"]
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": ["BF_01", "BF_15_base"]
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": "syscebnl_443",
+              "tagNames": ["BF_25"]
+            }
+          ]
+        },
+        {
+          "xmlid": "syscebnl_tva_sale_10",
+          "name": {
+            "en_US": "10%"
+          },
+          "description": {
+            "en_US": "10% services"
+          },
+          "invoiceLabel": null,
+          "amount": "10.0",
+          "amountType": "percent",
+          "typeTaxUse": "sale",
+          "taxGroupXmlid": "syscebnl_tax_group_10",
+          "fiscalPositionXmlids": ["syscebnl_fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": ["BF_04", "BF_16_base"]
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": "syscebnl_443",
+              "tagNames": ["BF_16_tax"]
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": ["BF_04", "BF_16_base"]
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": "syscebnl_443",
+              "tagNames": ["BF_25"]
+            }
+          ]
+        },
+        {
+          "xmlid": "syscebnl_tva_sale_self_18",
+          "name": {
+            "en_US": "18% SD",
+            "fr_FR": "18% LASM"
+          },
+          "description": {
+            "en_US": "18% Self-delivery",
+            "fr_FR": "18% Livraison à soi-même"
+          },
+          "invoiceLabel": {
+            "en_US": "False"
+          },
+          "amount": "18.0",
+          "amountType": "percent",
+          "typeTaxUse": "sale",
+          "taxGroupXmlid": "syscebnl_tax_group_18",
+          "fiscalPositionXmlids": ["syscebnl_fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": ["BF_02", "BF_15_base"]
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "-100",
+              "accountXmlid": "syscebnl_445",
+              "tagNames": ["BF_15_tax"]
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": "syscebnl_443",
+              "tagNames": ["BF_20"]
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": ["BF_02", "BF_15_base"]
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "-100",
+              "accountXmlid": "syscebnl_445",
+              "tagNames": ["BF_25"]
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": "syscebnl_443",
+              "tagNames": ["BF_20"]
+            }
+          ]
+        },
+        {
+          "xmlid": "syscebnl_tva_purchase_18",
+          "name": {
+            "en_US": "18%"
+          },
+          "description": null,
+          "invoiceLabel": null,
+          "amount": "18.0",
+          "amountType": "percent",
+          "typeTaxUse": "purchase",
+          "taxGroupXmlid": "syscebnl_tax_group_18",
+          "fiscalPositionXmlids": ["syscebnl_fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": "syscebnl_445",
+              "tagNames": ["BF_20"]
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": "syscebnl_445",
+              "tagNames": ["BF_20"]
+            }
+          ]
+        },
+        {
+          "xmlid": "syscebnl_tva_purchase_10",
+          "name": {
+            "en_US": "10%"
+          },
+          "description": null,
+          "invoiceLabel": null,
+          "amount": "10.0",
+          "amountType": "percent",
+          "typeTaxUse": "purchase",
+          "taxGroupXmlid": "syscebnl_tax_group_10",
+          "fiscalPositionXmlids": ["syscebnl_fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": "syscebnl_445",
+              "tagNames": ["BF_20"]
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": "syscebnl_445",
+              "tagNames": ["BF_20"]
+            }
+          ]
+        },
+        {
+          "xmlid": "syscebnl_tva_export_0",
+          "name": {
+            "en_US": "0% EX"
+          },
+          "description": {
+            "en_US": "0% (export)",
+            "fr_FR": "0% (exportation)"
+          },
+          "invoiceLabel": null,
+          "amount": "0.0",
+          "amountType": "percent",
+          "typeTaxUse": "sale",
+          "taxGroupXmlid": "syscebnl_tax_group_0",
+          "fiscalPositionXmlids": ["syscebnl_fiscal_position_template_2"],
+          "originalTaxXmlids": ["syscebnl_tva_sale_10", "syscebnl_tva_sale_18"],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": ["BF_11"]
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": ["BF_11"]
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            }
+          ]
+        },
+        {
+          "xmlid": "syscebnl_tva_import_0",
+          "name": {
+            "en_US": "0% EX"
+          },
+          "description": {
+            "en_US": "0% (import)",
+            "fr_FR": "0% (importation)"
+          },
+          "invoiceLabel": null,
+          "amount": "0.0",
+          "amountType": "percent",
+          "typeTaxUse": "purchase",
+          "taxGroupXmlid": "syscebnl_tax_group_0",
+          "fiscalPositionXmlids": ["syscebnl_fiscal_position_template_2"],
+          "originalTaxXmlids": ["syscebnl_tva_purchase_18", "syscebnl_tva_purchase_10"],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            }
+          ]
+        },
+        {
+          "xmlid": "syscebnl_tva_exempt_0",
+          "name": {
+            "en_US": "0%"
+          },
+          "description": {
+            "en_US": "0% (exempt)",
+            "fr_FR": "0% (exonéré)"
+          },
+          "invoiceLabel": null,
+          "amount": "0.0",
+          "amountType": "percent",
+          "typeTaxUse": "sale",
+          "taxGroupXmlid": "syscebnl_tax_group_0",
+          "fiscalPositionXmlids": ["syscebnl_fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": ["BF_13"]
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": ["BF_13"]
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            }
+          ]
+        },
+        {
+          "xmlid": "syscebnl_tva_purchase_exempt_0",
+          "name": {
+            "en_US": "0%"
+          },
+          "description": {
+            "en_US": "0% (exempt)",
+            "fr_FR": "0% (exonéré)"
+          },
+          "invoiceLabel": null,
+          "amount": "0.0",
+          "amountType": "percent",
+          "typeTaxUse": "purchase",
+          "taxGroupXmlid": "syscebnl_tax_group_0",
+          "fiscalPositionXmlids": ["syscebnl_fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "accountXmlid": null,
+              "tagNames": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tagNames": [
+    "BF_01",
+    "BF_02",
+    "BF_04",
+    "BF_11",
+    "BF_13",
+    "BF_15_base",
+    "BF_15_tax",
+    "BF_16_base",
+    "BF_16_tax",
+    "BF_20",
+    "BF_25"
+  ]
+}

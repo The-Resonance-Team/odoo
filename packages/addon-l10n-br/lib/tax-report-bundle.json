@@ -1,0 +1,4113 @@
+{
+  "provenance": {
+    "odooCommit": "67611077d3ee",
+    "xml": "data/account_tax_report_data.xml"
+  },
+  "counts": {
+    "reports": 16,
+    "columns": 16,
+    "lines": 135,
+    "expressions": 135
+  },
+  "reports": [
+    {
+      "xmlid": "icms_tax_report",
+      "name": {
+        "en_US": "ICMS"
+      },
+      "countryRef": "base.br",
+      "rootReportRef": "account.generic_tax_report",
+      "sequence": 10,
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "columns": [
+        {
+          "xmlid": "icms_tax_report_balance",
+          "sequence": 20,
+          "name": {
+            "en_US": "Balance",
+            "pt_BR": "Saldo"
+          },
+          "expressionLabel": "balance",
+          "figureType": "monetary"
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "tax_report_icms",
+          "code": "",
+          "name": {
+            "en_US": "ICMS",
+            "pt_BR": "ICMS"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 30,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_icms_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TRIBUTADA_INTEGRALMENTE.balance + TRIBUTADA_E_COM_COBRANCA_DO_ICMS_POR_SUBSTITUICAO_TRIBUTARIA.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": [
+                  "TRIBUTADA_INTEGRALMENTE",
+                  "TRIBUTADA_E_COM_COBRANCA_DO_ICMS_POR_SUBSTITUICAO_TRIBUTARIA"
+                ],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_icms_tributada",
+          "code": "TRIBUTADA_INTEGRALMENTE",
+          "name": {
+            "en_US": "Taxed in full",
+            "pt_BR": "Tributado integralmente"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_icms",
+          "sequence": 40,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_icms_tributada_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "ICMS_1.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["ICMS_1"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_icms_1",
+          "code": "ICMS_1",
+          "name": {
+            "en_US": "ICMS base",
+            "pt_BR": "Base ICMS"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "tax_report_icms_tributada",
+          "sequence": 50,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_icms_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ICMS_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["ICMS_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_icms_tributada_com",
+          "code": "TRIBUTADA_E_COM_COBRANCA_DO_ICMS_POR_SUBSTITUICAO_TRIBUTARIA",
+          "name": {
+            "en_US": "Taxed and with ICMS collection by tax substitution",
+            "pt_BR": "Tributado e com cobrança do ICMS por substituição tributária"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_icms",
+          "sequence": 60,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_icms_tributada_com_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "ICMS_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["ICMS_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_icms_2",
+          "code": "ICMS_2",
+          "name": {
+            "en_US": "ICMS tax",
+            "pt_BR": "Imposto ICMS"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "tax_report_icms_tributada_com",
+          "sequence": 70,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_icms_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ICMS_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["ICMS_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "icms_st_tax_report",
+      "name": {
+        "en_US": "ICMS ST"
+      },
+      "countryRef": "base.br",
+      "rootReportRef": "account.generic_tax_report",
+      "sequence": 10,
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "columns": [
+        {
+          "xmlid": "icms_st_tax_report_balance",
+          "sequence": 20,
+          "name": {
+            "en_US": "Balance",
+            "pt_BR": "Saldo"
+          },
+          "expressionLabel": "balance",
+          "figureType": "monetary"
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "tax_report_icmsst",
+          "code": "",
+          "name": {
+            "en_US": "ICMS Subist",
+            "pt_BR": "ICMS - Substituição Tributária"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 30,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_icmsst_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "ICMSST_1.balance + ICMSST_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["ICMSST_1", "ICMSST_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_icmsst_1",
+          "code": "ICMSST_1",
+          "name": {
+            "en_US": "ICMSST base",
+            "pt_BR": "Base ICMS-ST"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_icmsst",
+          "sequence": 40,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_icmsst_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ICMSST_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["ICMSST_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_icmsst_2",
+          "code": "ICMSST_2",
+          "name": {
+            "en_US": "ICMSST tax",
+            "pt_BR": "Imposto ICMS-ST"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_icmsst",
+          "sequence": 50,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_icmsst_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "ICMSST_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["ICMSST_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "irpj_tax_report",
+      "name": {
+        "en_US": "IRPJ"
+      },
+      "countryRef": "base.br",
+      "rootReportRef": "account.generic_tax_report",
+      "sequence": 10,
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "columns": [
+        {
+          "xmlid": "irpj_tax_report_balance",
+          "sequence": 20,
+          "name": {
+            "en_US": "Balance",
+            "pt_BR": "Saldo"
+          },
+          "expressionLabel": "balance",
+          "figureType": "monetary"
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "tax_report_irpj",
+          "code": "",
+          "name": {
+            "en_US": "IRPJ",
+            "pt_BR": "IRPJ"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 30,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_irpj_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "IRPJ_1.balance + IRPJ_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["IRPJ_1", "IRPJ_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_irpj_1",
+          "code": "IRPJ_1",
+          "name": {
+            "en_US": "IRPJ base",
+            "pt_BR": "Base IRPJ"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_irpj",
+          "sequence": 40,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_irpj_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-IRPJ_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IRPJ_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_irpj_2",
+          "code": "IRPJ_2",
+          "name": {
+            "en_US": "IRPJ tax",
+            "pt_BR": "Imposto IRPJ"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_irpj",
+          "sequence": 50,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_irpj_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-IRPJ_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IRPJ_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir",
+          "code": "",
+          "name": {
+            "en_US": "IR",
+            "pt_BR": "IR"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 60,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "IR_1.balance + IR_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["IR_1", "IR_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_1",
+          "code": "IR_1",
+          "name": {
+            "en_US": "IR base",
+            "pt_BR": "Base IR"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ir",
+          "sequence": 70,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-IR_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IR_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_2",
+          "code": "IR_2",
+          "name": {
+            "en_US": "IR tax",
+            "pt_BR": "Imposto IR"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ir",
+          "sequence": 80,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-IR_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IR_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "iss_tax_report",
+      "name": {
+        "en_US": "ISS"
+      },
+      "countryRef": "base.br",
+      "rootReportRef": "account.generic_tax_report",
+      "sequence": 10,
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "columns": [
+        {
+          "xmlid": "iss_tax_report_balance",
+          "sequence": 20,
+          "name": {
+            "en_US": "Balance",
+            "pt_BR": "Saldo"
+          },
+          "expressionLabel": "balance",
+          "figureType": "monetary"
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "tax_report_issqn",
+          "code": "",
+          "name": {
+            "en_US": "ISSQN",
+            "pt_BR": "ISSQN"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 30,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_issqn_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "ISSQN_1.balance + ISSQN_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["ISSQN_1", "ISSQN_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_issqn_1",
+          "code": "ISSQN_1",
+          "name": {
+            "en_US": "ISSQN base",
+            "pt_BR": "Base ISSQN"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_issqn",
+          "sequence": 40,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_issqn_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ISSQN_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["ISSQN_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_issqn_2",
+          "code": "ISSQN_2",
+          "name": {
+            "en_US": "ISSQN tax",
+            "pt_BR": "Imposto ISSQN"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_issqn",
+          "sequence": 50,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_issqn_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ISSQN_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["ISSQN_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "csll_tax_report",
+      "name": {
+        "en_US": "CSLL"
+      },
+      "countryRef": "base.br",
+      "rootReportRef": "account.generic_tax_report",
+      "sequence": 10,
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "columns": [
+        {
+          "xmlid": "csll_tax_report_balance",
+          "sequence": 20,
+          "name": {
+            "en_US": "Balance",
+            "pt_BR": "Saldo"
+          },
+          "expressionLabel": "balance",
+          "figureType": "monetary"
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "tax_report_csll",
+          "code": "",
+          "name": {
+            "en_US": "CSLL",
+            "pt_BR": "CSLL"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 30,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_csll_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "CSLL_1.balance + CSLL_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["CSLL_1", "CSLL_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_csll_1",
+          "code": "CSLL_1",
+          "name": {
+            "en_US": "CSLL base",
+            "pt_BR": "Base CSLL"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_csll",
+          "sequence": 40,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_csll_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-CSLL_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["CSLL_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_csll_2",
+          "code": "CSLL_2",
+          "name": {
+            "en_US": "CSLL tax",
+            "pt_BR": "Imposto CSLL"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_csll",
+          "sequence": 50,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_csll_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-CSLL_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["CSLL_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "cofins_tax_report",
+      "name": {
+        "en_US": "COFINS"
+      },
+      "countryRef": "base.br",
+      "rootReportRef": "account.generic_tax_report",
+      "sequence": 10,
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "columns": [
+        {
+          "xmlid": "cofins_tax_report_balance",
+          "sequence": 20,
+          "name": {
+            "en_US": "Balance",
+            "pt_BR": "Saldo"
+          },
+          "expressionLabel": "balance",
+          "figureType": "monetary"
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "tax_report_cofins",
+          "code": "",
+          "name": {
+            "en_US": "COFINS",
+            "pt_BR": "COFINS"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 30,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cofins_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "COFINS_OPERACAO_TRIBUTAVEL_COM_ALIQUOTA_BASICA.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["COFINS_OPERACAO_TRIBUTAVEL_COM_ALIQUOTA_BASICA"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cofins_oper_bas",
+          "code": "COFINS_OPERACAO_TRIBUTAVEL_COM_ALIQUOTA_BASICA",
+          "name": {
+            "en_US": "Taxable Transaction with Basic Rate",
+            "pt_BR": "Operação tributável com alíquota básica"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_cofins",
+          "sequence": 40,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cofins_oper_bas_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "COFINS_1.balance + COFINS_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["COFINS_1", "COFINS_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cofins_1",
+          "code": "COFINS_1",
+          "name": {
+            "en_US": "COFINS base",
+            "pt_BR": "Base COFINS"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "tax_report_cofins_oper_bas",
+          "sequence": 50,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cofins_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-COFINS_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["COFINS_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cofins_2",
+          "code": "COFINS_2",
+          "name": {
+            "en_US": "COFINS tax",
+            "pt_BR": "Imposto COFINS"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "tax_report_cofins_oper_bas",
+          "sequence": 60,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cofins_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-COFINS_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["COFINS_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "pis_tax_report",
+      "name": {
+        "en_US": "PIS"
+      },
+      "countryRef": "base.br",
+      "rootReportRef": "account.generic_tax_report",
+      "sequence": 10,
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "columns": [
+        {
+          "xmlid": "pis_tax_report_balance",
+          "sequence": 20,
+          "name": {
+            "en_US": "Balance",
+            "pt_BR": "Saldo"
+          },
+          "expressionLabel": "balance",
+          "figureType": "monetary"
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "tax_report_pis",
+          "code": "",
+          "name": {
+            "en_US": "PIS",
+            "pt_BR": "PIS"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 30,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pis_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "PIS_OPERACAO_TRIBUTAVEL_COM_ALIQUOTA_BASICA.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["PIS_OPERACAO_TRIBUTAVEL_COM_ALIQUOTA_BASICA"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_pis_oper_tri_basica",
+          "code": "PIS_OPERACAO_TRIBUTAVEL_COM_ALIQUOTA_BASICA",
+          "name": {
+            "en_US": "Taxable Transaction with Basic Rate",
+            "pt_BR": "Operação tributável com alíquota básica"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_pis",
+          "sequence": 40,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pis_oper_tri_basica_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "PIS_1.balance + PIS_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["PIS_1", "PIS_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_pis_1",
+          "code": "PIS_1",
+          "name": {
+            "en_US": "PIS base",
+            "pt_BR": "Base PIS"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "tax_report_pis_oper_tri_basica",
+          "sequence": 50,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pis_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-PIS_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["PIS_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_pis_2",
+          "code": "PIS_2",
+          "name": {
+            "en_US": "PIS tax",
+            "pt_BR": "Imposto PIS"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "tax_report_pis_oper_tri_basica",
+          "sequence": 60,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pis_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-PIS_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["PIS_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "ipi_tax_report",
+      "name": {
+        "en_US": "IPI"
+      },
+      "countryRef": "base.br",
+      "rootReportRef": "account.generic_tax_report",
+      "sequence": 10,
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "columns": [
+        {
+          "xmlid": "ipi_tax_report_balance",
+          "sequence": 20,
+          "name": {
+            "en_US": "Balance",
+            "pt_BR": "Saldo"
+          },
+          "expressionLabel": "balance",
+          "figureType": "monetary"
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "tax_report_ipi",
+          "code": "BRTAX07",
+          "name": {
+            "en_US": "IPI",
+            "pt_BR": "IPI"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 30,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ipi_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "ENTRADA_COM_RECUPERACAO_DE_CREDITO.balance + ENTRADA_TRIBUTADA_COM_ALIQUOTA_ZERO.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": [
+                  "ENTRADA_COM_RECUPERACAO_DE_CREDITO",
+                  "ENTRADA_TRIBUTADA_COM_ALIQUOTA_ZERO"
+                ],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ipi_extrada_com",
+          "code": "ENTRADA_COM_RECUPERACAO_DE_CREDITO",
+          "name": {
+            "en_US": "Purchase with Credit Recovery",
+            "pt_BR": "Entrada com recuperação de crédito"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ipi",
+          "sequence": 40,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ipi_extrada_com_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "BRTAX07_1.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["BRTAX07_1"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ipi_1",
+          "code": "BRTAX07_1",
+          "name": {
+            "en_US": "IPI base",
+            "pt_BR": "Base IPI"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "tax_report_ipi_extrada_com",
+          "sequence": 50,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ipi_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-IPI_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IPI_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ipi_extrada_tributada",
+          "code": "ENTRADA_TRIBUTADA_COM_ALIQUOTA_ZERO",
+          "name": {
+            "en_US": "Purchase taxed at a zero rate",
+            "pt_BR": "Entrada tributada com alíquota zero"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ipi",
+          "sequence": 60,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ipi_extrada_tributada_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "IPI_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["IPI_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ipi_2",
+          "code": "IPI_2",
+          "name": {
+            "en_US": "IPI tax",
+            "pt_BR": "Imposto IPI"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "tax_report_ipi_extrada_tributada",
+          "sequence": 70,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ipi_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-IPI_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IPI_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "ii_tax_report",
+      "name": {
+        "en_US": "II"
+      },
+      "countryRef": "base.br",
+      "rootReportRef": "account.generic_tax_report",
+      "sequence": 10,
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "columns": [
+        {
+          "xmlid": "ii_tax_report_balance",
+          "sequence": 20,
+          "name": {
+            "en_US": "Balance",
+            "pt_BR": "Saldo"
+          },
+          "expressionLabel": "balance",
+          "figureType": "monetary"
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "tax_report_ii",
+          "code": "",
+          "name": {
+            "en_US": "II",
+            "pt_BR": "II"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 30,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ii_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "II_1.balance + II_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["II_1", "II_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ii_1",
+          "code": "II_1",
+          "name": {
+            "en_US": "II base",
+            "pt_BR": "Base II"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ii",
+          "sequence": 40,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ii_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-II_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["II_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ii_2",
+          "code": "II_2",
+          "name": {
+            "en_US": "II tax",
+            "pt_BR": "Imposto II"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ii",
+          "sequence": 50,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ii_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-II_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["II_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "inss_tax_report",
+      "name": {
+        "en_US": "INSS"
+      },
+      "countryRef": "base.br",
+      "rootReportRef": "account.generic_tax_report",
+      "sequence": 10,
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "columns": [
+        {
+          "xmlid": "inss_tax_report_balance",
+          "sequence": 20,
+          "name": {
+            "en_US": "Balance",
+            "pt_BR": "Saldo"
+          },
+          "expressionLabel": "balance",
+          "figureType": "monetary"
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "tax_report_inss",
+          "code": "",
+          "name": {
+            "en_US": "INSS",
+            "pt_BR": "INSS"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 30,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_inss_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "INSS_1.balance + INSS_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["INSS_1", "INSS_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_inss_1",
+          "code": "INSS_1",
+          "name": {
+            "en_US": "INSS base",
+            "pt_BR": "Base INSS"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_inss",
+          "sequence": 40,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_inss_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-INSS_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["INSS_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_inss_2",
+          "code": "INSS_2",
+          "name": {
+            "en_US": "INSS tax",
+            "pt_BR": "Imposto INSS"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_inss",
+          "sequence": 50,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_inss_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-INSS_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["INSS_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "is_tax_report",
+      "name": {
+        "en_US": "IS"
+      },
+      "countryRef": "base.br",
+      "rootReportRef": "account.generic_tax_report",
+      "sequence": 10,
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "columns": [
+        {
+          "xmlid": "is_tax_report_balance",
+          "sequence": 20,
+          "name": {
+            "en_US": "Balance",
+            "pt_BR": "Saldo"
+          },
+          "expressionLabel": "balance",
+          "figureType": "monetary"
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "tax_report_is",
+          "code": "",
+          "name": {
+            "en_US": "IS"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 30,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_is_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "IS_1.balance + IS_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["IS_1", "IS_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_is_1",
+          "code": "IS_1",
+          "name": {
+            "en_US": "IS base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_is",
+          "sequence": 40,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_is_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IS_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IS_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_is_2",
+          "code": "IS_2",
+          "name": {
+            "en_US": "IS tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_is",
+          "sequence": 50,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_is_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IS_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IS_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_isst",
+          "code": "",
+          "name": {
+            "en_US": "ISST"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 60,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_isst_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "ISST_1.balance + ISST_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["ISST_1", "ISST_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_isst_1",
+          "code": "ISST_1",
+          "name": {
+            "en_US": "ISST base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_isst",
+          "sequence": 70,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_isst_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "ISST_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["ISST_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_isst_2",
+          "code": "ISST_2",
+          "name": {
+            "en_US": "ISST tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_isst",
+          "sequence": 80,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_isst_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "ISST_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["ISST_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "cbs_tax_report",
+      "name": {
+        "en_US": "CBS"
+      },
+      "countryRef": "base.br",
+      "rootReportRef": "account.generic_tax_report",
+      "sequence": 10,
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "columns": [
+        {
+          "xmlid": "cbs_tax_report_balance",
+          "sequence": 20,
+          "name": {
+            "en_US": "Balance",
+            "pt_BR": "Saldo"
+          },
+          "expressionLabel": "balance",
+          "figureType": "monetary"
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "tax_report_cbs",
+          "code": "",
+          "name": {
+            "en_US": "CBS"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 30,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbs_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "CBS_1.balance + CBS_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["CBS_1", "CBS_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbs_1",
+          "code": "CBS_1",
+          "name": {
+            "en_US": "CBS base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_cbs",
+          "sequence": 40,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbs_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CBS_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["CBS_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbs_2",
+          "code": "CBS_2",
+          "name": {
+            "en_US": "CBS tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_cbs",
+          "sequence": 50,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbs_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CBS_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["CBS_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbspc",
+          "code": "",
+          "name": {
+            "en_US": "CBSPC"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 60,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbspc_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "CBSPC_1.balance + CBSPC_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["CBSPC_1", "CBSPC_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbspc_1",
+          "code": "CBSPC_1",
+          "name": {
+            "en_US": "CBSPC base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_cbspc",
+          "sequence": 70,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbspc_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CBSPC_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["CBSPC_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbspc_2",
+          "code": "CBSPC_2",
+          "name": {
+            "en_US": "CBSPC tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_cbspc",
+          "sequence": 80,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbspc_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CBSPC_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["CBSPC_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbspcsp",
+          "code": "",
+          "name": {
+            "en_US": "CBSPCSP"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 90,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbspcsp_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "CBSPCSP_1.balance + CBSPCSP_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["CBSPCSP_1", "CBSPCSP_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbspcsp_1",
+          "code": "CBSPCSP_1",
+          "name": {
+            "en_US": "CBSPCSP base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_cbspcsp",
+          "sequence": 100,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbspcsp_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CBSPCSP_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["CBSPCSP_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbspcsp_2",
+          "code": "CBSPCSP_2",
+          "name": {
+            "en_US": "CBSPCSP tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_cbspcsp",
+          "sequence": 110,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbspcsp_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CBSPCSP_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["CBSPCSP_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbsr",
+          "code": "",
+          "name": {
+            "en_US": "CBSR"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 120,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbsr_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "CBSR_1.balance + CBSR_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["CBSR_1", "CBSR_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbsr_1",
+          "code": "CBSR_1",
+          "name": {
+            "en_US": "CBSR base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_cbsr",
+          "sequence": 130,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbsr_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CBSR_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["CBSR_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbsr_2",
+          "code": "CBSR_2",
+          "name": {
+            "en_US": "CBSR tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_cbsr",
+          "sequence": 140,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbsr_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CBSR_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["CBSR_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbsd",
+          "code": "",
+          "name": {
+            "en_US": "CBSD"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 150,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbsd_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "CBSD_1.balance + CBSD_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["CBSD_1", "CBSD_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbsd_1",
+          "code": "CBSD_1",
+          "name": {
+            "en_US": "CBSD base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_cbsd",
+          "sequence": 160,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbsd_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CBSD_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["CBSD_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbsd_2",
+          "code": "CBSD_2",
+          "name": {
+            "en_US": "CBSD tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_cbsd",
+          "sequence": 170,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbsd_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CBSD_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["CBSD_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbssw",
+          "code": "",
+          "name": {
+            "en_US": "CBSSW"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 180,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbssw_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "CBSSW_1.balance + CBSSW_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["CBSSW_1", "CBSSW_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbssw_1",
+          "code": "CBSSW_1",
+          "name": {
+            "en_US": "CBSSW base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_cbssw",
+          "sequence": 190,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbssw_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CBSSW_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["CBSSW_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbssw_2",
+          "code": "CBSSW_2",
+          "name": {
+            "en_US": "CBSSW tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_cbssw",
+          "sequence": 200,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbssw_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CBSSW_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["CBSSW_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbspw",
+          "code": "",
+          "name": {
+            "en_US": "CBSPW"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 210,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbspw_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "CBSPW_1.balance + CBSPW_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["CBSPW_1", "CBSPW_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbspw_1",
+          "code": "CBSPW_1",
+          "name": {
+            "en_US": "CBSPW base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_cbspw",
+          "sequence": 220,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbspw_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CBSPW_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["CBSPW_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbspw_2",
+          "code": "CBSPW_2",
+          "name": {
+            "en_US": "CBSPW tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_cbspw",
+          "sequence": 230,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbspw_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CBSPW_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["CBSPW_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbsgc",
+          "code": "",
+          "name": {
+            "en_US": "CBSGC"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 240,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbsgc_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "CBSGC_1.balance + CBSGC_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["CBSGC_1", "CBSGC_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbsgc_1",
+          "code": "CBSGC_1",
+          "name": {
+            "en_US": "CBSGC base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_cbsgc",
+          "sequence": 250,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbsgc_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CBSGC_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["CBSGC_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbsgc_2",
+          "code": "CBSGC_2",
+          "name": {
+            "en_US": "CBSGC tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_cbsgc",
+          "sequence": 260,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbsgc_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CBSGC_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["CBSGC_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbstc",
+          "code": "",
+          "name": {
+            "en_US": "CBSTC"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 270,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbstc_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "CBSTC_1.balance + CBSTC_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["CBSTC_1", "CBSTC_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbstc_1",
+          "code": "CBSTC_1",
+          "name": {
+            "en_US": "CBSTC base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_cbstc",
+          "sequence": 280,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbstc_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CBSTC_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["CBSTC_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cbstc_2",
+          "code": "CBSTC_2",
+          "name": {
+            "en_US": "CBSTC tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_cbstc",
+          "sequence": 290,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cbstc_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CBSTC_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["CBSTC_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "ibs_tax_report",
+      "name": {
+        "en_US": "IBS"
+      },
+      "countryRef": "base.br",
+      "rootReportRef": "account.generic_tax_report",
+      "sequence": 10,
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "columns": [
+        {
+          "xmlid": "ibs_tax_report_balance",
+          "sequence": 20,
+          "name": {
+            "en_US": "Balance",
+            "pt_BR": "Saldo"
+          },
+          "expressionLabel": "balance",
+          "figureType": "monetary"
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "tax_report_ibs",
+          "code": "",
+          "name": {
+            "en_US": "IBS"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 30,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibs_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "IBS_1.balance + IBS_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["IBS_1", "IBS_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibs_1",
+          "code": "IBS_1",
+          "name": {
+            "en_US": "IBS base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibs",
+          "sequence": 40,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibs_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBS_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBS_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibs_2",
+          "code": "IBS_2",
+          "name": {
+            "en_US": "IBS tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibs",
+          "sequence": 50,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibs_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBS_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBS_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsuf",
+          "code": "",
+          "name": {
+            "en_US": "IBSUF"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 60,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsuf_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "IBSUF_1.balance + IBSUF_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["IBSUF_1", "IBSUF_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsuf_1",
+          "code": "IBSUF_1",
+          "name": {
+            "en_US": "IBSUF base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibsuf",
+          "sequence": 70,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsuf_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSUF_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSUF_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsuf_2",
+          "code": "IBSUF_2",
+          "name": {
+            "en_US": "IBSUF tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibsuf",
+          "sequence": 80,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsuf_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSUF_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSUF_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsm",
+          "code": "",
+          "name": {
+            "en_US": "IBSM"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 90,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsm_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "IBSM_1.balance + IBSM_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["IBSM_1", "IBSM_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsm_1",
+          "code": "IBSM_1",
+          "name": {
+            "en_US": "IBSM base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibsm",
+          "sequence": 100,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsm_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSM_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSM_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsm_2",
+          "code": "IBSM_2",
+          "name": {
+            "en_US": "IBSM tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibsm",
+          "sequence": 110,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsm_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSM_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSM_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibspc",
+          "code": "",
+          "name": {
+            "en_US": "IBSPC"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 120,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibspc_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "IBSPC_1.balance + IBSPC_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["IBSPC_1", "IBSPC_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibspc_1",
+          "code": "IBSPC_1",
+          "name": {
+            "en_US": "IBSPC base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibspc",
+          "sequence": 130,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibspc_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSPC_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSPC_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibspc_2",
+          "code": "IBSPC_2",
+          "name": {
+            "en_US": "IBSPC tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibspc",
+          "sequence": 140,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibspc_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSPC_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSPC_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibspcsc",
+          "code": "",
+          "name": {
+            "en_US": "IBSPCSC"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 150,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibspcsc_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "IBSPCSC_1.balance + IBSPCSC_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["IBSPCSC_1", "IBSPCSC_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibspcsc_1",
+          "code": "IBSPCSC_1",
+          "name": {
+            "en_US": "IBSPCSC base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibspcsc",
+          "sequence": 160,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibspcsc_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSPCSC_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSPCSC_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibspcsc_2",
+          "code": "IBSPCSC_2",
+          "name": {
+            "en_US": "IBSPCSC tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibspcsc",
+          "sequence": 170,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibspcsc_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSPCSC_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSPCSC_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsufr",
+          "code": "",
+          "name": {
+            "en_US": "IBSUFR"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 180,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsufr_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "IBSUFR_1.balance + IBSUFR_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["IBSUFR_1", "IBSUFR_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsufr_1",
+          "code": "IBSUFR_1",
+          "name": {
+            "en_US": "IBSUFR base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibsufr",
+          "sequence": 190,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsufr_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSUFR_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSUFR_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsufr_2",
+          "code": "IBSUFR_2",
+          "name": {
+            "en_US": "IBSUFR tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibsufr",
+          "sequence": 200,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsufr_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSUFR_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSUFR_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsmr",
+          "code": "",
+          "name": {
+            "en_US": "IBSMR"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 210,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsmr_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "IBSMR_1.balance + IBSMR_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["IBSMR_1", "IBSMR_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsmr_1",
+          "code": "IBSMR_1",
+          "name": {
+            "en_US": "IBSMR base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibsmr",
+          "sequence": 220,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsmr_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSMR_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSMR_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsmr_2",
+          "code": "IBSMR_2",
+          "name": {
+            "en_US": "IBSMR tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibsmr",
+          "sequence": 230,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsmr_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSMR_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSMR_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsd",
+          "code": "",
+          "name": {
+            "en_US": "IBSD"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 240,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsd_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "IBSD_1.balance + IBSD_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["IBSD_1", "IBSD_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsd_1",
+          "code": "IBSD_1",
+          "name": {
+            "en_US": "IBSD base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibsd",
+          "sequence": 250,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsd_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSD_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSD_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsd_2",
+          "code": "IBSD_2",
+          "name": {
+            "en_US": "IBSD tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibsd",
+          "sequence": 260,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsd_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSD_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSD_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsufd",
+          "code": "",
+          "name": {
+            "en_US": "IBSUFD"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 270,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsufd_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "IBSUFD_1.balance + IBSUFD_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["IBSUFD_1", "IBSUFD_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsufd_1",
+          "code": "IBSUFD_1",
+          "name": {
+            "en_US": "IBSUFD base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibsufd",
+          "sequence": 280,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsufd_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSUFD_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSUFD_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsufd_2",
+          "code": "IBSUFD_2",
+          "name": {
+            "en_US": "IBSUFD tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibsufd",
+          "sequence": 290,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsufd_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSUFD_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSUFD_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsmd",
+          "code": "",
+          "name": {
+            "en_US": "IBSMD"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 300,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsmd_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "IBSMD_1.balance + IBSMD_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["IBSMD_1", "IBSMD_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsmd_1",
+          "code": "IBSMD_1",
+          "name": {
+            "en_US": "IBSMD base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibsmd",
+          "sequence": 310,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsmd_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSMD_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSMD_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsmd_2",
+          "code": "IBSMD_2",
+          "name": {
+            "en_US": "IBSMD tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibsmd",
+          "sequence": 320,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsmd_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSMD_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSMD_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibssw",
+          "code": "",
+          "name": {
+            "en_US": "IBSSW"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 330,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibssw_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "IBSSW_1.balance + IBSSW_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["IBSSW_1", "IBSSW_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibssw_1",
+          "code": "IBSSW_1",
+          "name": {
+            "en_US": "IBSSW base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibssw",
+          "sequence": 340,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibssw_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSSW_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSSW_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibssw_2",
+          "code": "IBSSW_2",
+          "name": {
+            "en_US": "IBSSW tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibssw",
+          "sequence": 350,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibssw_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSSW_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSSW_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibspw",
+          "code": "",
+          "name": {
+            "en_US": "IBSPW"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 360,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibspw_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "IBSPW_1.balance + IBSPW_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["IBSPW_1", "IBSPW_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibspw_1",
+          "code": "IBSPW_1",
+          "name": {
+            "en_US": "IBSPW base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibspw",
+          "sequence": 370,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibspw_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSPW_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSPW_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibspw_2",
+          "code": "IBSPW_2",
+          "name": {
+            "en_US": "IBSPW tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibspw",
+          "sequence": 380,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibspw_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSPW_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSPW_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsufrt",
+          "code": "",
+          "name": {
+            "en_US": "IBSUFRT"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 390,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsufrt_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "IBSUFRT_1.balance + IBSUFRT_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["IBSUFRT_1", "IBSUFRT_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsufrt_1",
+          "code": "IBSUFRT_1",
+          "name": {
+            "en_US": "IBSUFRT base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibsufrt",
+          "sequence": 400,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsufrt_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSUFRT_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSUFRT_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsufrt_2",
+          "code": "IBSUFRT_2",
+          "name": {
+            "en_US": "IBSUFRT tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibsufrt",
+          "sequence": 410,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsufrt_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSUFRT_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSUFRT_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsmrt",
+          "code": "",
+          "name": {
+            "en_US": "IBSMRT"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 420,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsmrt_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "IBSMRT_1.balance + IBSMRT_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["IBSMRT_1", "IBSMRT_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsmrt_1",
+          "code": "IBSMRT_1",
+          "name": {
+            "en_US": "IBSMRT base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibsmrt",
+          "sequence": 430,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsmrt_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSMRT_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSMRT_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsmrt_2",
+          "code": "IBSMRT_2",
+          "name": {
+            "en_US": "IBSMRT tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibsmrt",
+          "sequence": 440,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsmrt_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSMRT_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSMRT_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsufgc",
+          "code": "",
+          "name": {
+            "en_US": "IBSUFGC"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 450,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsufgc_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "IBSUFGC_1.balance + IBSUFGC_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["IBSUFGC_1", "IBSUFGC_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsufgc_1",
+          "code": "IBSUFGC_1",
+          "name": {
+            "en_US": "IBSUFGC base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibsufgc",
+          "sequence": 460,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsufgc_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSUFGC_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSUFGC_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsufgc_2",
+          "code": "IBSUFGC_2",
+          "name": {
+            "en_US": "IBSUFGC tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibsufgc",
+          "sequence": 470,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsufgc_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSUFGC_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSUFGC_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsmgc",
+          "code": "",
+          "name": {
+            "en_US": "IBSMGC"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 480,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsmgc_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "IBSMGC_1.balance + IBSMGC_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["IBSMGC_1", "IBSMGC_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsmgc_1",
+          "code": "IBSMGC_1",
+          "name": {
+            "en_US": "IBSMGC base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibsmgc",
+          "sequence": 490,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsmgc_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSMGC_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSMGC_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibsmgc_2",
+          "code": "IBSMGC_2",
+          "name": {
+            "en_US": "IBSMGC tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibsmgc",
+          "sequence": 500,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibsmgc_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSMGC_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSMGC_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibszfmpc",
+          "code": "",
+          "name": {
+            "en_US": "IBSZFMPC"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 510,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibszfmpc_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "IBSZFMPC_1.balance + IBSZFMPC_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["IBSZFMPC_1", "IBSZFMPC_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibszfmpc_1",
+          "code": "IBSZFMPC_1",
+          "name": {
+            "en_US": "IBSZFMPC base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibszfmpc",
+          "sequence": 520,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibszfmpc_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSZFMPC_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSZFMPC_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibszfmpc_2",
+          "code": "IBSZFMPC_2",
+          "name": {
+            "en_US": "IBSZFMPC tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibszfmpc",
+          "sequence": 530,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibszfmpc_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSZFMPC_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSZFMPC_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibstc",
+          "code": "",
+          "name": {
+            "en_US": "IBSTC"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 540,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibstc_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "IBSTC_1.balance + IBSTC_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["IBSTC_1", "IBSTC_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibstc_1",
+          "code": "IBSTC_1",
+          "name": {
+            "en_US": "IBSTC base"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibstc",
+          "sequence": 550,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibstc_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSTC_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSTC_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ibstc_2",
+          "code": "IBSTC_2",
+          "name": {
+            "en_US": "IBSTC tax"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_ibstc",
+          "sequence": 560,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ibstc_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "IBSTC_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["IBSTC_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "icms_fcp_tax_report",
+      "name": {
+        "en_US": "ICMS FCP"
+      },
+      "countryRef": "base.br",
+      "rootReportRef": "account.generic_tax_report",
+      "sequence": 10,
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "columns": [
+        {
+          "xmlid": "icms_fcp_tax_report_balance",
+          "sequence": 20,
+          "name": {
+            "en_US": "Balance",
+            "pt_BR": "Saldo"
+          },
+          "expressionLabel": "balance",
+          "figureType": "monetary"
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "tax_report_icmsfcp",
+          "code": "",
+          "name": {
+            "en_US": "ICMS FCP",
+            "pt_BR": "ICMS - Fundo de Combate à Pobreza"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 30,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_icmsfcp_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "ICMSFCP_1.balance + ICMSFCP_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["ICMSFCP_1", "ICMSFCP_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_icmsfcp_1",
+          "code": "ICMSFCP_1",
+          "name": {
+            "en_US": "ICMSFCP base",
+            "pt_BR": "Base ICMS-FCP"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_icmsfcp",
+          "sequence": 40,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_icmsfcp_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ICMSFCP_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["ICMSFCP_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_icmsfcp_2",
+          "code": "ICMSFCP_2",
+          "name": {
+            "en_US": "ICMSFCP tax",
+            "pt_BR": "Imposto ICMS-FCP"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_icmsfcp",
+          "sequence": 50,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_icmsfcp_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "ICMSFCP_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["ICMSFCP_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "icms_difal_tax_report",
+      "name": {
+        "en_US": "ICMS DIFAL"
+      },
+      "countryRef": "base.br",
+      "rootReportRef": "account.generic_tax_report",
+      "sequence": 10,
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "columns": [
+        {
+          "xmlid": "icms_difal_tax_report_balance",
+          "sequence": 20,
+          "name": {
+            "en_US": "Balance",
+            "pt_BR": "Saldo"
+          },
+          "expressionLabel": "balance",
+          "figureType": "monetary"
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "tax_report_icmsdifal",
+          "code": "",
+          "name": {
+            "en_US": "ICMS DIFAL",
+            "pt_BR": "ICMS - Diferencial de Alíquota"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 30,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_icmsdifal_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "ICMSDIFAL_1.balance + ICMSDIFAL_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["ICMSDIFAL_1", "ICMSDIFAL_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_icmsdifal_1",
+          "code": "ICMSDIFAL_1",
+          "name": {
+            "en_US": "ICMSDIFAL base",
+            "pt_BR": "Base ICMS-DIFAL"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_icmsdifal",
+          "sequence": 40,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_icmsdifal_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ICMSDIFAL_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["ICMSDIFAL_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_icmsdifal_2",
+          "code": "ICMSDIFAL_2",
+          "name": {
+            "en_US": "ICMSDIFAL tax",
+            "pt_BR": "Imposto ICMS-DIFAL"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_icmsdifal",
+          "sequence": 50,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_icmsdifal_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "ICMSDIFAL_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["ICMSDIFAL_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "cprb_tax_report",
+      "name": {
+        "en_US": "CPRB"
+      },
+      "countryRef": "base.br",
+      "rootReportRef": "account.generic_tax_report",
+      "sequence": 10,
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "columns": [
+        {
+          "xmlid": "cprb_tax_report_balance",
+          "sequence": 20,
+          "name": {
+            "en_US": "Balance",
+            "pt_BR": "Saldo"
+          },
+          "expressionLabel": "balance",
+          "figureType": "monetary"
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "tax_report_cprb",
+          "code": "",
+          "name": {
+            "en_US": "CPRB",
+            "pt_BR": "Contribuição Previdenciária sobre a Receita Bruta"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 30,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cprb_aggregation",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "CPRB_1.balance + CPRB_2.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["CPRB_1", "CPRB_2"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cprb_1",
+          "code": "CPRB_1",
+          "name": {
+            "en_US": "CPRB base",
+            "pt_BR": "Base CPRB"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_cprb",
+          "sequence": 40,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cprb_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-CPRB_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["CPRB_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_cprb_2",
+          "code": "CPRB_2",
+          "name": {
+            "en_US": "CPRB tax",
+            "pt_BR": "Imposto CPRB"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "tax_report_cprb",
+          "sequence": 50,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_cprb_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "CPRB_2",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["CPRB_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

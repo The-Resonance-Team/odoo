@@ -1,0 +1,6162 @@
+{
+  "provenance": {
+    "module": "l10n_ge",
+    "template": "ge",
+    "odooCommit": "67611077d3ee",
+    "sources": [
+      "data/template/account.account-ge.csv",
+      "data/template/account.tax.group-ge.csv",
+      "data/template/account.fiscal.position-ge.csv",
+      "data/template/account.tax-ge.csv"
+    ],
+    "reportXml": "data/account_tax_report_data.xml"
+  },
+  "counts": {
+    "accounts": 306,
+    "taxGroups": 5,
+    "fiscalPositions": 4,
+    "taxes": 36,
+    "repartitionLines": 150,
+    "tagNames": 53,
+    "fiscalPositionLinks": 25,
+    "originalTaxLinks": 10
+  },
+  "accounts": [
+    {
+      "xmlid": "ge_account_100000",
+      "name": {
+        "en_US": "Assets",
+        "ka": "აქტივები"
+      },
+      "code": "100000",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "ge_account_100001",
+      "name": {
+        "en_US": "Liquidity Transfer",
+        "ka": "ფულადი სახსრების ტრანსფერი"
+      },
+      "code": "100001",
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_100000"
+    },
+    {
+      "xmlid": "ge_account_110000",
+      "name": {
+        "en_US": "Cash on Hand",
+        "ka": "სალარო (ნაღდი ფული)"
+      },
+      "code": "110000",
+      "accountType": "asset_cash",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_100000"
+    },
+    {
+      "xmlid": "ge_account_110110",
+      "name": {
+        "en_US": "Cash on Hand",
+        "ka": "სალარო (ნაღდი ფული)"
+      },
+      "code": "110110",
+      "accountType": "asset_cash",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_110000"
+    },
+    {
+      "xmlid": "ge_account_120000",
+      "name": {
+        "en_US": "Cash in Bank Accounts",
+        "ka": "ფული საბანკო ანგარიშებზე"
+      },
+      "code": "120000",
+      "accountType": "asset_cash",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_100000"
+    },
+    {
+      "xmlid": "ge_account_120001",
+      "name": {
+        "en_US": "Bank Suspense",
+        "ka": "საბანკო გარდამავალი ანგარიში"
+      },
+      "code": "120001",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_120000"
+    },
+    {
+      "xmlid": "ge_account_120110",
+      "name": {
+        "en_US": "Cash in Bank Local Currency",
+        "ka": "ფული ბანკში (ეროვნული ვალუტა)"
+      },
+      "code": "120110",
+      "accountType": "asset_cash",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_120000"
+    },
+    {
+      "xmlid": "ge_account_120210",
+      "name": {
+        "en_US": "Cash in Bank Foreign Currency",
+        "ka": "ფული ბანკში (უცხოური ვალუტა)"
+      },
+      "code": "120210",
+      "accountType": "asset_cash",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_120000"
+    },
+    {
+      "xmlid": "account_journal_payment_debit_account_id",
+      "name": {
+        "en_US": "Outstanding Receipts",
+        "ka": "გზაში მყოფი შემოსვლები"
+      },
+      "code": "120310",
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "account_journal_payment_credit_account_id",
+      "name": {
+        "en_US": "Outstanding Payments",
+        "ka": "გზაში მყოფი გადასახდელები"
+      },
+      "code": "120410",
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "ge_account_120990",
+      "name": {
+        "en_US": "Other Bank Accounts",
+        "ka": "სხვა საბანკო ანგარიშები"
+      },
+      "code": "120990",
+      "accountType": "asset_cash",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_120000"
+    },
+    {
+      "xmlid": "ge_account_130000",
+      "name": {
+        "en_US": "Short-Term Investments",
+        "ka": "მოკლევადიანი ინვესტიციები"
+      },
+      "code": "130000",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_100000"
+    },
+    {
+      "xmlid": "ge_account_130110",
+      "name": {
+        "en_US": "Current Portion of Long-Term Investments",
+        "ka": "გრძელვადიანი ინვესტიციების მიმდინარე ნაწილი"
+      },
+      "code": "130110",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_130000"
+    },
+    {
+      "xmlid": "ge_account_130990",
+      "name": {
+        "en_US": "Other Short-Term Investments",
+        "ka": "სხვა მოკლევადიანი ინვესტიციები"
+      },
+      "code": "130990",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_130000"
+    },
+    {
+      "xmlid": "ge_account_140000",
+      "name": {
+        "en_US": "Accounts Receivable",
+        "ka": "დებიტორული დავალიანება"
+      },
+      "code": "140000",
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_100000"
+    },
+    {
+      "xmlid": "ge_account_140110",
+      "name": {
+        "en_US": "Accounts Receivable - Trade and Services",
+        "ka": "დებიტორული დავალიანება — მიწოდებიდან და მომსახურებიდან"
+      },
+      "code": "140110",
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_140000"
+    },
+    {
+      "xmlid": "ge_account_140120",
+      "name": {
+        "en_US": "Accounts Receivable (POS)",
+        "ka": "დებიტორული დავალიანება — POS"
+      },
+      "code": "140120",
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_140000"
+    },
+    {
+      "xmlid": "ge_account_140130",
+      "name": {
+        "en_US": "Current Portion of Long-Term Receivables",
+        "ka": "გრძელვადიანი მოთხოვნების მიმდინარე ნაწილი"
+      },
+      "code": "140130",
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_140000"
+    },
+    {
+      "xmlid": "ge_account_140140",
+      "name": {
+        "en_US": "Allowance for Expected Credit Losses (ECL)",
+        "ka": "მოსალოდნელი საკრედიტო ზარალის რეზერვი (ECL)"
+      },
+      "code": "140140",
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_140000"
+    },
+    {
+      "xmlid": "ge_account_140310",
+      "name": {
+        "en_US": "Receivables from Employees",
+        "ka": "მოთხოვნები თანამშრომლების მიმართ"
+      },
+      "code": "140310",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_140000"
+    },
+    {
+      "xmlid": "ge_account_140320",
+      "name": {
+        "en_US": "Receivables from Management / Supervisory Bodies",
+        "ka": "მოთხოვნები ხელმძღვანელობისა და სამეთვალყურეო ორგანოებიდან"
+      },
+      "code": "140320",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_140000"
+    },
+    {
+      "xmlid": "ge_account_140410",
+      "name": {
+        "en_US": "Receivables from Loans to Partners",
+        "ka": "მოთხოვნები პარტნიორებზე გაცემული სესხებიდან"
+      },
+      "code": "140410",
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_140000"
+    },
+    {
+      "xmlid": "ge_account_140510",
+      "name": {
+        "en_US": "Receivables from Affiliated Enterprises (I/C)",
+        "ka": "მოთხოვნები ასოცირებული საწარმოებიდან (შიდასაჯგუფო)"
+      },
+      "code": "140510",
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_140000"
+    },
+    {
+      "xmlid": "ge_account_140610",
+      "name": {
+        "en_US": "VAT Receivable",
+        "ka": "გადახდილი დღგ (ჩასათვლელი დღგ)"
+      },
+      "code": "140610",
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": true,
+      "active": true,
+      "parentXmlid": "ge_account_140000"
+    },
+    {
+      "xmlid": "ge_account_140710",
+      "name": {
+        "en_US": "Owner's Current Account",
+        "ka": "მფლობელის მიმდინარე ანგარიში"
+      },
+      "code": "140710",
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_140000"
+    },
+    {
+      "xmlid": "ge_account_140990",
+      "name": {
+        "en_US": "Other Short-Term Receivables",
+        "ka": "სხვა მოკლევადიანი მოთხოვნები"
+      },
+      "code": "140990",
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_140000"
+    },
+    {
+      "xmlid": "ge_account_150000",
+      "name": {
+        "en_US": "Advances",
+        "ka": "ავანსები"
+      },
+      "code": "150000",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_100000"
+    },
+    {
+      "xmlid": "ge_account_150110",
+      "name": {
+        "en_US": "Advances Paid to Suppliers",
+        "ka": "მომწოდებლებზე გაცემული ავანსები"
+      },
+      "code": "150110",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_150000"
+    },
+    {
+      "xmlid": "ge_account_150120",
+      "name": {
+        "en_US": "Advances to Contractors",
+        "ka": "კონტრაქტორებზე გაცემული ავანსები"
+      },
+      "code": "150120",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_150000"
+    },
+    {
+      "xmlid": "ge_account_150310",
+      "name": {
+        "en_US": "Payroll Advances",
+        "ka": "ავანსად გაცემული ხელფასი"
+      },
+      "code": "150310",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_150000"
+    },
+    {
+      "xmlid": "ge_account_150510",
+      "name": {
+        "en_US": "Advances Paid to Affiliated Enterprises (I/C)",
+        "ka": "ასოცირებულ საწარმოებზე გაცემილი ავანსები (შიდასაჯგუფო)"
+      },
+      "code": "150510",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_150000"
+    },
+    {
+      "xmlid": "ge_account_160000",
+      "name": {
+        "en_US": "Inventory",
+        "ka": "მარაგები"
+      },
+      "code": "160000",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_100000"
+    },
+    {
+      "xmlid": "ge_account_160110",
+      "name": {
+        "en_US": "Goods",
+        "ka": "საქონელი"
+      },
+      "code": "160110",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_160000"
+    },
+    {
+      "xmlid": "ge_account_160210",
+      "name": {
+        "en_US": "Raw Materials and Supplies",
+        "ka": "ნედლეული და მასალები"
+      },
+      "code": "160210",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_160000"
+    },
+    {
+      "xmlid": "ge_account_160230",
+      "name": {
+        "en_US": "Work-in-Process Inventory",
+        "ka": "დაუმთავრებელი წარმოება"
+      },
+      "code": "160230",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_160000"
+    },
+    {
+      "xmlid": "ge_account_160410",
+      "name": {
+        "en_US": "Finished Goods",
+        "ka": "მზა პროდუქცია"
+      },
+      "code": "160410",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_160000"
+    },
+    {
+      "xmlid": "ge_account_160510",
+      "name": {
+        "en_US": "Consumable Materials",
+        "ka": "სახარჯო მასალა"
+      },
+      "code": "160510",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_160000"
+    },
+    {
+      "xmlid": "ge_account_160520",
+      "name": {
+        "en_US": "Maintenance & Operating Supplies",
+        "ka": "სარემონტო და საოპერაციო მარაგები"
+      },
+      "code": "160520",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_160000"
+    },
+    {
+      "xmlid": "ge_account_160530",
+      "name": {
+        "en_US": "Fuel",
+        "ka": "საწვავი"
+      },
+      "code": "160530",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_160000"
+    },
+    {
+      "xmlid": "ge_account_160610",
+      "name": {
+        "en_US": "Cost of Production",
+        "ka": "წარმოების თვითღირებულება"
+      },
+      "code": "160610",
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_160000"
+    },
+    {
+      "xmlid": "ge_account_160810",
+      "name": {
+        "en_US": "Goods in Transit",
+        "ka": "გზაში მყოფი საქონელი"
+      },
+      "code": "160810",
+      "accountType": "asset_current",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_160000"
+    },
+    {
+      "xmlid": "ge_account_160990",
+      "name": {
+        "en_US": "Other Inventory",
+        "ka": "სხვა მარაგები"
+      },
+      "code": "160990",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_160000"
+    },
+    {
+      "xmlid": "ge_account_161001",
+      "name": {
+        "en_US": "Intermediate Inventory Account",
+        "ka": "შუალედური სასაქონლო ანგარიში"
+      },
+      "code": "161001",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_160000"
+    },
+    {
+      "xmlid": "ge_account_161002",
+      "name": {
+        "en_US": "Inventory Adjustments / Differences",
+        "ka": "მარაგების კორექტირება / სხვაობები"
+      },
+      "code": "161002",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_160000"
+    },
+    {
+      "xmlid": "ge_account_161003",
+      "name": {
+        "en_US": "Stock Valuation",
+        "ka": "მარაგების შეფასება"
+      },
+      "code": "161003",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_160000"
+    },
+    {
+      "xmlid": "ge_account_170000",
+      "name": {
+        "en_US": "Prepaid Expenses",
+        "ka": "წინასწარ გადახდილი ხარჯები"
+      },
+      "code": "170000",
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_100000"
+    },
+    {
+      "xmlid": "ge_account_170110",
+      "name": {
+        "en_US": "Prepaid Medical Insurance",
+        "ka": "წინასწარ გადახდილი სამედიცინო დაზღვევა"
+      },
+      "code": "170110",
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_170000"
+    },
+    {
+      "xmlid": "ge_account_170120",
+      "name": {
+        "en_US": "Prepaid Vehicle Insurance",
+        "ka": "წინასწარ გადახდილი ავტოსატრანსპორტო დაზღვევა"
+      },
+      "code": "170120",
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_170000"
+    },
+    {
+      "xmlid": "ge_account_170190",
+      "name": {
+        "en_US": "Prepaid Other Insurance",
+        "ka": "წინასწარ გადახდილი სხვა დაზღვევა"
+      },
+      "code": "170190",
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_170000"
+    },
+    {
+      "xmlid": "ge_account_170250",
+      "name": {
+        "en_US": "Prepaid Sponsorship Fees",
+        "ka": "წინასწარ გადახდილი სპონსორობის გადასახადები"
+      },
+      "code": "170250",
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_170000"
+    },
+    {
+      "xmlid": "ge_account_170910",
+      "name": {
+        "en_US": "Other Prepaid Expenses",
+        "ka": "სხვა წინასწარ გადახდილი ხარჯები"
+      },
+      "code": "170910",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_170000"
+    },
+    {
+      "xmlid": "ge_account_170920",
+      "name": {
+        "en_US": "Prepaid Other Tax",
+        "ka": "წინასწარ გადახდილი სხვა გადასახადი"
+      },
+      "code": "170920",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_170000"
+    },
+    {
+      "xmlid": "ge_account_170990",
+      "name": {
+        "en_US": "Other Prepayments",
+        "ka": "სხვა წინასწარგადახდები"
+      },
+      "code": "170990",
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_170000"
+    },
+    {
+      "xmlid": "ge_account_180000",
+      "name": {
+        "en_US": "Accrued Receivables",
+        "ka": "დარიცხული მოთხოვნები"
+      },
+      "code": "180000",
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_100000"
+    },
+    {
+      "xmlid": "ge_account_180110",
+      "name": {
+        "en_US": "Dividends Receivable",
+        "ka": "მისაღები დივიდენდი"
+      },
+      "code": "180110",
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_180000"
+    },
+    {
+      "xmlid": "ge_account_180120",
+      "name": {
+        "en_US": "Interest Receivable",
+        "ka": "მისაღები პროცენტი"
+      },
+      "code": "180120",
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_180000"
+    },
+    {
+      "xmlid": "ge_account_180210",
+      "name": {
+        "en_US": "Accrued Revenue / Unbilled Services (Service WIP)",
+        "ka": "დარიცხული შემოსავალი  (WIP)"
+      },
+      "code": "180210",
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_180000"
+    },
+    {
+      "xmlid": "ge_account_180910",
+      "name": {
+        "en_US": "Other Accrued Receivables",
+        "ka": "სხვა დარიცხული მოთხოვნები"
+      },
+      "code": "180910",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_180000"
+    },
+    {
+      "xmlid": "ge_account_190000",
+      "name": {
+        "en_US": "Other Current Assets",
+        "ka": "სხვა მიმდინარე აქტივები"
+      },
+      "code": "190000",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_100000"
+    },
+    {
+      "xmlid": "ge_account_190110",
+      "name": {
+        "en_US": "Refundable Deposits",
+        "ka": "დასაბრუნებელი დეპოზიტები"
+      },
+      "code": "190110",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_190000"
+    },
+    {
+      "xmlid": "ge_account_190910",
+      "name": {
+        "en_US": "Other Current Assets",
+        "ka": "სხვა მიმდინარე აქტივები"
+      },
+      "code": "190910",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_190000"
+    },
+    {
+      "xmlid": "ge_account_200000",
+      "name": {
+        "en_US": "Non-Current Assets",
+        "ka": "გრძელვადიანი აქტივები"
+      },
+      "code": "200000",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "ge_account_210000",
+      "name": {
+        "en_US": "Fixed Assets",
+        "ka": "ძირითადი საშუალებები"
+      },
+      "code": "210000",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_200000"
+    },
+    {
+      "xmlid": "ge_account_210001",
+      "name": {
+        "en_US": "Transit Account for Fixed Assets",
+        "ka": "ძირითადი საშუალებების სატრანზიტო ანგარიში"
+      },
+      "code": "210001",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_210000"
+    },
+    {
+      "xmlid": "ge_account_210110",
+      "name": {
+        "en_US": "Land",
+        "ka": "მიწა"
+      },
+      "code": "210110",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_210000"
+    },
+    {
+      "xmlid": "ge_account_210120",
+      "name": {
+        "en_US": "Construction in Progress",
+        "ka": "დაუმთავრებელი მშენებლობა"
+      },
+      "code": "210120",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_210000"
+    },
+    {
+      "xmlid": "ge_account_211210",
+      "name": {
+        "en_US": "Buildings & Construction",
+        "ka": "შენობა-ნაგებობები"
+      },
+      "code": "211210",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_210000"
+    },
+    {
+      "xmlid": "ge_account_211310",
+      "name": {
+        "en_US": "Machinery and Equipment",
+        "ka": "მანქანა-დანადგარები და მოწყობილობები"
+      },
+      "code": "211310",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_210000"
+    },
+    {
+      "xmlid": "ge_account_211410",
+      "name": {
+        "en_US": "Office Equipment",
+        "ka": "საოფისე ტექნიკა"
+      },
+      "code": "211410",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_210000"
+    },
+    {
+      "xmlid": "ge_account_211420",
+      "name": {
+        "en_US": "Furniture and Fixtures",
+        "ka": "ავეჯი და ინვენტარი"
+      },
+      "code": "211420",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_210000"
+    },
+    {
+      "xmlid": "ge_account_211510",
+      "name": {
+        "en_US": "Vehicles",
+        "ka": "სატრანსპორტო საშუალებები"
+      },
+      "code": "211510",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_210000"
+    },
+    {
+      "xmlid": "ge_account_212610",
+      "name": {
+        "en_US": "Leasehold Improvements",
+        "ka": "იჯარით მიღებული ქონების გაუმჯობესება"
+      },
+      "code": "212610",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_210000"
+    },
+    {
+      "xmlid": "ge_account_213810",
+      "name": {
+        "en_US": "Right of Use Asset (IFRS 16)",
+        "ka": "აქტივების გამოყენების უფლება (IFRS 16)"
+      },
+      "code": "213810",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_210000"
+    },
+    {
+      "xmlid": "ge_account_216990",
+      "name": {
+        "en_US": "Other Fixed Assets",
+        "ka": "სხვა ძირითადი საშუალებები"
+      },
+      "code": "216990",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_210000"
+    },
+    {
+      "xmlid": "ge_account_220000",
+      "name": {
+        "en_US": "Accumulated Depreciation - PPE",
+        "ka": "დაგროვილი ცვეთა — ძირითადი საშუალებები"
+      },
+      "code": "220000",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_200000"
+    },
+    {
+      "xmlid": "ge_account_221210",
+      "name": {
+        "en_US": "Depreciation Buildings & Construction",
+        "ka": "დაგროვილი ცვეთა — შენობა-ნაგებობები"
+      },
+      "code": "221210",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_220000"
+    },
+    {
+      "xmlid": "ge_account_221310",
+      "name": {
+        "en_US": "Depreciation Machinery and Equipment",
+        "ka": "დაგროვილი ცვეთა — მანქანა-დანადგარები და მოწყობილობები"
+      },
+      "code": "221310",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_220000"
+    },
+    {
+      "xmlid": "ge_account_221410",
+      "name": {
+        "en_US": "Depreciation Office Equipment",
+        "ka": "დაგროვილი ცვეთა— საოფისე ტექნიკა"
+      },
+      "code": "221410",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_220000"
+    },
+    {
+      "xmlid": "ge_account_221420",
+      "name": {
+        "en_US": "Depreciation Furniture and Fixtures",
+        "ka": "დაგროვილი ცვეთა— ავეჯი და ინვენტარი"
+      },
+      "code": "221420",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_220000"
+    },
+    {
+      "xmlid": "ge_account_221510",
+      "name": {
+        "en_US": "Depreciation Vehicles",
+        "ka": "დაგროვილი ცვეთა— სატრანსპორტო საშუალებები"
+      },
+      "code": "221510",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_220000"
+    },
+    {
+      "xmlid": "ge_account_222610",
+      "name": {
+        "en_US": "Depreciation Leasehold Improvements",
+        "ka": "დაგროვილი ცვეთა— იჯარით აღებული ქონების გაუმჯობესება"
+      },
+      "code": "222610",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_220000"
+    },
+    {
+      "xmlid": "ge_account_223810",
+      "name": {
+        "en_US": "Depreciation Right-of-Use Assets",
+        "ka": "დაგროვილი ცვეთა — აქტივების გამოყენების უფლება (IFRS 16)"
+      },
+      "code": "223810",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_220000"
+    },
+    {
+      "xmlid": "ge_account_225990",
+      "name": {
+        "en_US": "Depreciation Other Fixed Assets",
+        "ka": "დაგროვილი ცვეთა — სხვა ძირითადი საშუალებები"
+      },
+      "code": "225990",
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_220000"
+    },
+    {
+      "xmlid": "ge_account_250000",
+      "name": {
+        "en_US": "Intangible Assets - Cost",
+        "ka": "არამატერიალური აქტივები"
+      },
+      "code": "250000",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_200000"
+    },
+    {
+      "xmlid": "ge_account_256110",
+      "name": {
+        "en_US": "Licenses",
+        "ka": "ლიცენზიები"
+      },
+      "code": "256110",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_250000"
+    },
+    {
+      "xmlid": "ge_account_256210",
+      "name": {
+        "en_US": "Computer Software",
+        "ka": "კომპიუტერული პროგრამები"
+      },
+      "code": "256210",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_250000"
+    },
+    {
+      "xmlid": "ge_account_256310",
+      "name": {
+        "en_US": "ფრანშიზა",
+        "ka": "ფრანჩაიზი"
+      },
+      "code": "256310",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_250000"
+    },
+    {
+      "xmlid": "ge_account_256410",
+      "name": {
+        "en_US": "Patents",
+        "ka": "პატენტები"
+      },
+      "code": "256410",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_250000"
+    },
+    {
+      "xmlid": "ge_account_256510",
+      "name": {
+        "en_US": "Goodwill",
+        "ka": "გუდვილი"
+      },
+      "code": "256510",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_250000"
+    },
+    {
+      "xmlid": "ge_account_256990",
+      "name": {
+        "en_US": "Other Intangible Assets",
+        "ka": "სხვა არამატერიალური აქტივები"
+      },
+      "code": "256990",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_250000"
+    },
+    {
+      "xmlid": "ge_account_260000",
+      "name": {
+        "en_US": "Accumulated Amortisation - Intangibles",
+        "ka": "დაგროვილი ამორტიზაცია — არამატერიალური აქტივები"
+      },
+      "code": "260000",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_200000"
+    },
+    {
+      "xmlid": "ge_account_266110",
+      "name": {
+        "en_US": "Amortisation Licenses",
+        "ka": "ამორტიზაცია — ლიცენზიები"
+      },
+      "code": "266110",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_260000"
+    },
+    {
+      "xmlid": "ge_account_266210",
+      "name": {
+        "en_US": "Amortisation Computer Software",
+        "ka": "ამორტიზაცია — კომპიუტერული პროგრამები"
+      },
+      "code": "266210",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_260000"
+    },
+    {
+      "xmlid": "ge_account_266310",
+      "name": {
+        "en_US": "Amortisation Franchises",
+        "ka": "ამორტიზაცია — ფრანშიზა"
+      },
+      "code": "266310",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_260000"
+    },
+    {
+      "xmlid": "ge_account_266410",
+      "name": {
+        "en_US": "Amortisation Patents",
+        "ka": "ამორტიზაცია — პატენტები"
+      },
+      "code": "266410",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_260000"
+    },
+    {
+      "xmlid": "ge_account_266510",
+      "name": {
+        "en_US": "Amortisation Goodwill",
+        "ka": "ამორტიზაცია — გუდვილი"
+      },
+      "code": "266510",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_260000"
+    },
+    {
+      "xmlid": "ge_account_266990",
+      "name": {
+        "en_US": "Amortisation Other Intangibles",
+        "ka": "ამორტიზაცია — სხვა არამატერიალური აქტივები"
+      },
+      "code": "266990",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_260000"
+    },
+    {
+      "xmlid": "ge_account_270000",
+      "name": {
+        "en_US": "Long-Term Receivables",
+        "ka": "გრძელვადიანი მოთხოვნები"
+      },
+      "code": "270000",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_200000"
+    },
+    {
+      "xmlid": "ge_account_270510",
+      "name": {
+        "en_US": "Intercompany Loans Receivable (I/C)",
+        "ka": "დაკავშირებულ მხარეებზე გაცემული სესხები (მისაღები)"
+      },
+      "code": "270510",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_270000"
+    },
+    {
+      "xmlid": "ge_account_270990",
+      "name": {
+        "en_US": "Other Long-Term Receivables",
+        "ka": "სხვა გრძელვადიანი მოთხოვნები"
+      },
+      "code": "270990",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_270000"
+    },
+    {
+      "xmlid": "ge_account_280000",
+      "name": {
+        "en_US": "Long-Term Investments",
+        "ka": "გრძელვადიანი ინვესტიციები"
+      },
+      "code": "280000",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_200000"
+    },
+    {
+      "xmlid": "ge_account_280110",
+      "name": {
+        "en_US": "Equity Investments",
+        "ka": "წილობრივ ინსტრუმენტებში ინვესტიციები"
+      },
+      "code": "280110",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_280000"
+    },
+    {
+      "xmlid": "ge_account_280210",
+      "name": {
+        "en_US": "Debt Investments",
+        "ka": "ინვესტიციები სესხებში"
+      },
+      "code": "280210",
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_280000"
+    },
+    {
+      "xmlid": "ge_account_300000",
+      "name": {
+        "en_US": "Liabilities",
+        "ka": "ვალდებულებები"
+      },
+      "code": "300000",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "ge_account_310000",
+      "name": {
+        "en_US": "Short-Term Liabilities",
+        "ka": "მოკლევადიანი ვალდებულებები"
+      },
+      "code": "310000",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_300000"
+    },
+    {
+      "xmlid": "ge_account_310110",
+      "name": {
+        "en_US": "Accounts Payable Trade and Services",
+        "ka": "მიწოდებიდან და მომსახურებიდან წარმოქმნილი ვალდებულებები"
+      },
+      "code": "310110",
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_310000"
+    },
+    {
+      "xmlid": "ge_account_310210",
+      "name": {
+        "en_US": "Bills to receive",
+        "ka": "გადასახდელი თამასუქები"
+      },
+      "code": "310210",
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_310000"
+    },
+    {
+      "xmlid": "ge_account_310310",
+      "name": {
+        "en_US": "Salaries Payable",
+        "ka": "გადასახდელი ხელფასები"
+      },
+      "code": "310310",
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_310000"
+    },
+    {
+      "xmlid": "ge_account_310315",
+      "name": {
+        "en_US": "Liabilities to Employees (Non-Salary)",
+        "ka": "ვალდებულებები თანამშრომლების მიმართ (გარდა ხელფასისა)"
+      },
+      "code": "310315",
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_310000"
+    },
+    {
+      "xmlid": "ge_account_310510",
+      "name": {
+        "en_US": "Liabilities to Affiliated Enterprises (I/C)",
+        "ka": "ვალდებულებები დაკავშირებულ მხარეებთან "
+      },
+      "code": "310510",
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_310000"
+    },
+    {
+      "xmlid": "ge_account_310610",
+      "name": {
+        "en_US": "Deferred Income (Advances Received)",
+        "ka": "გადავადებული შემოსავალი (მიღებული ავანსები)"
+      },
+      "code": "310610",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_310000"
+    },
+    {
+      "xmlid": "ge_account_310710",
+      "name": {
+        "en_US": "Credit card",
+        "ka": "საკრედიტო ბარათი"
+      },
+      "code": "310710",
+      "accountType": "liability_credit_card",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_310000"
+    },
+    {
+      "xmlid": "ge_account_310990",
+      "name": {
+        "en_US": "Other Short-Term Liabilities",
+        "ka": "სხვა მოკლევადიანი ვალდებულებები"
+      },
+      "code": "310990",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_310000"
+    },
+    {
+      "xmlid": "ge_account_320000",
+      "name": {
+        "en_US": "Short-Term Loans",
+        "ka": "მოკლევადიანი სესხები"
+      },
+      "code": "320000",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_300000"
+    },
+    {
+      "xmlid": "ge_account_320110",
+      "name": {
+        "en_US": "Short-Term Loans",
+        "ka": "მოკლევადიანი სასესხო ვალდებულებები"
+      },
+      "code": "320110",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_320000"
+    },
+    {
+      "xmlid": "ge_account_320210",
+      "name": {
+        "en_US": "Current Portion of Long-Term Loans",
+        "ka": "გრძელვადიანი სესხების მიმდინარე ნაწილი"
+      },
+      "code": "320210",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_320000"
+    },
+    {
+      "xmlid": "ge_account_320510",
+      "name": {
+        "en_US": "Loans from Affiliated Enterprises (I/C)",
+        "ka": "დაკავშირებული მხარეებისაგან მიღებული სესხები"
+      },
+      "code": "320510",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_320000"
+    },
+    {
+      "xmlid": "ge_account_320990",
+      "name": {
+        "en_US": "Other Short-Term Financial Liability",
+        "ka": "სხვა მოკლევადიანი ფინანსური ვალდებულება"
+      },
+      "code": "320990",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_320000"
+    },
+    {
+      "xmlid": "ge_account_330000",
+      "name": {
+        "en_US": "Tax and Government Liabilities",
+        "ka": "საგადასახადო და სახელმწიფო ვალდებულებები"
+      },
+      "code": "330000",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_300000"
+    },
+    {
+      "xmlid": "ge_account_330010",
+      "name": {
+        "en_US": "General Tax Card",
+        "ka": "ნაერთი საგადასახადო ბარათი"
+      },
+      "code": "330010",
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_330000"
+    },
+    {
+      "xmlid": "ge_account_331110",
+      "name": {
+        "en_US": "Corporate Income Taxes",
+        "ka": "მოგების გადასახადი"
+      },
+      "code": "331110",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_330000"
+    },
+    {
+      "xmlid": "ge_account_331210",
+      "name": {
+        "en_US": "Withholding Tax (WHT) Accrued",
+        "ka": "გადახდის წყაროსთან დაკავებული გადასახადი — დარიცხული"
+      },
+      "code": "331210",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_330000"
+    },
+    {
+      "xmlid": "ge_account_331211",
+      "name": {
+        "en_US": "Withholding Tax (WHT) Settled",
+        "ka": "გადახდის წყაროსთან დაკავებული გადასახადი — ვადადამდგარი"
+      },
+      "code": "331211",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_331210"
+    },
+    {
+      "xmlid": "ge_account_331212",
+      "name": {
+        "en_US": "Withholding Tax (WHT) Transition Account",
+        "ka": "არარეზიდენტისთვის გადახდის წყაროსთან დაკავებული გადასახადი — შუალედური ანგარიში"
+      },
+      "code": "331212",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_331210"
+    },
+    {
+      "xmlid": "ge_account_331310",
+      "name": {
+        "en_US": "Employee Personal Income Tax (PIT) Accrued",
+        "ka": "საშემოსავლო გადასახადი ხელფასებზე — დარიცხული"
+      },
+      "code": "331310",
+      "accountType": "liability_current",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_330000"
+    },
+    {
+      "xmlid": "ge_account_331311",
+      "name": {
+        "en_US": "Employee Personal Income Tax (PIT) Prepaid Settled",
+        "ka": "საშემოსავლო გადასახადი ხელფასებზე — ვადადამდგარი "
+      },
+      "code": "331311",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_330000"
+    },
+    {
+      "xmlid": "ge_account_332010",
+      "name": {
+        "en_US": "Pension Contribution Accrued",
+        "ka": "საპენსიო შენატანი — დარიცხული"
+      },
+      "code": "332010",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_330000"
+    },
+    {
+      "xmlid": "ge_account_332011",
+      "name": {
+        "en_US": "Pension Contribution Prepaid Settled",
+        "ka": "საპენსიო შენატანი — ვადადამდგარი"
+      },
+      "code": "332011",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_330000"
+    },
+    {
+      "xmlid": "ge_account_333001",
+      "name": {
+        "en_US": "VAT Settlement Account",
+        "ka": "დღგ-ს ანგარიშსწორების ანგარიში"
+      },
+      "code": "333001",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_330000"
+    },
+    {
+      "xmlid": "ge_account_333002",
+      "name": {
+        "en_US": "VAT Output",
+        "ka": "დღგ დასაბეგრ ოპერაციებზე"
+      },
+      "code": "333002",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_330000"
+    },
+    {
+      "xmlid": "ge_account_333010",
+      "name": {
+        "en_US": "VAT Payable",
+        "ka": "გადასახდელი დღგ"
+      },
+      "code": "333010",
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": true,
+      "active": true,
+      "parentXmlid": "ge_account_330000"
+    },
+    {
+      "xmlid": "ge_account_333011",
+      "name": {
+        "en_US": "VAT Accrued on Customer advances",
+        "ka": "გადასახდელი დღგ მიღებულ ავანსებზე"
+      },
+      "code": "333011",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_330000"
+    },
+    {
+      "xmlid": "ge_account_333040",
+      "name": {
+        "en_US": "VAT Payable on Imports",
+        "ka": "გადასახდელი დღგ იმპორტზე"
+      },
+      "code": "333040",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_330000"
+    },
+    {
+      "xmlid": "ge_account_333060",
+      "name": {
+        "en_US": "Reverse Charge VAT Payable",
+        "ka": "გადასახდელი დღგ უკუდაბეგვრაზე"
+      },
+      "code": "333060",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_330000"
+    },
+    {
+      "xmlid": "ge_account_334002",
+      "name": {
+        "en_US": "Input VAT Pending Invoice",
+        "ka": "ჩასათვლელი დღგ მისაღებ ინვოისზე"
+      },
+      "code": "334002",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_330000"
+    },
+    {
+      "xmlid": "ge_account_334010",
+      "name": {
+        "en_US": "Input VAT Local Purchases",
+        "ka": "ჩასათვლელი დღგ ადგილობრივი შესყიდვებიდან"
+      },
+      "code": "334010",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_330000"
+    },
+    {
+      "xmlid": "ge_account_334020",
+      "name": {
+        "en_US": "Input VAT Advances to Suppliers",
+        "ka": "ჩასათვლელი დღგ მომწოდებლებზე გაცემული ავანსებიდან"
+      },
+      "code": "334020",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_330000"
+    },
+    {
+      "xmlid": "ge_account_334030",
+      "name": {
+        "en_US": "Input VAT on Imports",
+        "ka": "ჩასათვლელი დღგ იმპორტზე"
+      },
+      "code": "334030",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_330000"
+    },
+    {
+      "xmlid": "ge_account_334040",
+      "name": {
+        "en_US": "Input Reverse Charge VAT",
+        "ka": "ჩასათვლელი დღგ უკუდაბეგვრაზე"
+      },
+      "code": "334040",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_330000"
+    },
+    {
+      "xmlid": "ge_account_335010",
+      "name": {
+        "en_US": "Excise Tax Accrued",
+        "ka": "გადასახდელი აქციზის გადასახადი"
+      },
+      "code": "335010",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_330000"
+    },
+    {
+      "xmlid": "ge_account_335120",
+      "name": {
+        "en_US": "Excise Tax Paid (Input / Offset)",
+        "ka": "ჩასათვლელი აქციზის გადასახადი"
+      },
+      "code": "335120",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_330000"
+    },
+    {
+      "xmlid": "ge_account_336010",
+      "name": {
+        "en_US": "Import Tax",
+        "ka": "იმპორტის გადასახადი"
+      },
+      "code": "336010",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_330000"
+    },
+    {
+      "xmlid": "ge_account_337010",
+      "name": {
+        "en_US": "Property Tax",
+        "ka": "ქონების გადასახადი"
+      },
+      "code": "337010",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_330000"
+    },
+    {
+      "xmlid": "ge_account_337020",
+      "name": {
+        "en_US": "Property Tax Prepayment",
+        "ka": "წინასწარ გადახდილი ქონების გადასახადი"
+      },
+      "code": "337020",
+      "accountType": "asset_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_330000"
+    },
+    {
+      "xmlid": "ge_account_339090",
+      "name": {
+        "en_US": "Other Tax Liabilities",
+        "ka": "სხვა საგადასახადო ვალდებულებები"
+      },
+      "code": "339090",
+      "accountType": "liability_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_330000"
+    },
+    {
+      "xmlid": "ge_account_340000",
+      "name": {
+        "en_US": "Accrued Liabilities",
+        "ka": "დარიცხული ვალდებულებები"
+      },
+      "code": "340000",
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_300000"
+    },
+    {
+      "xmlid": "ge_account_340110",
+      "name": {
+        "en_US": "Accrued Interest Payable",
+        "ka": "გადასახდელი პროცენტის დარიცხვა"
+      },
+      "code": "340110",
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_340000"
+    },
+    {
+      "xmlid": "ge_account_340120",
+      "name": {
+        "en_US": "Accrued Dividends Payable",
+        "ka": "გადასახდელი დივიდენდების დარიცხვა"
+      },
+      "code": "340120",
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_340000"
+    },
+    {
+      "xmlid": "ge_account_340210",
+      "name": {
+        "en_US": "Accrued Warranty Service Obligation",
+        "ka": "დარიცხული ვალდებულება საგარანტიო მომსახურებაზე"
+      },
+      "code": "340210",
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_340000"
+    },
+    {
+      "xmlid": "ge_account_340310",
+      "name": {
+        "en_US": "Accrued Vacation Leave Liability",
+        "ka": "გამოუყენებელი შვებულების დარიცხული ვალდებულება"
+      },
+      "code": "340310",
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_340000"
+    },
+    {
+      "xmlid": "ge_account_340320",
+      "name": {
+        "en_US": "Accrued Bonuses",
+        "ka": "დარიცხული ბონუსები"
+      },
+      "code": "340320",
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_340000"
+    },
+    {
+      "xmlid": "ge_account_340330",
+      "name": {
+        "en_US": "Accrued Employee-Related Expenses",
+        "ka": "დარიცხული თანამშრომლების ხარჯები"
+      },
+      "code": "340330",
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_340000"
+    },
+    {
+      "xmlid": "ge_account_340510",
+      "name": {
+        "en_US": "Accruals to (I/C)",
+        "ka": "დარიცხული ვალდებულებები დაკავშირებული მხარეების მიმართ"
+      },
+      "code": "340510",
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_340000"
+    },
+    {
+      "xmlid": "ge_account_340990",
+      "name": {
+        "en_US": "Other Accrued Liabilities",
+        "ka": "სხვა დარიცხული ვალდებულებები"
+      },
+      "code": "340990",
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_340000"
+    },
+    {
+      "xmlid": "ge_account_400000",
+      "name": {
+        "en_US": "Long-Term Liabilities",
+        "ka": "გრძელვადიანი ვალდებულებები"
+      },
+      "code": "400000",
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "ge_account_410000",
+      "name": {
+        "en_US": "Long-Term Loans",
+        "ka": "გრძელვადიანი სასესხო ვალდებულებები"
+      },
+      "code": "410000",
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_400000"
+    },
+    {
+      "xmlid": "ge_account_410110",
+      "name": {
+        "en_US": "Long-Term Loans",
+        "ka": "გრძელვადიანი სესხები"
+      },
+      "code": "410110",
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_410000"
+    },
+    {
+      "xmlid": "ge_account_410120",
+      "name": {
+        "en_US": "Finance Lease Liabilities",
+        "ka": "ვალდებულებები ფინანსურ იჯარაზე"
+      },
+      "code": "410120",
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_410000"
+    },
+    {
+      "xmlid": "ge_account_410510",
+      "name": {
+        "en_US": "Long-Term Intercompany Loans Payable (I/C)",
+        "ka": "გრძელვადიანი სესხები დაკავშირებული მხარეების მიმართ"
+      },
+      "code": "410510",
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_410000"
+    },
+    {
+      "xmlid": "ge_account_410990",
+      "name": {
+        "en_US": "Other Long-Term Liabilities",
+        "ka": "სხვა გრძელვადიანი ვალდებულებები"
+      },
+      "code": "410990",
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_410000"
+    },
+    {
+      "xmlid": "ge_account_440000",
+      "name": {
+        "en_US": "Deferred Income",
+        "ka": "გადავადებული შემოსავალი"
+      },
+      "code": "440000",
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_400000"
+    },
+    {
+      "xmlid": "ge_account_440610",
+      "name": {
+        "en_US": "Deferred Income Non-Current",
+        "ka": "გადავადებული შემოსავალი (გრძელვადიანი)"
+      },
+      "code": "440610",
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_440000"
+    },
+    {
+      "xmlid": "ge_account_450000",
+      "name": {
+        "en_US": "Provisions",
+        "ka": "ანარიცხები (რეზერვები)"
+      },
+      "code": "450000",
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_400000"
+    },
+    {
+      "xmlid": "ge_account_450990",
+      "name": {
+        "en_US": "Other Provisions",
+        "ka": "სხვა ანარიცხები"
+      },
+      "code": "450990",
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_450000"
+    },
+    {
+      "xmlid": "ge_account_500000",
+      "name": {
+        "en_US": "Equity",
+        "ka": "კაპიტალი"
+      },
+      "code": "500000",
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "ge_account_510000",
+      "name": {
+        "en_US": "Capital & Contributions",
+        "ka": "კაპიტალი და შენატანები"
+      },
+      "code": "510000",
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_500000"
+    },
+    {
+      "xmlid": "ge_account_510110",
+      "name": {
+        "en_US": "Charter Capital",
+        "ka": "საწესდებო კაპიტალი"
+      },
+      "code": "510110",
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_510000"
+    },
+    {
+      "xmlid": "ge_account_510210",
+      "name": {
+        "en_US": "Capital & Contributions",
+        "ka": "კაპიტალი და შენატანები"
+      },
+      "code": "510210",
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_510000"
+    },
+    {
+      "xmlid": "ge_account_510310",
+      "name": {
+        "en_US": "Dividends",
+        "ka": "დივიდენდები"
+      },
+      "code": "510310",
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_510000"
+    },
+    {
+      "xmlid": "ge_account_510710",
+      "name": {
+        "en_US": "Funding from Head Office / Parent Company",
+        "ka": "დაფინანსება სათავო ოფისიდან / მშობელი კომპანიისგან"
+      },
+      "code": "510710",
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_510000"
+    },
+    {
+      "xmlid": "ge_account_530000",
+      "name": {
+        "en_US": "Profit / Loss",
+        "ka": "მოგება / ზარალი"
+      },
+      "code": "530000",
+      "accountType": "equity_unaffected",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_500000"
+    },
+    {
+      "xmlid": "ge_account_530110",
+      "name": {
+        "en_US": "Retained Earnings",
+        "ka": "გაუნაწილებელი მოგება"
+      },
+      "code": "530110",
+      "accountType": "equity_unaffected",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_530000"
+    },
+    {
+      "xmlid": "ge_account_530510",
+      "name": {
+        "en_US": "Profit / Loss for the Reporting Period",
+        "ka": "მოგება / ზარალი საანგარიშგებო პერიოდისთვის"
+      },
+      "code": "530510",
+      "accountType": "equity_unaffected",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_530000"
+    },
+    {
+      "xmlid": "ge_account_540000",
+      "name": {
+        "en_US": "Reserves",
+        "ka": "რეზერვები"
+      },
+      "code": "540000",
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_500000"
+    },
+    {
+      "xmlid": "ge_account_540110",
+      "name": {
+        "en_US": "Legal / Statutory Reserves",
+        "ka": "კანონმდებლობით დადგენილი / სავალდებულო რეზერვები"
+      },
+      "code": "540110",
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_540000"
+    },
+    {
+      "xmlid": "ge_account_540210",
+      "name": {
+        "en_US": "Revaluation Reserve",
+        "ka": "გადაფასების რეზერვი"
+      },
+      "code": "540210",
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_540000"
+    },
+    {
+      "xmlid": "ge_account_540410",
+      "name": {
+        "en_US": "Foreign Currency Translation Reserve",
+        "ka": "უცხოური ვალუტის კურსთაშორისი სხვაობის რეზერვი"
+      },
+      "code": "540410",
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_540000"
+    },
+    {
+      "xmlid": "ge_account_540990",
+      "name": {
+        "en_US": "Other Reserves",
+        "ka": "სხვა რეზერვები"
+      },
+      "code": "540990",
+      "accountType": "equity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_540000"
+    },
+    {
+      "xmlid": "ge_account_600000",
+      "name": {
+        "en_US": "Revenue",
+        "ka": "შემოსავალი"
+      },
+      "code": "600000",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "ge_account_610000",
+      "name": {
+        "en_US": "Core Revenue",
+        "ka": "ძირითადი შემოსავალი"
+      },
+      "code": "610000",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_600000"
+    },
+    {
+      "xmlid": "ge_account_611101",
+      "name": {
+        "en_US": "Revenue from Sale of Goods",
+        "ka": "შემოსავალი საქონლის რეალიზაციიდან"
+      },
+      "code": "611101",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_610000"
+    },
+    {
+      "xmlid": "ge_account_612102",
+      "name": {
+        "en_US": "Revenue from Services",
+        "ka": "შემოსავალი მომსახურებიდან"
+      },
+      "code": "612102",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_610000"
+    },
+    {
+      "xmlid": "ge_account_613103",
+      "name": {
+        "en_US": "Revenue from Long-Term Contracts",
+        "ka": "შემოსავალი გრძელვადიანი ხელშეკრულებებიდან"
+      },
+      "code": "613103",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_610000"
+    },
+    {
+      "xmlid": "ge_account_614104",
+      "name": {
+        "en_US": "Subscription & Recurring Revenue",
+        "ka": "სააბონენტო და განმეორებადი შემოსავალი"
+      },
+      "code": "614104",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_610000"
+    },
+    {
+      "xmlid": "ge_account_630000",
+      "name": {
+        "en_US": "Contra Revenue",
+        "ka": "კონტრ-შემოსავალი"
+      },
+      "code": "630000",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_600000"
+    },
+    {
+      "xmlid": "ge_account_631010",
+      "name": {
+        "en_US": "Sales Discounts",
+        "ka": "გაყიდვების ფასდაკლებები"
+      },
+      "code": "631010",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_630000"
+    },
+    {
+      "xmlid": "ge_account_631020",
+      "name": {
+        "en_US": "Rebates",
+        "ka": "ბონუსები (რებეითი)"
+      },
+      "code": "631020",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_630000"
+    },
+    {
+      "xmlid": "ge_account_631030",
+      "name": {
+        "en_US": "Sales Returns",
+        "ka": "გაყიდული საქონლის დაბრუნება"
+      },
+      "code": "631030",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_630000"
+    },
+    {
+      "xmlid": "ge_account_631040",
+      "name": {
+        "en_US": "Contract Price Adjustments",
+        "ka": "კონტრაქტის ფასის კორექტირება"
+      },
+      "code": "631040",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_630000"
+    },
+    {
+      "xmlid": "ge_account_631050",
+      "name": {
+        "en_US": "Revenue Related Write-offs",
+        "ka": "შემოსავლებთან დაკავშირებული ჩამოწერები"
+      },
+      "code": "631050",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_630000"
+    },
+    {
+      "xmlid": "ge_account_650000",
+      "name": {
+        "en_US": "Other Operating Revenue",
+        "ka": "სხვა საოპერაციო შემოსავალი"
+      },
+      "code": "650000",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_600000"
+    },
+    {
+      "xmlid": "ge_account_651010",
+      "name": {
+        "en_US": "Rental Income",
+        "ka": "საიჯარო შემოსავალი"
+      },
+      "code": "651010",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_650000"
+    },
+    {
+      "xmlid": "ge_account_655010",
+      "name": {
+        "en_US": "Penalties Charged to Customers",
+        "ka": "მომხმარებელთა ჯარიმებიდან მიღებული შემოსავალი"
+      },
+      "code": "655010",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_650000"
+    },
+    {
+      "xmlid": "ge_account_659090",
+      "name": {
+        "en_US": "Other Operating Income",
+        "ka": "სხვა საოპერაციო შემოსავალი"
+      },
+      "code": "659090",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_650000"
+    },
+    {
+      "xmlid": "ge_account_660000",
+      "name": {
+        "en_US": "Intercompany Revenue",
+        "ka": "შიდა ჯგუფური შემოსავალი"
+      },
+      "code": "660000",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_600000"
+    },
+    {
+      "xmlid": "ge_account_661010",
+      "name": {
+        "en_US": "Intercompany Goods & Services",
+        "ka": "შიდა ჯგუფური საქოინელი და მომსახურება"
+      },
+      "code": "661010",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_660000"
+    },
+    {
+      "xmlid": "ge_account_661020",
+      "name": {
+        "en_US": "Intercompany Management Fees",
+        "ka": "შიდა ჯგუფური მართვის საკომისიოები"
+      },
+      "code": "661020",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_660000"
+    },
+    {
+      "xmlid": "ge_account_661030",
+      "name": {
+        "en_US": "Intercompany Cost Recharge",
+        "ka": "შიდა ჯგუფური ხარჯების რეინვოისირება"
+      },
+      "code": "661030",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_660000"
+    },
+    {
+      "xmlid": "ge_account_661040",
+      "name": {
+        "en_US": "Intercompany License Fees",
+        "ka": "შიდა ჯგუფური სალიცენზიო მოსაკრებლები"
+      },
+      "code": "661040",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_660000"
+    },
+    {
+      "xmlid": "ge_account_670000",
+      "name": {
+        "en_US": "Government & Grant-Related Revenue",
+        "ka": "შემოსავალი გრანტებიდან და სახელმწიფო დაფინანსებიდან"
+      },
+      "code": "670000",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_600000"
+    },
+    {
+      "xmlid": "ge_account_671010",
+      "name": {
+        "en_US": "Government Grants Operating",
+        "ka": "სახელმწიფო საოპერაციო გრანტები"
+      },
+      "code": "671010",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_670000"
+    },
+    {
+      "xmlid": "ge_account_671020",
+      "name": {
+        "en_US": "Subsidies",
+        "ka": "სუბსიდიები"
+      },
+      "code": "671020",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_670000"
+    },
+    {
+      "xmlid": "ge_account_671030",
+      "name": {
+        "en_US": "Donor Funded Revenue",
+        "ka": "დონორების მიერ დაფინანსებული შემოსავალი"
+      },
+      "code": "671030",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_670000"
+    },
+    {
+      "xmlid": "ge_account_671040",
+      "name": {
+        "en_US": "Tax Incentives Recognized as Revenue",
+        "ka": "შემოსავლად აღიარებული საგადასახადო შეღავათები"
+      },
+      "code": "671040",
+      "accountType": "income",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_670000"
+    },
+    {
+      "xmlid": "ge_account_700000",
+      "name": {
+        "en_US": "Expenses",
+        "ka": "საოპერაციო ხარჯები"
+      },
+      "code": "700000",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "ge_account_710000",
+      "name": {
+        "en_US": "Cost of Goods Sold",
+        "ka": "რეალიზებული პროდუქციის თვითღირებულება"
+      },
+      "code": "710000",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_700000"
+    },
+    {
+      "xmlid": "ge_account_710100",
+      "name": {
+        "en_US": "Cost of Goods Sold in Trading",
+        "ka": "რეალიზებული საქონლის თვითღირებულება"
+      },
+      "code": "710100",
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_710000"
+    },
+    {
+      "xmlid": "ge_account_710200",
+      "name": {
+        "en_US": "Cost of Goods Sold I/C Sales",
+        "ka": "რეალიზებული საქონლის თვითღირებულება — შიდა ჯგუფური გაყიდვები"
+      },
+      "code": "710200",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_710000"
+    },
+    {
+      "xmlid": "ge_account_710300",
+      "name": {
+        "en_US": "Write-Off Inventory",
+        "ka": "მარაგების ჩამოწერა"
+      },
+      "code": "710300",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_710000"
+    },
+    {
+      "xmlid": "ge_account_710400",
+      "name": {
+        "en_US": "Cash Discount Loss (Inventory Related)",
+        "ka": "ფასდაკლების ზარალი (მარაგებთან დაკავშირებული)"
+      },
+      "code": "710400",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_710000"
+    },
+    {
+      "xmlid": "ge_account_720000",
+      "name": {
+        "en_US": "Employee Expenses",
+        "ka": "პერსონალის ხარჯები"
+      },
+      "code": "720000",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_700000"
+    },
+    {
+      "xmlid": "ge_account_720100",
+      "name": {
+        "en_US": "Salaries & Wages",
+        "ka": "ხელფასები და ანაზღაურება"
+      },
+      "code": "720100",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_720000"
+    },
+    {
+      "xmlid": "ge_account_720110",
+      "name": {
+        "en_US": "Allowances & Bonuses",
+        "ka": "დანამატები და ბონუსები"
+      },
+      "code": "720110",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_720100"
+    },
+    {
+      "xmlid": "ge_account_720200",
+      "name": {
+        "en_US": "Overtime & Commissions",
+        "ka": "ზეგანაკვეთური ანაზღაურება და საკომისიოები"
+      },
+      "code": "720200",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_720000"
+    },
+    {
+      "xmlid": "ge_account_720300",
+      "name": {
+        "en_US": "Medical / Health Insurance",
+        "ka": "სამედიცინო / ჯანმრთელობის დაზღვევა"
+      },
+      "code": "720300",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_720000"
+    },
+    {
+      "xmlid": "ge_account_720310",
+      "name": {
+        "en_US": "Life & Accident Insurance",
+        "ka": "სიცოცხლის და უბედური შემთხვევის დაზღვევა"
+      },
+      "code": "720310",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_720000"
+    },
+    {
+      "xmlid": "ge_account_720400",
+      "name": {
+        "en_US": "Paid Leave & Accrued Vacation",
+        "ka": "ანაზღაურებადი შვებულება და დარიცხული საშვებულებო ხარჯი"
+      },
+      "code": "720400",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_720000"
+    },
+    {
+      "xmlid": "ge_account_720500",
+      "name": {
+        "en_US": "Training & Education",
+        "ka": "ტრენინგები და განათლება"
+      },
+      "code": "720500",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_720000"
+    },
+    {
+      "xmlid": "ge_account_720600",
+      "name": {
+        "en_US": "Hiring, Recruitment & Mobilization",
+        "ka": "შერჩევა, რეკრუტირება და მობილიზაცია"
+      },
+      "code": "720600",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_720000"
+    },
+    {
+      "xmlid": "ge_account_720700",
+      "name": {
+        "en_US": "Termination & Severance Benefits",
+        "ka": "კომპენსაცია სამუშაოდან გათავისუფლებისას / შეწყვეტისას"
+      },
+      "code": "720700",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_720000"
+    },
+    {
+      "xmlid": "ge_account_720900",
+      "name": {
+        "en_US": "Personnel Cost Others",
+        "ka": "პერსონალის სხვა ხარჯები"
+      },
+      "code": "720900",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_720000"
+    },
+    {
+      "xmlid": "ge_account_721000",
+      "name": {
+        "en_US": "Pension & Post-Employment Contributions",
+        "ka": "საპენსიო და დასაქმების შემდგომი შენატანები"
+      },
+      "code": "721000",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_720000"
+    },
+    {
+      "xmlid": "ge_account_721100",
+      "name": {
+        "en_US": "Payroll Taxes (Employer)",
+        "ka": "სახელფასო გადასახადები (დამსაქმებელი)"
+      },
+      "code": "721100",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_720000"
+    },
+    {
+      "xmlid": "ge_account_730000",
+      "name": {
+        "en_US": "Sales & Marketing Expenses",
+        "ka": "გაყიდვებისა და მარკეტინგის ხარჯები"
+      },
+      "code": "730000",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_700000"
+    },
+    {
+      "xmlid": "ge_account_730100",
+      "name": {
+        "en_US": "Digital Advertising",
+        "ka": "ციფრული რეკლამა"
+      },
+      "code": "730100",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_730000"
+    },
+    {
+      "xmlid": "ge_account_730220",
+      "name": {
+        "en_US": "Traditional Advertising (TV, Radio, Print)",
+        "ka": "ტრადიციული რეკლამა (TV, რადიო, ბეჭდური)"
+      },
+      "code": "730220",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_730000"
+    },
+    {
+      "xmlid": "ge_account_730230",
+      "name": {
+        "en_US": "Outdoor & Billboard Advertising",
+        "ka": "გარე და ბილბორდების რეკლამა"
+      },
+      "code": "730230",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_730000"
+    },
+    {
+      "xmlid": "ge_account_730300",
+      "name": {
+        "en_US": "Marketing Production & Creative",
+        "ka": "მარკეტინგული წარმოება და კრეატივი"
+      },
+      "code": "730300",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_730000"
+    },
+    {
+      "xmlid": "ge_account_730400",
+      "name": {
+        "en_US": "Events, Exhibitions & Sponsorships",
+        "ka": "ღონისძიებები, გამოფენები და სპონსორობა"
+      },
+      "code": "730400",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_730000"
+    },
+    {
+      "xmlid": "ge_account_730500",
+      "name": {
+        "en_US": "Customer Acquisition & Lead Generation",
+        "ka": "მომხმარებელთა მოზიდვა და ლიდების გენერაცია"
+      },
+      "code": "730500",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_730000"
+    },
+    {
+      "xmlid": "ge_account_730600",
+      "name": {
+        "en_US": "Promotional Materials",
+        "ka": "სარეკლამო მასალები"
+      },
+      "code": "730600",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_730000"
+    },
+    {
+      "xmlid": "ge_account_730700",
+      "name": {
+        "en_US": "Brand & PR Activities",
+        "ka": "ბრენდისა და PR აქტივობები"
+      },
+      "code": "730700",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_730000"
+    },
+    {
+      "xmlid": "ge_account_730800",
+      "name": {
+        "en_US": "Market Research & Intelligence",
+        "ka": "ბაზრის კვლევა და ანალიზი"
+      },
+      "code": "730800",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_730000"
+    },
+    {
+      "xmlid": "ge_account_730900",
+      "name": {
+        "en_US": "Sales & Marketing Others",
+        "ka": "გაყიდვების და მარკეტინგის სხვა ხარჯები"
+      },
+      "code": "730900",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_730000"
+    },
+    {
+      "xmlid": "ge_account_740000",
+      "name": {
+        "en_US": "General & Administrative Expenses",
+        "ka": "საერთო და ადმინისტრაციული ხარჯები"
+      },
+      "code": "740000",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_700000"
+    },
+    {
+      "xmlid": "ge_account_740100",
+      "name": {
+        "en_US": "Professional & Compliance Services",
+        "ka": "პროფესიული და შესაბამისობის მომსახურებები"
+      },
+      "code": "740100",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_740000"
+    },
+    {
+      "xmlid": "ge_account_740200",
+      "name": {
+        "en_US": "Licenses, Permits & Memberships",
+        "ka": "ლიცენზიები, ნებართვები და წევრობები"
+      },
+      "code": "740200",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_740000"
+    },
+    {
+      "xmlid": "ge_account_740300",
+      "name": {
+        "en_US": "Insurance",
+        "ka": "დაზღვევა"
+      },
+      "code": "740300",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_740000"
+    },
+    {
+      "xmlid": "ge_account_740400",
+      "name": {
+        "en_US": "Facility Services",
+        "ka": "ობიექტის მომსახურებები"
+      },
+      "code": "740400",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_740000"
+    },
+    {
+      "xmlid": "ge_account_740410",
+      "name": {
+        "en_US": "Repairs & Maintenance",
+        "ka": "შეკეთება და მოვლა-პატრონობა"
+      },
+      "code": "740410",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_740000"
+    },
+    {
+      "xmlid": "ge_account_740420",
+      "name": {
+        "en_US": "Supplies & Consumables",
+        "ka": "მარაგები და სახარჯი მასალები"
+      },
+      "code": "740420",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_740000"
+    },
+    {
+      "xmlid": "ge_account_740500",
+      "name": {
+        "en_US": "Utilities",
+        "ka": "კომუნალური ხარჯები"
+      },
+      "code": "740500",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_740000"
+    },
+    {
+      "xmlid": "ge_account_740600",
+      "name": {
+        "en_US": "Communication Expenses",
+        "ka": "კომუნიკაციის ხარჯები"
+      },
+      "code": "740600",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_740000"
+    },
+    {
+      "xmlid": "ge_account_740601",
+      "name": {
+        "en_US": "IT Software & Subscriptions",
+        "ka": "IT პროგრამული უზრუნველყოფა და გამოწერები"
+      },
+      "code": "740601",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_740000"
+    },
+    {
+      "xmlid": "ge_account_740700",
+      "name": {
+        "en_US": "Transportation, Fuel & Vehicle Operating Costs",
+        "ka": "ტრანსპორტირება, საწვავი და ავტოტრანსპორტის საოპერაციო ხარჯები"
+      },
+      "code": "740700",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_740000"
+    },
+    {
+      "xmlid": "ge_account_740800",
+      "name": {
+        "en_US": "Bank Charges & Payment Fees",
+        "ka": "ბანკის მომსახურების საკომისიოები"
+      },
+      "code": "740800",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_740000"
+    },
+    {
+      "xmlid": "ge_account_740900",
+      "name": {
+        "en_US": "Corporate Taxes, Other than Income Tax",
+        "ka": "სხვა საგადასახადო ხარჯები(მოგების გადასახადის გარდა)"
+      },
+      "code": "740900",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_740000"
+    },
+    {
+      "xmlid": "ge_account_741100",
+      "name": {
+        "en_US": "Rent Expense",
+        "ka": "საიჯარო ქირა"
+      },
+      "code": "741100",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_740000"
+    },
+    {
+      "xmlid": "ge_account_742100",
+      "name": {
+        "en_US": "R&D Expenses",
+        "ka": "კვლევისა და განვითარების (R&D) ხარჯები"
+      },
+      "code": "742100",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_740000"
+    },
+    {
+      "xmlid": "ge_account_743100",
+      "name": {
+        "en_US": "Purchase of Equipments",
+        "ka": "აღჭურვილობის შეძენა"
+      },
+      "code": "743100",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_740000"
+    },
+    {
+      "xmlid": "ge_account_749000",
+      "name": {
+        "en_US": "General & Administrative - Others",
+        "ka": "სხვა ადმინისტრაციული ხარჯები"
+      },
+      "code": "749000",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_740000"
+    },
+    {
+      "xmlid": "ge_account_750000",
+      "name": {
+        "en_US": "Travel & Representation",
+        "ka": "სამივლინებო და წარმომადგენლობითი ხარჯები"
+      },
+      "code": "750000",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_700000"
+    },
+    {
+      "xmlid": "ge_account_750100",
+      "name": {
+        "en_US": "Business Travel",
+        "ka": "მივლინების ხარჯები"
+      },
+      "code": "750100",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_750000"
+    },
+    {
+      "xmlid": "ge_account_750300",
+      "name": {
+        "en_US": "Representation Expenses",
+        "ka": "წარმომადგენლობითი ხარჯები"
+      },
+      "code": "750300",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_750000"
+    },
+    {
+      "xmlid": "ge_account_760000",
+      "name": {
+        "en_US": "Impairment & Credit Losses",
+        "ka": "გაუფასურება და საკრედიტო ზარალი"
+      },
+      "code": "760000",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_700000"
+    },
+    {
+      "xmlid": "ge_account_760100",
+      "name": {
+        "en_US": "Expected Credit Losses Trade Receivables",
+        "ka": "მოსალოდნელი საკრედიტო ზარალი — სავაჭრო მოთხოვნებიდან"
+      },
+      "code": "760100",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_760000"
+    },
+    {
+      "xmlid": "ge_account_760200",
+      "name": {
+        "en_US": "Bad Debt Write-Offs",
+        "ka": "უიმედო ვალების ჩამოწერა"
+      },
+      "code": "760200",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_760000"
+    },
+    {
+      "xmlid": "ge_account_760300",
+      "name": {
+        "en_US": "Recovery of Bad Debts",
+        "ka": "ჩამოწერილი უიმედო ვალების აღდგენა"
+      },
+      "code": "760300",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_760000"
+    },
+    {
+      "xmlid": "ge_account_770000",
+      "name": {
+        "en_US": "Depreciation & Amortisation",
+        "ka": "ცვეთა და ამორტიზაცია"
+      },
+      "code": "770000",
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_700000"
+    },
+    {
+      "xmlid": "ge_account_771210",
+      "name": {
+        "en_US": "Depreciation Buildings & Construction",
+        "ka": "შენობა-ნაგებობების ცვეთის ხარჯი"
+      },
+      "code": "771210",
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_770000"
+    },
+    {
+      "xmlid": "ge_account_771310",
+      "name": {
+        "en_US": "Depreciation Machinery & Equipment",
+        "ka": "მანქანა-დანადგარების ცვეთის ხარჯი"
+      },
+      "code": "771310",
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_770000"
+    },
+    {
+      "xmlid": "ge_account_771410",
+      "name": {
+        "en_US": "Depreciation Office Equipment",
+        "ka": "საოფისე აღჭურვილობის ცვეთის ხარჯი"
+      },
+      "code": "771410",
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_770000"
+    },
+    {
+      "xmlid": "ge_account_771420",
+      "name": {
+        "en_US": "Depreciation Furniture & Office Equipment",
+        "ka": "ავეჯისა და საოფისე ტექნიკის ცვეთის ხარჯი"
+      },
+      "code": "771420",
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_770000"
+    },
+    {
+      "xmlid": "ge_account_771510",
+      "name": {
+        "en_US": "Depreciation Vehicles",
+        "ka": "სატრანსპორტო საშუალებების ცვეთის ხარჯი"
+      },
+      "code": "771510",
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_770000"
+    },
+    {
+      "xmlid": "ge_account_772610",
+      "name": {
+        "en_US": "Depreciation Leasehold Improvements",
+        "ka": "იჯარით მიღებული ქონების გაუმჯობესების ცვეთის ხარჯი"
+      },
+      "code": "772610",
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_770000"
+    },
+    {
+      "xmlid": "ge_account_773810",
+      "name": {
+        "en_US": "Depreciation Right-of-Use Assets",
+        "ka": "სარგებლობის უფლების აქტივების ცვეთის ხარჯი"
+      },
+      "code": "773810",
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_770000"
+    },
+    {
+      "xmlid": "ge_account_775990",
+      "name": {
+        "en_US": "Depreciation Other Fixed Assets",
+        "ka": "სხვა ძირითადი საშუალებების ცვეთის ხარჯი"
+      },
+      "code": "775990",
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_770000"
+    },
+    {
+      "xmlid": "ge_account_776110",
+      "name": {
+        "en_US": "Amortisation Licenses",
+        "ka": "ლიცენზიების ამორტიზაციის ხარჯი"
+      },
+      "code": "776110",
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_770000"
+    },
+    {
+      "xmlid": "ge_account_776210",
+      "name": {
+        "en_US": "Amortisation Computer Software",
+        "ka": "კომპიუტერული პროგრამების ამორტიზაციის ხარჯი"
+      },
+      "code": "776210",
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_770000"
+    },
+    {
+      "xmlid": "ge_account_776310",
+      "name": {
+        "en_US": "Amortisation Franchises",
+        "ka": "ფრანჩაიზების ამორტიზაციის ხარჯი"
+      },
+      "code": "776310",
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_770000"
+    },
+    {
+      "xmlid": "ge_account_776410",
+      "name": {
+        "en_US": "Amortisation Patents",
+        "ka": "პატენტების ამორტიზაციის ხარჯი"
+      },
+      "code": "776410",
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_770000"
+    },
+    {
+      "xmlid": "ge_account_776510",
+      "name": {
+        "en_US": "Amortisation Goodwill",
+        "ka": "გუდვილის ამორტიზაციის ხარჯი"
+      },
+      "code": "776510",
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_770000"
+    },
+    {
+      "xmlid": "ge_account_776990",
+      "name": {
+        "en_US": "Amortisation Other Intangibles",
+        "ka": "სხვა არამატერიალური აქტივების ამორტიზაციის ხარჯი"
+      },
+      "code": "776990",
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_770000"
+    },
+    {
+      "xmlid": "ge_account_800000",
+      "name": {
+        "en_US": "Non-Operating Income/Expenses",
+        "ka": "არასაოპერაციო შემოსავლები და ხარჯები"
+      },
+      "code": "800000",
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "ge_account_810000",
+      "name": {
+        "en_US": "Non-Operating Income",
+        "ka": "არასაოპერაციო შემოსავლები"
+      },
+      "code": "810000",
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_800000"
+    },
+    {
+      "xmlid": "ge_account_810110",
+      "name": {
+        "en_US": "Foreign Exchange Gains Realized",
+        "ka": "რეალიზებული მოგება საკურსო სხვაობიდან"
+      },
+      "code": "810110",
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_810000"
+    },
+    {
+      "xmlid": "ge_account_810120",
+      "name": {
+        "en_US": "Foreign Exchange Gains Unrealized",
+        "ka": "არარეალიზებული მოგება საკურსო სხვაობიდან"
+      },
+      "code": "810120",
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_810000"
+    },
+    {
+      "xmlid": "ge_account_810210",
+      "name": {
+        "en_US": "Cash Difference Gain",
+        "ka": "მოგება ნაღდი ფულის სხვაობიდან"
+      },
+      "code": "810210",
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_810000"
+    },
+    {
+      "xmlid": "ge_account_810310",
+      "name": {
+        "en_US": "Interest Income",
+        "ka": "საპროცენტო შემოსავალი"
+      },
+      "code": "810310",
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_810000"
+    },
+    {
+      "xmlid": "ge_account_810410",
+      "name": {
+        "en_US": "Gain on Disposal of Assets",
+        "ka": "მოგება აქტივების გასხვისებიდან"
+      },
+      "code": "810410",
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_810000"
+    },
+    {
+      "xmlid": "ge_account_810510",
+      "name": {
+        "en_US": "Asset and Inventory Surplus",
+        "ka": "მარაგებისა და აქტივების ზედმეტობა/მოგება"
+      },
+      "code": "810510",
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_810000"
+    },
+    {
+      "xmlid": "ge_account_810610",
+      "name": {
+        "en_US": "Compensation & Settlements Received",
+        "ka": "მიღებული კომპენსაციები და ანაზღაურებები"
+      },
+      "code": "810610",
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_810000"
+    },
+    {
+      "xmlid": "ge_account_810710",
+      "name": {
+        "en_US": "Cash Discount Gain",
+        "ka": "ფულადი ფასდაკლებით მიღებული მოგება"
+      },
+      "code": "810710",
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_810000"
+    },
+    {
+      "xmlid": "ge_account_810990",
+      "name": {
+        "en_US": "Other Non Operating Income",
+        "ka": "სხვა არასაოპერაციო შემოსავლები"
+      },
+      "code": "810990",
+      "accountType": "income_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_810000"
+    },
+    {
+      "xmlid": "ge_account_820000",
+      "name": {
+        "en_US": "Non-Operating Expenses",
+        "ka": "არასაოპერაციო ხარჯები"
+      },
+      "code": "820000",
+      "accountType": "expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_800000"
+    },
+    {
+      "xmlid": "ge_account_820110",
+      "name": {
+        "en_US": "Foreign Exchange Losses Realized",
+        "ka": "რეალიზებული ზარალი საკურსო სხვაობიდან"
+      },
+      "code": "820110",
+      "accountType": "expense_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_820000"
+    },
+    {
+      "xmlid": "ge_account_820120",
+      "name": {
+        "en_US": "Foreign Exchange Losses Unrealized",
+        "ka": "არარეალიზებული ზარალი საკურსო სხვაობიდან"
+      },
+      "code": "820120",
+      "accountType": "expense_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_820000"
+    },
+    {
+      "xmlid": "ge_account_820210",
+      "name": {
+        "en_US": "Cash Difference Loss",
+        "ka": "ზარალი ნაღდი ფულის სხვაობიდან"
+      },
+      "code": "820210",
+      "accountType": "expense_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_820000"
+    },
+    {
+      "xmlid": "ge_account_820310",
+      "name": {
+        "en_US": "Interest Expense",
+        "ka": "საპროცენტო ხარჯები"
+      },
+      "code": "820310",
+      "accountType": "expense_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_820000"
+    },
+    {
+      "xmlid": "ge_account_820320",
+      "name": {
+        "en_US": "Interest Expense Lease Liabilities (IFRS 16)",
+        "ka": "საპროცენტო ხარჯები- იჯარა  (IFRS 16) "
+      },
+      "code": "820320",
+      "accountType": "expense_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_820000"
+    },
+    {
+      "xmlid": "ge_account_820410",
+      "name": {
+        "en_US": "Loss on Disposal of Assets",
+        "ka": "ზარალი აქტივების გასხვისებიდან"
+      },
+      "code": "820410",
+      "accountType": "expense_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_820000"
+    },
+    {
+      "xmlid": "ge_account_820510",
+      "name": {
+        "en_US": "Asset and Inventory Shortages & Losses",
+        "ka": "მარაგებისა და აქტივების დანაკლისი/ზარალი"
+      },
+      "code": "820510",
+      "accountType": "expense_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_820000"
+    },
+    {
+      "xmlid": "ge_account_820610",
+      "name": {
+        "en_US": "Compensation & Settlements Paid",
+        "ka": "გაცემული კომპენსაციები და ანაზღაურებები"
+      },
+      "code": "820610",
+      "accountType": "expense_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_820000"
+    },
+    {
+      "xmlid": "ge_account_820710",
+      "name": {
+        "en_US": "Donations & Charitable Contributions (Non-Operating)",
+        "ka": "საქველმოქმედო ხარჯები"
+      },
+      "code": "820710",
+      "accountType": "expense_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_820000"
+    },
+    {
+      "xmlid": "ge_account_820990",
+      "name": {
+        "en_US": "Other Non Operating Expenses",
+        "ka": "სხვა არასაოპერაციო ხარჯები"
+      },
+      "code": "820990",
+      "accountType": "expense_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_820000"
+    },
+    {
+      "xmlid": "ge_account_900000",
+      "name": {
+        "en_US": "Other Non-Operational and Control Accounts",
+        "ka": "სხვა არასაოპერაციო და საკონტროლო ანგარიშები"
+      },
+      "code": "900000",
+      "accountType": "expense_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null
+    },
+    {
+      "xmlid": "ge_account_910000",
+      "name": {
+        "en_US": "Corporate Income Taxes",
+        "ka": "მოგების გადასახადი"
+      },
+      "code": "910000",
+      "accountType": "expense_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_900000"
+    },
+    {
+      "xmlid": "ge_account_910010",
+      "name": {
+        "en_US": "Corporate Income Tax",
+        "ka": "მოგების გადასახადი"
+      },
+      "code": "910010",
+      "accountType": "expense_other",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_910000"
+    },
+    {
+      "xmlid": "ge_account_990000",
+      "name": {
+        "en_US": "Zero-Balance Control Accounts",
+        "ka": "ნულოვანი ნაშთის საკონტროლო ანგარიშები"
+      },
+      "code": "990000",
+      "accountType": "off_balance",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": "ge_account_900000"
+    },
+    {
+      "xmlid": "ge_account_990010",
+      "name": {
+        "en_US": "Customer Balancing Account",
+        "ka": "დებიტორების საკონტროლო ანგარიში"
+      },
+      "code": "990010",
+      "accountType": "off_balance",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_990000"
+    },
+    {
+      "xmlid": "ge_account_990020",
+      "name": {
+        "en_US": "Supplier Balancing Account",
+        "ka": "კრედიტორების საკონტროლო ანგარიში"
+      },
+      "code": "990020",
+      "accountType": "off_balance",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_990000"
+    },
+    {
+      "xmlid": "ge_account_990030",
+      "name": {
+        "en_US": "Payroll Settlement Account",
+        "ka": "თანამშრომელთა საკონტროლო ანგარიში"
+      },
+      "code": "990030",
+      "accountType": "off_balance",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_990000"
+    },
+    {
+      "xmlid": "ge_account_990040",
+      "name": {
+        "en_US": "Tax Settlement Account (Non-CIT)",
+        "ka": "საგადასახადო ხარჯების საკონტროლო ანგარიში(მოგების გადასახადის გარდა)"
+      },
+      "code": "990040",
+      "accountType": "off_balance",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_990000"
+    },
+    {
+      "xmlid": "ge_account_990050",
+      "name": {
+        "en_US": "Intercompany Settlement Account",
+        "ka": "დაკავშირებულ მხარეთა საკონტორლო ანგარიში"
+      },
+      "code": "990050",
+      "accountType": "off_balance",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_990000"
+    },
+    {
+      "xmlid": "ge_account_990060",
+      "name": {
+        "en_US": "Temporary Posting Account",
+        "ka": "დროებითი გატარებების ანგარიში"
+      },
+      "code": "990060",
+      "accountType": "off_balance",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_990000"
+    },
+    {
+      "xmlid": "ge_account_990070",
+      "name": {
+        "en_US": "Off-Balance Sheet Counterpart Account",
+        "ka": "ბალანსგარეშე კონტრ-ანგარიში"
+      },
+      "code": "990070",
+      "accountType": "off_balance",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "ge_account_990000"
+    }
+  ],
+  "taxGroups": [
+    {
+      "xmlid": "ge_tax_group_vat_18",
+      "name": {
+        "en_US": "VAT 18%",
+        "ka": "დღგ 18%"
+      },
+      "countryCode": "GE"
+    },
+    {
+      "xmlid": "ge_tax_group_vat_12",
+      "name": {
+        "en_US": "VAT 12%",
+        "ka": "დღგ 12%"
+      },
+      "countryCode": "GE"
+    },
+    {
+      "xmlid": "ge_tax_group_vat_5",
+      "name": {
+        "en_US": "VAT 5%",
+        "ka": "დღგ 5%"
+      },
+      "countryCode": "GE"
+    },
+    {
+      "xmlid": "ge_tax_group_vat_0",
+      "name": {
+        "en_US": "VAT 0%",
+        "ka": "დღგ 0%"
+      },
+      "countryCode": "GE"
+    },
+    {
+      "xmlid": "ge_tax_group_vat_exempt",
+      "name": {
+        "en_US": "VAT Exempt",
+        "ka": "დღგ — გათავისუფლებული"
+      },
+      "countryCode": "GE"
+    }
+  ],
+  "fiscalPositions": [
+    {
+      "xmlid": "ge_fiscal_position_vat",
+      "name": {
+        "en_US": "Georgia (VAT Registered)"
+      },
+      "autoApply": true,
+      "sequence": 10,
+      "countryCode": "GE",
+      "vatRequired": true
+    },
+    {
+      "xmlid": "ge_fiscal_position_nonvat",
+      "name": {
+        "en_US": "Georgia (non-VAT Registered)"
+      },
+      "autoApply": true,
+      "sequence": 20,
+      "countryCode": "GE",
+      "vatRequired": false
+    },
+    {
+      "xmlid": "ge_fiscal_position_foreign",
+      "name": {
+        "en_US": "Non-Georgia"
+      },
+      "autoApply": true,
+      "sequence": 30,
+      "countryCode": null,
+      "vatRequired": false
+    },
+    {
+      "xmlid": "ge_fiscal_position_domestic",
+      "name": {
+        "en_US": "Domestic non-registered individual"
+      },
+      "autoApply": false,
+      "sequence": 40,
+      "countryCode": "GE",
+      "vatRequired": false
+    }
+  ],
+  "taxes": [
+    {
+      "xmlid": "ge_vat_sale_18",
+      "name": {
+        "en_US": "18%"
+      },
+      "description": {
+        "en_US": "Domestic goods/services to all partners",
+        "ka": "საქართველოს ტერიტორიაზე მიწოდებული საქონელი/მომსახურება"
+      },
+      "invoiceLabel": {
+        "en_US": "18%",
+        "ka": "18%"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ge_tax_group_vat_18",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["ge_fiscal_position_vat"],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["1(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["1(T)"],
+          "accountXmlid": "ge_account_333002"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["1(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["1(T)"],
+          "accountXmlid": "ge_account_333002"
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_vat_sale_18_sp_sale",
+      "name": {
+        "en_US": "18% S"
+      },
+      "description": {
+        "en_US": "VAT on transactions under special margin scheme",
+        "ka": "დღგ, სპეციალური სქემით (მარჟით) დასაბეგრ ოპერაციებზე"
+      },
+      "invoiceLabel": {
+        "en_US": "18%",
+        "ka": "18%"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ge_tax_group_vat_18",
+      "originalTaxXmlids": ["ge_vat_sale_18"],
+      "fiscalPositionXmlids": ["ge_fiscal_position_vat"],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["2(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["2(T)"],
+          "accountXmlid": "ge_account_333002"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["2(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["2(T)"],
+          "accountXmlid": "ge_account_333002"
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_vat_sale_18_adv",
+      "name": {
+        "en_US": "18% AD"
+      },
+      "description": {
+        "en_US": "Advances received for domestic goods/services to all partners",
+        "ka": "საქონლის მიწოდებამდე ან/და მომსახურების გაწევამდე ანაზღაურებული თანხა"
+      },
+      "invoiceLabel": {
+        "en_US": "18% Customer Advances",
+        "ka": "18% დღგ — მომხმარებლის ავანსები"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ge_tax_group_vat_18",
+      "originalTaxXmlids": ["ge_vat_sale_18"],
+      "fiscalPositionXmlids": ["ge_fiscal_position_vat"],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3(T)"],
+          "accountXmlid": "ge_account_333011"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["3(T)"],
+          "accountXmlid": "ge_account_333011"
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_vat_sale_18_foc_g",
+      "name": {
+        "en_US": "18% FOC G"
+      },
+      "description": {
+        "en_US": "Free supply of goods, if VAT is fully or partially included in the cost of these goods or the expenditure incurred on them",
+        "ka": "საქონლის უსასყიდლოდ მიწოდება, თუ ამ საქონელზე ან მასზე გაწეულ ხარჯზე დღგ სრულად ან ნაწილობრივ არის ჩათვლილი"
+      },
+      "invoiceLabel": {
+        "en_US": "18% Free of Charge Goods"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ge_tax_group_vat_18",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": [],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["4(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["4(T)"],
+          "accountXmlid": "ge_account_333002"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["4(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["4(T)"],
+          "accountXmlid": "ge_account_333002"
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_vat_sale_18_loss_g",
+      "name": {
+        "en_US": "18% L"
+      },
+      "description": {
+        "en_US": "Loss of goods",
+        "ka": "საქონლის დანაკლისი"
+      },
+      "invoiceLabel": {
+        "en_US": "Loss of Goods",
+        "ka": "საქონლის დანაკლისი"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "none",
+      "taxGroupXmlid": "ge_tax_group_vat_18",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": [],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["5(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["5(T)"],
+          "accountXmlid": "ge_account_333002"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["5(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["5(T)"],
+          "accountXmlid": "ge_account_333002"
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_vat_sale_18_foc_s",
+      "name": {
+        "en_US": "18% FOC S"
+      },
+      "description": {
+        "en_US": "Providing services free of charge for the personal benefit of the hired person or for a purpose other than the purpose of his/ her own work",
+        "ka": "უსასყიდლოდ მომსახურების გაწევა დაქირავებული პირის პირადი სარგებლობისთვის ან საკუთარი საქმიანობის მიზნიდან განსხვავებული მიზნით"
+      },
+      "invoiceLabel": {
+        "en_US": "18% Free of Charge Services"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ge_tax_group_vat_18",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": [],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6(T)"],
+          "accountXmlid": "ge_account_333002"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["6(T)"],
+          "accountXmlid": "ge_account_333002"
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_vat_sale_18_building",
+      "name": {
+        "en_US": "18% B"
+      },
+      "description": {
+        "en_US": "Using a building/structure of one's own production as the main means of transport, if the right to deduct would be fully or partially restricted in the event of purchase from another person",
+        "ka": "საკუთარი წარმოების შენობის/ნაგებობის ძირითად საშუალებად გამოყენება თუ სხვა პირისგან შეძენის შემთხვევაში სრულად ან ნაწილობრივ შეიზღუდებოდა ჩათვლის უფლება"
+      },
+      "invoiceLabel": {
+        "en_US": "18% Use of Building"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ge_tax_group_vat_18",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["ge_fiscal_position_vat"],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["7(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["7(T)"],
+          "accountXmlid": "ge_account_333002"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["7(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["7(T)"],
+          "accountXmlid": "ge_account_333002"
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_vat_sale_18_repairs",
+      "name": {
+        "en_US": "18% R"
+      },
+      "description": {
+        "en_US": "Carrying out repairs of own fixed assets (buildings/structures), where the right to input VAT deduction would be fully or partially restricted if such services were acquired from a third party",
+        "ka": "საკუთარი ძირითადი საშუალების (შენობის/ნაგებობის) რემონტის განხორციელება, თუ ამ მომსახურების სხვა პირისგან შეძენის შემთხვევაში სრულად ან ნაწილობრივ შეიზღუდებოდა ჩათვლის უფლება"
+      },
+      "invoiceLabel": {
+        "en_US": "18% Repairs of Own Fixed Assets"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ge_tax_group_vat_18",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["ge_fiscal_position_vat"],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["8(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["8(T)"],
+          "accountXmlid": "ge_account_333002"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["8(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["8(T)"],
+          "accountXmlid": "ge_account_333002"
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_vat_sale_18_barter",
+      "name": {
+        "en_US": "18% BA"
+      },
+      "description": {
+        "en_US": "Barter VAT on sales",
+        "ka": "საქონლის/მომსახურების გაცვლის (ბარტერული) ოპერაცია"
+      },
+      "invoiceLabel": {
+        "en_US": "18% Barter"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ge_tax_group_vat_18",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["ge_fiscal_position_vat"],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9(T)"],
+          "accountXmlid": "ge_account_333002"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["9(T)"],
+          "accountXmlid": "ge_account_333002"
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_vat_sale_18_retention",
+      "name": {
+        "en_US": "18% RE"
+      },
+      "description": {
+        "en_US": "Retention of goods in own ownership after cessation of economic activity, or goods remaining in stock upon deregistration for VAT, where input VAT on such goods or related expenses has been fully or partially deducted",
+        "ka": "ეკონომიკური საქმიანობის შეწყვეტის შემდეგ საქონლის საკუთარ მფლობელობაში დატოვება ან დღგ-ის რეგისტრაციის გაუქმების შემთხვევაში ნაშთად დარჩენილი საქონელი, თუ ამ საქონელზე ან მასზე გაწეულ ხარჯზე დღგ სრულად ან ნაწილობრივ არის ჩათვლილი"
+      },
+      "invoiceLabel": {
+        "en_US": "18% Retention"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "none",
+      "taxGroupXmlid": "ge_tax_group_vat_18",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["ge_fiscal_position_vat"],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["10(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["10(T)"],
+          "accountXmlid": "ge_account_333002"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["10(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["10(T)"],
+          "accountXmlid": "ge_account_333002"
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_vat_sale_18_other",
+      "name": {
+        "en_US": "18% O"
+      },
+      "description": {
+        "en_US": "Other transactions taxable at a rate of 18% in accordance with Articles 160 and 160¹ of the Civil Code",
+        "ka": "სხვა დასაბეგრი ოპერაციები"
+      },
+      "invoiceLabel": {
+        "en_US": "18%",
+        "ka": "18%"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ge_tax_group_vat_18",
+      "originalTaxXmlids": ["ge_vat_sale_18"],
+      "fiscalPositionXmlids": ["ge_fiscal_position_vat"],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["11(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["11(T)"],
+          "accountXmlid": "ge_account_333002"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["11(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["11(T)"],
+          "accountXmlid": "ge_account_333002"
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_vat_sale_exempt_foreign",
+      "name": {
+        "en_US": "0% EXT D"
+      },
+      "description": {
+        "en_US": "The value of goods/services supplied to foreign diplomatic missions and their members",
+        "ka": "საქონლის მიწოდება ან/და მომსახურების გაწევა საქართველოს საგადასახადო კოდექსის 172-ე მუხლის მე-3 ნაწილით გათვალისწინებულ პირთათვის"
+      },
+      "invoiceLabel": {
+        "en_US": "Exempt",
+        "ka": "გათავისუფლებული"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ge_tax_group_vat_exempt",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": [],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["12(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["12(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_vat_sale_exempt_gas",
+      "name": {
+        "en_US": "0% EXT G"
+      },
+      "description": {
+        "en_US": "The cost of natural gas supplied to thermal power plants",
+        "ka": "თბოელექტროსადგურებისათვის ბუნებრივი აირის მიწოდება"
+      },
+      "invoiceLabel": {
+        "en_US": "Exempt",
+        "ka": "გათავისუფლებული"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ge_tax_group_vat_exempt",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": [],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["13(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_vat_sale_exempt_transport",
+      "name": {
+        "en_US": "0% EXT I"
+      },
+      "description": {
+        "en_US": "The value of goods supplied and/or services rendered, including the value of international transportation/transfer and services directly related thereto",
+        "ka": "საქონლის მიწოდება ან/და მომსახურების გაწევა საქართველოს საგადასახადო კოდექსის 172-ე მუხლის პირველი ან მეორე ნაწილით გათვალისწინებულ შემთხვევაში"
+      },
+      "invoiceLabel": {
+        "en_US": "Exempt",
+        "ka": "გათავისუფლებული"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ge_tax_group_vat_exempt",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": [],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["14(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["14(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_vat_sale_exempt_project",
+      "name": {
+        "en_US": "0% EXT P"
+      },
+      "description": {
+        "en_US": "The value of goods/services supplied within the framework of projects provided for by individual international agreements",
+        "ka": "ცალკეული საერთაშორისო ხელშეკრულებებით გათვალისწინებული პროექტის ფარგლებში მიწოდებული საქონელი ან/და გაწეული მომსახურება"
+      },
+      "invoiceLabel": {
+        "en_US": "Exempt",
+        "ka": "გათავისუფლებული"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ge_tax_group_vat_exempt",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": [],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["15(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["15(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_vat_sale_exempt_ta",
+      "name": {
+        "en_US": "0% EXT TA"
+      },
+      "description": {
+        "en_US": "Other transactions exempt from VAT on goods, identified as a result of inventory by the tax authority",
+        "ka": "ჩათვლის უფლებით დღგ-სგან გათავისუფლებული სხვა ოპერაციები 0 0 მათ შორის: საგადასახადო ორგანოს მიერ ინვერტარიზაციის შედეგად გამოვლენილი სასაქონლო- მატერიალური ფასეულობების დანაკლისი"
+      },
+      "invoiceLabel": {
+        "en_US": "Exempt",
+        "ka": "გათავისუფლებული"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ge_tax_group_vat_exempt",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": [],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["16(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["16(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_vat_sale_0_ex",
+      "name": {
+        "en_US": "0% EX"
+      },
+      "description": {
+        "en_US": "Goods exported outside Georgia",
+        "ka": "საქართველოს ფარგლებს გარეთ გატანილი საქონელი (ექსპორტი)"
+      },
+      "invoiceLabel": {
+        "en_US": "0% Export",
+        "ka": "0% ექსპორტი"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ge_tax_group_vat_0",
+      "originalTaxXmlids": ["ge_vat_sale_18"],
+      "fiscalPositionXmlids": ["ge_fiscal_position_foreign"],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["17(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["17(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_vat_sale_exempt_financial",
+      "name": {
+        "en_US": "0% EXT F"
+      },
+      "description": {
+        "en_US": "Supply of financial operations/financial services"
+      },
+      "invoiceLabel": {
+        "en_US": "Exempt",
+        "ka": "გათავისუფლებული"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ge_tax_group_vat_exempt",
+      "originalTaxXmlids": ["ge_vat_sale_18"],
+      "fiscalPositionXmlids": ["ge_fiscal_position_vat"],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["18(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["18(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_vat_sale_exempt_land",
+      "name": {
+        "en_US": "0% EXT L"
+      },
+      "description": {
+        "en_US": "Supply of immovable property (land plot)"
+      },
+      "invoiceLabel": {
+        "en_US": "Exempt",
+        "ka": "გათავისუფლებული"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ge_tax_group_vat_exempt",
+      "originalTaxXmlids": ["ge_vat_sale_18"],
+      "fiscalPositionXmlids": ["ge_fiscal_position_vat"],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["19(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["19(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_vat_sale_exempt_other",
+      "name": {
+        "en_US": "0% EXT O"
+      },
+      "description": {
+        "en_US": "Other operations exempt without the right of deduction"
+      },
+      "invoiceLabel": {
+        "en_US": "Exempt",
+        "ka": "გათავისუფლებული"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "ge_tax_group_vat_exempt",
+      "originalTaxXmlids": ["ge_vat_sale_18"],
+      "fiscalPositionXmlids": ["ge_fiscal_position_vat"],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["20(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["20(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_vat_purchase_18",
+      "name": {
+        "en_US": "18%"
+      },
+      "description": {
+        "en_US": "Standard local purchases",
+        "ka": "სტანდარტული ადგილობრივი შესყიდვები"
+      },
+      "invoiceLabel": {
+        "en_US": "18%",
+        "ka": "18%"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ge_tax_group_vat_18",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["ge_fiscal_position_vat"],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["24(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["24(T)"],
+          "accountXmlid": "ge_account_334010"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["24(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["24(T)"],
+          "accountXmlid": "ge_account_334010"
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_vat_purchase_18_fixed_assets",
+      "name": {
+        "en_US": "18% FA"
+      },
+      "description": {
+        "en_US": "Retaining fixed assets in one's own possession after the cessation of economic activity or cancellation of VAT payer registration",
+        "ka": "ეკონომიკური საქმიანობის შეწყვეტის შემდეგ ძირითადი საშუალებების საკუთარ მფლობელობაში დატოვების ან დღგ-ის გადამხდელის რეგისტრაციის გაუქმების შემთხვევაში, ნაშთად არსებულ ძირითად საშუალებასთან მიმართებაში, ამ ოპერაციებთან დაკავშირებით დარიცხული დღგ-ის ჩასათვლელი თანხა ამ ინსტრუქციით გათვალისწინებული წესის შესაბამისად"
+      },
+      "invoiceLabel": {
+        "en_US": "18%",
+        "ka": "18%"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ge_tax_group_vat_18",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["ge_fiscal_position_vat"],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["29(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["29(T)"],
+          "accountXmlid": "ge_account_334010"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["29(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["29(T)"],
+          "accountXmlid": "ge_account_334010"
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_vat_purchase_18_building",
+      "name": {
+        "en_US": "18% BU"
+      },
+      "description": {
+        "en_US": "VAT in case of using a self-produced building/structure as a fixed asset",
+        "ka": "საკუთარი წარმოების შენობა-ნაგებობის ძირითად საშუალებად გამოყენების შემთხვევაში დარიცხული (გადასახდელი) დღგ-ის ჩასათვლელი თანხა"
+      },
+      "invoiceLabel": {
+        "en_US": "18%",
+        "ka": "18%"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ge_tax_group_vat_18",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["ge_fiscal_position_vat"],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["30(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["30(T)"],
+          "accountXmlid": "ge_account_334010"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["30(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["30(T)"],
+          "accountXmlid": "ge_account_334010"
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_vat_purchase_18_repairs",
+      "name": {
+        "en_US": "18% RFA"
+      },
+      "description": {
+        "en_US": "VAT in case of repairs of one's own fixed asset (building/structure) carried out by one's own means",
+        "ka": "საკუთარი ძალებით განხორციელებული ძირითადი საშუალების (შენობის/ნაგებობის) რემონტის შემთხვევაში დარიცხული (გადასახდელი) დღგ-ის ჩასათვლელი თანხა"
+      },
+      "invoiceLabel": {
+        "en_US": "18%",
+        "ka": "18%"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ge_tax_group_vat_18",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["ge_fiscal_position_vat"],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["31(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["31(T)"],
+          "accountXmlid": "ge_account_334010"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["31(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["31(T)"],
+          "accountXmlid": "ge_account_334010"
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_vat_purchase_18_barter",
+      "name": {
+        "en_US": "18% BA"
+      },
+      "description": {
+        "en_US": "Barter VAT purchase"
+      },
+      "invoiceLabel": {
+        "en_US": "18%",
+        "ka": "18%"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ge_tax_group_vat_18",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["ge_fiscal_position_vat"],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["32(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["32(T)"],
+          "accountXmlid": "ge_account_334010"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["32(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["32(T)"],
+          "accountXmlid": "ge_account_334010"
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_vat_purchase_18_auction",
+      "name": {
+        "en_US": "18% AU"
+      },
+      "description": {
+        "en_US": "Auction/enforcement purchase"
+      },
+      "invoiceLabel": {
+        "en_US": "18%",
+        "ka": "18%"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ge_tax_group_vat_18",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["ge_fiscal_position_vat"],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["33(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["33(T)"],
+          "accountXmlid": "ge_account_334010"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["33(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["33(T)"],
+          "accountXmlid": "ge_account_334010"
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_import_duty_18",
+      "name": {
+        "en_US": "18% EX ONLY"
+      },
+      "description": {
+        "en_US": "Goods imported in Georgia",
+        "ka": "საქართველოში შემოტანილი საქონელი (იმპორტი)"
+      },
+      "invoiceLabel": {
+        "en_US": "18% Import",
+        "ka": "18% იმპორტი"
+      },
+      "amount": "100",
+      "amountType": "division",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ge_tax_group_vat_18",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": [],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["25(T)"],
+          "accountXmlid": "ge_account_333040"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["25(T)"],
+          "accountXmlid": "ge_account_333040"
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_import_duty_18_base",
+      "name": {
+        "en_US": "18% EX ONLY B"
+      },
+      "description": {
+        "en_US": "Goods imported in Georgia",
+        "ka": "საქართველოში შემოტანილი საქონელი (იმპორტი)"
+      },
+      "invoiceLabel": {
+        "en_US": "18% Import - Base",
+        "ka": "18% იმპორტი — საბაზო"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ge_tax_group_vat_18",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["ge_fiscal_position_foreign"],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["25(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["25(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_import_duty_12",
+      "name": {
+        "en_US": "12% EX ONLY"
+      },
+      "description": {
+        "en_US": "Goods imported in Georgia",
+        "ka": "საქართველოში შემოტანილი საქონელი (იმპორტი)"
+      },
+      "invoiceLabel": {
+        "en_US": "12% Import",
+        "ka": "12% იმპორტი"
+      },
+      "amount": "100",
+      "amountType": "division",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ge_tax_group_vat_12",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": [],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["25(T)"],
+          "accountXmlid": "ge_account_333040"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["25(T)"],
+          "accountXmlid": "ge_account_333040"
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_import_duty_12_base",
+      "name": {
+        "en_US": "12% EX ONLY B"
+      },
+      "description": {
+        "en_US": "Goods imported in Georgia",
+        "ka": "საქართველოში შემოტანილი საქონელი (იმპორტი)"
+      },
+      "invoiceLabel": {
+        "en_US": "12% Import - Base",
+        "ka": "12% იმპორტი — საბაზო"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ge_tax_group_vat_12",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["ge_fiscal_position_foreign"],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["25(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["25(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_import_duty_5",
+      "name": {
+        "en_US": "5% EX ONLY"
+      },
+      "description": {
+        "en_US": "Goods imported in Georgia",
+        "ka": "საქართველოში შემოტანილი საქონელი (იმპორტი)"
+      },
+      "invoiceLabel": {
+        "en_US": "5% Import",
+        "ka": "5% იმპორტი"
+      },
+      "amount": "100",
+      "amountType": "division",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ge_tax_group_vat_5",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": [],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["25(T)"],
+          "accountXmlid": "ge_account_333040"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["25(T)"],
+          "accountXmlid": "ge_account_333040"
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_import_duty_5_base",
+      "name": {
+        "en_US": "5% EX ONLY B"
+      },
+      "description": {
+        "en_US": "Goods imported in Georgia",
+        "ka": "საქართველოში შემოტანილი საქონელი (იმპორტი)"
+      },
+      "invoiceLabel": {
+        "en_US": "5% Import - Base",
+        "ka": "5% იმპორტი — საბაზო"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ge_tax_group_vat_5",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["ge_fiscal_position_foreign"],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["25(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["25(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_import_duty_0_base",
+      "name": {
+        "en_US": "0% EX ONLY B"
+      },
+      "description": {
+        "en_US": "Goods imported in Georgia",
+        "ka": "საქართველოში შემოტანილი საქონელი (იმპორტი)"
+      },
+      "invoiceLabel": {
+        "en_US": "0% Import - Base",
+        "ka": "0% იმპორტი — საბაზო"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ge_tax_group_vat_0",
+      "originalTaxXmlids": [],
+      "fiscalPositionXmlids": ["ge_fiscal_position_foreign"],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["25(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["25(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_rcvat_18_ser",
+      "name": {
+        "en_US": "18% R C S"
+      },
+      "description": {
+        "en_US": "Services subject to reverse charge provisions",
+        "ka": "მომსახურება, რომელზეც ვრცელდება შებრუნებული დაბეგვრის წესი"
+      },
+      "invoiceLabel": {
+        "en_US": "18% Reverse Charge Service",
+        "ka": "18% შებრუნებული დაბეგვრა — მომსახურება"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ge_tax_group_vat_18",
+      "originalTaxXmlids": ["ge_vat_purchase_18"],
+      "fiscalPositionXmlids": ["ge_fiscal_position_foreign"],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["21(B)", "27(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": ["27(T)"],
+          "accountXmlid": "ge_account_334040"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "-100",
+          "useInTaxClosing": true,
+          "tagNames": ["21(T)"],
+          "accountXmlid": "ge_account_333060"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["21(B)", "27(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": ["27(T)"],
+          "accountXmlid": "ge_account_334040"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "-100",
+          "useInTaxClosing": true,
+          "tagNames": ["21(T)"],
+          "accountXmlid": "ge_account_333060"
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_rcvat_18_goods_customs",
+      "name": {
+        "en_US": "18% R C G C"
+      },
+      "description": {
+        "en_US": "Foreign goods purchased from a person in a customs warehouse",
+        "ka": "საქონელი, რომელზეც ვრცელდება შებრუნებული დაბეგვრის წესი"
+      },
+      "invoiceLabel": {
+        "en_US": "18% Reverse Charge Goods",
+        "ka": "18% შებრუნებული დაბეგვრა — საქონელი"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ge_tax_group_vat_18",
+      "originalTaxXmlids": ["ge_vat_purchase_18"],
+      "fiscalPositionXmlids": ["ge_fiscal_position_foreign"],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["22(B)", "27(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": ["27(T)"],
+          "accountXmlid": "ge_account_334040"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "-100",
+          "useInTaxClosing": true,
+          "tagNames": ["22(T)"],
+          "accountXmlid": "ge_account_333060"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["22(B)", "27(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": ["27(T)"],
+          "accountXmlid": "ge_account_334040"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "-100",
+          "useInTaxClosing": true,
+          "tagNames": ["22(T)"],
+          "accountXmlid": "ge_account_333060"
+        }
+      ]
+    },
+    {
+      "xmlid": "ge_rcvat_18_goods_fiz",
+      "name": {
+        "en_US": "18% R C G F"
+      },
+      "description": {
+        "en_US": "Foreign goods purchased from a FIZ enterprise and placed under the customs procedure",
+        "ka": "საქონელი, რომელზეც ვრცელდება შებრუნებული დაბეგვრის წესი"
+      },
+      "invoiceLabel": {
+        "en_US": "18% Reverse Charge Goods",
+        "ka": "18% შებრუნებული დაბეგვრა — საქონელი"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "ge_tax_group_vat_18",
+      "originalTaxXmlids": ["ge_vat_purchase_18"],
+      "fiscalPositionXmlids": ["ge_fiscal_position_foreign"],
+      "taxExigibility": "on_invoice",
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["23(B)", "27(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": ["27(T)"],
+          "accountXmlid": "ge_account_334040"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "-100",
+          "useInTaxClosing": true,
+          "tagNames": ["23(T)"],
+          "accountXmlid": "ge_account_333060"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": null,
+          "tagNames": ["23(B)", "27(B)"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "useInTaxClosing": true,
+          "tagNames": ["27(T)"],
+          "accountXmlid": "ge_account_334040"
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "-100",
+          "useInTaxClosing": true,
+          "tagNames": ["23(T)"],
+          "accountXmlid": "ge_account_333060"
+        }
+      ]
+    }
+  ],
+  "tagNames": [
+    "1(B)",
+    "1(T)",
+    "10(B)",
+    "10(T)",
+    "11(B)",
+    "11(T)",
+    "12(B)",
+    "13(B)",
+    "14(B)",
+    "15(B)",
+    "16(B)",
+    "17(B)",
+    "18(B)",
+    "19(B)",
+    "2(B)",
+    "2(T)",
+    "20(B)",
+    "21(B)",
+    "21(T)",
+    "22(B)",
+    "22(T)",
+    "23(B)",
+    "23(T)",
+    "24(B)",
+    "24(T)",
+    "25(B)",
+    "25(T)",
+    "27(B)",
+    "27(T)",
+    "29(B)",
+    "29(T)",
+    "3(B)",
+    "3(T)",
+    "30(B)",
+    "30(T)",
+    "31(B)",
+    "31(T)",
+    "32(B)",
+    "32(T)",
+    "33(B)",
+    "33(T)",
+    "4(B)",
+    "4(T)",
+    "5(B)",
+    "5(T)",
+    "6(B)",
+    "6(T)",
+    "7(B)",
+    "7(T)",
+    "8(B)",
+    "8(T)",
+    "9(B)",
+    "9(T)"
+  ]
+}

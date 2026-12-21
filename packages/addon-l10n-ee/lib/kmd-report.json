@@ -1,0 +1,1370 @@
+{
+  "provenance": {
+    "odooCommit": "67611077d3ee",
+    "source": "addons/l10n_ee/data/account_tax_report_data.xml"
+  },
+  "counts": {
+    "reports": 2,
+    "columns": 1,
+    "lines": 31,
+    "expressions": 54,
+    "taxTagsExpressions": 39,
+    "aggregationExpressions": 13,
+    "externalExpressions": 2
+  },
+  "reports": [
+    {
+      "xmlid": "tax_report",
+      "name": {
+        "en_US": "KMD Report",
+        "et_EE": "KMD aruanne"
+      },
+      "countryRef": "base.ee",
+      "rootReportRef": null,
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "useSections": false,
+      "sectionReportRefs": [],
+      "sequence": 0,
+      "columns": [
+        {
+          "xmlid": "tax_report_balance",
+          "figureType": "monetary",
+          "expressionLabel": "balance",
+          "name": {
+            "en_US": "Balance",
+            "et_EE": "Saldo"
+          },
+          "sequence": 0
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "tax_report_line_1",
+          "code": "l10n_ee_vat_1",
+          "name": {
+            "en_US": "1 - Acts and transactions subject to tax at a rate of 22%",
+            "et_EE": "1 - 22% määraga maksustatavad toimingud ja tehingud"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": true,
+          "parentXmlid": null,
+          "foldability": "never_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_1_tag",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "l10n_ee_vat_1.sale + l10n_ee_vat_1.purchase",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["l10n_ee_vat_1"],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_line_1_tag_sale",
+              "label": "sale",
+              "engine": "tax_tags",
+              "formula": "-1_base",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["1_base"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_line_1_tag_purchase",
+              "label": "purchase",
+              "engine": "tax_tags",
+              "formula": "1_base_rc",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["1_base_rc"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_line_1_tax_tag",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-1_tax",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["1_tax"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_1_24",
+          "code": "l10n_ee_vat_1_24",
+          "name": {
+            "en_US": "1 - Acts and transactions subject to tax at a rate of 24%",
+            "et_EE": "1 - 24% määraga maksustatavad toimingud ja tehingud"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": true,
+          "parentXmlid": null,
+          "foldability": "never_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_1_24_tag",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "l10n_ee_vat_1_24.sale + l10n_ee_vat_1_24.purchase",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["l10n_ee_vat_1_24"],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_line_1_24_tag_sale",
+              "label": "sale",
+              "engine": "tax_tags",
+              "formula": "-1_base_24",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["1_base_24"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_line_1_24_tag_purchase",
+              "label": "purchase",
+              "engine": "tax_tags",
+              "formula": "1_base_24_rc",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["1_base_24_rc"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_line_1_24_tax_tag",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-1_tax_24",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["1_tax_24"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_1_1",
+          "code": "l10n_ee_vat_1_1",
+          "name": {
+            "en_US": "1¹ - Acts and transactions subject to tax at a rate of 20%",
+            "et_EE": "1¹ - 20% määraga maksustatavad toimingud ja tehingud"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": null,
+          "foldability": "never_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_1_1_tag",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "l10n_ee_vat_1_1.sale + l10n_ee_vat_1_1.purchase",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["l10n_ee_vat_1_1"],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_line_1_1_tag_sale",
+              "label": "sale",
+              "engine": "tax_tags",
+              "formula": "-1_1_base",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["1_1_base"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_line_1_1_tag_purchase",
+              "label": "purchase",
+              "engine": "tax_tags",
+              "formula": "1_1_base_rc",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["1_1_base_rc"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_line_1_1_tax_tag",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-1_1_tax",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["1_1_tax"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_1_2",
+          "code": "l10n_ee_vat_1_2",
+          "name": {
+            "en_US": "1² - Acts and transactions subject to tax at a rate of 22%",
+            "et_EE": "1² - 22% määraga maksustatavad toimingud ja tehingud"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": null,
+          "foldability": "always_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_1_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "1_2_base",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["1_2_base"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_line_1_2_tax_tag",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "1_2_tax",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["1_2_tax"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_2",
+          "code": "l10n_ee_vat_2",
+          "name": {
+            "en_US": "2 - Acts and transactions subject to tax at a rate of 9%",
+            "et_EE": "2 - 9% määraga maksustatavad toimingud ja tehingud"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": null,
+          "foldability": "always_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-2_base",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["2_base"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_line_2_tax_tag",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-2_tax",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["2_tax"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_2_1",
+          "code": "l10n_ee_vat_2_1",
+          "name": {
+            "en_US": "2¹ - Acts and transactions subject to tax at a rate of 5%",
+            "et_EE": "2¹ - 5% määraga maksustatavad toimingud ja tehingud"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": null,
+          "foldability": "always_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_2_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-2_1_base",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["2_1_base"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_line_2_1_tax_tag",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-2_1_tax",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["2_1_tax"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_2_2",
+          "code": "l10n_ee_vat_2_2",
+          "name": {
+            "en_US": "2² - Acts and transactions subject to tax at a rate of 13%",
+            "et_EE": "2² - 13% määraga maksustatavad toimingud ja tehingud"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": null,
+          "foldability": "always_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_2_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-2_2_base",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["2_2_base"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_line_2_2_tax_tag",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-2_2_tax",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["2_2_tax"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_3",
+          "code": "l10n_ee_vat_3",
+          "name": {
+            "en_US": "3 - Acts and transactions subject to tax at a rate of 0%, incl.",
+            "et_EE": "3 - 0% määraga maksustatavad toimingud ja tehingud, sh"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": null,
+          "foldability": "always_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_3_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "l10n_ee_vat_3.tax_tags + l10n_ee_vat_3_1.balance + l10n_ee_vat_3_2.balance",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["l10n_ee_vat_3", "l10n_ee_vat_3_1", "l10n_ee_vat_3_2"],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_line_3_tag",
+              "label": "tax_tags",
+              "engine": "tax_tags",
+              "formula": "-3",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["3"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_3_1",
+          "code": "l10n_ee_vat_3_1",
+          "name": {
+            "en_US": "3.1 - Intra-Community supply of goods and services provided to a taxable person or taxable person with limited liability of another Member State, total, incl.",
+            "et_EE": "3.1 - Kauba ühendusesisene käive ja teise liikmesriigi maksukohustuslasele / piiratud maksukohustuslasele osutatud teenuste käive kokku, sh"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": "tax_report_line_3",
+          "foldability": "always_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_3_1_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "l10n_ee_vat_3_1.tax_tags + l10n_ee_vat_3_1_1.balance",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["l10n_ee_vat_3_1", "l10n_ee_vat_3_1_1"],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_line_3_1_tag",
+              "label": "tax_tags",
+              "engine": "tax_tags",
+              "formula": "-3_1",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["3_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_line_ec_services_tag",
+              "label": "ec_services",
+              "engine": "tax_tags",
+              "formula": "-3_1_S",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["3_1_S"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_3_1_1",
+          "code": "l10n_ee_vat_3_1_1",
+          "name": {
+            "en_US": "3.1.1 - Intra-Community supply of goods",
+            "et_EE": "3.1.1 - Kauba ühendusesisene käive"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": "tax_report_line_3_1",
+          "foldability": "always_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_3_1_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-3_1_1",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["3_1_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_line_ec_goods_tag",
+              "label": "ec_goods",
+              "engine": "tax_tags",
+              "formula": "-3_1_1_G",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["3_1_1_G"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_line_ec_triangular_tag",
+              "label": "ec_triangular",
+              "engine": "tax_tags",
+              "formula": "-3_1_1_T",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["3_1_1_T"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_3_2",
+          "code": "l10n_ee_vat_3_2",
+          "name": {
+            "en_US": "3.2 - Exportation of goods, incl.",
+            "et_EE": "3.2 - Kauba eksport, sh"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": "tax_report_line_3",
+          "foldability": "always_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_3_2_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "l10n_ee_vat_3_2.tax_tags + l10n_ee_vat_3_2_1.balance",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["l10n_ee_vat_3_2", "l10n_ee_vat_3_2_1"],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_line_3_2_tag",
+              "label": "tax_tags",
+              "engine": "tax_tags",
+              "formula": "-3_2",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["3_2"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_3_2_1",
+          "code": "l10n_ee_vat_3_2_1",
+          "name": {
+            "en_US": "3.2.1 - Sale to passengers with return of value added tax",
+            "et_EE": "3.2.1 - Käibemaksutagastusega müük reisijale"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": "tax_report_line_3_2",
+          "foldability": "always_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_3_2_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-3_2_1",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["3_2_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_4",
+          "code": "l10n_ee_vat_4",
+          "name": {
+            "en_US": "4 - Total amount of value added tax",
+            "et_EE": "4 - Käibemaks kokku"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": null,
+          "foldability": "never_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_4_tag",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "l10n_ee_vat_1_24.balance * 0.24 + l10n_ee_vat_1.balance * 0.22 + l10n_ee_vat_1_2.balance * 0.22 + l10n_ee_vat_1_1.balance * 0.2 + l10n_ee_vat_2.balance * 0.09 + l10n_ee_vat_2_1.balance * 0.05 + l10n_ee_vat_2_2.balance * 0.13",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": [
+                  "l10n_ee_vat_1_24",
+                  "l10n_ee_vat_1",
+                  "l10n_ee_vat_1_2",
+                  "l10n_ee_vat_1_1",
+                  "l10n_ee_vat_2",
+                  "l10n_ee_vat_2_1",
+                  "l10n_ee_vat_2_2"
+                ],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_line_4_tag_no_rounding",
+              "label": "balance_from_tags",
+              "engine": "aggregation",
+              "formula": "l10n_ee_vat_1_24.tax + l10n_ee_vat_1.tax + l10n_ee_vat_1_1.tax + l10n_ee_vat_1_2.tax + l10n_ee_vat_2.tax + l10n_ee_vat_2_1.tax + l10n_ee_vat_2_2.tax",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": [
+                  "l10n_ee_vat_1_24",
+                  "l10n_ee_vat_1",
+                  "l10n_ee_vat_1_1",
+                  "l10n_ee_vat_1_2",
+                  "l10n_ee_vat_2",
+                  "l10n_ee_vat_2_1",
+                  "l10n_ee_vat_2_2"
+                ],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_4_1",
+          "code": "l10n_ee_vat_4_1",
+          "name": {
+            "en_US": "4¹ - Value added tax payable upon the import of the goods",
+            "et_EE": "4¹ - Impordilt tasumisele kuuluv käibemaks"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": null,
+          "foldability": "always_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_4_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-4_1_tax",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["4_1_tax"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_5",
+          "code": "l10n_ee_vat_5",
+          "name": {
+            "en_US": "5 - Total amount of input VAT subject to deduction pursuant to law, incl.",
+            "et_EE": "5 - Kokku sisendkäibemaksu summa, mis on seadusega lubatud maha arvata, sh"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": null,
+          "foldability": "always_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_5_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "l10n_ee_vat_5.tax_tags + l10n_ee_vat_5_1.balance + l10n_ee_vat_5_2.balance + l10n_ee_vat_5_3.balance + l10n_ee_vat_5_4.balance",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": [
+                  "l10n_ee_vat_5",
+                  "l10n_ee_vat_5_1",
+                  "l10n_ee_vat_5_2",
+                  "l10n_ee_vat_5_3",
+                  "l10n_ee_vat_5_4"
+                ],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_line_5_tag",
+              "label": "tax_tags",
+              "engine": "tax_tags",
+              "formula": "5_tax",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["5_tax"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_5_1",
+          "code": "l10n_ee_vat_5_1",
+          "name": {
+            "en_US": "5.1 - VAT paid or payable on import",
+            "et_EE": "5.1 - Impordilt tasutud või tasumisele kuuluv käibemaks"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": "tax_report_line_5",
+          "foldability": "always_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_5_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "5_1_tax",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["5_1_tax"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_5_2",
+          "code": "l10n_ee_vat_5_2",
+          "name": {
+            "en_US": "5.2 - VAT paid or payable on acquisition of fixed assets",
+            "et_EE": "5.2 - Põhivara soetamiselt tasutud või tasumisele kuuluv käibemaks"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": "tax_report_line_5",
+          "foldability": "always_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_5_2_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "5_2_tax",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["5_2_tax"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_5_3",
+          "code": "l10n_ee_vat_5_3",
+          "name": {
+            "en_US": "5.3 - VAT paid or payable on acquisition of a car used for business purposes (100%), and on acquisition of goods and receipt of services for such car",
+            "et_EE": "5.3 - Ettevõtluses (100%) kasutatava sõiduauto soetamiselt ja sellise sõiduauto tarbeks kaupade soetamiselt ja teenuste saamiselt tasutud või tasumisele kuuluv käibemaks"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": "tax_report_line_5",
+          "foldability": "always_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_5_3_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "5_3_tax",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["5_3_tax"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_5_3_cars",
+          "code": null,
+          "name": {
+            "en_US": "Number of cars",
+            "et_EE": "Autode arv"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": "tax_report_line_5_3",
+          "foldability": "never_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_5_3_cars_value",
+              "label": "balance",
+              "engine": "external",
+              "formula": "most_recent",
+              "subformula": "editable;rounding=0",
+              "figureType": "integer",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_5_4",
+          "code": "l10n_ee_vat_5_4",
+          "name": {
+            "en_US": "5.4 - VAT paid or payable on acquisition of a car used partially for business purposes, and on acquisition of goods and receipt of services for such car",
+            "et_EE": "5.4 - Osaliselt ettevõtluses kasutatava sõiduauto soetamiselt ja sellise sõiduauto tarbeks kaupade soetamiselt ja teenuste saamiselt tasutud või tasumisele kuuluv käibemaks"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": "tax_report_line_5",
+          "foldability": "always_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_5_4_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "5_4_tax",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["5_4_tax"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_5_4_cars",
+          "code": null,
+          "name": {
+            "en_US": "Number of cars",
+            "et_EE": "Autode arv"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": "tax_report_line_5_4",
+          "foldability": "never_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_5_4_cars_value",
+              "label": "balance",
+              "engine": "external",
+              "formula": "most_recent",
+              "subformula": "editable;rounding=0",
+              "figureType": "integer",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_6",
+          "code": "l10n_ee_vat_6",
+          "name": {
+            "en_US": "6 - Intra-Community acquisitions of goods and services received from a taxable person of another Member State, total, incl.",
+            "et_EE": "6 - Kauba ühendusesisene soetamine ja teise liikmesriigi maksukohustuslaselt saadud teenused kokku, sh"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": null,
+          "foldability": "always_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_6_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "l10n_ee_vat_6.tax_tags + l10n_ee_vat_6_1.balance",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["l10n_ee_vat_6", "l10n_ee_vat_6_1"],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_line_6_tag",
+              "label": "tax_tags",
+              "engine": "tax_tags",
+              "formula": "6",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["6"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_6_1",
+          "code": "l10n_ee_vat_6_1",
+          "name": {
+            "en_US": "6.1 - Intra-Community acquisitions of goods",
+            "et_EE": "6.1 - Kauba ühendusesisene soetamine"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": "tax_report_line_6",
+          "foldability": "always_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_6_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "6_1",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["6_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_7",
+          "code": "l10n_ee_vat_7",
+          "name": {
+            "en_US": "7 - Acquisition of other goods and services subject to VAT, incl.",
+            "et_EE": "7 - Muu kauba soetamine ja teenuse saamine, mida maksustatakse käibemaksuga, sh"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": null,
+          "foldability": "always_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_7_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "l10n_ee_vat_7.tax_tags + l10n_ee_vat_7_1.balance",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["l10n_ee_vat_7", "l10n_ee_vat_7_1"],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "tax_report_line_7_tag",
+              "label": "tax_tags",
+              "engine": "tax_tags",
+              "formula": "7",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["7"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_7_1",
+          "code": "l10n_ee_vat_7_1",
+          "name": {
+            "en_US": "7.1 - Acquisition of immovables, scrap metal, precious metal and metal products subject to value added tax under the special arrangements (VAT Act §41¹)",
+            "et_EE": "7.1 - Erikorra alusel maksustatava kinnisasja, metallijäätmete, väärismetalli ja metalltoodete soetamine (KMS § 41¹)"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": "tax_report_line_7",
+          "foldability": "always_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_7_1_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "7_1",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["7_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_8",
+          "code": "l10n_ee_vat_8",
+          "name": {
+            "en_US": "8 - Supply exempt from tax",
+            "et_EE": "8 - Maksuvaba käive"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": null,
+          "foldability": "always_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_8_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-8",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["8"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_9",
+          "code": "l10n_ee_vat_9",
+          "name": {
+            "en_US": "9 - Supply of immovables, scrap metal, precious metal and metal products subject to value added tax under the special arrangements (VAT Act §41¹) and taxable value of goods to be installed or assembled in another Member State",
+            "et_EE": "9 - Erikorra alusel maksustatava kinnisasja, metallijäätmete, väärismetalli ja metalltoodete käive (KMS § 41¹) ning teises liikmesriigis paigaldatava või kokkupandava kauba maksustatav väärtus"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": null,
+          "foldability": "always_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_9_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-9",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["9"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_10",
+          "code": "l10n_ee_vat_10",
+          "name": {
+            "en_US": "10 - Adjustments (+)",
+            "et_EE": "10 - Täpsustused (+)"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": null,
+          "foldability": "always_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_10_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "10",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_11",
+          "code": "l10n_ee_vat_11",
+          "name": {
+            "en_US": "11 - Adjustments (-)",
+            "et_EE": "11 - Täpsustused (-)"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": null,
+          "foldability": "always_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_11_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "11",
+              "subformula": null,
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["11"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_12",
+          "code": null,
+          "name": {
+            "en_US": "12 - Value added tax payable",
+            "et_EE": "12 - Tasumisele kuuluv käibemaks"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": null,
+          "foldability": "never_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_12_formula",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "l10n_ee_vat_4.balance + l10n_ee_vat_4_1.balance - l10n_ee_vat_5.balance + l10n_ee_vat_10.balance - l10n_ee_vat_11.balance",
+              "subformula": "if_above(EUR(0))",
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": [
+                  "l10n_ee_vat_4",
+                  "l10n_ee_vat_4_1",
+                  "l10n_ee_vat_5",
+                  "l10n_ee_vat_10",
+                  "l10n_ee_vat_11"
+                ],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_13",
+          "code": null,
+          "name": {
+            "en_US": "13 - Overpaid value added tax",
+            "et_EE": "13 - Enammakstud käibemaks"
+          },
+          "hierarchyLevel": 0,
+          "hideIfZero": false,
+          "parentXmlid": null,
+          "foldability": "never_unfolded",
+          "sequence": 0,
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_13_formula",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "-(l10n_ee_vat_4.balance + l10n_ee_vat_4_1.balance - l10n_ee_vat_5.balance + l10n_ee_vat_10.balance - l10n_ee_vat_11.balance)",
+              "subformula": "if_above(EUR(0))",
+              "figureType": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": [
+                  "l10n_ee_vat_4",
+                  "l10n_ee_vat_4_1",
+                  "l10n_ee_vat_5",
+                  "l10n_ee_vat_10",
+                  "l10n_ee_vat_11"
+                ],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "kmd_inf_tax_report",
+      "name": {
+        "en_US": "KMD Report",
+        "et_EE": "KMD aruanne"
+      },
+      "countryRef": "base.ee",
+      "rootReportRef": "account.generic_tax_report",
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "useSections": true,
+      "sectionReportRefs": ["l10n_ee.tax_report"],
+      "sequence": 0,
+      "columns": [],
+      "lines": []
+    }
+  ]
+}

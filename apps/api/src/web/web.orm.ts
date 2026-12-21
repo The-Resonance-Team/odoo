@@ -4,8 +4,9 @@ import type { PrismaService } from '@odoo/pkg-db';
 import { hasGroup } from './web.groups';
 import { fieldsGet, projectFields, validateFields } from './web.fields';
 import { matchesDomain, toIdList, UnsupportedDomainError } from './web.mappers';
-import { allCurrencies, installedLanguages } from './web.methods';
+import { allCurrencies, installedLanguages, lazySessionInfo } from './web.methods';
 import { exposedModelNames, modelDescriptor } from './web.models';
+import { availableModels, displayNameFor } from './web.models.model';
 import { orderRecords, paginate } from './web.records';
 import { getViews } from './web.views';
 
@@ -15,6 +16,7 @@ import type { CallKwBody, OrmRecord } from './web.types';
 /** The read methods the generic surface serves on every allow-listed model. */
 const READ_METHODS: readonly string[] = [
   'read',
+  'search',
   'search_read',
   'search_count',
   'fields_get',
@@ -91,6 +93,18 @@ async function searchRead(
   return page.map((record) =>
     projectFields(record, fieldsValue, descriptor.fields, descriptor.model),
   );
+}
+
+async function searchRecords(
+  prisma: PrismaService,
+  descriptor: ModelDescriptor,
+  args: readonly unknown[],
+  kwargs: Readonly<Record<string, unknown>>,
+): Promise<number[]> {
+  const records = await matchingRecords(prisma, descriptor, domainOf(args, kwargs));
+  const ordered = orderRecords(records, args[3] ?? kwargs.order ?? descriptor.order);
+  const page = paginate(ordered, args[2] ?? kwargs.limit, args[1] ?? kwargs.offset);
+  return page.map((record) => Number(record.id));
 }
 
 async function searchCount(
@@ -170,6 +184,15 @@ export async function callModel(
     if (model === 'res.lang' && method === 'get_installed') {
       return await installedLanguages(prisma);
     }
+    if (model === 'ir.http' && method === 'lazy_session_info') {
+      return await lazySessionInfo(prisma, sessionUserId);
+    }
+    if (model === 'ir.model' && method === 'display_name_for') {
+      return await displayNameFor(prisma, args[0]);
+    }
+    if (model === 'ir.model' && method === 'get_available_models') {
+      return await availableModels(prisma);
+    }
     switch (method) {
       case 'fields_get':
         return fieldsGet(
@@ -179,6 +202,8 @@ export async function callModel(
         );
       case 'read':
         return await readRecords(prisma, descriptor, args[0], args[1] ?? kwargs.fields);
+      case 'search':
+        return await searchRecords(prisma, descriptor, args, kwargs);
       case 'search_read':
         return await searchRead(prisma, descriptor, args, kwargs);
       case 'search_count':

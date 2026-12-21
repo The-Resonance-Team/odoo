@@ -1,0 +1,553 @@
+{
+  "xmlid": "account_tax_report_bj",
+  "name": {
+    "en_US": "VAT Report",
+    "fr_FR": "Déclaration TVA"
+  },
+  "countryRef": "base.bj",
+  "rootReportRef": "account.generic_tax_report",
+  "sequence": 10,
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "columns": [
+    {
+      "xmlid": "account_tax_report_bj_balance",
+      "sequence": 20,
+      "name": {
+        "en_US": "Balance",
+        "fr_FR": "Solde"
+      },
+      "expressionLabel": "balance",
+      "figureType": "monetary"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "account_tax_report_line_bj_turnover",
+      "code": "BJ_TURNOVER",
+      "name": {
+        "en_US": "II. Turnover (Without Tax)",
+        "fr_FR": "II. Chiffres d'affaires (hors TVA)"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 30,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_bj_sales_exempt",
+      "code": "BJ_EXEMPT",
+      "name": {
+        "en_US": "1. Exempted turnover",
+        "fr_FR": "1. Opérations exonérées"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bj_turnover",
+      "sequence": 40,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bj_sales_exempt_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-BJ_1",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BJ_1"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bj_sales_export",
+      "code": "BJ_EXPORT",
+      "name": {
+        "en_US": "2. Export of taxable products",
+        "fr_FR": "2. Exportations des produits taxables"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bj_turnover",
+      "sequence": 50,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bj_sales_export_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-BJ_2",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BJ_2"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bj_sales_export_non_taxable",
+      "code": "BJ_EXPORT_NON_TAXABLE",
+      "name": {
+        "en_US": "3. Export of non-taxable products",
+        "fr_FR": "3. Exportations de Produits non taxables"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bj_turnover",
+      "sequence": 60,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bj_sales_export_non_taxable_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-BJ_3",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BJ_3"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bj_sales_taxable",
+      "code": "BJ_TAXABLE",
+      "name": {
+        "en_US": "4. Taxable operations",
+        "fr_FR": "4. Opérations taxables"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bj_turnover",
+      "sequence": 70,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bj_sales_taxable_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-BJ_4",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BJ_4"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bj_sales_self",
+      "code": "BJ_SELF",
+      "name": {
+        "en_US": "5. Self Deliveries",
+        "fr_FR": "5. Livraison à soi-même"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bj_turnover",
+      "sequence": 80,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bj_sales_self_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "BJ_5",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BJ_5"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bj_sales_total_turnover",
+      "code": "BJ_TOTAL_TURNOVER",
+      "name": {
+        "en_US": "6. Total turnover without VAT",
+        "fr_FR": "6. CA Total hors TVA"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bj_turnover",
+      "sequence": 90,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bj_sales_total_turnover_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "BJ_EXEMPT.balance + BJ_EXPORT.balance + BJ_EXPORT_NON_TAXABLE.balance + BJ_TAXABLE.balance + BJ_SELF.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "BJ_EXEMPT",
+              "BJ_EXPORT",
+              "BJ_EXPORT_NON_TAXABLE",
+              "BJ_TAXABLE",
+              "BJ_SELF"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bj_deductions",
+      "code": "BJ_DEDUCTIONS",
+      "name": {
+        "en_US": "III. Deductions",
+        "fr_FR": "III. Déductions"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 100,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_bj_deductible_reported",
+      "code": "BJ_REPORTED",
+      "name": {
+        "en_US": "7. Credit reported from last month",
+        "fr_FR": "7. Crédit reporté du mois précédent"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bj_deductions",
+      "sequence": 110,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bj_deductible_reported_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "BJ_REPORTED._applied_carryover_balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["BJ_REPORTED"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_bj_deductible_reported_balance_carryover",
+          "label": "_applied_carryover_balance",
+          "engine": "external",
+          "formula": "most_recent",
+          "subformula": null,
+          "dateScope": "previous_return_period",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bj_deductible_goods_services",
+      "code": "BJ_GOODS_SERVICES",
+      "name": {
+        "en_US": "8. Deduction on goods and services (without assets)",
+        "fr_FR": "8. Déduction sur biens ne constituant pas des immobilisations et sur services"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bj_deductions",
+      "sequence": 120,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bj_deductible_goods_services_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "BJ_8",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BJ_8"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bj_deductible_assets",
+      "code": "BJ_ASSETS",
+      "name": {
+        "en_US": "9. Deduction on assets",
+        "fr_FR": "9. Déduction sur biens constituant des immobilisations"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bj_deductions",
+      "sequence": 130,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bj_deductible_assets_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "BJ_9",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BJ_9"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bj_deductible_additional",
+      "code": "BJ_DEDU_ADDITIONAL",
+      "name": {
+        "en_US": "10. Additional deductions",
+        "fr_FR": "10. Complément de déductions"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bj_deductions",
+      "sequence": 140,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bj_deductible_additional_balance",
+          "label": "balance",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bj_deductible_repayment",
+      "code": "BJ_DEDU_REPAYMENT",
+      "name": {
+        "en_US": "11. Repayment to do",
+        "fr_FR": "11. Reversement à effectuer"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bj_deductions",
+      "sequence": 150,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bj_deductible_repayment_balance",
+          "label": "balance",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bj_deductible_total",
+      "code": "BJ_DEDU_TOTAL",
+      "name": {
+        "en_US": "12. Total",
+        "fr_FR": "12. Total"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bj_deductions",
+      "sequence": 160,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bj_deductible_total_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "BJ_REPORTED.balance + BJ_GOODS_SERVICES.balance + BJ_ASSETS.balance + BJ_DEDU_ADDITIONAL.balance + BJ_DEDU_REPAYMENT.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "BJ_REPORTED",
+              "BJ_GOODS_SERVICES",
+              "BJ_ASSETS",
+              "BJ_DEDU_ADDITIONAL",
+              "BJ_DEDU_REPAYMENT"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bj_net",
+      "code": "BJ_NET",
+      "name": {
+        "en_US": "IV. NET VAT",
+        "fr_FR": "IV. TVA Nette"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 170,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_bj_net_gross",
+      "code": "BJ_GROSS",
+      "name": {
+        "en_US": "13. Gross VAT (18% x l.4 + l.5)",
+        "fr_FR": "13. TVA Brute (18% x l.4 + l.5)"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bj_net",
+      "sequence": 180,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bj_net_gross_balance",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-BJ_13",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["BJ_13"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bj_net_deductible",
+      "code": "BJ_VAT_DEDUCTIBLE",
+      "name": {
+        "en_US": "14. VAT deductible",
+        "fr_FR": "14. TVA Déductible"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bj_net",
+      "sequence": 190,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bj_net_deductible_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "BJ_DEDU_TOTAL.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["BJ_DEDU_TOTAL"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bj_net_to_pay",
+      "code": "BJ_NET_TO_PAY",
+      "name": {
+        "en_US": "15. Net VAT to pay",
+        "fr_FR": "15. TVA Nette à payer"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bj_net",
+      "sequence": 200,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bj_net_to_pay_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "BJ_GROSS.balance - BJ_VAT_DEDUCTIBLE.balance",
+          "subformula": "if_above(XOF(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["BJ_GROSS", "BJ_VAT_DEDUCTIBLE"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_bj_credit_to_report",
+      "code": "BJ_TO_REPORT",
+      "name": {
+        "en_US": "16. Credit to report",
+        "fr_FR": "16. Crédit à reporter"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_bj_net",
+      "sequence": 210,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_bj_credit_to_report_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "BJ_VAT_DEDUCTIBLE.balance - BJ_GROSS.balance",
+          "subformula": "if_above(XOF(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["BJ_VAT_DEDUCTIBLE", "BJ_GROSS"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_bj_credit_to_report_carryover",
+          "label": "_carryover_balance",
+          "engine": "aggregation",
+          "formula": "BJ_TO_REPORT.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": "BJ_REPORTED._applied_carryover_balance",
+          "references": {
+            "tags": [],
+            "lineCodes": ["BJ_TO_REPORT"],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

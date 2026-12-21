@@ -1,0 +1,923 @@
+{
+  "xmlid": "account_tax_report_ci",
+  "name": {
+    "en_US": "VAT Report",
+    "fr_FR": "Déclaration TVA"
+  },
+  "countryRef": "base.ci",
+  "rootReportRef": "account.generic_tax_report",
+  "sequence": 0,
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "columns": [
+    {
+      "xmlid": "account_tax_report_ci_base",
+      "sequence": 0,
+      "name": {
+        "en_US": "Base",
+        "fr_FR": "Base"
+      },
+      "expressionLabel": "base",
+      "figureType": "monetary"
+    },
+    {
+      "xmlid": "account_tax_report_ci_tax",
+      "sequence": 0,
+      "name": {
+        "en_US": "Tax",
+        "fr_FR": "Taxe"
+      },
+      "expressionLabel": "tax",
+      "figureType": "monetary"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "account_tax_report_line_ci_operations",
+      "code": "CI_OPE",
+      "name": {
+        "en_US": "02. Operations realised",
+        "fr_FR": "02. Opérations réalisées"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_ci_operations_total",
+      "code": "CI_OPE_TOTAL",
+      "name": {
+        "en_US": "Total amount of operations",
+        "fr_FR": "Montant total des opérations"
+      },
+      "hierarchyLevel": 4,
+      "parentXmlid": "account_tax_report_line_ci_operations",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ci_operations_total_base",
+          "label": "base",
+          "engine": "aggregation",
+          "formula": "CI_Export.base + CI_EXEMPT_LEGAL.base + CI_EXEMPT_CONV.base + CI_NON_TAXED.base + CI_TAXABLE.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "CI_Export",
+              "CI_EXEMPT_LEGAL",
+              "CI_EXEMPT_CONV",
+              "CI_NON_TAXED",
+              "CI_TAXABLE"
+            ],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ci_operations_total_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "CI_TAXABLE.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CI_TAXABLE"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ci_exportation",
+      "code": "CI_Export",
+      "name": {
+        "en_US": "Exportations",
+        "fr_FR": "Exportations"
+      },
+      "hierarchyLevel": 6,
+      "parentXmlid": "account_tax_report_line_ci_operations_total",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ci_exportation_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-export",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["export"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ci_exempt_legal",
+      "code": "CI_EXEMPT_LEGAL",
+      "name": {
+        "en_US": "Legal exempt operations",
+        "fr_FR": "Opérations exonérées légales"
+      },
+      "hierarchyLevel": 6,
+      "parentXmlid": "account_tax_report_line_ci_operations_total",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ci_exempt_legal_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-sale_exempt_legal",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["sale_exempt_legal"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ci_exempt_conventional",
+      "code": "CI_EXEMPT_CONV",
+      "name": {
+        "en_US": "Conventional exempt operations",
+        "fr_FR": "Opérations exonérées conventionnelles"
+      },
+      "hierarchyLevel": 6,
+      "parentXmlid": "account_tax_report_line_ci_operations_total",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ci_exempt_conventional_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-sale_exempt_conv",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["sale_exempt_conv"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ci_non_taxed",
+      "code": "CI_NON_TAXED",
+      "name": {
+        "en_US": "Other non taxed operations",
+        "fr_FR": "Autres opérations non taxables"
+      },
+      "hierarchyLevel": 6,
+      "parentXmlid": "account_tax_report_line_ci_operations_total",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ci_non_taxed_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-non_taxed",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["non_taxed"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ci_taxable",
+      "code": "CI_TAXABLE",
+      "name": {
+        "en_US": "Taxable operations",
+        "fr_FR": "Opérations taxable"
+      },
+      "hierarchyLevel": 6,
+      "parentXmlid": "account_tax_report_line_ci_operations_total",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ci_taxable_base",
+          "label": "base",
+          "engine": "aggregation",
+          "formula": "CI_TAXABLE_18.base + CI_TAXABLE_9.base + CI_SELF.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CI_TAXABLE_18", "CI_TAXABLE_9", "CI_SELF"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ci_taxable_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "CI_TAXABLE_18.tax + CI_TAXABLE_9.tax + CI_SELF.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CI_TAXABLE_18", "CI_TAXABLE_9", "CI_SELF"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ci_taxable_18",
+      "code": "CI_TAXABLE_18",
+      "name": {
+        "en_US": "Taxable - normal rate",
+        "fr_FR": "Taxable - taux normal"
+      },
+      "hierarchyLevel": 8,
+      "parentXmlid": "account_tax_report_line_ci_taxable",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ci_taxable_18_base",
+          "label": "base",
+          "engine": "aggregation",
+          "formula": "CI_TAXABLE_18.sale + CI_TAXABLE_18.purchase",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CI_TAXABLE_18"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ci_taxable_18_base_sale",
+          "label": "sale",
+          "engine": "tax_tags",
+          "formula": "-base_sale_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["base_sale_18"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ci_taxable_18_base_purchase",
+          "label": "purchase",
+          "engine": "tax_tags",
+          "formula": "base_sale_18rc",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["base_sale_18rc"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ci_taxable_18_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-tax_sale_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["tax_sale_18"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ci_taxable_9",
+      "code": "CI_TAXABLE_9",
+      "name": {
+        "en_US": "Taxable - reduced rate",
+        "fr_FR": "Taxable - taux réduit"
+      },
+      "hierarchyLevel": 8,
+      "parentXmlid": "account_tax_report_line_ci_taxable",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ci_taxable_9_base",
+          "label": "base",
+          "engine": "aggregation",
+          "formula": "CI_TAXABLE_9.sale + CI_TAXABLE_9.purchase",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CI_TAXABLE_9"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ci_taxable_9_base_sale",
+          "label": "sale",
+          "engine": "tax_tags",
+          "formula": "-base_sale_9",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["base_sale_9"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ci_taxable_9_base_purchase",
+          "label": "purchase",
+          "engine": "tax_tags",
+          "formula": "base_sale_9rc",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["base_sale_9rc"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ci_taxable_9_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-tax_sale_9",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["tax_sale_9"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ci_self_delivery",
+      "code": "CI_SELF",
+      "name": {
+        "en_US": "Self delivery or service",
+        "fr_FR": "Livraisons à soi-même de biens ou services"
+      },
+      "hierarchyLevel": 4,
+      "parentXmlid": "account_tax_report_line_ci_operations",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ci_self_delivery_base",
+          "label": "base",
+          "engine": "aggregation",
+          "formula": "CI_SELF_18.base + CI_SELF_9.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CI_SELF_18", "CI_SELF_9"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ci_self_delivery_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "CI_SELF_18.tax + CI_SELF_9.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CI_SELF_18", "CI_SELF_9"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ci_self_delivery_18",
+      "code": "CI_SELF_18",
+      "name": {
+        "en_US": "Normal rate",
+        "fr_FR": "Taux normal"
+      },
+      "hierarchyLevel": 6,
+      "parentXmlid": "account_tax_report_line_ci_self_delivery",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ci_self_delivery_18_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "base_self_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["base_self_18"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ci_self_delivery_18_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-tax_self_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["tax_self_18"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ci_self_delivery_9",
+      "code": "CI_SELF_9",
+      "name": {
+        "en_US": "Reduced rate",
+        "fr_FR": "Taux réduit"
+      },
+      "hierarchyLevel": 6,
+      "parentXmlid": "account_tax_report_line_ci_self_delivery",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ci_self_delivery_9_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "base_self_9",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["base_self_9"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ci_self_delivery_9_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-tax_self_9",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["tax_self_9"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ci_taxable_turnover",
+      "code": "CI_TAXABLE_TURNOVER",
+      "name": {
+        "en_US": "03. Taxable turnover",
+        "fr_FR": "°3. Chiffre d'affaires taxable"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ci_taxable_turnover_base",
+          "label": "base",
+          "engine": "aggregation",
+          "formula": "CI_TAXABLE_TURNOVER_18.base + CI_TAXABLE_TURNOVER_9.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CI_TAXABLE_TURNOVER_18", "CI_TAXABLE_TURNOVER_9"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ci_taxable_turnover_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "CI_TAXABLE_TURNOVER_18.tax + CI_TAXABLE_TURNOVER_9.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CI_TAXABLE_TURNOVER_18", "CI_TAXABLE_TURNOVER_9"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ci_taxable_turnover_18",
+      "code": "CI_TAXABLE_TURNOVER_18",
+      "name": {
+        "en_US": "Normal rate",
+        "fr_FR": "Taux normal"
+      },
+      "hierarchyLevel": 4,
+      "parentXmlid": "account_tax_report_line_ci_taxable_turnover",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ci_taxable_turnover_18_base",
+          "label": "base",
+          "engine": "aggregation",
+          "formula": "CI_TAXABLE_18.base + CI_SELF_18.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CI_TAXABLE_18", "CI_SELF_18"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ci_taxable_turnover_18_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "CI_TAXABLE_18.tax + CI_SELF_18.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CI_TAXABLE_18", "CI_SELF_18"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ci_taxable_turnover_9",
+      "code": "CI_TAXABLE_TURNOVER_9",
+      "name": {
+        "en_US": "Reduced rate",
+        "fr_FR": "Taux réduit"
+      },
+      "hierarchyLevel": 4,
+      "parentXmlid": "account_tax_report_line_ci_taxable_turnover",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ci_taxable_turnover_9_base",
+          "label": "base",
+          "engine": "aggregation",
+          "formula": "CI_TAXABLE_9.base + CI_SELF_9.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CI_TAXABLE_9", "CI_SELF_9"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ci_taxable_turnover_9_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "CI_TAXABLE_9.tax + CI_SELF_9.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CI_TAXABLE_9", "CI_SELF_9"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ci_adjustment",
+      "code": "CI_ADJUSTMENT",
+      "name": {
+        "en_US": "04. Adjustment of previously deducted vat to be repaid",
+        "fr_FR": "04. Régularisation TVA antérieurement déduite à reverser"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ci_adjustment_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ci_gross",
+      "code": "CI_GROSS",
+      "name": {
+        "en_US": "05. Total gross VAT",
+        "fr_FR": "05. Total TVA brute"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ci_gross_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "CI_OPE_TOTAL.tax + CI_ADJUSTMENT.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CI_OPE_TOTAL", "CI_ADJUSTMENT"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ci_deduction",
+      "code": "CI_VAT_DEDUCT",
+      "name": {
+        "en_US": "06. Deductions",
+        "fr_FR": "06. Déductions"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ci_deduction_base",
+          "label": "base",
+          "engine": "aggregation",
+          "formula": "CI_DEDUCTIBLE.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CI_DEDUCTIBLE"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ci_deduction_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "CI_DEDUCTIBLE.tax + CI_CREDIT_REPORTED.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CI_DEDUCTIBLE", "CI_CREDIT_REPORTED"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ci_deductible",
+      "code": "CI_DEDUCTIBLE",
+      "name": {
+        "en_US": "Deductible VAT",
+        "fr_FR": "TVA déductible"
+      },
+      "hierarchyLevel": 4,
+      "parentXmlid": "account_tax_report_line_ci_deduction",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ci_deductible_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "base_purchase",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["base_purchase"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ci_deductible_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "tax_purchase",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["tax_purchase"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ci_tva_credit",
+      "code": "CI_CREDIT_REPORTED",
+      "name": {
+        "en_US": "Last month's credit reported",
+        "fr_FR": "Crédit reporté du mois précédent"
+      },
+      "hierarchyLevel": 4,
+      "parentXmlid": "account_tax_report_line_ci_deduction",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ci_tva_credit_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "CI_CREDIT_REPORTED._applied_carryover_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CI_CREDIT_REPORTED"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ci_tva_credit_tax_carryover",
+          "label": "_applied_carryover_tax",
+          "engine": "external",
+          "formula": "most_recent",
+          "subformula": null,
+          "dateScope": "previous_return_period",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ci_net_to_pay",
+      "code": "CI_NET_TO_PAY",
+      "name": {
+        "en_US": "Net VAT to pay (05 - 06)",
+        "fr_FR": "TVA nette à payer (05 - 06)"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ci_net_to_pay_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "CI_GROSS.tax - CI_VAT_DEDUCT.tax",
+          "subformula": "if_above(XOF(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CI_GROSS", "CI_VAT_DEDUCT"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ci_asked_reimbursement",
+      "code": "CI_REIMBURSEMENT",
+      "name": {
+        "en_US": "Credit asked to be reimbursed",
+        "fr_FR": "Crédit demandé en remboursement"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ci_asked_reimbursement_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_ci_to_report",
+      "code": "CI_REPORT",
+      "name": {
+        "en_US": "Credit to report",
+        "fr_FR": "Crédit à reporter"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_ci_to_report_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "CI_VAT_DEDUCT.tax - CI_GROSS.tax - CI_REIMBURSEMENT.tax",
+          "subformula": "if_above(XOF(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["CI_VAT_DEDUCT", "CI_GROSS", "CI_REIMBURSEMENT"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_ci_to_report_carryover",
+          "label": "_carryover_tax",
+          "engine": "aggregation",
+          "formula": "CI_REPORT.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": "CI_CREDIT_REPORTED._applied_carryover_tax",
+          "references": {
+            "tags": [],
+            "lineCodes": ["CI_REPORT"],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

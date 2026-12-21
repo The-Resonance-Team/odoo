@@ -1,0 +1,6459 @@
+{
+  "provenance": {
+    "module": "l10n_kr",
+    "template": "kr",
+    "odooCommit": "67611077d3ee",
+    "sources": [
+      "data/template/account.account-kr.csv",
+      "data/template/account.depreciation.model-kr.csv",
+      "data/template/account.fiscal.position-kr.csv",
+      "data/template/account.tax.group-kr.csv",
+      "data/template/account.tax-kr.csv",
+      "data/account.account.tag.csv"
+    ]
+  },
+  "counts": {
+    "accountRows": 254,
+    "depreciationModels": 4,
+    "taxGroups": 6,
+    "fiscalPositions": 4,
+    "taxes": 20,
+    "percentTaxes": 19,
+    "groupTaxes": 1,
+    "repartitionLines": 88,
+    "tagRows": 31,
+    "tagNames": 29,
+    "filiationLinks": 2,
+    "alternativeLinks": 6,
+    "fiscalPositionLinks": 12
+  },
+  "accounts": [
+    {
+      "xmlid": "l10n_kr_100000",
+      "name": {
+        "en_US": "Current Assets",
+        "ko_KR": "유동자산"
+      },
+      "code": "100000",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Parent account for current assets (quick assets and inventories).",
+        "ko_KR": "당좌자산과 재고자산으로 구성되는 유동자산의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_101000",
+      "name": {
+        "en_US": "Quick Assets",
+        "ko_KR": "당좌자산"
+      },
+      "code": "101000",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Parent account for highly liquid current assets.",
+        "ko_KR": "유동성이 매우 높은 당좌자산의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_100000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_101100",
+      "name": {
+        "en_US": "Cash and Cash Equivalents",
+        "ko_KR": "현금및현금성자산"
+      },
+      "code": "101100",
+      "accountType": "asset_cash",
+      "description": {
+        "en_US": "Parent account for cash on hand and highly liquid short-term deposits.",
+        "ko_KR": "보유 중인 현금 및 유동성이 매우 높은 단기 예금 등의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_101000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_101110",
+      "name": {
+        "en_US": "Cash",
+        "ko_KR": "현금"
+      },
+      "code": "101110",
+      "accountType": "asset_cash",
+      "description": {
+        "en_US": "Cash on hand, including banknotes, coins, and foreign currencies.",
+        "ko_KR": "사내 보유 중인 지폐, 주화 및 외화 등 통화 자산입니다."
+      },
+      "reconcile": true,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_101100",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_101120",
+      "name": {
+        "en_US": "Petty Cash",
+        "ko_KR": "소액현금"
+      },
+      "code": "101120",
+      "accountType": "asset_cash",
+      "description": {
+        "en_US": "Small amount of cash kept on hand for minor daily expenses.",
+        "ko_KR": "일상적인 소액 지출을 위해 부서별로 보유하는 전도금(소액현금)입니다."
+      },
+      "reconcile": true,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_101100",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_101130",
+      "name": {
+        "en_US": "Current Deposit",
+        "ko_KR": "당좌예금"
+      },
+      "code": "101130",
+      "accountType": "asset_cash",
+      "description": {
+        "en_US": "Bank accounts used for settling issued checks and bills.",
+        "ko_KR": "당좌수표 및 어음 발행 결제를 목적으로 개설한 예금입니다."
+      },
+      "reconcile": true,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_101100",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_101140",
+      "name": {
+        "en_US": "Ordinary Deposit",
+        "ko_KR": "보통예금"
+      },
+      "code": "101140",
+      "accountType": "asset_cash",
+      "description": {
+        "en_US": "Standard bank savings accounts used for daily operational transactions.",
+        "ko_KR": "일상적인 영업 대금 회수 및 자금 지출에 사용하는 예금입니다."
+      },
+      "reconcile": true,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_101100",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "account_journal_payment_debit_account_id",
+      "name": {
+        "en_US": "Outstanding Receipts",
+        "ko_KR": "미결제수취금"
+      },
+      "code": "101150",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Temporary clearing account for incoming bank transfers awaiting reconciliation.",
+        "ko_KR": "은행에 수금되었으나 매출 전표 등과 정산되기 전 대기 중인 임시 계정입니다."
+      },
+      "reconcile": true,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_101100",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "account_journal_payment_credit_account_id",
+      "name": {
+        "en_US": "Outstanding Payments",
+        "ko_KR": "미결제지급금"
+      },
+      "code": "101160",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Temporary clearing account for outgoing bank payments awaiting reconciliation.",
+        "ko_KR": "은행에서 대금이 출금되었으나 매입 전표 등과 정산되기 전 대기 중인 임시 계정입니다."
+      },
+      "reconcile": true,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_101100",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_101170",
+      "name": {
+        "en_US": "Bank Suspense Account",
+        "ko_KR": "은행가계정"
+      },
+      "code": "101170",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Temporary holding account for imported bank statement lines.",
+        "ko_KR": "은행 거래 내역을 가져왔으나 아직 분개 처리 및 정산되지 않은 임시 보관 계정입니다."
+      },
+      "reconcile": true,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_101100",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_101180",
+      "name": {
+        "en_US": "Liquidity Transfer",
+        "ko_KR": "현금내부대체"
+      },
+      "code": "101180",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Clearing account used for internal money transfers between bank accounts.",
+        "ko_KR": "은행 계좌 간 자금 이체 시 일시적으로 사용하는 대체 계정입니다."
+      },
+      "reconcile": true,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_101100",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_102000",
+      "name": {
+        "en_US": "Short-term Investments",
+        "ko_KR": "단기투자자산"
+      },
+      "code": "102000",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Parent account for short-term financial instruments maturing within one year.",
+        "ko_KR": "만기가 1년 이내에 도래하는 단기 금융상품 및 유가증권의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_101000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_102100",
+      "name": {
+        "en_US": "Short-term Trading Securities",
+        "ko_KR": "단기매매증권"
+      },
+      "code": "102100",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Marketable securities held for short-term trading profits.",
+        "ko_KR": "단기 매매 차익을 목적으로 보유하는 시장성 있는 유가증권입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_102000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_102200",
+      "name": {
+        "en_US": "Short-term Financial Instruments",
+        "ko_KR": "단기금융상품"
+      },
+      "code": "102200",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Time deposits and installment savings maturing within one year.",
+        "ko_KR": "만기가 1년 이내에 도래하는 정기예금, 정기적금 등의 단기 금융상품입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_102000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_103000",
+      "name": {
+        "en_US": "Trade Receivables",
+        "ko_KR": "매출채권"
+      },
+      "code": "103000",
+      "accountType": "asset_receivable",
+      "description": {
+        "en_US": "Parent account for core outstanding trade receivables.",
+        "ko_KR": "주된 영업활동에서 발생한 매출채권(외상매출금 및 받을어음)의 통합 집계 계정입니다."
+      },
+      "reconcile": true,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_101000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_103100",
+      "name": {
+        "en_US": "Trade Accounts Receivable",
+        "ko_KR": "외상매출금"
+      },
+      "code": "103100",
+      "accountType": "asset_receivable",
+      "description": {
+        "en_US": "Receivables arising from the sale of inventory or core services.",
+        "ko_KR": "상품, 제품 매출 또는 용역 제공 등 주된 영업활동으로 발생한 외상 채권입니다."
+      },
+      "reconcile": true,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_103000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_103110",
+      "name": {
+        "en_US": "Trade Accounts Receivable (PoS)",
+        "ko_KR": "외상매출금 (PoS)"
+      },
+      "code": "103110",
+      "accountType": "asset_receivable",
+      "description": {
+        "en_US": "Receivables originating from Point of Sale transactions.",
+        "ko_KR": "POS(판매시점정보관리) 시스템 거래를 통해 발생한 외상매출금입니다."
+      },
+      "reconcile": true,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_103000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_103200",
+      "name": {
+        "en_US": "Notes Receivable",
+        "ko_KR": "받을어음"
+      },
+      "code": "103200",
+      "accountType": "asset_receivable",
+      "description": {
+        "en_US": "Promissory notes received from buyers to settle core commercial transactions.",
+        "ko_KR": "주된 상거래 대금 결제를 위해 거래처로부터 수취한 약속어음 및 전자어음입니다."
+      },
+      "reconcile": true,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_103000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_103900",
+      "name": {
+        "en_US": "Allowance for Doubtful Accounts (Trade)",
+        "ko_KR": "대손충당금(매출채권)"
+      },
+      "code": "103900",
+      "accountType": "asset_receivable",
+      "description": {
+        "en_US": "Contra-asset account representing the estimated uncollectible portion of trade receivables.",
+        "ko_KR": "매출채권 중 회수 불가능할 것으로 추정되는 금액을 자산에서 차감 표시하는 평가 계정입니다."
+      },
+      "reconcile": true,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_103000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_104100",
+      "name": {
+        "en_US": "Prepaid Expenses",
+        "ko_KR": "선급비용"
+      },
+      "code": "104100",
+      "accountType": "asset_prepayments",
+      "description": {
+        "en_US": "Parent account for prepaid operational expenses.",
+        "ko_KR": "차기 이후의 기간에 속하는 선지급 비용의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_101000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_104110",
+      "name": {
+        "en_US": "Prepaid Expenses",
+        "ko_KR": "선급비용"
+      },
+      "code": "104110",
+      "accountType": "asset_prepayments",
+      "description": {
+        "en_US": "Prepaid operational expenses whose benefits extend into future periods.",
+        "ko_KR": "당기에 지급된 비용 중 차기 이후의 기간에 귀속되는 선급비용입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_104100",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_104200",
+      "name": {
+        "en_US": "Deferred Tax Assets (Current)",
+        "ko_KR": "이연법인세자산(유동)"
+      },
+      "code": "104200",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Parent account for short-term deferred tax assets.",
+        "ko_KR": "1년 이내에 실현될 것으로 예상되는 유동 이연법인세자산의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_101000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_104210",
+      "name": {
+        "en_US": "Deferred Tax Assets (Current)",
+        "ko_KR": "이연법인세자산(유동)"
+      },
+      "code": "104210",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Deferred tax assets expected to reverse within one year.",
+        "ko_KR": "일시적 차이로 인해 1년 이내에 실현되어 법인세 부담을 줄여줄 유동 이연법인세자산입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_104200",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_104900",
+      "name": {
+        "en_US": "Other Quick Assets",
+        "ko_KR": "기타당좌자산"
+      },
+      "code": "104900",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Parent account for miscellaneous quick assets.",
+        "ko_KR": "기타 당좌자산의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_101000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_104910",
+      "name": {
+        "en_US": "Non-trade Receivables",
+        "ko_KR": "미수금"
+      },
+      "code": "104910",
+      "accountType": "asset_receivable",
+      "description": {
+        "en_US": "Receivables arising from non-operating transactions like disposal of fixed assets.",
+        "ko_KR": "유형자산 매각 등 주된 영업활동 외의 거래에서 발생한 미수 채권입니다."
+      },
+      "reconcile": true,
+      "active": true,
+      "nonTrade": true,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_104900",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_104920",
+      "name": {
+        "en_US": "Accrued Income",
+        "ko_KR": "미수수익"
+      },
+      "code": "104920",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Accrued revenues earned during the current period but not yet received.",
+        "ko_KR": "당기에 발생한 수익 중 결산일 현재 아직 수취하지 못한 미수수익입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_104900",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_104930",
+      "name": {
+        "en_US": "Advance Payments",
+        "ko_KR": "선급금"
+      },
+      "code": "104930",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Advance payments made to vendors before delivery of goods or services.",
+        "ko_KR": "상품 인도 또는 용역 제공 전에 계약금 명목으로 미리 지급한 선급금입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_104900",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_104940",
+      "name": {
+        "en_US": "Prepaid Income Taxes",
+        "ko_KR": "선납세금"
+      },
+      "code": "104940",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Income taxes paid in advance via withholding or preliminary installments.",
+        "ko_KR": "원천징수 세액이나 중간예납 등 최종 법인세 확정 전 미리 납부한 선납세금입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_104900",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_104950",
+      "name": {
+        "en_US": "VAT Receivable",
+        "ko_KR": "부가세대급금"
+      },
+      "code": "104950",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Input VAT paid on purchases, to be offset against output VAT.",
+        "ko_KR": "재화나 용역 매입 시 부담하여 부가가치세 신고 시 공제받을 매입세액(부가세대급금)입니다."
+      },
+      "reconcile": true,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_104900",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_104960",
+      "name": {
+        "en_US": "VAT Settlement Receivable",
+        "ko_KR": "미수환급금"
+      },
+      "code": "104960",
+      "accountType": "asset_receivable",
+      "description": {
+        "en_US": "VAT refund receivable established when input VAT exceeds output VAT.",
+        "ko_KR": "부가가치세 정산 결과 매입세액이 매출세액을 초과하여 환급받을 미수환급금입니다."
+      },
+      "reconcile": true,
+      "active": true,
+      "nonTrade": true,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_104900",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_104970",
+      "name": {
+        "en_US": "Prepaid VAT Assessment",
+        "ko_KR": "예정고지세액(또는 예정신고납부세액)"
+      },
+      "code": "104970",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Prepaid VAT amounts assessed during preliminary reporting periods.",
+        "ko_KR": "부가가치세 예정신고 기간에 고지되거나 납부하여 확정 신고 시 차감할 예정고지세액입니다."
+      },
+      "reconcile": true,
+      "active": true,
+      "nonTrade": true,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_104900",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_115000",
+      "name": {
+        "en_US": "Inventories",
+        "ko_KR": "재고자산"
+      },
+      "code": "115000",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Parent account for all subcategories of inventories.",
+        "ko_KR": "판매를 위해 보유하거나 생산 과정에 있는 재고자산의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_100000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_115100",
+      "name": {
+        "en_US": "Merchandise",
+        "ko_KR": "상품"
+      },
+      "code": "115100",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Parent account for trading merchandise.",
+        "ko_KR": "외부에서 매입한 상품의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_115000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_115110",
+      "name": {
+        "en_US": "Merchandise",
+        "ko_KR": "상품"
+      },
+      "code": "115110",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Merchandise goods purchased from vendors for direct resale.",
+        "ko_KR": "추가 가공 없이 판매할 목적으로 외부에서 매입한 상품입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_115100",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_115200",
+      "name": {
+        "en_US": "Finished Goods",
+        "ko_KR": "제품"
+      },
+      "code": "115200",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Parent account for manufactured finished goods.",
+        "ko_KR": "자가 제조한 제품의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_115000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_115210",
+      "name": {
+        "en_US": "Finished Goods",
+        "ko_KR": "제품"
+      },
+      "code": "115210",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Finished products manufactured in-house ready for sale.",
+        "ko_KR": "회사에서 제조 과정을 완료하여 판매 대기 중인 제품입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_115200",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_115300",
+      "name": {
+        "en_US": "Semi-finished Goods",
+        "ko_KR": "반제품"
+      },
+      "code": "115300",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Parent account for semi-finished goods.",
+        "ko_KR": "제조 과정 중인 반제품의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_115000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_115310",
+      "name": {
+        "en_US": "Semi-finished Goods",
+        "ko_KR": "반제품"
+      },
+      "code": "115310",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Semi-finished manufactured items that can be sold or processed further.",
+        "ko_KR": "일부 가공이 완료되어 그대로 판매하거나 추가 가공할 수 있는 반제품입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_115300",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_115400",
+      "name": {
+        "en_US": "Work in Process",
+        "ko_KR": "재공품"
+      },
+      "code": "115400",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Parent account for work in process items.",
+        "ko_KR": "제조 공정 중에 있는 재공품의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_115000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_115410",
+      "name": {
+        "en_US": "Work in Process",
+        "ko_KR": "재공품"
+      },
+      "code": "115410",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Work in process items currently on production lines.",
+        "ko_KR": "제품 제조를 위해 공정 중에 투입되어 가공 중인 미완성품(재공품)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_115400",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_115500",
+      "name": {
+        "en_US": "Raw Materials",
+        "ko_KR": "원재료"
+      },
+      "code": "115500",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Parent account for raw materials.",
+        "ko_KR": "제품 제조를 위해 투입할 원재료의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_115000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_115510",
+      "name": {
+        "en_US": "Raw Materials",
+        "ko_KR": "원재료"
+      },
+      "code": "115510",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Raw materials purchased to be consumed directly in the production process.",
+        "ko_KR": "제품 생산을 위해 소비할 목적으로 매입한 원재료입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_115500",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_115600",
+      "name": {
+        "en_US": "Supplies (Inventory)",
+        "ko_KR": "저장품"
+      },
+      "code": "115600",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Parent account for inventory supplies.",
+        "ko_KR": "소모성 자재 및 저장품의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_115000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_115610",
+      "name": {
+        "en_US": "Supplies (Inventory)",
+        "ko_KR": "저장품"
+      },
+      "code": "115610",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Factory tools, maintenance supplies, and office stationery stored in warehouses.",
+        "ko_KR": "공장 소모품, 수선용 부품 및 기말 재고로 남아 있는 저장품입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_115600",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_115900",
+      "name": {
+        "en_US": "Other Inventories",
+        "ko_KR": "기타재고자산"
+      },
+      "code": "115900",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Parent account for miscellaneous inventories.",
+        "ko_KR": "기타 재고자산의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_115000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_115910",
+      "name": {
+        "en_US": "Other Inventories",
+        "ko_KR": "기타재고자산"
+      },
+      "code": "115910",
+      "accountType": "asset_current",
+      "description": {
+        "en_US": "Miscellaneous inventory items not classified elsewhere.",
+        "ko_KR": "미착품, 적송품 등 다른 항목으로 분류되지 않는 기타 재고자산입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_115900",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_120000",
+      "name": {
+        "en_US": "Non-current Assets",
+        "ko_KR": "비유동자산"
+      },
+      "code": "120000",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Parent account for non-current assets (investments, tangible, intangible and other non-current assets).",
+        "ko_KR": "투자자산, 유형자산, 무형자산, 기타비유동자산으로 구성되는 비유동자산의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_121000",
+      "name": {
+        "en_US": "Investments",
+        "ko_KR": "투자자산"
+      },
+      "code": "121000",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Parent account for long-term investments held for control or returns.",
+        "ko_KR": "장기 투자수익이나 타사 지배 목적으로 보유하는 투자자산의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_120000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_121100",
+      "name": {
+        "en_US": "Investment Property",
+        "ko_KR": "투자부동산"
+      },
+      "code": "121100",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Parent account for investment properties.",
+        "ko_KR": "투자부동산의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_121000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_121110",
+      "name": {
+        "en_US": "Investment Property",
+        "ko_KR": "투자부동산"
+      },
+      "code": "121110",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Properties held to earn rentals or for capital appreciation.",
+        "ko_KR": "시세 차익이나 임대 수익을 얻을 목적으로 보유하는 투자부동산입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_121100",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_121200",
+      "name": {
+        "en_US": "Long-term Investment Securities",
+        "ko_KR": "장기투자증권"
+      },
+      "code": "121200",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Parent account for long-term marketable and debt securities.",
+        "ko_KR": "장기 투자 목적의 유가증권(장기투자증권) 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_121000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_121210",
+      "name": {
+        "en_US": "Available-for-Sale Securities",
+        "ko_KR": "매도가능증권"
+      },
+      "code": "121210",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Long-term marketable securities classified as available-for-sale.",
+        "ko_KR": "장기 투자 목적으로 보유하며 매도가능증권으로 분류되는 지분증권 및 채무증권입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_121200",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_121220",
+      "name": {
+        "en_US": "Held-to-Maturity Securities",
+        "ko_KR": "만기보유증권"
+      },
+      "code": "121220",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Long-term debt securities held until their maturity date.",
+        "ko_KR": "만기까지 보유할 적극적인 의도와 능력이 있는 채무증권(만기보유증권)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_121200",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_121300",
+      "name": {
+        "en_US": "Equity Method Investments",
+        "ko_KR": "지분법적용투자주식"
+      },
+      "code": "121300",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Parent account for equity method investments.",
+        "ko_KR": "지분법적용투자주식의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_121000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_121310",
+      "name": {
+        "en_US": "Equity Method Investments",
+        "ko_KR": "지분법적용투자주식"
+      },
+      "code": "121310",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Strategic investments in associates where significant operational influence is held.",
+        "ko_KR": "피투자회사에 유의적인 영향력을 행사할 수 있는 지분법적용투자주식입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_121300",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_121400",
+      "name": {
+        "en_US": "Long-term Loans",
+        "ko_KR": "장기대여금"
+      },
+      "code": "121400",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Parent account for long-term loans.",
+        "ko_KR": "장기대여금의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_121000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_121410",
+      "name": {
+        "en_US": "Long-term Loans",
+        "ko_KR": "장기대여금"
+      },
+      "code": "121410",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Loans provided to third parties with maturities exceeding one year.",
+        "ko_KR": "회수 기한이 보고기간종료일로부터 1년을 초과하여 도래하는 장기대여금입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_121400",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_121900",
+      "name": {
+        "en_US": "Other Investments",
+        "ko_KR": "기타투자자산"
+      },
+      "code": "121900",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Parent account for miscellaneous long-term investments.",
+        "ko_KR": "기타 투자자산의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_121000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_121910",
+      "name": {
+        "en_US": "Other Investments",
+        "ko_KR": "기타투자자산"
+      },
+      "code": "121910",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Miscellaneous long-term investments.",
+        "ko_KR": "다른 항목으로 분류되지 않는 기타 투자자산입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_121900",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_122000",
+      "name": {
+        "en_US": "Tangible Assets",
+        "ko_KR": "유형자산"
+      },
+      "code": "122000",
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "Parent account for physical fixed assets used in operations.",
+        "ko_KR": "영업활동에 사용할 목적으로 보유하는 물리적 형체가 있는 유형자산의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_120000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_122100",
+      "name": {
+        "en_US": "Land",
+        "ko_KR": "토지"
+      },
+      "code": "122100",
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "Parent account for land assets.",
+        "ko_KR": "토지의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_122000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_122110",
+      "name": {
+        "en_US": "Land",
+        "ko_KR": "토지"
+      },
+      "code": "122110",
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "Land held for business operations, not subject to depreciation.",
+        "ko_KR": "영업활동에 사용되며 감가상각 대상이 아닌 토지입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_122100",
+      "depreciationModelXmlid": "l10n_kr_asset_no_depreciation"
+    },
+    {
+      "xmlid": "l10n_kr_122200",
+      "name": {
+        "en_US": "Equipment Assets",
+        "ko_KR": "설비자산"
+      },
+      "code": "122200",
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "Parent account for building and equipment fixed assets.",
+        "ko_KR": "건물, 구축물, 기계장치 등 설비자산의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_122000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_122210",
+      "name": {
+        "en_US": "Buildings",
+        "ko_KR": "건물"
+      },
+      "code": "122210",
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "Buildings used for office or manufacturing operations.",
+        "ko_KR": "영업 및 생산활동에 사용되는 건물입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_122200",
+      "depreciationModelXmlid": "l10n_kr_asset_40_year_linear"
+    },
+    {
+      "xmlid": "l10n_kr_122211",
+      "name": {
+        "en_US": "Accumulated Depreciation - Buildings",
+        "ko_KR": "감가상각누계액(건물)"
+      },
+      "code": "122211",
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "Contra-asset capturing historical cumulative depreciation for buildings.",
+        "ko_KR": "건물의 취득원가에서 차감하는 역사적 누적 감가상각액입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_122200",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_122220",
+      "name": {
+        "en_US": "Structures",
+        "ko_KR": "구축물"
+      },
+      "code": "122220",
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "Physical structures like roads, parking lots, and bridges.",
+        "ko_KR": "교량, 궤도, 포장도로, 주차장 등 영업활동에 사용되는 구축물입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_122200",
+      "depreciationModelXmlid": "l10n_kr_asset_20_year_linear"
+    },
+    {
+      "xmlid": "l10n_kr_122221",
+      "name": {
+        "en_US": "Accumulated Depreciation - Structures",
+        "ko_KR": "감가상각누계액(구축물)"
+      },
+      "code": "122221",
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "Contra-asset capturing historical cumulative depreciation for structures.",
+        "ko_KR": "구축물의 취득원가에서 차감하는 역사적 누적 감가상각액입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_122200",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_122230",
+      "name": {
+        "en_US": "Machinery",
+        "ko_KR": "기계장치"
+      },
+      "code": "122230",
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "Production machinery and automated lines.",
+        "ko_KR": "제품 생산활동에 사용되는 기계장치 및 부속 설비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_122200",
+      "depreciationModelXmlid": "l10n_kr_asset_5_year_linear"
+    },
+    {
+      "xmlid": "l10n_kr_122231",
+      "name": {
+        "en_US": "Accumulated Depreciation - Machinery",
+        "ko_KR": "감가상각누계액(기계장치)"
+      },
+      "code": "122231",
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "Contra-asset capturing historical cumulative depreciation for machinery.",
+        "ko_KR": "기계장치의 취득원가에서 차감하는 역사적 누적 감가상각액입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_122200",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_122240",
+      "name": {
+        "en_US": "Vehicles",
+        "ko_KR": "차량운반구"
+      },
+      "code": "122240",
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "Operational logistics vehicles and corporate cars.",
+        "ko_KR": "영업활동에 사용되는 승용차, 화물차, 지게차 등 차량운반구입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_122200",
+      "depreciationModelXmlid": "l10n_kr_asset_5_year_linear"
+    },
+    {
+      "xmlid": "l10n_kr_122241",
+      "name": {
+        "en_US": "Accumulated Depreciation - Vehicles",
+        "ko_KR": "감가상각누계액(차량운반구)"
+      },
+      "code": "122241",
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "Contra-asset capturing historical cumulative depreciation for vehicles.",
+        "ko_KR": "차량운반구의 취득원가에서 차감하는 역사적 누적 감가상각액입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_122200",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_122250",
+      "name": {
+        "en_US": "Fixtures",
+        "ko_KR": "비품"
+      },
+      "code": "122250",
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "Office furniture, computers, and general fixtures.",
+        "ko_KR": "영업활동에 사용되는 사무용 가구, 컴퓨터, 복사기 등 비품입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_122200",
+      "depreciationModelXmlid": "l10n_kr_asset_5_year_linear"
+    },
+    {
+      "xmlid": "l10n_kr_122251",
+      "name": {
+        "en_US": "Accumulated Depreciation - Fixtures",
+        "ko_KR": "감가상각누계액(비품)"
+      },
+      "code": "122251",
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "Contra-asset capturing historical cumulative depreciation for fixtures.",
+        "ko_KR": "비품의 취득원가에서 차감하는 역사적 누적 감가상각액입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_122200",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_122260",
+      "name": {
+        "en_US": "Other Equipment",
+        "ko_KR": "기타설비자산"
+      },
+      "code": "122260",
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "Miscellaneous equipment and utility assets.",
+        "ko_KR": "다른 항목으로 분류되지 않는 기타 설비자산입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_122200",
+      "depreciationModelXmlid": "l10n_kr_asset_5_year_linear"
+    },
+    {
+      "xmlid": "l10n_kr_122261",
+      "name": {
+        "en_US": "Accumulated Depreciation - Equipment",
+        "ko_KR": "감가상각누계액(기타설비자산)"
+      },
+      "code": "122261",
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "Contra-asset capturing historical cumulative depreciation for other equipment.",
+        "ko_KR": "기타 설비자산의 취득원가에서 차감하는 역사적 누적 감가상각액입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_122200",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_122300",
+      "name": {
+        "en_US": "Construction in Progress",
+        "ko_KR": "건설중인자산"
+      },
+      "code": "122300",
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "Parent account for construction in progress.",
+        "ko_KR": "건설중인자산의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_122000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_122310",
+      "name": {
+        "en_US": "Construction in Progress",
+        "ko_KR": "건설중인자산"
+      },
+      "code": "122310",
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "Accumulated costs for ongoing construction or asset development before completion.",
+        "ko_KR": "유형자산의 건설 또는 제작을 위해 투입된 미완성 상태의 지출액(건설중인자산)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_122300",
+      "depreciationModelXmlid": "l10n_kr_asset_no_depreciation"
+    },
+    {
+      "xmlid": "l10n_kr_122900",
+      "name": {
+        "en_US": "Other Tangible Assets",
+        "ko_KR": "기타유형자산"
+      },
+      "code": "122900",
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "Parent account for miscellaneous tangible assets.",
+        "ko_KR": "기타 유형자산의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_122000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_122910",
+      "name": {
+        "en_US": "Other Tangible Assets",
+        "ko_KR": "기타유형자산"
+      },
+      "code": "122910",
+      "accountType": "asset_fixed",
+      "description": {
+        "en_US": "Miscellaneous tangible assets not classified elsewhere.",
+        "ko_KR": "다른 항목으로 분류되지 않는 기타 유형자산입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_122900",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_124000",
+      "name": {
+        "en_US": "Intangible Assets",
+        "ko_KR": "무형자산"
+      },
+      "code": "124000",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Parent account for non-physical assets like intellectual property and software.",
+        "ko_KR": "물리적 형체는 없으나 식별 가능한 비화폐성자산인 무형자산의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_120000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_124100",
+      "name": {
+        "en_US": "Goodwill",
+        "ko_KR": "영업권"
+      },
+      "code": "124100",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Parent account for goodwill.",
+        "ko_KR": "영업권의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_124000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_124110",
+      "name": {
+        "en_US": "Goodwill",
+        "ko_KR": "영업권"
+      },
+      "code": "124110",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Premium paid over the fair value of net assets during an acquisition.",
+        "ko_KR": "사업결합 시 취득자가 피취득자의 순자산 공정가치를 초과하여 지급한 프리미엄(영업권)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_124100",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_124111",
+      "name": {
+        "en_US": "Accumulated Amortization - Goodwill",
+        "ko_KR": "영업권상각누계액"
+      },
+      "code": "124111",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Contra-asset capturing cumulative amortization for goodwill.",
+        "ko_KR": "영업권의 취득원가에서 차감하는 역사적 누적 무형자산상각액입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_124100",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_124200",
+      "name": {
+        "en_US": "Patents",
+        "ko_KR": "산업재산권"
+      },
+      "code": "124200",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Parent account for patents.",
+        "ko_KR": "산업재산권의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_124000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_124210",
+      "name": {
+        "en_US": "Patents",
+        "ko_KR": "산업재산권"
+      },
+      "code": "124210",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Capitalized costs for acquired or internally developed patents.",
+        "ko_KR": "특허권, 실용신안권 등 일정 기간 독점적 권리를 갖는 산업재산권입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_124200",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_124211",
+      "name": {
+        "en_US": "Accumulated Amortization - Patents",
+        "ko_KR": "산업재산권상각누계액"
+      },
+      "code": "124211",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Contra-asset capturing cumulative amortization for patents.",
+        "ko_KR": "산업재산권의 취득원가에서 차감하는 역사적 누적 무형자산상각액입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_124200",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_124300",
+      "name": {
+        "en_US": "Development Costs",
+        "ko_KR": "개발비"
+      },
+      "code": "124300",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Parent account for development costs.",
+        "ko_KR": "개발비의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_124000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_124310",
+      "name": {
+        "en_US": "Development Costs",
+        "ko_KR": "개발비"
+      },
+      "code": "124310",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Capitalized development phase costs that meet specific recognition criteria.",
+        "ko_KR": "신제품 개발 단계에서 발생한 지출 중 자산 인식 요건을 충족하여 자본화된 개발비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_124300",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_124311",
+      "name": {
+        "en_US": "Accumulated Amortization - Development Costs",
+        "ko_KR": "개발비상각누계액"
+      },
+      "code": "124311",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Contra-asset capturing cumulative amortization for development costs.",
+        "ko_KR": "개발비의 취득원가에서 차감하는 역사적 누적 무형자산상각액입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_124300",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_124900",
+      "name": {
+        "en_US": "Other Intangible Assets",
+        "ko_KR": "기타무형자산"
+      },
+      "code": "124900",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Parent account for miscellaneous intangible assets.",
+        "ko_KR": "소프트웨어 등 기타 무형자산의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_124000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_124910",
+      "name": {
+        "en_US": "Software",
+        "ko_KR": "소프트웨어"
+      },
+      "code": "124910",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Capitalized software licenses and development costs.",
+        "ko_KR": "외부에서 구입하거나 내부적으로 개발하여 자본화한 소프트웨어입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_124900",
+      "depreciationModelXmlid": "l10n_kr_asset_5_year_linear"
+    },
+    {
+      "xmlid": "l10n_kr_124911",
+      "name": {
+        "en_US": "Accumulated Amortization - Software",
+        "ko_KR": "소프트웨어상각누계액"
+      },
+      "code": "124911",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Contra-asset capturing cumulative amortization for software.",
+        "ko_KR": "소프트웨어의 취득원가에서 차감하는 역사적 누적 무형자산상각액입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_124900",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_125000",
+      "name": {
+        "en_US": "Other Non-current Assets",
+        "ko_KR": "기타비유동자산"
+      },
+      "code": "125000",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Parent account for long-term assets not classified as investments, tangible, or intangible.",
+        "ko_KR": "투자자산, 유형자산, 무형자산에 속하지 않는 기타비유동자산의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_120000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_125100",
+      "name": {
+        "en_US": "Deferred Tax Assets (Non-current)",
+        "ko_KR": "이연법인세자산"
+      },
+      "code": "125100",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Parent account for long-term deferred tax assets.",
+        "ko_KR": "비유동 이연법인세자산의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_125000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_125110",
+      "name": {
+        "en_US": "Deferred Tax Assets (Non-current)",
+        "ko_KR": "이연법인세자산"
+      },
+      "code": "125110",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Long-term deferred tax assets.",
+        "ko_KR": "차감할 일시적차이 등으로 인하여 미래(1년 초과)에 경감될 법인세 부담액인 비유동 이연법인세자산입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_125100",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_125900",
+      "name": {
+        "en_US": "Other Non-current Assets (Others)",
+        "ko_KR": "기타비유동자산(기타)"
+      },
+      "code": "125900",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Parent account for miscellaneous long-term prepayments and deposits.",
+        "ko_KR": "임차보증금 등 기타비유동자산(기타)의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_125000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_125910",
+      "name": {
+        "en_US": "Long-term Guarantee Deposits",
+        "ko_KR": "임차보증금"
+      },
+      "code": "125910",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Long-term deposits paid for leasing office or factory spaces.",
+        "ko_KR": "사무실, 공장 등을 임차하며 지급한 반환 대상 임차보증금입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": "l10n_kr_125900",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_125920",
+      "name": {
+        "en_US": "Long-term Prepaid Expenses",
+        "ko_KR": "장기선급비용"
+      },
+      "code": "125920",
+      "accountType": "asset_non_current",
+      "description": {
+        "en_US": "Prepaid expenses whose benefits extend beyond one year.",
+        "ko_KR": "선지급된 비용 중 1년을 초과하여 효익이 귀속되는 장기선급비용입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_125900",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_210000",
+      "name": {
+        "en_US": "Current Liabilities",
+        "ko_KR": "유동부채"
+      },
+      "code": "210000",
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "Parent account for corporate liabilities maturing within one fiscal year.",
+        "ko_KR": "보고기간종료일로부터 1년 이내에 상환되어야 하는 유동부채의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_210100",
+      "name": {
+        "en_US": "Short-term Borrowings",
+        "ko_KR": "단기차입금"
+      },
+      "code": "210100",
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "Parent account for short-term borrowings.",
+        "ko_KR": "단기차입금의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_210000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_210110",
+      "name": {
+        "en_US": "Short-term Borrowings",
+        "ko_KR": "단기차입금"
+      },
+      "code": "210110",
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "Short-term bank borrowings with maturities within one year.",
+        "ko_KR": "금융기관 등으로부터 차입한 자금 중 1년 이내에 상환 기일이 도래하는 단기차입금입니다."
+      },
+      "reconcile": true,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "parentXmlid": "l10n_kr_210100",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_210200",
+      "name": {
+        "en_US": "Trade Payables",
+        "ko_KR": "매입채무"
+      },
+      "code": "210200",
+      "accountType": "liability_payable",
+      "description": {
+        "en_US": "Parent account for core trade payables.",
+        "ko_KR": "주된 영업활동에서 발생한 매입채무(외상매입금 및 지급어음)의 통합 집계 계정입니다."
+      },
+      "reconcile": true,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_210000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_210210",
+      "name": {
+        "en_US": "Trade Accounts Payable",
+        "ko_KR": "외상매입금"
+      },
+      "code": "210210",
+      "accountType": "liability_payable",
+      "description": {
+        "en_US": "Payables arising from purchases of raw materials or merchandise.",
+        "ko_KR": "원재료나 상품의 매입 등 주된 상거래에서 발생한 외상 채무(외상매입금)입니다."
+      },
+      "reconcile": true,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_210200",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_210220",
+      "name": {
+        "en_US": "Notes Payable",
+        "ko_KR": "지급어음"
+      },
+      "code": "210220",
+      "accountType": "liability_payable",
+      "description": {
+        "en_US": "Promissory notes issued to vendors to settle trade transactions.",
+        "ko_KR": "주된 상거래 대금 결제를 위해 거래처에 발행한 약속어음 및 전자어음(지급어음)입니다."
+      },
+      "reconcile": true,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_210200",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_210300",
+      "name": {
+        "en_US": "Income Taxes Payable",
+        "ko_KR": "당기법인세부채"
+      },
+      "code": "210300",
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "Parent account for income taxes payable.",
+        "ko_KR": "당기법인세부채의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_210000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_210310",
+      "name": {
+        "en_US": "Income Taxes Payable",
+        "ko_KR": "당기법인세부채"
+      },
+      "code": "210310",
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "Estimated corporate income taxes payable for the current fiscal year.",
+        "ko_KR": "당기 과세소득에 대하여 기말에 납부해야 할 예상 법인세 부담액(당기법인세부채)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_210300",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_210400",
+      "name": {
+        "en_US": "Accrued Expenses",
+        "ko_KR": "미지급비용"
+      },
+      "code": "210400",
+      "accountType": "liability_payable",
+      "description": {
+        "en_US": "Parent account for accrued expenses.",
+        "ko_KR": "미지급비용의 통합 집계 계정입니다."
+      },
+      "reconcile": true,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_210000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_210410",
+      "name": {
+        "en_US": "Accrued Expenses",
+        "ko_KR": "미지급비용"
+      },
+      "code": "210410",
+      "accountType": "liability_payable",
+      "description": {
+        "en_US": "Accrued operational expenses incurred during the period but not yet paid.",
+        "ko_KR": "당기에 발생한 비용이나 아직 지급 기일이 도래하지 않아 미지급된 비용입니다."
+      },
+      "reconcile": true,
+      "active": true,
+      "nonTrade": true,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_210400",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_210500",
+      "name": {
+        "en_US": "Deferred Tax Liabilities (Current)",
+        "ko_KR": "이연법인세부채(유동)"
+      },
+      "code": "210500",
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "Parent account for short-term deferred tax liabilities.",
+        "ko_KR": "1년 이내에 실현될 유동 이연법인세부채의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_210000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_210510",
+      "name": {
+        "en_US": "Deferred Tax Liabilities (Current)",
+        "ko_KR": "이연법인세부채(유동)"
+      },
+      "code": "210510",
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "Deferred tax liabilities expected to settle within one year.",
+        "ko_KR": "가산할 일시적차이로 인하여 1년 이내에 추가로 부담하게 될 법인세액(유동 이연법인세부채)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_210500",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_210900",
+      "name": {
+        "en_US": "Other Current Liabilities",
+        "ko_KR": "기타유동부채"
+      },
+      "code": "210900",
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "Parent account for miscellaneous current liabilities.",
+        "ko_KR": "기타 유동부채의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_210000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_210910",
+      "name": {
+        "en_US": "Non-trade Payables",
+        "ko_KR": "미지급금"
+      },
+      "code": "210910",
+      "accountType": "liability_payable",
+      "description": {
+        "en_US": "Payables arising from non-operating transactions.",
+        "ko_KR": "유형자산 구입 등 주된 영업활동 외의 거래에서 발생한 미지급금입니다."
+      },
+      "reconcile": true,
+      "active": true,
+      "nonTrade": true,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_210900",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_210920",
+      "name": {
+        "en_US": "Corporate Credit Card Payable",
+        "ko_KR": "미지급금(신용카드)"
+      },
+      "code": "210920",
+      "accountType": "liability_credit_card",
+      "description": {
+        "en_US": "Payables for corporate credit card usage awaiting settlement.",
+        "ko_KR": "법인카드 결제 및 사용에 따라 결제일에 출금될 예정인 미지급금(신용카드)입니다."
+      },
+      "reconcile": true,
+      "active": true,
+      "nonTrade": true,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_210900",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_210930",
+      "name": {
+        "en_US": "Advances from Customers",
+        "ko_KR": "선수금"
+      },
+      "code": "210930",
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "Advance deposits received from customers before delivery of goods.",
+        "ko_KR": "상품 인도 또는 용역 제공 전에 계약금 명목으로 거래처로부터 수취한 선수금입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_210900",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_210940",
+      "name": {
+        "en_US": "Withholdings (Payroll, Taxes)",
+        "ko_KR": "예수금"
+      },
+      "code": "210940",
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "Payroll withholdings including income taxes and insurance contributions.",
+        "ko_KR": "임직원 급여 지급 시 원천징수한 소득세 및 4대보험 본인 부담금 등의 예수금입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_210900",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_210950",
+      "name": {
+        "en_US": "VAT Payable",
+        "ko_KR": "부가세예수금"
+      },
+      "code": "210950",
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "Output VAT collected from clients during sales transactions.",
+        "ko_KR": "매출 시 고객으로부터 거래징수하여 향후 세무서에 납부해야 할 부가세예수금입니다."
+      },
+      "reconcile": true,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_210900",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_210960",
+      "name": {
+        "en_US": "Unearned Revenue",
+        "ko_KR": "선수수익"
+      },
+      "code": "210960",
+      "accountType": "liability_current",
+      "description": {
+        "en_US": "Revenue received in advance, deferred to future periods.",
+        "ko_KR": "당기에 수취한 수익 중 차기 이후의 기간에 속하는 이연 수익(선수수익)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_210900",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_210970",
+      "name": {
+        "en_US": "Unpaid Taxes (VAT Settlement)",
+        "ko_KR": "미지급세금"
+      },
+      "code": "210970",
+      "accountType": "liability_payable",
+      "description": {
+        "en_US": "Finalized VAT payable computed at tax closing.",
+        "ko_KR": "부가가치세 정산 결과 매출세액이 매입세액을 초과하여 확정된 납부 대상 미지급세금입니다."
+      },
+      "reconcile": true,
+      "active": true,
+      "nonTrade": true,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_210900",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_220000",
+      "name": {
+        "en_US": "Non-current Liabilities",
+        "ko_KR": "비유동부채"
+      },
+      "code": "220000",
+      "accountType": "liability_non_current",
+      "description": {
+        "en_US": "Parent account for corporate liabilities maturing beyond one fiscal year.",
+        "ko_KR": "보고기간종료일로부터 1년을 초과하여 상환 기일이 도래하는 비유동부채의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_220100",
+      "name": {
+        "en_US": "Bonds Payable",
+        "ko_KR": "사채"
+      },
+      "code": "220100",
+      "accountType": "liability_non_current",
+      "description": {
+        "en_US": "Parent account for bonds payable.",
+        "ko_KR": "사채의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_220000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_220110",
+      "name": {
+        "en_US": "Bonds Payable",
+        "ko_KR": "사채"
+      },
+      "code": "220110",
+      "accountType": "liability_non_current",
+      "description": {
+        "en_US": "Corporate bonds issued to financial market investors.",
+        "ko_KR": "장기 자금 조달을 목적으로 일반 투자자에게 발행한 회사채(사채)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "parentXmlid": "l10n_kr_220100",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_220200",
+      "name": {
+        "en_US": "Convertible Bonds",
+        "ko_KR": "전환사채"
+      },
+      "code": "220200",
+      "accountType": "liability_non_current",
+      "description": {
+        "en_US": "Parent account for convertible bonds.",
+        "ko_KR": "전환사채의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_220000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_220210",
+      "name": {
+        "en_US": "Convertible Bonds",
+        "ko_KR": "전환사채"
+      },
+      "code": "220210",
+      "accountType": "liability_non_current",
+      "description": {
+        "en_US": "Corporate bonds that can be converted into common stock.",
+        "ko_KR": "일정 조건에 따라 발행회사의 보통주로 전환할 수 있는 권리가 부여된 전환사채입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "parentXmlid": "l10n_kr_220200",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_220300",
+      "name": {
+        "en_US": "Bonds with Warrants",
+        "ko_KR": "신주인수권부사채"
+      },
+      "code": "220300",
+      "accountType": "liability_non_current",
+      "description": {
+        "en_US": "Parent account for bonds with warrants.",
+        "ko_KR": "신주인수권부사채의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_220000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_220310",
+      "name": {
+        "en_US": "Bonds with Warrants",
+        "ko_KR": "신주인수권부사채"
+      },
+      "code": "220310",
+      "accountType": "liability_non_current",
+      "description": {
+        "en_US": "Corporate bonds issued with detached warrants to buy stock.",
+        "ko_KR": "신주를 인수할 수 있는 권리가 부여된 신주인수권부사채입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "parentXmlid": "l10n_kr_220300",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_220400",
+      "name": {
+        "en_US": "Long-term Borrowings",
+        "ko_KR": "장기차입금"
+      },
+      "code": "220400",
+      "accountType": "liability_non_current",
+      "description": {
+        "en_US": "Parent account for long-term borrowings.",
+        "ko_KR": "장기차입금의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_220000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_220410",
+      "name": {
+        "en_US": "Long-term Borrowings",
+        "ko_KR": "장기차입금"
+      },
+      "code": "220410",
+      "accountType": "liability_non_current",
+      "description": {
+        "en_US": "Long-term bank loans with maturities exceeding one year.",
+        "ko_KR": "금융기관 등으로부터 차입한 자금 중 상환 기일이 1년을 초과하는 장기차입금입니다."
+      },
+      "reconcile": true,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "parentXmlid": "l10n_kr_220400",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_220500",
+      "name": {
+        "en_US": "Provision for Severance Benefits",
+        "ko_KR": "퇴직급여충당부채"
+      },
+      "code": "220500",
+      "accountType": "liability_non_current",
+      "description": {
+        "en_US": "Parent account for provision for severance benefits.",
+        "ko_KR": "퇴직급여충당부채의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_220000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_220510",
+      "name": {
+        "en_US": "Provision for Severance Benefits",
+        "ko_KR": "퇴직급여충당부채"
+      },
+      "code": "220510",
+      "accountType": "liability_non_current",
+      "description": {
+        "en_US": "Estimated provision reserves for future employee severance payouts.",
+        "ko_KR": "임직원이 기말 현재 전원 퇴직할 경우 지급해야 할 퇴직급여 추산액(퇴직급여충당부채)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_220500",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_220600",
+      "name": {
+        "en_US": "Provision for Product Warranties",
+        "ko_KR": "장기제품보증충당부채"
+      },
+      "code": "220600",
+      "accountType": "liability_non_current",
+      "description": {
+        "en_US": "Parent account for provision for product warranties.",
+        "ko_KR": "장기제품보증충당부채의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_220000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_220610",
+      "name": {
+        "en_US": "Provision for Product Warranties",
+        "ko_KR": "장기제품보증충당부채"
+      },
+      "code": "220610",
+      "accountType": "liability_non_current",
+      "description": {
+        "en_US": "Estimated provision reserves for future product warranty and repair obligations.",
+        "ko_KR": "매출 이후 발생할 제품의 무상 수리 및 보증 의무를 대비하여 설정한 장기제품보증충당부채입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_220600",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_220700",
+      "name": {
+        "en_US": "Deferred Tax Liabilities",
+        "ko_KR": "이연법인세부채"
+      },
+      "code": "220700",
+      "accountType": "liability_non_current",
+      "description": {
+        "en_US": "Parent account for long-term deferred tax liabilities.",
+        "ko_KR": "비유동 이연법인세부채의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_220000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_220710",
+      "name": {
+        "en_US": "Deferred Tax Liabilities",
+        "ko_KR": "이연법인세부채"
+      },
+      "code": "220710",
+      "accountType": "liability_non_current",
+      "description": {
+        "en_US": "Long-term deferred tax liabilities.",
+        "ko_KR": "가산할 일시적차이로 인하여 미래(1년 초과)에 추가로 부담하게 될 법인세액(비유동 이연법인세부채)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_220700",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_220900",
+      "name": {
+        "en_US": "Other Non-current Liabilities",
+        "ko_KR": "기타비유동부채"
+      },
+      "code": "220900",
+      "accountType": "liability_non_current",
+      "description": {
+        "en_US": "Parent account for miscellaneous non-current liabilities.",
+        "ko_KR": "기타비유동부채의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_220000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_220910",
+      "name": {
+        "en_US": "Other Non-current Liabilities",
+        "ko_KR": "기타비유동부채"
+      },
+      "code": "220910",
+      "accountType": "liability_non_current",
+      "description": {
+        "en_US": "Miscellaneous long-term liabilities.",
+        "ko_KR": "다른 항목으로 분류되지 않는 기타비유동부채입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": "l10n_kr_220900",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_310000",
+      "name": {
+        "en_US": "Capital Stock",
+        "ko_KR": "자본금"
+      },
+      "code": "310000",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Parent account for core par value share capital.",
+        "ko_KR": "법정자본금의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_310100",
+      "name": {
+        "en_US": "Common Stock",
+        "ko_KR": "보통주자본금"
+      },
+      "code": "310100",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Parent account for common stock.",
+        "ko_KR": "보통주자본금의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_310000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_310110",
+      "name": {
+        "en_US": "Common Stock",
+        "ko_KR": "보통주자본금"
+      },
+      "code": "310110",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Core common stock issued at par value.",
+        "ko_KR": "기본 의결권이 부여된 보통주를 발행하여 조달한 법정자본금입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "parentXmlid": "l10n_kr_310100",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_310200",
+      "name": {
+        "en_US": "Preferred Stock",
+        "ko_KR": "우선주자본금"
+      },
+      "code": "310200",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Parent account for preferred stock.",
+        "ko_KR": "우선주자본금의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_310000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_310210",
+      "name": {
+        "en_US": "Preferred Stock",
+        "ko_KR": "우선주자본금"
+      },
+      "code": "310210",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Preferred stock issued with dividend or liquidation preferences.",
+        "ko_KR": "이익 배당이나 잔여재산 분배에 우선적 지위를 가지는 우선주를 발행하여 조달한 법정자본금입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "parentXmlid": "l10n_kr_310200",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_320000",
+      "name": {
+        "en_US": "Capital Surplus",
+        "ko_KR": "자본잉여금"
+      },
+      "code": "320000",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Parent account for capital surplus reserves.",
+        "ko_KR": "주주와의 자본거래에서 발생하여 자본을 증가시키는 자본잉여금 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_320100",
+      "name": {
+        "en_US": "Paid-in Capital in Excess of Par Value",
+        "ko_KR": "주식발행초과금"
+      },
+      "code": "320100",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Parent account for paid-in capital in excess of par value.",
+        "ko_KR": "주식발행초과금의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_320000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_320110",
+      "name": {
+        "en_US": "Paid-in Capital in Excess of Par Value",
+        "ko_KR": "주식발행초과금"
+      },
+      "code": "320110",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Premium received over the par value when new shares are issued.",
+        "ko_KR": "주식 발행 시 액면금액을 초과하여 납입된 프리미엄 금액(주식발행초과금)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "parentXmlid": "l10n_kr_320100",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_320200",
+      "name": {
+        "en_US": "Other Capital Surplus",
+        "ko_KR": "기타자본잉여금"
+      },
+      "code": "320200",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Parent account for other capital surplus.",
+        "ko_KR": "기타자본잉여금의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_320000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_320210",
+      "name": {
+        "en_US": "Other Capital Surplus",
+        "ko_KR": "기타자본잉여금"
+      },
+      "code": "320210",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Miscellaneous capital surplus items like gains on capital reduction.",
+        "ko_KR": "감자차익 및 자기주식처분이익 등 주식발행초과금 외의 기타자본잉여금입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "parentXmlid": "l10n_kr_320200",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_330000",
+      "name": {
+        "en_US": "Capital Adjustments",
+        "ko_KR": "자본조정"
+      },
+      "code": "330000",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Parent account for temporary capital adjustment items.",
+        "ko_KR": "자본거래에 해당하나 최종 자본으로 볼 수 없거나 자본의 가감 성격인 자본조정 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_330100",
+      "name": {
+        "en_US": "Treasury Stock",
+        "ko_KR": "자기주식"
+      },
+      "code": "330100",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Parent account for treasury stock.",
+        "ko_KR": "자기주식의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_330000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_330110",
+      "name": {
+        "en_US": "Treasury Stock",
+        "ko_KR": "자기주식"
+      },
+      "code": "330110",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Issued shares bought back and held by the company.",
+        "ko_KR": "회사가 기발행한 주식을 매입하여 처분하거나 소각하기 전까지 임시로 보유하는 자기주식(자본차감)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "parentXmlid": "l10n_kr_330100",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_330900",
+      "name": {
+        "en_US": "Other Capital Adjustments",
+        "ko_KR": "기타자본조정"
+      },
+      "code": "330900",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Parent account for miscellaneous capital adjustments.",
+        "ko_KR": "기타 자본조정 항목의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_330000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_330910",
+      "name": {
+        "en_US": "Discount on Stock Issuance",
+        "ko_KR": "주식할인발행차금"
+      },
+      "code": "330910",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Deduction entry created when new stock is issued below par value.",
+        "ko_KR": "주식 발행 시 액면금액에 미달하여 납입된 금액(주식할인발행차금)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "parentXmlid": "l10n_kr_330900",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_330920",
+      "name": {
+        "en_US": "Stock Options",
+        "ko_KR": "주식선택권"
+      },
+      "code": "330920",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Capital additions representing stock options granted to employees.",
+        "ko_KR": "임직원에게 부여한 주식선택권(스톡옵션)의 공정가치를 인식한 자본 가산 항목입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "parentXmlid": "l10n_kr_330900",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_340000",
+      "name": {
+        "en_US": "Accumulated Other Comprehensive Income",
+        "ko_KR": "기타포괄손익누계액"
+      },
+      "code": "340000",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Parent account for unrealized gains or losses bypassing the income statement.",
+        "ko_KR": "당기순손익에 포함되지 않는 미실현 손익의 잔액인 기타포괄손익누계액 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_340100",
+      "name": {
+        "en_US": "Gain/Loss on Valuation of AFS Securities",
+        "ko_KR": "매도가능증권평가손익"
+      },
+      "code": "340100",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Parent account for AFS securities valuation.",
+        "ko_KR": "매도가능증권평가손익의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_340000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_340110",
+      "name": {
+        "en_US": "Gain/Loss on Valuation of AFS Securities",
+        "ko_KR": "매도가능증권평가손익"
+      },
+      "code": "340110",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Unrealized valuation differences on available-for-sale securities.",
+        "ko_KR": "매도가능증권의 공정가치 변동에 따른 미실현 평가손익입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["l10n_kr.l10n_kr_account_tag_other_comprehensive_income"],
+      "parentXmlid": "l10n_kr_340100",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_340200",
+      "name": {
+        "en_US": "Cumulative Translation Adjustments",
+        "ko_KR": "해외사업환산손익"
+      },
+      "code": "340200",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Parent account for cumulative translation adjustments.",
+        "ko_KR": "해외사업환산손익의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_340000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_340210",
+      "name": {
+        "en_US": "Cumulative Translation Adjustments",
+        "ko_KR": "해외사업환산손익"
+      },
+      "code": "340210",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Translation adjustments from converting foreign operations.",
+        "ko_KR": "해외사업장의 재무제표를 원화로 환산할 때 발생하는 환산손익입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["l10n_kr.l10n_kr_account_tag_other_comprehensive_income"],
+      "parentXmlid": "l10n_kr_340200",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_340300",
+      "name": {
+        "en_US": "Valuation of Cash Flow Hedges",
+        "ko_KR": "현금흐름위험회피파생상품평가손익"
+      },
+      "code": "340300",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Parent account for cash flow hedge valuation.",
+        "ko_KR": "현금흐름위험회피 파생상품평가손익의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_340000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_340310",
+      "name": {
+        "en_US": "Valuation of Cash Flow Hedges",
+        "ko_KR": "현금흐름위험회피파생상품평가손익"
+      },
+      "code": "340310",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Unrealized gains or losses on cash flow hedge derivative positions.",
+        "ko_KR": "현금흐름 위험회피 목적의 파생상품 평가에 따른 미실현 손익입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["l10n_kr.l10n_kr_account_tag_other_comprehensive_income"],
+      "parentXmlid": "l10n_kr_340300",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_350000",
+      "name": {
+        "en_US": "Retained Earnings",
+        "ko_KR": "이익잉여금"
+      },
+      "code": "350000",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Parent account for accumulated operational profits.",
+        "ko_KR": "영업활동의 결과 창출된 이익 중 사외로 유출되지 않고 사내에 유보된 이익잉여금 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_350100",
+      "name": {
+        "en_US": "Legal Reserve",
+        "ko_KR": "법정적립금"
+      },
+      "code": "350100",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Parent account for legal reserves.",
+        "ko_KR": "법정적립금의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_350000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_350110",
+      "name": {
+        "en_US": "Legal Reserve",
+        "ko_KR": "법정적립금"
+      },
+      "code": "350110",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Statutory reserves mandated under corporate law.",
+        "ko_KR": "상법 등 관련 법령에 따라 의무적으로 이익잉여금에서 유보해야 하는 이익준비금 등 법정적립금입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_350100",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_350200",
+      "name": {
+        "en_US": "Voluntary Reserve",
+        "ko_KR": "임의적립금"
+      },
+      "code": "350200",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Parent account for voluntary reserves.",
+        "ko_KR": "임의적립금의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_350000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_350210",
+      "name": {
+        "en_US": "Voluntary Reserve",
+        "ko_KR": "임의적립금"
+      },
+      "code": "350210",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Voluntary reserves established via board or shareholder decisions.",
+        "ko_KR": "정관이나 주주총회의 결의에 따라 회사가 임의의 목적으로 유보한 임의적립금입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_350200",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_350300",
+      "name": {
+        "en_US": "Unappropriated Retained Earnings",
+        "ko_KR": "미처분이익잉여금"
+      },
+      "code": "350300",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Parent account for unappropriated retained earnings.",
+        "ko_KR": "미처분이익잉여금의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_350000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_350310",
+      "name": {
+        "en_US": "Unappropriated Retained Earnings",
+        "ko_KR": "미처분이익잉여금"
+      },
+      "code": "350310",
+      "accountType": "equity",
+      "description": {
+        "en_US": "Retained earnings available for dividend distribution.",
+        "ko_KR": "당기말 현재 배당이나 다른 목적의 적립금으로 아직 처분되지 않은 미처분이익잉여금입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_350300",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_350900",
+      "name": {
+        "en_US": "Undistributed Profits/Losses",
+        "ko_KR": "당기순이익"
+      },
+      "code": "350900",
+      "accountType": "equity_unaffected",
+      "description": {
+        "en_US": "Parent account for current period profits or losses.",
+        "ko_KR": "당기순이익의 통합 집계 계정입니다."
+      },
+      "reconcile": false,
+      "active": false,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_350000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_350999",
+      "name": {
+        "en_US": "Undistributed Profits/Losses",
+        "ko_KR": "당기순이익(미처리결손금)"
+      },
+      "code": "350999",
+      "accountType": "equity_unaffected",
+      "description": {
+        "en_US": "System account capturing current period net income or loss.",
+        "ko_KR": "결산 시 시스템에서 당기의 순손익을 집계하여 일시적으로 보관하는 미처리결손금(당기순이익) 계정입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": [],
+      "parentXmlid": "l10n_kr_350900",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_401000",
+      "name": {
+        "en_US": "Sales of Merchandise",
+        "ko_KR": "상품매출"
+      },
+      "code": "401000",
+      "accountType": "income",
+      "description": {
+        "en_US": "Revenue generated from selling purchased trading merchandise.",
+        "ko_KR": "외부에서 매입한 상품을 판매하여 발생한 매출액입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_402000",
+      "name": {
+        "en_US": "Sales of Finished Goods",
+        "ko_KR": "제품매출"
+      },
+      "code": "402000",
+      "accountType": "income",
+      "description": {
+        "en_US": "Revenue generated from selling in-house manufactured finished products.",
+        "ko_KR": "자가 제조한 제품을 판매하여 발생한 매출액입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_403000",
+      "name": {
+        "en_US": "Sales of Semi-finished Goods",
+        "ko_KR": "반제품매출액"
+      },
+      "code": "403000",
+      "accountType": "income",
+      "description": {
+        "en_US": "Revenue from selling partially manufactured semi-finished goods.",
+        "ko_KR": "제조 과정 중에 있는 반제품을 그대로 외부로 판매하여 발생한 매출액입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_404000",
+      "name": {
+        "en_US": "Sales of By-products",
+        "ko_KR": "부산물매출액"
+      },
+      "code": "404000",
+      "accountType": "income",
+      "description": {
+        "en_US": "Revenue from selling by-products generated during manufacturing.",
+        "ko_KR": "주산물의 제조 과정에서 부수적으로 발생하는 부산물을 판매하여 발생한 매출액입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_405000",
+      "name": {
+        "en_US": "Sales of Scrap",
+        "ko_KR": "작업폐물매출액"
+      },
+      "code": "405000",
+      "accountType": "income",
+      "description": {
+        "en_US": "Revenue from selling scrap or physical production waste.",
+        "ko_KR": "생산 공정에서 발생하는 작업폐물 및 스크랩을 판매하여 발생한 매출액입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_406000",
+      "name": {
+        "en_US": "Export Sales",
+        "ko_KR": "수출액"
+      },
+      "code": "406000",
+      "accountType": "income",
+      "description": {
+        "en_US": "Revenue realized through foreign export transactions.",
+        "ko_KR": "국외 거래처로 재화를 직접 수출하여 발생한 매출액입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_407000",
+      "name": {
+        "en_US": "Long-term Installment Sales",
+        "ko_KR": "장기할부매출액"
+      },
+      "code": "407000",
+      "accountType": "income",
+      "description": {
+        "en_US": "Revenue recognized via long-term installment commercial contracts.",
+        "ko_KR": "대금을 1년 이상에 걸쳐 분할 회수하는 장기할부 조건으로 판매한 매출액입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_411000",
+      "name": {
+        "en_US": "Service Revenue",
+        "ko_KR": "서비스매출"
+      },
+      "code": "411000",
+      "accountType": "income",
+      "description": {
+        "en_US": "Revenue derived from providing contract services, technical labor, or consulting.",
+        "ko_KR": "용역 제공, 기술 자문 등 서비스를 제공하여 발생한 서비스 매출액입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_451000",
+      "name": {
+        "en_US": "Cost of Merchandise Sold",
+        "ko_KR": "상품매출원가"
+      },
+      "code": "451000",
+      "accountType": "expense_direct_cost",
+      "description": {
+        "en_US": "Cost value of trading merchandise units sold.",
+        "ko_KR": "당기 중 판매된 상품의 매입원가(기초상품재고액 + 당기상품매입액 - 기말상품재고액)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_452000",
+      "name": {
+        "en_US": "Cost of Finished Goods Sold",
+        "ko_KR": "제품매출원가"
+      },
+      "code": "452000",
+      "accountType": "expense_direct_cost",
+      "description": {
+        "en_US": "Cost value of manufactured finished products sold.",
+        "ko_KR": "당기 중 판매된 자가 제조 제품의 제조원가(기초제품재고액 + 당기제품제조원가 - 기말제품재고액)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_453000",
+      "name": {
+        "en_US": "Cost of Semi-finished Goods Sold",
+        "ko_KR": "반제품매출원가"
+      },
+      "code": "453000",
+      "accountType": "expense_direct_cost",
+      "description": {
+        "en_US": "Cost value of semi-finished goods sold.",
+        "ko_KR": "당기 중 외부로 직접 판매된 반제품의 가공 원가입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_501000",
+      "name": {
+        "en_US": "Raw Material Purchases",
+        "ko_KR": "원재료비"
+      },
+      "code": "501000",
+      "accountType": "expense_direct_cost",
+      "description": {
+        "en_US": "Purchase costs of raw materials consumed in production.",
+        "ko_KR": "당기 제품 생산을 위해 공정에 투입되어 소비된 원재료비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_502000",
+      "name": {
+        "en_US": "Direct Labor (Wages)",
+        "ko_KR": "임금"
+      },
+      "code": "502000",
+      "accountType": "expense_direct_cost",
+      "description": {
+        "en_US": "Wages and salaries paid to direct factory production workers.",
+        "ko_KR": "공장 생산직 근로자에게 지급되는 임금 및 제수당 등 직접 노무비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_503000",
+      "name": {
+        "en_US": "Severance Pay (Mfg)",
+        "ko_KR": "퇴직급여(제조)"
+      },
+      "code": "503000",
+      "accountType": "expense_direct_cost",
+      "description": {
+        "en_US": "Severance and retirement benefits accrued for factory personnel.",
+        "ko_KR": "공장 생산직 근로자에게 지급하는 퇴직금 또는 퇴직급여충당부채 전입액입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_504000",
+      "name": {
+        "en_US": "Employee Benefits (Mfg)",
+        "ko_KR": "복리후생비(제조)"
+      },
+      "code": "504000",
+      "accountType": "expense_direct_cost",
+      "description": {
+        "en_US": "Welfare, health insurance, and meals expenses for factory workers.",
+        "ko_KR": "공장 직원들의 식대, 4대보험 회사부담금 등 복리후생비(제조원가)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_505000",
+      "name": {
+        "en_US": "Utilities (Mfg)",
+        "ko_KR": "수도광열비(제조)"
+      },
+      "code": "505000",
+      "accountType": "expense_direct_cost",
+      "description": {
+        "en_US": "Electricity, gas, and water supply expenses consumed by the factory.",
+        "ko_KR": "공장 가동을 위해 소비된 산업용 전력, 가스, 수도 요금(제조원가)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_506000",
+      "name": {
+        "en_US": "Taxes and Dues (Mfg)",
+        "ko_KR": "세금과공과(제조)"
+      },
+      "code": "506000",
+      "accountType": "expense_direct_cost",
+      "description": {
+        "en_US": "Property taxes, vehicle taxes, and association dues related to the factory.",
+        "ko_KR": "공장 부지 재산세, 생산용 차량 자동차세 등 공장과 관련된 세금과공과(제조원가)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_507000",
+      "name": {
+        "en_US": "Rent (Mfg)",
+        "ko_KR": "임차료(제조)"
+      },
+      "code": "507000",
+      "accountType": "expense_direct_cost",
+      "description": {
+        "en_US": "Rental and lease expenses for factory buildings or production machinery.",
+        "ko_KR": "공장 건물, 부지 또는 생산 기계장치 임차에 따른 임차료(제조원가)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_508000",
+      "name": {
+        "en_US": "Maintenance (Mfg)",
+        "ko_KR": "수선비(제조)"
+      },
+      "code": "508000",
+      "accountType": "expense_direct_cost",
+      "description": {
+        "en_US": "Maintenance and repair costs for factory machinery and buildings.",
+        "ko_KR": "공장 건물이나 생산용 기계장치 등의 유지 보수를 위해 지출한 수선비(제조원가)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_509000",
+      "name": {
+        "en_US": "Consumables (Mfg)",
+        "ko_KR": "소모품비(제조)"
+      },
+      "code": "509000",
+      "accountType": "expense_direct_cost",
+      "description": {
+        "en_US": "Consumable tools and supplies used during factory operations.",
+        "ko_KR": "공장 생산 라인에서 소비되는 소모성 기구, 부품 및 소모품비(제조원가)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_510000",
+      "name": {
+        "en_US": "Outsourced Processing Costs",
+        "ko_KR": "외주가공비"
+      },
+      "code": "510000",
+      "accountType": "expense_direct_cost",
+      "description": {
+        "en_US": "Processing fees paid to external subcontractors for manufacturing.",
+        "ko_KR": "제품 가공 및 제조의 일부 공정을 외부 업체에 위탁하여 발생하는 외주가공비(제조원가)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_515000",
+      "name": {
+        "en_US": "Manufacturing Cost Absorption",
+        "ko_KR": "제조원가배부차감"
+      },
+      "code": "515000",
+      "accountType": "expense_direct_cost",
+      "description": {
+        "en_US": "Contra account used to absorb direct and overhead manufacturing costs into work in process.",
+        "ko_KR": "결산 시 당기 발생 제조원가를 재공품 계정으로 대체(흡수)하기 위한 상계용 차감 계정입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_520000",
+      "name": {
+        "en_US": "Depreciation Exp - Buildings (Mfg)",
+        "ko_KR": "감가상각비-건물(제조)"
+      },
+      "code": "520000",
+      "accountType": "expense_direct_cost",
+      "description": {
+        "en_US": "Depreciation expenses allocated to factory buildings.",
+        "ko_KR": "제품 생산에 사용되는 공장 건물의 당기 감가상각비(제조원가)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_521000",
+      "name": {
+        "en_US": "Depreciation Exp - Structures (Mfg)",
+        "ko_KR": "감가상각비-구축물(제조)"
+      },
+      "code": "521000",
+      "accountType": "expense_direct_cost",
+      "description": {
+        "en_US": "Depreciation expenses allocated to factory structures.",
+        "ko_KR": "공장 부지 내 구축물의 당기 감가상각비(제조원가)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_522000",
+      "name": {
+        "en_US": "Depreciation Exp - Machinery (Mfg)",
+        "ko_KR": "감가상각비-기계장치(제조)"
+      },
+      "code": "522000",
+      "accountType": "expense_direct_cost",
+      "description": {
+        "en_US": "Depreciation expenses allocated to production machinery.",
+        "ko_KR": "생산용 기계장치 및 자동화 설비의 당기 감가상각비(제조원가)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_523000",
+      "name": {
+        "en_US": "Depreciation Exp - Vehicles (Mfg)",
+        "ko_KR": "감가상각비-차량운반구(제조)"
+      },
+      "code": "523000",
+      "accountType": "expense_direct_cost",
+      "description": {
+        "en_US": "Depreciation expenses allocated to factory logistics vehicles.",
+        "ko_KR": "공장 내 화물차, 지게차 등 차량운반구의 당기 감가상각비(제조원가)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_524000",
+      "name": {
+        "en_US": "Depreciation Exp - Fixtures (Mfg)",
+        "ko_KR": "감가상각비-비품(제조)"
+      },
+      "code": "524000",
+      "accountType": "expense_direct_cost",
+      "description": {
+        "en_US": "Depreciation expenses allocated to factory-level fixtures.",
+        "ko_KR": "공장 작업실에서 사용하는 집기비품의 당기 감가상각비(제조원가)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_525000",
+      "name": {
+        "en_US": "Depreciation Exp - Equipment (Mfg)",
+        "ko_KR": "감가상각비-설비자산(제조)"
+      },
+      "code": "525000",
+      "accountType": "expense_direct_cost",
+      "description": {
+        "en_US": "Depreciation expenses allocated to factory utility equipment.",
+        "ko_KR": "공장 동력 설비 등 기타 설비자산의 당기 감가상각비(제조원가)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_801000",
+      "name": {
+        "en_US": "Salaries",
+        "ko_KR": "급여"
+      },
+      "code": "801000",
+      "accountType": "expense",
+      "description": {
+        "en_US": "Salaries, bonuses, and allowances paid to office and administrative staff.",
+        "ko_KR": "본사 임직원 및 일반 관리·영업 직원에게 지급하는 급여, 상여금 및 제수당입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_802000",
+      "name": {
+        "en_US": "Severance Pay",
+        "ko_KR": "퇴직급여"
+      },
+      "code": "802000",
+      "accountType": "expense",
+      "description": {
+        "en_US": "Severance and retirement expenses accrued for office staff.",
+        "ko_KR": "본사 임직원에게 지급하는 퇴직금 또는 당기 퇴직급여충당부채 전입액입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_803000",
+      "name": {
+        "en_US": "Employee Benefits",
+        "ko_KR": "복리후생비"
+      },
+      "code": "803000",
+      "accountType": "expense",
+      "description": {
+        "en_US": "Welfare, health insurance, and meals for office employees.",
+        "ko_KR": "본사 직원의 식대, 경조사비, 4대보험 회사부담금 등 판매비와관리비에 속하는 복리후생비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_804000",
+      "name": {
+        "en_US": "Rent",
+        "ko_KR": "임차료"
+      },
+      "code": "804000",
+      "accountType": "expense",
+      "description": {
+        "en_US": "Rental payments for corporate offices and sales facilities.",
+        "ko_KR": "본사 사무실, 영업 지점 매장 등의 부동산 임차에 따른 임차료입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_805000",
+      "name": {
+        "en_US": "Entertainment",
+        "ko_KR": "접대비"
+      },
+      "code": "805000",
+      "accountType": "expense",
+      "description": {
+        "en_US": "Expenses incurred for client relationships and business entertainment.",
+        "ko_KR": "거래처와의 영업 관계 유지를 위해 지출한 교제비, 식사비, 선물 구입비 등 접대비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_806000",
+      "name": {
+        "en_US": "Taxes and Dues",
+        "ko_KR": "세금과공과"
+      },
+      "code": "806000",
+      "accountType": "expense",
+      "description": {
+        "en_US": "Corporate dues, vehicle taxes, and municipal taxes for office operations.",
+        "ko_KR": "본사 사무실 및 영업과 관련하여 발생하는 재산세, 자동차세, 상공회의소 회비 등 세금과공과입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_807000",
+      "name": {
+        "en_US": "Advertising Expenses",
+        "ko_KR": "광고선전비"
+      },
+      "code": "807000",
+      "accountType": "expense",
+      "description": {
+        "en_US": "Marketing, media advertising, and promotional campaign expenses.",
+        "ko_KR": "제품 홍보 및 판촉을 위해 지출한 미디어 광고, 판촉물 제작 등 광고선전비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_808000",
+      "name": {
+        "en_US": "Research Expenses",
+        "ko_KR": "연구비"
+      },
+      "code": "808000",
+      "accountType": "expense",
+      "description": {
+        "en_US": "Expenses incurred during the initial research phase for new products.",
+        "ko_KR": "신제품 및 신기술 개발 이전의 탐색 및 연구 단계에서 발생한 연구비(비용)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_809000",
+      "name": {
+        "en_US": "Ordinary Development Expenses",
+        "ko_KR": "경상개발비"
+      },
+      "code": "809000",
+      "accountType": "expense",
+      "description": {
+        "en_US": "Routine development costs that do not meet capitalization criteria.",
+        "ko_KR": "제품 개선 등 개발 활동에서 발생했으나 무형자산(개발비) 인식 요건을 충족하지 못한 경상개발비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_810000",
+      "name": {
+        "en_US": "Bad Debt Expense",
+        "ko_KR": "대손상각비"
+      },
+      "code": "810000",
+      "accountType": "expense",
+      "description": {
+        "en_US": "Expenses recognized for uncollectible trade accounts or notes receivable.",
+        "ko_KR": "주된 영업활동에서 발생한 매출채권 중 회수가 불가능해진 금액을 비용 처리하는 대손상각비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_811000",
+      "name": {
+        "en_US": "Travel Expenses",
+        "ko_KR": "여비교통비"
+      },
+      "code": "811000",
+      "accountType": "expense",
+      "description": {
+        "en_US": "Business travel accommodations, transport fares, and local commuting costs.",
+        "ko_KR": "임직원의 국내외 출장 여비, 숙박비, 항공료 및 시내 교통비 등 여비교통비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_812000",
+      "name": {
+        "en_US": "Communication Expenses",
+        "ko_KR": "통신비"
+      },
+      "code": "812000",
+      "accountType": "expense",
+      "description": {
+        "en_US": "Corporate phone bills, internet networks, and postal delivery fees.",
+        "ko_KR": "본사 전화요금, 인터넷 회선료, 우편 및 택배 발송 비용 등 통신비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_813000",
+      "name": {
+        "en_US": "Utilities",
+        "ko_KR": "수도광열비"
+      },
+      "code": "813000",
+      "accountType": "expense",
+      "description": {
+        "en_US": "Electricity, gas, and water supply expenses for corporate offices.",
+        "ko_KR": "본사 및 영업 사무실 운영에 소요되는 전력, 가스, 수도 및 냉난방 요금인 수도광열비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_814000",
+      "name": {
+        "en_US": "Insurance",
+        "ko_KR": "보험료"
+      },
+      "code": "814000",
+      "accountType": "expense",
+      "description": {
+        "en_US": "Insurance premiums covering corporate assets, fire risks, and liabilities.",
+        "ko_KR": "본사 건물 화재보험, 업무용 차량 자동차보험 및 책임보험 등 보험료입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_815000",
+      "name": {
+        "en_US": "Vehicle Maintenance",
+        "ko_KR": "차량유지비"
+      },
+      "code": "815000",
+      "accountType": "expense",
+      "description": {
+        "en_US": "Fuel costs, repairs, tolls, and maintenance fees for corporate cars.",
+        "ko_KR": "업무용 승용차의 유류비, 수리비, 주차료 및 통행료 등 차량유지비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_816000",
+      "name": {
+        "en_US": "Books and Printing",
+        "ko_KR": "도서인쇄비"
+      },
+      "code": "816000",
+      "accountType": "expense",
+      "description": {
+        "en_US": "Books, newspaper subscriptions, and office printing supplies.",
+        "ko_KR": "도서 구입, 신문 구독, 각종 인쇄 대금 및 복사기 관련 비용 등 도서인쇄비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_817000",
+      "name": {
+        "en_US": "Education and Training",
+        "ko_KR": "교육훈련비"
+      },
+      "code": "817000",
+      "accountType": "expense",
+      "description": {
+        "en_US": "External training seminars, educational materials, and tuition support.",
+        "ko_KR": "임직원의 직무 능력 향상을 위한 사내외 위탁 교육비, 세미나 참가비 등 교육훈련비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_818000",
+      "name": {
+        "en_US": "Consumables",
+        "ko_KR": "소모품비"
+      },
+      "code": "818000",
+      "accountType": "expense",
+      "description": {
+        "en_US": "General office stationery, ink cartridges, and small low-value supplies.",
+        "ko_KR": "사무용 문구류, 잉크 카트리지 및 취득가액이 낮은 소모품 구입 비용입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_819000",
+      "name": {
+        "en_US": "Commissions",
+        "ko_KR": "지급수수료"
+      },
+      "code": "819000",
+      "accountType": "expense",
+      "description": {
+        "en_US": "Fees paid for outsourced professional services like accounting and legal counsel.",
+        "ko_KR": "세무대리, 법률 자문, 경영 컨설팅 등 외부 전문가에게 지급하는 지급수수료입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_820000",
+      "name": {
+        "en_US": "Depreciation Exp - Buildings",
+        "ko_KR": "감가상각비-건물"
+      },
+      "code": "820000",
+      "accountType": "expense_depreciation",
+      "description": {
+        "en_US": "Depreciation expenses allocated to office buildings.",
+        "ko_KR": "본사 및 영업용으로 사용하는 건물의 당기 감가상각비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_821000",
+      "name": {
+        "en_US": "Depreciation Exp - Structures",
+        "ko_KR": "감가상각비-구축물"
+      },
+      "code": "821000",
+      "accountType": "expense_depreciation",
+      "description": {
+        "en_US": "Depreciation expenses allocated to non-factory physical structures.",
+        "ko_KR": "본사 부지 내 주차장 설비, 담장 등 영업용 구축물의 당기 감가상각비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_822000",
+      "name": {
+        "en_US": "Depreciation Exp - Machinery",
+        "ko_KR": "감가상각비-기계장치"
+      },
+      "code": "822000",
+      "accountType": "expense_depreciation",
+      "description": {
+        "en_US": "Depreciation expenses allocated to office or non-production machinery.",
+        "ko_KR": "비생산 영업용 기계장치의 당기 감가상각비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_823000",
+      "name": {
+        "en_US": "Depreciation Exp - Vehicles",
+        "ko_KR": "감가상각비-차량운반구"
+      },
+      "code": "823000",
+      "accountType": "expense_depreciation",
+      "description": {
+        "en_US": "Depreciation expenses allocated to executive and sales staff cars.",
+        "ko_KR": "본사 업무용 승용차 및 영업용 차량운반구의 당기 감가상각비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_824000",
+      "name": {
+        "en_US": "Depreciation Exp - Fixtures",
+        "ko_KR": "감가상각비-비품"
+      },
+      "code": "824000",
+      "accountType": "expense_depreciation",
+      "description": {
+        "en_US": "Depreciation expenses allocated to office furniture and computers.",
+        "ko_KR": "본사 사무실용 책상, 의자, 컴퓨터 등 영업용 비품의 당기 감가상각비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_825000",
+      "name": {
+        "en_US": "Depreciation Exp - Equipment",
+        "ko_KR": "감가상각비-설비자산"
+      },
+      "code": "825000",
+      "accountType": "expense_depreciation",
+      "description": {
+        "en_US": "Depreciation expenses allocated to general corporate operations equipment.",
+        "ko_KR": "본사 및 영업 지원 목적의 기타 설비자산 당기 감가상각비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_826000",
+      "name": {
+        "en_US": "Amortization of Goodwill",
+        "ko_KR": "영업권상각비"
+      },
+      "code": "826000",
+      "accountType": "expense_depreciation",
+      "description": {
+        "en_US": "Amortization expense recognized for capitalized goodwill.",
+        "ko_KR": "영업권에 대하여 당기에 인식한 무형자산상각비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_826100",
+      "name": {
+        "en_US": "Amortization of Patents",
+        "ko_KR": "산업재산권상각비"
+      },
+      "code": "826100",
+      "accountType": "expense_depreciation",
+      "description": {
+        "en_US": "Amortization expense recognized for capitalized patents.",
+        "ko_KR": "특허권 등 산업재산권에 대하여 당기에 인식한 무형자산상각비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_826200",
+      "name": {
+        "en_US": "Amortization of Development Costs",
+        "ko_KR": "개발비상각비"
+      },
+      "code": "826200",
+      "accountType": "expense_depreciation",
+      "description": {
+        "en_US": "Amortization expense recognized for capitalized development costs.",
+        "ko_KR": "자본화된 개발비에 대하여 당기에 인식한 무형자산상각비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_826300",
+      "name": {
+        "en_US": "Amortization of Software",
+        "ko_KR": "소프트웨어상각비"
+      },
+      "code": "826300",
+      "accountType": "expense_depreciation",
+      "description": {
+        "en_US": "Amortization expense recognized for capitalized software.",
+        "ko_KR": "자본화된 소프트웨어에 대하여 당기에 인식한 무형자산상각비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_901000",
+      "name": {
+        "en_US": "Interest Income",
+        "ko_KR": "이자수익"
+      },
+      "code": "901000",
+      "accountType": "income_other",
+      "description": {
+        "en_US": "Interest earned from bank deposits, loans, or debt instruments.",
+        "ko_KR": "보통예금, 단기금융상품, 대여금 등으로부터 발생한 이자수익입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_902000",
+      "name": {
+        "en_US": "Dividend Income",
+        "ko_KR": "배당금수익"
+      },
+      "code": "902000",
+      "accountType": "income_other",
+      "description": {
+        "en_US": "Dividends received from stock investments in other entities.",
+        "ko_KR": "타 회사의 주식 등 지분증권에 투자하여 수취한 배당금수익입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_903000",
+      "name": {
+        "en_US": "Rental Income",
+        "ko_KR": "임대료"
+      },
+      "code": "903000",
+      "accountType": "income_other",
+      "description": {
+        "en_US": "Rental revenues collected from leasing out unused properties.",
+        "ko_KR": "영업활동 외의 목적으로 보유 중인 부동산 등을 타인에게 임대하여 수취한 임대료 수익입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_904000",
+      "name": {
+        "en_US": "Gain on Disp of Short-term Investments",
+        "ko_KR": "단기투자자산처분이익"
+      },
+      "code": "904000",
+      "accountType": "income_other",
+      "description": {
+        "en_US": "Profits realized upon disposing of short-term financial instruments.",
+        "ko_KR": "단기매매증권 등 단기투자자산을 장부금액보다 높은 가액으로 처분하여 발생한 단기투자자산처분이익입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_905000",
+      "name": {
+        "en_US": "Gain on Val of Short-term Investments",
+        "ko_KR": "단기투자자산평가이익"
+      },
+      "code": "905000",
+      "accountType": "income_other",
+      "description": {
+        "en_US": "Unrealized evaluation gains on short-term marketable securities.",
+        "ko_KR": "기말에 단기매매증권 등 단기투자자산을 공정가치로 평가하여 발생한 미실현 단기투자자산평가이익입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_906000",
+      "name": {
+        "en_US": "Gain on Foreign Exchange",
+        "ko_KR": "외환차익"
+      },
+      "code": "906000",
+      "accountType": "income_other",
+      "description": {
+        "en_US": "Realized gains arising from the settlement of foreign currency transactions.",
+        "ko_KR": "외화 채권 회수나 채무 상환 시 결제 환율의 차이로 인해 실제로 발생한 외환차익입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_907000",
+      "name": {
+        "en_US": "Gain on Foreign Currency Translation",
+        "ko_KR": "외화환산이익"
+      },
+      "code": "907000",
+      "accountType": "income_other",
+      "description": {
+        "en_US": "Unrealized translation gains computed over foreign currency items at closing.",
+        "ko_KR": "기말 결산 시 환율 변동에 따라 외화 자산 및 부채를 원화로 환산할 때 발생하는 외화환산이익입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_908000",
+      "name": {
+        "en_US": "Equity in Earnings of Affiliates",
+        "ko_KR": "지분법이익"
+      },
+      "code": "908000",
+      "accountType": "income_other",
+      "description": {
+        "en_US": "Net income share attributed from equity-method investee companies.",
+        "ko_KR": "지분법을 적용하는 피투자회사가 당기순이익을 기록함에 따라 회사의 지분율만큼 인식하는 지분법이익입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_909000",
+      "name": {
+        "en_US": "Reversal of Impairment on Long-term Inv",
+        "ko_KR": "장기투자증권손상차손환입"
+      },
+      "code": "909000",
+      "accountType": "income_other",
+      "description": {
+        "en_US": "Reversals of historical impairment losses recorded on non-current investments.",
+        "ko_KR": "과거 손상차손을 인식했던 장기투자증권의 회수가능액이 회복되어 당기 수익으로 환입하는 금액입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_910000",
+      "name": {
+        "en_US": "Gain on Disp of Tangible Assets",
+        "ko_KR": "유형자산처분이익"
+      },
+      "code": "910000",
+      "accountType": "income_other",
+      "description": {
+        "en_US": "Profits captured upon selling tangible fixed assets.",
+        "ko_KR": "토지, 건물, 기계 등 유형자산을 장부금액보다 높은 가액으로 처분하여 발생한 유형자산처분이익입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_911000",
+      "name": {
+        "en_US": "Gain on Redemption of Bonds",
+        "ko_KR": "사채상환이익"
+      },
+      "code": "911000",
+      "accountType": "income_other",
+      "description": {
+        "en_US": "Gains achieved by redeeming corporate bonds prior to maturity.",
+        "ko_KR": "회사가 발행한 사채를 만기 전에 장부금액보다 낮은 가액으로 조기 상환하여 발생한 사채상환이익입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_912000",
+      "name": {
+        "en_US": "Gain on Prior Period Error Corrections",
+        "ko_KR": "전기오류수정이익"
+      },
+      "code": "912000",
+      "accountType": "income_other",
+      "description": {
+        "en_US": "Gains resulting from correcting accounting errors from prior fiscal years.",
+        "ko_KR": "전기 이전의 회계적 오류를 당기에 발견하여 수정할 때 발생하는 중대하지 않은 전기오류수정이익입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_913000",
+      "name": {
+        "en_US": "Miscellaneous Income",
+        "ko_KR": "잡이익"
+      },
+      "code": "913000",
+      "accountType": "income_other",
+      "description": {
+        "en_US": "Miscellaneous minor revenues not classified elsewhere.",
+        "ko_KR": "금액이 중요하지 않고 다른 계정으로 분류하기 어려운 영업외수익(잡이익)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_914000",
+      "name": {
+        "en_US": "Cash Difference Gain",
+        "ko_KR": "현금과부족이익"
+      },
+      "code": "914000",
+      "accountType": "income_other",
+      "description": {
+        "en_US": "Gains established when physical cash on hand exceeds recorded ledger balances.",
+        "ko_KR": "실제 현금 잔액이 장부금액보다 많으나 그 원인을 알 수 없어 결산 시 수익으로 대체하는 현금과부족이익입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_951000",
+      "name": {
+        "en_US": "Interest Expense",
+        "ko_KR": "이자비용"
+      },
+      "code": "951000",
+      "accountType": "expense_other",
+      "description": {
+        "en_US": "Interest expenses disbursed for bank loans or corporate bonds.",
+        "ko_KR": "금융기관 차입금, 사채 발행 등 타인 자본을 사용한 대가로 지급하는 이자비용입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_952000",
+      "name": {
+        "en_US": "Other Bad Debt Expense",
+        "ko_KR": "기타의대손상각비"
+      },
+      "code": "952000",
+      "accountType": "expense_other",
+      "description": {
+        "en_US": "Bad debt expenses recognized on non-trade items like non-trade receivables.",
+        "ko_KR": "미수금, 대여금 등 영업활동 외에서 발생한 채권 중 회수 불가능한 금액을 비용 처리하는 기타의대손상각비입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_953000",
+      "name": {
+        "en_US": "Loss on Disp of Short-term Investments",
+        "ko_KR": "단기투자자산처분손실"
+      },
+      "code": "953000",
+      "accountType": "expense_other",
+      "description": {
+        "en_US": "Losses sustained upon disposing of short-term financial instruments.",
+        "ko_KR": "단기매매증권 등 단기투자자산을 장부금액보다 낮은 가액으로 처분하여 발생한 단기투자자산처분손실입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_954000",
+      "name": {
+        "en_US": "Loss on Val of Short-term Investments",
+        "ko_KR": "단기투자자산평가손실"
+      },
+      "code": "954000",
+      "accountType": "expense_other",
+      "description": {
+        "en_US": "Unrealized evaluation losses on short-term marketable securities.",
+        "ko_KR": "기말에 단기매매증권 등 단기투자자산을 공정가치로 평가하여 하락한 미실현 단기투자자산평가손실입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_955000",
+      "name": {
+        "en_US": "Inventory Obsolescence Loss",
+        "ko_KR": "재고자산감모손실"
+      },
+      "code": "955000",
+      "accountType": "expense_other",
+      "description": {
+        "en_US": "Losses recognized for missing, damaged, or obsolete inventory.",
+        "ko_KR": "파손, 부패, 도난 등으로 인해 재고자산의 실제 수량이 장부 수량보다 부족할 때 인식하는 재고자산감모손실입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_956000",
+      "name": {
+        "en_US": "Loss on Foreign Exchange",
+        "ko_KR": "외환차손"
+      },
+      "code": "956000",
+      "accountType": "expense_other",
+      "description": {
+        "en_US": "Realized losses incurred due to unfavorable rates during foreign currency settlements.",
+        "ko_KR": "외화 채무 상환이나 채권 회수 시 결제 환율의 차이로 인해 실제로 발생한 외환차손입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_957000",
+      "name": {
+        "en_US": "Loss on Foreign Currency Translation",
+        "ko_KR": "외화환산손실"
+      },
+      "code": "957000",
+      "accountType": "expense_other",
+      "description": {
+        "en_US": "Unrealized translation losses computed over foreign currency items at closing.",
+        "ko_KR": "기말 결산 시 환율 변동에 따라 외화 자산 및 부채를 원화로 환산할 때 발생하는 외화환산손실입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_958000",
+      "name": {
+        "en_US": "Donations",
+        "ko_KR": "기부금"
+      },
+      "code": "958000",
+      "accountType": "expense_other",
+      "description": {
+        "en_US": "Charitable donations or free asset transfers to external causes.",
+        "ko_KR": "기업의 영업활동과 무관하게 반대급부 없이 무상으로 국가, 기부단체 등에 기증하는 기부금입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_959000",
+      "name": {
+        "en_US": "Equity in Losses of Affiliates",
+        "ko_KR": "지분법손실"
+      },
+      "code": "959000",
+      "accountType": "expense_other",
+      "description": {
+        "en_US": "Net loss share attributed from equity-method investee entities.",
+        "ko_KR": "지분법을 적용하는 피투자회사가 당기순손실을 기록함에 따라 회사의 지분율만큼 인식하는 지분법손실입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_960000",
+      "name": {
+        "en_US": "Impairment Loss on Long-term Inv",
+        "ko_KR": "장기투자증권손상차손"
+      },
+      "code": "960000",
+      "accountType": "expense_other",
+      "description": {
+        "en_US": "Impairment losses recorded when non-current investment values permanently drop.",
+        "ko_KR": "시장가치 급락 등으로 인해 장기투자증권의 회수가능액이 장부금액에 미달할 때 인식하는 장기투자증권손상차손입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_961000",
+      "name": {
+        "en_US": "Loss on Disp of Tangible Assets",
+        "ko_KR": "유형자산처분손실"
+      },
+      "code": "961000",
+      "accountType": "expense_other",
+      "description": {
+        "en_US": "Losses sustained upon disposing of fixed assets below net book values.",
+        "ko_KR": "토지, 건물, 차량 등 유형자산을 장부금액보다 낮은 가액으로 처분하여 발생한 유형자산처분손실입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_962000",
+      "name": {
+        "en_US": "Loss on Redemption of Bonds",
+        "ko_KR": "사채상환손실"
+      },
+      "code": "962000",
+      "accountType": "expense_other",
+      "description": {
+        "en_US": "Losses incurred by redeeming issued corporate bonds early.",
+        "ko_KR": "회사가 발행한 사채를 만기 전에 장부금액보다 높은 상환 할증금액을 주고 조기 상환하여 발생한 사채상환손실입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_963000",
+      "name": {
+        "en_US": "Loss on Prior Period Error Corrections",
+        "ko_KR": "전기오류수정손실"
+      },
+      "code": "963000",
+      "accountType": "expense_other",
+      "description": {
+        "en_US": "Losses resulting from correcting accounting errors from prior fiscal years.",
+        "ko_KR": "전기 이전의 회계적 오류를 당기에 발견하여 수정할 때 발생하는 중대하지 않은 전기오류수정손실입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_964000",
+      "name": {
+        "en_US": "Miscellaneous Expense",
+        "ko_KR": "잡손실"
+      },
+      "code": "964000",
+      "accountType": "expense_other",
+      "description": {
+        "en_US": "Miscellaneous minor expenses not classified elsewhere.",
+        "ko_KR": "금액이 중요하지 않고 영업활동과 무관하게 발생하는 기타 영업외비용(잡손실)입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_965000",
+      "name": {
+        "en_US": "Cash Difference Loss",
+        "ko_KR": "현금과부족손실"
+      },
+      "code": "965000",
+      "accountType": "expense_other",
+      "description": {
+        "en_US": "Losses established when physical cash on hand falls below recorded ledger balances.",
+        "ko_KR": "실제 현금 잔액이 장부금액보다 부족하나 그 원인을 알 수 없어 결산 시 비용으로 대체하는 현금과부족손실입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_kr_998000",
+      "name": {
+        "en_US": "Income Tax Expense",
+        "ko_KR": "법인세비용"
+      },
+      "code": "998000",
+      "accountType": "expense_other",
+      "description": {
+        "en_US": "Corporate income tax and local income tax expenses recognized for the period.",
+        "ko_KR": "당기 사업연도 과세소득에 대해 부담해야 할 법인세 및 지방소득세 등을 반영한 법인세비용입니다."
+      },
+      "reconcile": false,
+      "active": true,
+      "nonTrade": false,
+      "tagXmlids": ["l10n_kr.l10n_kr_account_tag_income_tax_expense"],
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    }
+  ],
+  "depreciationModels": [
+    {
+      "xmlid": "l10n_kr_asset_no_depreciation",
+      "method": "no_depreciation",
+      "methodNumber": 0,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "l10n_kr_asset_5_year_linear",
+      "method": "linear",
+      "methodNumber": 5,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "l10n_kr_asset_20_year_linear",
+      "method": "linear",
+      "methodNumber": 20,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "l10n_kr_asset_40_year_linear",
+      "method": "linear",
+      "methodNumber": 40,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    }
+  ],
+  "fiscalPositions": [
+    {
+      "xmlid": "l10n_kr_domestic",
+      "sequence": 10,
+      "name": {
+        "en_US": "Domestic",
+        "ko_KR": "국내 과세"
+      },
+      "autoApply": true,
+      "countryCode": "KR"
+    },
+    {
+      "xmlid": "l10n_kr_overseas",
+      "sequence": 20,
+      "name": {
+        "en_US": "Overseas (Export/Import)",
+        "ko_KR": "해외 수출입"
+      },
+      "autoApply": true,
+      "countryCode": null
+    },
+    {
+      "xmlid": "l10n_kr_domestic_zr",
+      "sequence": 30,
+      "name": {
+        "en_US": "Indirect Export",
+        "ko_KR": "국내 간접수출"
+      },
+      "autoApply": false,
+      "countryCode": "KR"
+    },
+    {
+      "xmlid": "l10n_kr_domestic_exempt",
+      "sequence": 40,
+      "name": {
+        "en_US": "Domestic Exempt",
+        "ko_KR": "면세 특례"
+      },
+      "autoApply": false,
+      "countryCode": "KR"
+    }
+  ],
+  "taxGroups": [
+    {
+      "xmlid": "tax_group_vat",
+      "name": {
+        "en_US": "VAT 10%",
+        "ko_KR": "부가세 10%"
+      },
+      "countryCode": "KR",
+      "precedingSubtotal": null
+    },
+    {
+      "xmlid": "tax_group_zero_rate",
+      "name": {
+        "en_US": "VAT 0%",
+        "ko_KR": "영세율 0%"
+      },
+      "countryCode": "KR",
+      "precedingSubtotal": null
+    },
+    {
+      "xmlid": "tax_group_exempt",
+      "name": {
+        "en_US": "Tax Exempt",
+        "ko_KR": "면세"
+      },
+      "countryCode": "KR",
+      "precedingSubtotal": null
+    },
+    {
+      "xmlid": "tax_group_vat_dp",
+      "name": {
+        "en_US": "VAT DP",
+        "ko_KR": "부가세 의제매입"
+      },
+      "countryCode": "KR",
+      "precedingSubtotal": null
+    },
+    {
+      "xmlid": "tax_group_vat_rp",
+      "name": {
+        "en_US": "VAT RP",
+        "ko_KR": "부가세 재활용"
+      },
+      "countryCode": "KR",
+      "precedingSubtotal": null
+    },
+    {
+      "xmlid": "tax_group_sub_base",
+      "name": {
+        "en_US": "Subtract Base",
+        "ko_KR": "공급가액 차감"
+      },
+      "countryCode": "KR",
+      "precedingSubtotal": {
+        "en_US": "Before Deduction",
+        "ko_KR": "차감 전 합계액"
+      }
+    }
+  ],
+  "taxes": [
+    {
+      "xmlid": "l10n_kr_Sales_10",
+      "name": {
+        "en_US": "10%",
+        "ko_KR": "부가세 10%"
+      },
+      "description": {
+        "en_US": "Standard taxable domestic sales. Generates 10% output VAT (VAT Payable).",
+        "ko_KR": "국내 과세 매출용. 공급가액의 10%를 부가세 예수금으로 잡고 매출세액에 집계합니다."
+      },
+      "invoiceLabel": {
+        "en_US": "10%",
+        "ko_KR": "부가세 10%"
+      },
+      "taxGroupXmlid": "tax_group_vat",
+      "typeTaxUse": "sale",
+      "amountType": "percent",
+      "amount": "10",
+      "active": true,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["[매출] 공급가액 - 10%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["[매출] 세액"],
+          "factorPercent": "100",
+          "accountXmlid": "l10n_kr_210950",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["[매출] 공급가액 - 10%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["[매출] 세액"],
+          "factorPercent": "100",
+          "accountXmlid": "l10n_kr_210950",
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kr_Sales_0",
+      "name": {
+        "en_US": "0%",
+        "ko_KR": "영세율 0%"
+      },
+      "description": {
+        "en_US": "For direct exports and Local L/C. Calculates 0% VAT and tracks base for zero-rated reporting.",
+        "ko_KR": "직수출 및 내국신용장 매출용. 세액은 0원이며, 영세율 매출 실적으로 집계됩니다."
+      },
+      "invoiceLabel": {
+        "en_US": "0%",
+        "ko_KR": "영세율 0%"
+      },
+      "taxGroupXmlid": "tax_group_zero_rate",
+      "typeTaxUse": "sale",
+      "amountType": "percent",
+      "amount": "0",
+      "active": true,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["l10n_kr_overseas", "l10n_kr_domestic_zr"],
+      "originalTaxXmlids": ["l10n_kr_Sales_10"],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["[매출] 공급가액 - 영세"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": [],
+          "factorPercent": "100",
+          "accountXmlid": "l10n_kr_210950",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["[매출] 공급가액 - 영세"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": [],
+          "factorPercent": "100",
+          "accountXmlid": "l10n_kr_210950",
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kr_Sales_tf",
+      "name": {
+        "en_US": "Exempt",
+        "ko_KR": "면세"
+      },
+      "description": {
+        "en_US": "For VAT-exempt sales. Generates no VAT and tracks total exempt revenue.",
+        "ko_KR": "도서, 미가공 식료품 등 면세 매출용. 세액 없이 면세 수입금액에 집계됩니다."
+      },
+      "invoiceLabel": {
+        "en_US": "Exempt",
+        "ko_KR": "면세"
+      },
+      "taxGroupXmlid": "tax_group_exempt",
+      "typeTaxUse": "sale",
+      "amountType": "percent",
+      "amount": "0",
+      "active": true,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["l10n_kr_domestic_exempt"],
+      "originalTaxXmlids": ["l10n_kr_Sales_10"],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["[매출] 공급가액 - 면세"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": [],
+          "factorPercent": "100",
+          "accountXmlid": "l10n_kr_210950",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["[매출] 공급가액 - 면세"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": [],
+          "factorPercent": "100",
+          "accountXmlid": "l10n_kr_210950",
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kr_Purchase_10",
+      "name": {
+        "en_US": "10%",
+        "ko_KR": "부가세 10%"
+      },
+      "description": {
+        "en_US": "Standard taxable domestic purchases. Generates 10% input VAT (VAT Receivable) for tax deduction.",
+        "ko_KR": "국내 과세 매입용. 10% 부가세 대급금을 발생시켜 공제대상 매입세액으로 잡습니다."
+      },
+      "invoiceLabel": {
+        "en_US": "10%",
+        "ko_KR": "부가세 10%"
+      },
+      "taxGroupXmlid": "tax_group_vat",
+      "typeTaxUse": "purchase",
+      "amountType": "percent",
+      "amount": "10",
+      "active": true,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["[매입] 공급가액 - 10%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["[매입] 세액 - 10%"],
+          "factorPercent": "100",
+          "accountXmlid": "l10n_kr_104950",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["[매입] 공급가액 - 10%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["[매입] 세액 - 10%"],
+          "factorPercent": "100",
+          "accountXmlid": "l10n_kr_104950",
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kr_Purchase_10_fa",
+      "name": {
+        "en_US": "10% FA",
+        "ko_KR": "부가세 10% (고정자산)"
+      },
+      "description": {
+        "en_US": "For fixed asset purchases (machinery, vehicles). Tracked separately for VAT refund claims.",
+        "ko_KR": "기계, 차량, 건물 등 자산 매입 전용. 일반 경비와 분리 집계되어 조기환급 대상이 됩니다."
+      },
+      "invoiceLabel": {
+        "en_US": "10%",
+        "ko_KR": "부가세 10%(고정자산)"
+      },
+      "taxGroupXmlid": "tax_group_vat",
+      "typeTaxUse": "purchase",
+      "amountType": "percent",
+      "amount": "10",
+      "active": true,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["l10n_kr_domestic"],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["[매입] 공급가액 - 고정자산 10%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["[매입] 세액 - 고정자산 10%"],
+          "factorPercent": "100",
+          "accountXmlid": "l10n_kr_104950",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["[매입] 공급가액 - 고정자산 10%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["[매입] 세액 - 고정자산 10%"],
+          "factorPercent": "100",
+          "accountXmlid": "l10n_kr_104950",
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kr_Purchase_10_nd",
+      "name": {
+        "en_US": "10% ND",
+        "ko_KR": "부가세 10% (불공제)"
+      },
+      "description": {
+        "en_US": "For non-deductible expenses. Adds VAT directly to the expense/asset cost instead of receivable.",
+        "ko_KR": "접대비, 비영업용 승용차 등 공제 불가 매입용. 부가세를 공제받지 않고 비용/자산 원가에 합산합니다."
+      },
+      "invoiceLabel": {
+        "en_US": "10%",
+        "ko_KR": "부가세 10%(불공제)"
+      },
+      "taxGroupXmlid": "tax_group_vat",
+      "typeTaxUse": "purchase",
+      "amountType": "percent",
+      "amount": "10",
+      "active": true,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["l10n_kr_domestic"],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["[매입] 공급가액 - 불공제 10%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["[매입] 세액 - 불공제 10%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": false
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["[매입] 공급가액 - 불공제 10%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["[매입] 세액 - 불공제 10%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kr_Purchase_10_fa_nd",
+      "name": {
+        "en_US": "10% FA ND",
+        "ko_KR": "부가세 10% (고정자산 불공제)"
+      },
+      "description": {
+        "en_US": "For non-deductible fixed asset purchases (e.g. non-business passenger cars). Adds VAT directly to the asset cost instead of receivable.",
+        "ko_KR": "비영업용 승용차 등 공제 불가 고정자산 매입용. 부가세를 공제받지 않고 자산 원가에 합산합니다."
+      },
+      "invoiceLabel": {
+        "en_US": "10%",
+        "ko_KR": "부가세 10%(불공제)"
+      },
+      "taxGroupXmlid": "tax_group_vat",
+      "typeTaxUse": "purchase",
+      "amountType": "percent",
+      "amount": "10",
+      "active": true,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["l10n_kr_domestic"],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["[매입] 공급가액 - 고정자산 불공제 10%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["[매입] 세액 - 고정자산 불공제 10%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": false
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["[매입] 공급가액 - 고정자산 불공제 10%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["[매입] 세액 - 고정자산 불공제 10%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kr_Purchase_0",
+      "name": {
+        "en_US": "0%",
+        "ko_KR": "영세율 0%"
+      },
+      "description": {
+        "en_US": "For zero-rated purchases. Tracks base amount under tax invoice purchases with 0% VAT.",
+        "ko_KR": "수출 원자재 등의 영세율 세금계산서 수취용. 세액은 0원이며, 매입 실적으로 집계됩니다."
+      },
+      "invoiceLabel": {
+        "en_US": "0%",
+        "ko_KR": "영세율 0%"
+      },
+      "taxGroupXmlid": "tax_group_zero_rate",
+      "typeTaxUse": "purchase",
+      "amountType": "percent",
+      "amount": "0",
+      "active": true,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["l10n_kr_domestic_zr"],
+      "originalTaxXmlids": ["l10n_kr_Purchase_10", "l10n_kr_Purchase_simp"],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["[매입] 공급가액 - 영세"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": [],
+          "factorPercent": "100",
+          "accountXmlid": "l10n_kr_104950",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["[매입] 공급가액 - 영세"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": [],
+          "factorPercent": "100",
+          "accountXmlid": "l10n_kr_104950",
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kr_Purchase_10_im",
+      "name": {
+        "en_US": "10% IM (Tax Only)",
+        "ko_KR": "수입세금계산서 10%"
+      },
+      "description": {
+        "en_US": "Tax code for customs-issued import tax invoices. Automatically deducts the tax base from the total document amount so that only the 10% VAT payable is recorded as Accounts Payable (AP).",
+        "ko_KR": "세관에서 발급한 수입세금계산서를 입력할 때 사용하는 전용 세금 코드입니다. 일반 매입과 달리, 서류에 기재된 총액을 입력하면 시스템이 자동으로 공급가액을 차감(제외)하여 세관에 실제 납부할 '부가세액(10%)'만 미지급금(AP)으로 회계 처리합니다."
+      },
+      "invoiceLabel": {
+        "en_US": "10%"
+      },
+      "taxGroupXmlid": null,
+      "typeTaxUse": "purchase",
+      "amountType": "group",
+      "amount": null,
+      "active": true,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["l10n_kr_overseas"],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": ["l10n_kr_Purchase_sub_base", "l10n_kr_Purchase_10_im_c"],
+      "repartitionLines": []
+    },
+    {
+      "xmlid": "l10n_kr_Purchase_tf",
+      "name": {
+        "en_US": "Exempt",
+        "ko_KR": "면세"
+      },
+      "description": {
+        "en_US": "For purchasing tax-exempt goods with exempt invoices. Tracks base amount with zero tax impact.",
+        "ko_KR": "면세 재화 매입 및 계산서 수취용. 부가세 계산 영향 없이 면세 매입실적으로 보고됩니다."
+      },
+      "invoiceLabel": {
+        "en_US": "Exempt",
+        "ko_KR": "면세"
+      },
+      "taxGroupXmlid": "tax_group_exempt",
+      "typeTaxUse": "purchase",
+      "amountType": "percent",
+      "amount": "0",
+      "active": true,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["l10n_kr_overseas", "l10n_kr_domestic_exempt"],
+      "originalTaxXmlids": ["l10n_kr_Purchase_10", "l10n_kr_Purchase_simp"],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["[매입] 공급가액 - 면세"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": [],
+          "factorPercent": "100",
+          "accountXmlid": "l10n_kr_104950",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["[매입] 공급가액 - 면세"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": [],
+          "factorPercent": "100",
+          "accountXmlid": "l10n_kr_104950",
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kr_Purchase_4_dp",
+      "name": {
+        "en_US": "4% DP",
+        "ko_KR": "의제매입 4/104"
+      },
+      "description": {
+        "en_US": "For processing exempt agricultural products. Automatically extracts a statutory rate as deductible input VAT.",
+        "ko_KR": "면세 농산물 가공/제조용. 매입가에서 법정 비중만큼 세액을 역산 추출하여 공제받습니다."
+      },
+      "invoiceLabel": {
+        "en_US": "4%",
+        "ko_KR": "의제매입 4/104"
+      },
+      "taxGroupXmlid": "tax_group_vat_dp",
+      "typeTaxUse": "purchase",
+      "amountType": "percent",
+      "amount": "4",
+      "active": true,
+      "priceIncludeOverride": "tax_included",
+      "fiscalPositionXmlids": ["l10n_kr_domestic"],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["[매입] 공급가액 - 의제"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["[매입] 세액 - 의제"],
+          "factorPercent": "100",
+          "accountXmlid": "l10n_kr_104950",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["[매입] 공급가액 - 의제"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["[매입] 세액 - 의제"],
+          "factorPercent": "100",
+          "accountXmlid": "l10n_kr_104950",
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kr_Purchase_3_dp",
+      "name": {
+        "en_US": "3% RP",
+        "ko_KR": "재활용 3/103"
+      },
+      "description": {
+        "en_US": "For buying recycled waste from non-businesses. Calculates a statutory percentage as deductible input VAT.",
+        "ko_KR": "비사업자 대상 폐자원 매입용. 매입액의 법정 비율을 계산해 매입세액으로 공제합니다."
+      },
+      "invoiceLabel": {
+        "en_US": "3%",
+        "ko_KR": "재활용 3/103"
+      },
+      "taxGroupXmlid": "tax_group_vat_rp",
+      "typeTaxUse": "purchase",
+      "amountType": "percent",
+      "amount": "3",
+      "active": true,
+      "priceIncludeOverride": "tax_included",
+      "fiscalPositionXmlids": ["l10n_kr_domestic"],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["[매입] 공급가액 - 재활용"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["[매입] 세액 - 재활용"],
+          "factorPercent": "100",
+          "accountXmlid": "l10n_kr_104950",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["[매입] 공급가액 - 재활용"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["[매입] 세액 - 재활용"],
+          "factorPercent": "100",
+          "accountXmlid": "l10n_kr_104950",
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kr_Purchase_simp",
+      "name": {
+        "en_US": "10% Simplified",
+        "ko_KR": "부가세 10% (간이과세자)"
+      },
+      "description": {
+        "en_US": "For simplified taxpayers only. Deducts 0.5% of the total price (supply value + VAT); the rest of the VAT is added to the expense/asset cost.",
+        "ko_KR": "간이과세자 전용. 공급대가의 0.5%만 공제되며, 나머지 부가세는 비용/자산 원가에 합산됩니다."
+      },
+      "invoiceLabel": {
+        "en_US": "10%",
+        "ko_KR": "부가세 10%"
+      },
+      "taxGroupXmlid": "tax_group_vat",
+      "typeTaxUse": "purchase",
+      "amountType": "percent",
+      "amount": "10",
+      "active": false,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["[매입] 공급가액 - 10%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["[매입] 세액 - 10%"],
+          "factorPercent": "5.5",
+          "accountXmlid": "l10n_kr_104950",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["[매입] 세액 - 10%"],
+          "factorPercent": "94.5",
+          "accountXmlid": null,
+          "useInTaxClosing": false
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["[매입] 공급가액 - 10%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["[매입] 세액 - 10%"],
+          "factorPercent": "5.5",
+          "accountXmlid": "l10n_kr_104950",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["[매입] 세액 - 10%"],
+          "factorPercent": "94.5",
+          "accountXmlid": null,
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kr_Sale_simp_15",
+      "name": {
+        "en_US": "10% RETAIL",
+        "ko_KR": "10% (소매업, 음식점업 등)"
+      },
+      "description": {
+        "en_US": "For simplified taxpayers. Applies industry-specific rates to calculate effective VAT",
+        "ko_KR": "간이과세자 전용. 업종별 부가가치율(15%~40%)을 곱해 최종 실효 부가세율을 계산합니다."
+      },
+      "invoiceLabel": {
+        "en_US": "10%",
+        "ko_KR": "부가세 10%"
+      },
+      "taxGroupXmlid": "tax_group_vat",
+      "typeTaxUse": "sale",
+      "amountType": "percent",
+      "amount": "10",
+      "active": false,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["[간이매출] 공급가액 - 15%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["[간이매출] 세액 - 15%"],
+          "factorPercent": "16.5",
+          "accountXmlid": "l10n_kr_210950",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["[간이매출] 공급가액 - 15%"],
+          "factorPercent": "83.5",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["[간이매출] 공급가액 - 15%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["[간이매출] 세액 - 15%"],
+          "factorPercent": "16.5",
+          "accountXmlid": "l10n_kr_210950",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["[간이매출] 공급가액 - 15%"],
+          "factorPercent": "83.5",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kr_Sale_simp_20",
+      "name": {
+        "en_US": "10% MFG",
+        "ko_KR": "10% (제조업, 농ᆞ임ᆞ어업 등)"
+      },
+      "description": {
+        "en_US": "For simplified taxpayers. Applies industry-specific rates to calculate effective VAT",
+        "ko_KR": "간이과세자 전용. 업종별 부가가치율(15%~40%)을 곱해 최종 실효 부가세율을 계산합니다."
+      },
+      "invoiceLabel": {
+        "en_US": "10%",
+        "ko_KR": "부가세 10%"
+      },
+      "taxGroupXmlid": "tax_group_vat",
+      "typeTaxUse": "sale",
+      "amountType": "percent",
+      "amount": "10",
+      "active": false,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["[간이매출] 공급가액 - 20%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["[간이매출] 세액 - 20%"],
+          "factorPercent": "22",
+          "accountXmlid": "l10n_kr_210950",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["[간이매출] 공급가액 - 20%"],
+          "factorPercent": "78",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["[간이매출] 공급가액 - 20%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["[간이매출] 세액 - 20%"],
+          "factorPercent": "22",
+          "accountXmlid": "l10n_kr_210950",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["[간이매출] 공급가액 - 20%"],
+          "factorPercent": "78",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kr_Sale_simp_25",
+      "name": {
+        "en_US": "10% STAY",
+        "ko_KR": "10% (숙박업)"
+      },
+      "description": {
+        "en_US": "For simplified taxpayers. Applies industry-specific rates to calculate effective VAT",
+        "ko_KR": "간이과세자 전용. 업종별 부가가치율(15%~40%)을 곱해 최종 실효 부가세율을 계산합니다."
+      },
+      "invoiceLabel": {
+        "en_US": "10%",
+        "ko_KR": "부가세 10%"
+      },
+      "taxGroupXmlid": "tax_group_vat",
+      "typeTaxUse": "sale",
+      "amountType": "percent",
+      "amount": "10",
+      "active": false,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["[간이매출] 공급가액 - 25%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["[간이매출] 세액 - 25%"],
+          "factorPercent": "27.5",
+          "accountXmlid": "l10n_kr_210950",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["[간이매출] 공급가액 - 25%"],
+          "factorPercent": "72.5",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["[간이매출] 공급가액 - 25%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["[간이매출] 세액 - 25%"],
+          "factorPercent": "27.5",
+          "accountXmlid": "l10n_kr_210950",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["[간이매출] 공급가액 - 25%"],
+          "factorPercent": "72.5",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kr_Sale_simp_30",
+      "name": {
+        "en_US": "10% CONST",
+        "ko_KR": "10% (건설업, 정보통신업 등)"
+      },
+      "description": {
+        "en_US": "For simplified taxpayers. Applies industry-specific rates to calculate effective VAT",
+        "ko_KR": "간이과세자 전용. 업종별 부가가치율(15%~40%)을 곱해 최종 실효 부가세율을 계산합니다."
+      },
+      "invoiceLabel": {
+        "en_US": "10%",
+        "ko_KR": "부가세 10%"
+      },
+      "taxGroupXmlid": "tax_group_vat",
+      "typeTaxUse": "sale",
+      "amountType": "percent",
+      "amount": "10",
+      "active": false,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["[간이매출] 공급가액 - 30%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["[간이매출] 세액 - 30%"],
+          "factorPercent": "33",
+          "accountXmlid": "l10n_kr_210950",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["[간이매출] 공급가액 - 30%"],
+          "factorPercent": "67",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["[간이매출] 공급가액 - 30%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["[간이매출] 세액 - 30%"],
+          "factorPercent": "33",
+          "accountXmlid": "l10n_kr_210950",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["[간이매출] 공급가액 - 30%"],
+          "factorPercent": "67",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kr_Sale_simp_40",
+      "name": {
+        "en_US": "10% PPT",
+        "ko_KR": "10% (부동산임대업, 금융업 등)"
+      },
+      "description": {
+        "en_US": "For simplified taxpayers. Applies industry-specific rates to calculate effective VAT",
+        "ko_KR": "간이과세자 전용. 업종별 부가가치율(15%~40%)을 곱해 최종 실효 부가세율을 계산합니다."
+      },
+      "invoiceLabel": {
+        "en_US": "10%",
+        "ko_KR": "부가세 10%"
+      },
+      "taxGroupXmlid": "tax_group_vat",
+      "typeTaxUse": "sale",
+      "amountType": "percent",
+      "amount": "10",
+      "active": false,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": ["[간이매출] 공급가액 - 40%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["[간이매출] 세액 - 40%"],
+          "factorPercent": "44",
+          "accountXmlid": "l10n_kr_210950",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["[간이매출] 공급가액 - 40%"],
+          "factorPercent": "56",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": ["[간이매출] 공급가액 - 40%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["[간이매출] 세액 - 40%"],
+          "factorPercent": "44",
+          "accountXmlid": "l10n_kr_210950",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["[간이매출] 공급가액 - 40%"],
+          "factorPercent": "56",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kr_Purchase_sub_base",
+      "name": {
+        "en_US": "Subtract Base",
+        "ko_KR": "공급가액 차감"
+      },
+      "description": {
+        "en_US": "Base Deduction for Import Tax Invoice",
+        "ko_KR": "수입세금계산서 공급가액 차감"
+      },
+      "invoiceLabel": null,
+      "taxGroupXmlid": "tax_group_sub_base",
+      "typeTaxUse": "none",
+      "amountType": "percent",
+      "amount": "-100",
+      "active": true,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": [],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["[수입] 공급가액 - 10%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": false
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": [],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["[수입] 공급가액 - 10%"],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_kr_Purchase_10_im_c",
+      "name": {
+        "en_US": "10%",
+        "ko_KR": "부가세 10%"
+      },
+      "description": {
+        "en_US": "Standard taxable domestic purchases. Generates 10% input VAT (VAT Receivable) for tax deduction.",
+        "ko_KR": "국내 과세 매입용. 10% 부가세 대급금을 발생시켜 공제대상 매입세액으로 잡습니다."
+      },
+      "invoiceLabel": {
+        "en_US": "10%"
+      },
+      "taxGroupXmlid": "tax_group_vat",
+      "typeTaxUse": "none",
+      "amountType": "percent",
+      "amount": "10",
+      "active": true,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "childrenTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "tagNames": [],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "tagNames": ["[매입] 세액 - 10%"],
+          "factorPercent": "100",
+          "accountXmlid": "l10n_kr_104950",
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "tagNames": [],
+          "factorPercent": "100",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "tagNames": ["[매입] 세액 - 10%"],
+          "factorPercent": "100",
+          "accountXmlid": "l10n_kr_104950",
+          "useInTaxClosing": null
+        }
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "xmlid": "l10n_kr_account_tag_income_tax_expense",
+      "name": "Income Tax Expense",
+      "applicability": "accounts",
+      "countryCode": "KR",
+      "nameKo": "법인세비용"
+    },
+    {
+      "xmlid": "l10n_kr_account_tag_other_comprehensive_income",
+      "name": "Other Comprehensive Income",
+      "applicability": "accounts",
+      "countryCode": "KR",
+      "nameKo": "기타포괄손익누계액"
+    },
+    {
+      "xmlid": "l10n_kr_tag_sales_base_10",
+      "name": "[매출] 공급가액 - 10%",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_sales_tax",
+      "name": "[매출] 세액",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_sales_base_zero",
+      "name": "[매출] 공급가액 - 영세",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_sales_base_exempt",
+      "name": "[매출] 공급가액 - 면세",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_purchase_base_10",
+      "name": "[매입] 공급가액 - 10%",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_purchase_tax_10",
+      "name": "[매입] 세액 - 10%",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_purchase_base_fixed_asset_10",
+      "name": "[매입] 공급가액 - 고정자산 10%",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_purchase_tax_fixed_asset_10",
+      "name": "[매입] 세액 - 고정자산 10%",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_purchase_base_nd_10",
+      "name": "[매입] 공급가액 - 불공제 10%",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_purchase_tax_nd_10",
+      "name": "[매입] 세액 - 불공제 10%",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_purchase_base_zero",
+      "name": "[매입] 공급가액 - 영세",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_purchase_base_exempt",
+      "name": "[매입] 공급가액 - 면세",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_purchase_base_deemed",
+      "name": "[매입] 공급가액 - 의제",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_purchase_tax_deemed",
+      "name": "[매입] 세액 - 의제",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_purchase_base_recycled",
+      "name": "[매입] 공급가액 - 재활용",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_purchase_tax_recycled",
+      "name": "[매입] 세액 - 재활용",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_purchase_base_fixed_asset_nd_10",
+      "name": "[매입] 공급가액 - 고정자산 불공제 10%",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_purchase_tax_fixed_asset_nd_10",
+      "name": "[매입] 세액 - 고정자산 불공제 10%",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_simplified_sales_base_15",
+      "name": "[간이매출] 공급가액 - 15%",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_simplified_sales_tax_15",
+      "name": "[간이매출] 세액 - 15%",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_simplified_sales_base_20",
+      "name": "[간이매출] 공급가액 - 20%",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_simplified_sales_tax_20",
+      "name": "[간이매출] 세액 - 20%",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_simplified_sales_base_25",
+      "name": "[간이매출] 공급가액 - 25%",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_simplified_sales_tax_25",
+      "name": "[간이매출] 세액 - 25%",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_simplified_sales_base_30",
+      "name": "[간이매출] 공급가액 - 30%",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_simplified_sales_tax_30",
+      "name": "[간이매출] 세액 - 30%",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_simplified_sales_base_40",
+      "name": "[간이매출] 공급가액 - 40%",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_simplified_sales_tax_40",
+      "name": "[간이매출] 세액 - 40%",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    },
+    {
+      "xmlid": "l10n_kr_tag_import_base_10",
+      "name": "[수입] 공급가액 - 10%",
+      "applicability": "taxes",
+      "countryCode": "KR",
+      "nameKo": ""
+    }
+  ],
+  "tagNames": [
+    "[매출] 공급가액 - 10%",
+    "[매출] 세액",
+    "[매출] 공급가액 - 영세",
+    "[매출] 공급가액 - 면세",
+    "[매입] 공급가액 - 10%",
+    "[매입] 세액 - 10%",
+    "[매입] 공급가액 - 고정자산 10%",
+    "[매입] 세액 - 고정자산 10%",
+    "[매입] 공급가액 - 불공제 10%",
+    "[매입] 세액 - 불공제 10%",
+    "[매입] 공급가액 - 고정자산 불공제 10%",
+    "[매입] 세액 - 고정자산 불공제 10%",
+    "[매입] 공급가액 - 영세",
+    "[매입] 공급가액 - 면세",
+    "[매입] 공급가액 - 의제",
+    "[매입] 세액 - 의제",
+    "[매입] 공급가액 - 재활용",
+    "[매입] 세액 - 재활용",
+    "[간이매출] 공급가액 - 15%",
+    "[간이매출] 세액 - 15%",
+    "[간이매출] 공급가액 - 20%",
+    "[간이매출] 세액 - 20%",
+    "[간이매출] 공급가액 - 25%",
+    "[간이매출] 세액 - 25%",
+    "[간이매출] 공급가액 - 30%",
+    "[간이매출] 세액 - 30%",
+    "[간이매출] 공급가액 - 40%",
+    "[간이매출] 세액 - 40%",
+    "[수입] 공급가액 - 10%"
+  ]
+}

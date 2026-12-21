@@ -9,18 +9,22 @@ export const ROUTED_MODELS: readonly string[] = [
   'ir.actions.actions',
   'ir.actions.act_window',
   'ir.actions.client',
+  'ir.attachment',
+  'ir.model',
   'ir.ui.menu',
   'ir.ui.view',
   'res.company',
   'res.currency',
   'res.groups',
   'res.lang',
+  'res.partner',
   'res.users',
 ];
 
 /** The read methods of the generic surface (apps/api/src/web/web.orm.ts). */
 export const ROUTED_METHODS: readonly string[] = [
   'read',
+  'search',
   'search_read',
   'search_count',
   'fields_get',
@@ -130,8 +134,23 @@ export const routes: readonly ApiRoute[] = [
     request: modelCall,
   },
   {
-    // The generic model surface: read/search_read/search_count/fields_get/
-    // name_search/get_views on the allow-listed models.
+    // ir.http.lazy_session_info: the lazy half of session_info, fetched after
+    // WEB_CLIENT_READY (is_demo for the developer-tools settings widget).
+    match: { model: 'ir.http', method: 'lazy_session_info' },
+    request: modelCall,
+  },
+  {
+    // ir.model helpers of the model selector and the properties field.
+    match: { model: 'ir.model', method: 'display_name_for' },
+    request: modelCall,
+  },
+  {
+    match: { model: 'ir.model', method: 'get_available_models' },
+    request: modelCall,
+  },
+  {
+    // The generic model surface: read/search/search_read/search_count/
+    // fields_get/name_search/get_views on the allow-listed models.
     test: isModelRead,
     request: modelCall,
   },

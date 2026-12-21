@@ -1,0 +1,453 @@
+{
+  "provenance": {
+    "module": "l10n_ie",
+    "odooCommit": "67611077d3ee",
+    "source": "data/tax_report-ie.xml",
+    "autoSequence": false
+  },
+  "counts": {
+    "reports": 1,
+    "columns": 1,
+    "lines": 9,
+    "expressions": 11,
+    "taxTagExpressions": 8,
+    "aggregationExpressions": 3
+  },
+  "report": {
+    "xmlid": "l10n_ie_tr",
+    "name": {
+      "en_US": "Tax Report"
+    },
+    "rootReportXmlid": "account.generic_tax_report",
+    "countryXmlid": "base.ie",
+    "allowForeignVat": true,
+    "availabilityCondition": "country",
+    "sequence": null
+  },
+  "columns": [
+    {
+      "xmlid": "l10n_ie_tr_balance",
+      "sequence": null,
+      "name": {
+        "en_US": "Balance"
+      },
+      "expressionLabel": "balance"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "l10n_ie_tr_T1",
+      "code": "l10n_ie_tr_T1",
+      "name": {
+        "en_US": "T1: VAT on Sales"
+      },
+      "hierarchyLevel": 1,
+      "sequence": null,
+      "parentXmlid": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "l10n_ie_tr_T1_tag",
+          "lineXmlid": "l10n_ie_tr_T1",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-T1",
+          "subformula": null,
+          "sequence": null,
+          "references": {
+            "taxTags": ["T1"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_ie_tr_T2",
+      "code": "l10n_ie_tr_T2",
+      "name": {
+        "en_US": "T2: VAT on Purchases"
+      },
+      "hierarchyLevel": 1,
+      "sequence": null,
+      "parentXmlid": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "l10n_ie_tr_T2_tag",
+          "lineXmlid": "l10n_ie_tr_T2",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "T2",
+          "subformula": null,
+          "sequence": null,
+          "references": {
+            "taxTags": ["T2"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_ie_tr_T3",
+      "code": null,
+      "name": {
+        "en_US": "T3: VAT payable"
+      },
+      "hierarchyLevel": 1,
+      "sequence": null,
+      "parentXmlid": null,
+      "foldability": "never_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "l10n_ie_tr_T3_aggregation",
+          "lineXmlid": "l10n_ie_tr_T3",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "l10n_ie_tr_T1.balance - l10n_ie_tr_T2.balance",
+          "subformula": "if_above(EUR(0))",
+          "sequence": null,
+          "references": {
+            "taxTags": [],
+            "lineCodes": ["l10n_ie_tr_T1", "l10n_ie_tr_T2"]
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_ie_tr_T4",
+      "code": null,
+      "name": {
+        "en_US": "T4: VAT repayable"
+      },
+      "hierarchyLevel": 1,
+      "sequence": null,
+      "parentXmlid": null,
+      "foldability": "never_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "l10n_ie_tr_T4_aggregation",
+          "lineXmlid": "l10n_ie_tr_T4",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "l10n_ie_tr_T2.balance - l10n_ie_tr_T1.balance",
+          "subformula": "if_above(EUR(0))",
+          "sequence": null,
+          "references": {
+            "taxTags": [],
+            "lineCodes": ["l10n_ie_tr_T2", "l10n_ie_tr_T1"]
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_ie_tr_E1",
+      "code": "l10n_ie_tr_E1",
+      "name": {
+        "en_US": "E1: intra-EU supplies of goods"
+      },
+      "hierarchyLevel": 1,
+      "sequence": null,
+      "parentXmlid": null,
+      "foldability": "never_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "l10n_ie_tr_E1_tag",
+          "lineXmlid": "l10n_ie_tr_E1",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "l10n_ie_tr_E1.goods + l10n_ie_tr_E1.triangular",
+          "subformula": null,
+          "sequence": null,
+          "references": {
+            "taxTags": [],
+            "lineCodes": ["l10n_ie_tr_E1"]
+          }
+        },
+        {
+          "xmlid": "l10n_ie_tr_E1_goods_tag",
+          "lineXmlid": "l10n_ie_tr_E1",
+          "label": "goods",
+          "engine": "tax_tags",
+          "formula": "-E1",
+          "subformula": null,
+          "sequence": null,
+          "references": {
+            "taxTags": ["E1"],
+            "lineCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_ie_tr_E1_triangular_tag",
+          "lineXmlid": "l10n_ie_tr_E1",
+          "label": "triangular",
+          "engine": "tax_tags",
+          "formula": "-ET1",
+          "subformula": null,
+          "sequence": null,
+          "references": {
+            "taxTags": ["ET1"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_ie_tr_E2",
+      "code": "l10n_ie_tr_E2",
+      "name": {
+        "en_US": "E2: intra-EU acquisitions of goods"
+      },
+      "hierarchyLevel": 1,
+      "sequence": null,
+      "parentXmlid": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "l10n_ie_tr_E2_tag",
+          "lineXmlid": "l10n_ie_tr_E2",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "E2",
+          "subformula": null,
+          "sequence": null,
+          "references": {
+            "taxTags": ["E2"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_ie_tr_ES1",
+      "code": "l10n_ie_tr_ES1",
+      "name": {
+        "en_US": "ES1: intra-EU supply of service"
+      },
+      "hierarchyLevel": 1,
+      "sequence": null,
+      "parentXmlid": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "l10n_ie_tr_ES1_tag",
+          "lineXmlid": "l10n_ie_tr_ES1",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-ES1",
+          "subformula": null,
+          "sequence": null,
+          "references": {
+            "taxTags": ["ES1"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_ie_tr_ES2",
+      "code": "l10n_ie_tr_ES2",
+      "name": {
+        "en_US": "ES2: intra-EU acquisition of services"
+      },
+      "hierarchyLevel": 1,
+      "sequence": null,
+      "parentXmlid": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "l10n_ie_tr_ES2_tag",
+          "lineXmlid": "l10n_ie_tr_ES2",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "ES2",
+          "subformula": null,
+          "sequence": null,
+          "references": {
+            "taxTags": ["ES2"],
+            "lineCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_ie_tr_PA1",
+      "code": "l10n_ie_tr_PA1",
+      "name": {
+        "en_US": "PA1: postponed accounting"
+      },
+      "hierarchyLevel": 1,
+      "sequence": null,
+      "parentXmlid": null,
+      "foldability": "always_unfolded",
+      "childXmlids": [],
+      "expressions": [
+        {
+          "xmlid": "l10n_ie_tr_PA1_tag",
+          "lineXmlid": "l10n_ie_tr_PA1",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "PA1",
+          "subformula": null,
+          "sequence": null,
+          "references": {
+            "taxTags": ["PA1"],
+            "lineCodes": []
+          }
+        }
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "xmlid": "l10n_ie_tr_T1_tag",
+      "lineXmlid": "l10n_ie_tr_T1",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "-T1",
+      "subformula": null,
+      "sequence": null,
+      "references": {
+        "taxTags": ["T1"],
+        "lineCodes": []
+      }
+    },
+    {
+      "xmlid": "l10n_ie_tr_T2_tag",
+      "lineXmlid": "l10n_ie_tr_T2",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "T2",
+      "subformula": null,
+      "sequence": null,
+      "references": {
+        "taxTags": ["T2"],
+        "lineCodes": []
+      }
+    },
+    {
+      "xmlid": "l10n_ie_tr_T3_aggregation",
+      "lineXmlid": "l10n_ie_tr_T3",
+      "label": "balance",
+      "engine": "aggregation",
+      "formula": "l10n_ie_tr_T1.balance - l10n_ie_tr_T2.balance",
+      "subformula": "if_above(EUR(0))",
+      "sequence": null,
+      "references": {
+        "taxTags": [],
+        "lineCodes": ["l10n_ie_tr_T1", "l10n_ie_tr_T2"]
+      }
+    },
+    {
+      "xmlid": "l10n_ie_tr_T4_aggregation",
+      "lineXmlid": "l10n_ie_tr_T4",
+      "label": "balance",
+      "engine": "aggregation",
+      "formula": "l10n_ie_tr_T2.balance - l10n_ie_tr_T1.balance",
+      "subformula": "if_above(EUR(0))",
+      "sequence": null,
+      "references": {
+        "taxTags": [],
+        "lineCodes": ["l10n_ie_tr_T2", "l10n_ie_tr_T1"]
+      }
+    },
+    {
+      "xmlid": "l10n_ie_tr_E1_tag",
+      "lineXmlid": "l10n_ie_tr_E1",
+      "label": "balance",
+      "engine": "aggregation",
+      "formula": "l10n_ie_tr_E1.goods + l10n_ie_tr_E1.triangular",
+      "subformula": null,
+      "sequence": null,
+      "references": {
+        "taxTags": [],
+        "lineCodes": ["l10n_ie_tr_E1"]
+      }
+    },
+    {
+      "xmlid": "l10n_ie_tr_E1_goods_tag",
+      "lineXmlid": "l10n_ie_tr_E1",
+      "label": "goods",
+      "engine": "tax_tags",
+      "formula": "-E1",
+      "subformula": null,
+      "sequence": null,
+      "references": {
+        "taxTags": ["E1"],
+        "lineCodes": []
+      }
+    },
+    {
+      "xmlid": "l10n_ie_tr_E1_triangular_tag",
+      "lineXmlid": "l10n_ie_tr_E1",
+      "label": "triangular",
+      "engine": "tax_tags",
+      "formula": "-ET1",
+      "subformula": null,
+      "sequence": null,
+      "references": {
+        "taxTags": ["ET1"],
+        "lineCodes": []
+      }
+    },
+    {
+      "xmlid": "l10n_ie_tr_E2_tag",
+      "lineXmlid": "l10n_ie_tr_E2",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "E2",
+      "subformula": null,
+      "sequence": null,
+      "references": {
+        "taxTags": ["E2"],
+        "lineCodes": []
+      }
+    },
+    {
+      "xmlid": "l10n_ie_tr_ES1_tag",
+      "lineXmlid": "l10n_ie_tr_ES1",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "-ES1",
+      "subformula": null,
+      "sequence": null,
+      "references": {
+        "taxTags": ["ES1"],
+        "lineCodes": []
+      }
+    },
+    {
+      "xmlid": "l10n_ie_tr_ES2_tag",
+      "lineXmlid": "l10n_ie_tr_ES2",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "ES2",
+      "subformula": null,
+      "sequence": null,
+      "references": {
+        "taxTags": ["ES2"],
+        "lineCodes": []
+      }
+    },
+    {
+      "xmlid": "l10n_ie_tr_PA1_tag",
+      "lineXmlid": "l10n_ie_tr_PA1",
+      "label": "balance",
+      "engine": "tax_tags",
+      "formula": "PA1",
+      "subformula": null,
+      "sequence": null,
+      "references": {
+        "taxTags": ["PA1"],
+        "lineCodes": []
+      }
+    }
+  ]
+}

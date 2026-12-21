@@ -1,0 +1,2258 @@
+{
+  "provenance": {
+    "module": "l10n_gr",
+    "source": "data/account_tax_report_data.xml",
+    "odooCommit": "67611077d3ee"
+  },
+  "counts": {
+    "reports": 1,
+    "columns": 1,
+    "lines": 64,
+    "linesWithParent": 61,
+    "topLevelLines": 3,
+    "xmlExpressions": 73,
+    "aggregationShortcuts": 7,
+    "effectiveExpressions": 80,
+    "taxTagsExpressions": 43,
+    "aggregationExpressions": 17,
+    "externalExpressions": 13,
+    "taxTagReferences": 43,
+    "aggregationReferences": 54
+  },
+  "report": {
+    "xmlid": "tax_report",
+    "module": "l10n_gr",
+    "name": {
+      "en_US": "Tax Report",
+      "el_GR": "Φορολογική έκθεση"
+    },
+    "countryRef": "base.gr",
+    "rootReportRef": "account.generic_tax_report",
+    "allowForeignVat": true,
+    "availabilityCondition": "country",
+    "sequence": 10,
+    "columns": [
+      {
+        "xmlid": "tax_report_balance",
+        "sequence": 20,
+        "name": {
+          "en_US": "Balance",
+          "el_GR": "Υπόλοιπο"
+        },
+        "expressionLabel": "balance",
+        "figureType": "monetary"
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "l10n_gr_tr_table_B",
+        "code": null,
+        "name": {
+          "en_US": "B. TABLE OF OUTPUTS – INPUTS after the reduction (according to the VAT rates) of refunds - deductions",
+          "el_GR": "B. ΠΙΝΑΚΑΣ ΕΚΡΟΩΝ - ΕΙΣΡΟΩΝ μετά τη μείωση (σύμφωνα με τους συντελεστές ΦΠΑ) των επιστροφών - εκπτώσεων"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 30,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_gr_tr_section_a",
+        "code": null,
+        "name": {
+          "en_US": "a. Taxable outputs - output tax",
+          "el_GR": "a. Φορολογητέες εκροές - φόρος εκροών"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "l10n_gr_tr_table_B",
+        "sequence": 40,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_gr_tr_301",
+        "code": "l10n_gr_301",
+        "name": {
+          "en_US": "301 - Sales 13%",
+          "el_GR": "301 - Πωλήσεις 13%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_a",
+        "sequence": 50,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_301_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_gr_301.sale + l10n_gr_301.purchase",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_gr_301"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_gr_tr_301_tag_sale",
+            "source": "xml",
+            "label": "sale",
+            "engine": "tax_tags",
+            "formula": "-301",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["301"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_gr_tr_301_tag_purchase",
+            "source": "xml",
+            "label": "purchase",
+            "engine": "tax_tags",
+            "formula": "301rc",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["301rc"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_302",
+        "code": "l10n_gr_302",
+        "name": {
+          "en_US": "302 - Sales 6%",
+          "el_GR": "302 - Πωλήσεις 6%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_a",
+        "sequence": 60,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_302_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_gr_302.sale + l10n_gr_302.purchase",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_gr_302"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_gr_tr_302_tag_sale",
+            "source": "xml",
+            "label": "sale",
+            "engine": "tax_tags",
+            "formula": "-302",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["302"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_gr_tr_302_tag_purchase",
+            "source": "xml",
+            "label": "purchase",
+            "engine": "tax_tags",
+            "formula": "302rc",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["302rc"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_303",
+        "code": "l10n_gr_303",
+        "name": {
+          "en_US": "303 - Sales 24%",
+          "el_GR": "303 - Πωλήσεις 24%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_a",
+        "sequence": 70,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_303_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_gr_303.sale + l10n_gr_303.purchase",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_gr_303"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_gr_tr_303_tag_sale",
+            "source": "xml",
+            "label": "sale",
+            "engine": "tax_tags",
+            "formula": "-303",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["303"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_gr_tr_303_tag_purchase",
+            "source": "xml",
+            "label": "purchase",
+            "engine": "tax_tags",
+            "formula": "303rc",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["303rc"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_308",
+        "code": "l10n_gr_308",
+        "name": {
+          "en_US": "308 - Sales 4% (Article 31)",
+          "el_GR": "308 - Πωλήσεις 4% (άρθρο 31)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_a",
+        "sequence": 80,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_308_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_gr_308.sale + l10n_gr_308.purchase",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_gr_308"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_gr_tr_308_tag_sale",
+            "source": "xml",
+            "label": "sale",
+            "engine": "tax_tags",
+            "formula": "-308",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["308"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_gr_tr_308_tag_purchase",
+            "source": "xml",
+            "label": "purchase",
+            "engine": "tax_tags",
+            "formula": "308rc",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["308rc"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_304",
+        "code": "l10n_gr_304",
+        "name": {
+          "en_US": "304 - Sales 9%",
+          "el_GR": "304 - Πωλήσεις 9%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_a",
+        "sequence": 90,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_304_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_gr_304.sale + l10n_gr_304.purchase",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_gr_304"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_gr_tr_304_tag_sale",
+            "source": "xml",
+            "label": "sale",
+            "engine": "tax_tags",
+            "formula": "-304",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["304"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_gr_tr_304_tag_purchase",
+            "source": "xml",
+            "label": "purchase",
+            "engine": "tax_tags",
+            "formula": "304rc",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["304rc"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_305",
+        "code": "l10n_gr_305",
+        "name": {
+          "en_US": "305 - Sales 4%",
+          "el_GR": "305 - Πωλήσεις 4%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_a",
+        "sequence": 100,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_305_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_gr_305.sale + l10n_gr_305.purchase",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_gr_305"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_gr_tr_305_tag_sale",
+            "source": "xml",
+            "label": "sale",
+            "engine": "tax_tags",
+            "formula": "-305",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["305"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_gr_tr_305_tag_purchase",
+            "source": "xml",
+            "label": "purchase",
+            "engine": "tax_tags",
+            "formula": "305rc",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["305rc"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_306",
+        "code": "l10n_gr_306",
+        "name": {
+          "en_US": "306 - Sales 17%",
+          "el_GR": "306 - Πωλήσεις 17%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_a",
+        "sequence": 110,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_306_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_gr_306.sale + l10n_gr_306.purchase",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_gr_306"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_gr_tr_306_tag_sale",
+            "source": "xml",
+            "label": "sale",
+            "engine": "tax_tags",
+            "formula": "-306",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["306"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_gr_tr_306_tag_purchase",
+            "source": "xml",
+            "label": "purchase",
+            "engine": "tax_tags",
+            "formula": "306rc",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["306rc"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_309",
+        "code": "l10n_gr_309",
+        "name": {
+          "en_US": "309 - Sales 3% (Article 31)",
+          "el_GR": "309 - Πωλήσεις 3% (άρθρο 31)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_a",
+        "sequence": 120,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_309_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_gr_309.sale + l10n_gr_309.purchase",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_gr_309"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_gr_tr_309_tag_sale",
+            "source": "xml",
+            "label": "sale",
+            "engine": "tax_tags",
+            "formula": "-309",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["309"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_gr_tr_309_tag_purchase",
+            "source": "xml",
+            "label": "purchase",
+            "engine": "tax_tags",
+            "formula": "309rc",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["309rc"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_307",
+        "code": "l10n_gr_307",
+        "name": {
+          "en_US": "307 - Taxable outputs",
+          "el_GR": "307 - Φορολογητέες εκροές"
+        },
+        "hierarchyLevel": 2,
+        "parentXmlid": "l10n_gr_tr_section_a",
+        "sequence": 130,
+        "foldability": "never_unfolded",
+        "aggregationFormula": "l10n_gr_301.balance +\n                                    l10n_gr_302.balance +\n                                    l10n_gr_303.balance +\n                                    l10n_gr_308.balance +\n                                    l10n_gr_304.balance +\n                                    l10n_gr_305.balance +\n                                    l10n_gr_306.balance +\n                                    l10n_gr_309.balance",
+        "expressions": [
+          {
+            "xmlid": null,
+            "source": "aggregation_formula",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_gr_301.balance +\n                                    l10n_gr_302.balance +\n                                    l10n_gr_303.balance +\n                                    l10n_gr_308.balance +\n                                    l10n_gr_304.balance +\n                                    l10n_gr_305.balance +\n                                    l10n_gr_306.balance +\n                                    l10n_gr_309.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_gr_301",
+                "l10n_gr_302",
+                "l10n_gr_303",
+                "l10n_gr_308",
+                "l10n_gr_304",
+                "l10n_gr_305",
+                "l10n_gr_306",
+                "l10n_gr_309"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_331",
+        "code": "l10n_gr_331",
+        "name": {
+          "en_US": "331 - VAT sales 13%",
+          "el_GR": "331 - Πωλήσεις ΦΠΑ 13%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_a",
+        "sequence": 140,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_331_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-331",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["331"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_332",
+        "code": "l10n_gr_332",
+        "name": {
+          "en_US": "332 - VAT sales 6%",
+          "el_GR": "332 - Πωλήσεις ΦΠΑ 6%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_a",
+        "sequence": 150,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_332_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-332",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["332"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_333",
+        "code": "l10n_gr_333",
+        "name": {
+          "en_US": "333 - VAT sales 24%",
+          "el_GR": "333 - Πωλήσεις ΦΠΑ 24%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_a",
+        "sequence": 160,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_333_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-333",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["333"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_338",
+        "code": "l10n_gr_338",
+        "name": {
+          "en_US": "338 - VAT sales 4% (Article 31)",
+          "el_GR": "338 - Πωλήσεις ΦΠΑ 4% (άρθρο 31)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_a",
+        "sequence": 170,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_338_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-338",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["338"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_334",
+        "code": "l10n_gr_334",
+        "name": {
+          "en_US": "334 - VAT Sales 9%",
+          "el_GR": "334 - Πωλήσεις ΦΠΑ 9%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_a",
+        "sequence": 180,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_334_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-334",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["334"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_335",
+        "code": "l10n_gr_335",
+        "name": {
+          "en_US": "335 - VAT sales 4%",
+          "el_GR": "335 - Πωλήσεις ΦΠΑ 4%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_a",
+        "sequence": 190,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_335_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-335",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["335"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_336",
+        "code": "l10n_gr_336",
+        "name": {
+          "en_US": "336 - VAT sales 17%",
+          "el_GR": "336 - Πωλήσεις ΦΠΑ 17%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_a",
+        "sequence": 200,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_336_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-336",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["336"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_339",
+        "code": "l10n_gr_339",
+        "name": {
+          "en_US": "339 - VAT sales 3% (Article 31)",
+          "el_GR": "339 - Πωλήσεις ΦΠΑ 3% (άρθρο 31)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_a",
+        "sequence": 210,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_339_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-339",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["339"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_337",
+        "code": "l10n_gr_337",
+        "name": {
+          "en_US": "337 - VAT taxable outputs",
+          "el_GR": "337 - Φορολογητέες εκροές ΦΠΑ"
+        },
+        "hierarchyLevel": 2,
+        "parentXmlid": "l10n_gr_tr_section_a",
+        "sequence": 220,
+        "foldability": "never_unfolded",
+        "aggregationFormula": "l10n_gr_331.balance +\n                                    l10n_gr_332.balance +\n                                    l10n_gr_333.balance +\n                                    l10n_gr_338.balance +\n                                    l10n_gr_334.balance +\n                                    l10n_gr_335.balance +\n                                    l10n_gr_336.balance +\n                                    l10n_gr_339.balance",
+        "expressions": [
+          {
+            "xmlid": null,
+            "source": "aggregation_formula",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_gr_331.balance +\n                                    l10n_gr_332.balance +\n                                    l10n_gr_333.balance +\n                                    l10n_gr_338.balance +\n                                    l10n_gr_334.balance +\n                                    l10n_gr_335.balance +\n                                    l10n_gr_336.balance +\n                                    l10n_gr_339.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_gr_331",
+                "l10n_gr_332",
+                "l10n_gr_333",
+                "l10n_gr_338",
+                "l10n_gr_334",
+                "l10n_gr_335",
+                "l10n_gr_336",
+                "l10n_gr_339"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_342",
+        "code": "l10n_gr_342",
+        "name": {
+          "en_US": "342 - Intra-community supplies",
+          "el_GR": "342 - Ενδοκοινοτικός εφοδιασμός"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_a",
+        "sequence": 230,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_342_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-342",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["342"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_345",
+        "code": "l10n_gr_345",
+        "name": {
+          "en_US": "345 - Intra-community supplies of services",
+          "el_GR": "345 - Ενδοκοινοτικές παροχές υπηρεσιών"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_a",
+        "sequence": 240,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_345_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-345",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["345"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_348",
+        "code": "l10n_gr_348",
+        "name": {
+          "en_US": "348 - Exports and exemptions of ships and aircrafts",
+          "el_GR": "348 - Εξαγωγές και απαλλαγές πλοίων και αεροσκαφών"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_a",
+        "sequence": 250,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_348_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-348",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["348"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_349",
+        "code": "l10n_gr_349",
+        "name": {
+          "en_US": "349 - Other outputs without VAT with right to deduct",
+          "el_GR": "349 - Άλλες εκροές χωρίς ΦΠΑ με δικαίωμα έκπτωσης"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_a",
+        "sequence": 260,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_349_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-349",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["349"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_310",
+        "code": "l10n_gr_310",
+        "name": {
+          "en_US": "310 - Outputs exempted or excepted, without right to deduct",
+          "el_GR": "310 - Εκροές που απαλλάσσονται ή εξαιρούνται, χωρίς δικαίωμα έκπτωσης"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_a",
+        "sequence": 270,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_310_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-310",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["310"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_311",
+        "code": "l10n_gr_311",
+        "name": {
+          "en_US": "311 - Total outputs",
+          "el_GR": "311 - Συνολικές εκροές"
+        },
+        "hierarchyLevel": 2,
+        "parentXmlid": "l10n_gr_tr_section_a",
+        "sequence": 280,
+        "foldability": "never_unfolded",
+        "aggregationFormula": "l10n_gr_307.balance +\n                                    l10n_gr_342.balance +\n                                    l10n_gr_345.balance +\n                                    l10n_gr_348.balance +\n                                    l10n_gr_349.balance +\n                                    l10n_gr_310.balance",
+        "expressions": [
+          {
+            "xmlid": null,
+            "source": "aggregation_formula",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_gr_307.balance +\n                                    l10n_gr_342.balance +\n                                    l10n_gr_345.balance +\n                                    l10n_gr_348.balance +\n                                    l10n_gr_349.balance +\n                                    l10n_gr_310.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_gr_307",
+                "l10n_gr_342",
+                "l10n_gr_345",
+                "l10n_gr_348",
+                "l10n_gr_349",
+                "l10n_gr_310"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_312",
+        "code": "l10n_gr_312",
+        "name": {
+          "en_US": "312 - VAT turnover",
+          "el_GR": "312 - Κύκλος εργασιών ΦΠΑ"
+        },
+        "hierarchyLevel": 2,
+        "parentXmlid": "l10n_gr_tr_section_a",
+        "sequence": 290,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_312_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_section_b",
+        "code": null,
+        "name": {
+          "en_US": "b. Taxable inputs - input tax",
+          "el_GR": "b. Φορολογητέες εισροές - φόρος εισροών"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "l10n_gr_tr_table_B",
+        "sequence": 300,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_gr_tr_361",
+        "code": "l10n_gr_361",
+        "name": {
+          "en_US": "361 - Purchases and expenditures within the country",
+          "el_GR": "361 - Αγορές και δαπάνες στο εσωτερικό της χώρας"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_b",
+        "sequence": 310,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_361_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "361",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["361"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_362",
+        "code": "l10n_gr_362",
+        "name": {
+          "en_US": "362 - Purchases and imports of investment goods",
+          "el_GR": "362 - Αγορές και εισαγωγές επενδυτικών αγαθών"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_b",
+        "sequence": 320,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_362_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "362",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["362"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_363",
+        "code": "l10n_gr_363",
+        "name": {
+          "en_US": "363 - Other imports",
+          "el_GR": "363 - Άλλες εισαγωγές"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_b",
+        "sequence": 330,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_363_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "363",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["363"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_364",
+        "code": "l10n_gr_364",
+        "name": {
+          "en_US": "364 - Intra-community acquisitions of goods",
+          "el_GR": "364 - Ενδοκοινοτικές αποκτήσεις αγαθών"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_b",
+        "sequence": 340,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_364_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "364",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["364"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_365",
+        "code": "l10n_gr_365",
+        "name": {
+          "en_US": "365 - Intra-community acquisitions of services art. 14.2.a",
+          "el_GR": "365 - Ενδοκοινοτικές αποκτήσεις υπηρεσιών"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_b",
+        "sequence": 350,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_365_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "365",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["365"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_366",
+        "code": "l10n_gr_366",
+        "name": {
+          "en_US": "366 - Other reverse charge transactions",
+          "el_GR": "366 - Άλλες συναλλαγές αντιστροφής της επιβάρυνσης"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_b",
+        "sequence": 360,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_366_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "366",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["366"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_367",
+        "code": "l10n_gr_367",
+        "name": {
+          "en_US": "367 - Taxable inputs total",
+          "el_GR": "367 - Σύνολο φορολογητέων εισροών"
+        },
+        "hierarchyLevel": 2,
+        "parentXmlid": "l10n_gr_tr_section_b",
+        "sequence": 370,
+        "foldability": "never_unfolded",
+        "aggregationFormula": "l10n_gr_361.balance +\n                                    l10n_gr_362.balance +\n                                    l10n_gr_363.balance +\n                                    l10n_gr_364.balance +\n                                    l10n_gr_365.balance +\n                                    l10n_gr_366.balance",
+        "expressions": [
+          {
+            "xmlid": null,
+            "source": "aggregation_formula",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_gr_361.balance +\n                                    l10n_gr_362.balance +\n                                    l10n_gr_363.balance +\n                                    l10n_gr_364.balance +\n                                    l10n_gr_365.balance +\n                                    l10n_gr_366.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_gr_361",
+                "l10n_gr_362",
+                "l10n_gr_363",
+                "l10n_gr_364",
+                "l10n_gr_365",
+                "l10n_gr_366"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_381",
+        "code": "l10n_gr_381",
+        "name": {
+          "en_US": "381 - VAT purchases and expenditures within the country",
+          "el_GR": "381 - Αγορές και δαπάνες ΦΠΑ στο εσωτερικό της χώρας"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_b",
+        "sequence": 380,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_381_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "381",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["381"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_382",
+        "code": "l10n_gr_382",
+        "name": {
+          "en_US": "382 - VAT purchases and imports of investment goods",
+          "el_GR": "382 - ΦΠΑ αγορών και εισαγωγών επενδυτικών αγαθών"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_b",
+        "sequence": 390,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_382_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "382",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["382"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_383",
+        "code": "l10n_gr_383",
+        "name": {
+          "en_US": "383 - VAT other imports",
+          "el_GR": "383 - ΦΠΑ λοιπών εισαγωγών"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_b",
+        "sequence": 400,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_383_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "383",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["383"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_384",
+        "code": "l10n_gr_384",
+        "name": {
+          "en_US": "384 - VAT intra-community acquisitions of goods",
+          "el_GR": "384 - ΦΠΑ στην ενδοκοινοτική απόκτηση αγαθών"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_b",
+        "sequence": 410,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_384_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "384",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["384"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_385",
+        "code": "l10n_gr_385",
+        "name": {
+          "en_US": "385 - VAT Intra-Community Acquisitions of services art. 14.2.a",
+          "el_GR": "385 - ΦΠΑ Ενδοκοινοτικές αποκτήσεις υπηρεσιών art. 14.2.a"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_b",
+        "sequence": 420,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_385_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "385",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["385"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_386",
+        "code": "l10n_gr_386",
+        "name": {
+          "en_US": "386 - VAT other reverse charge transactions",
+          "el_GR": "386 - ΦΠΑ και άλλες συναλλαγές αντίστροφης επιβάρυνσης"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_b",
+        "sequence": 430,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_386_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "386",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["386"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_387",
+        "code": "l10n_gr_387",
+        "name": {
+          "en_US": "387 - VAT taxable inputs total",
+          "el_GR": "387 - Σύνολο φορολογητέων εισροών ΦΠΑ"
+        },
+        "hierarchyLevel": 2,
+        "parentXmlid": "l10n_gr_tr_section_b",
+        "sequence": 440,
+        "foldability": "never_unfolded",
+        "aggregationFormula": "l10n_gr_381.balance +\n                                    l10n_gr_382.balance +\n                                    l10n_gr_383.balance +\n                                    l10n_gr_384.balance +\n                                    l10n_gr_385.balance +\n                                    l10n_gr_386.balance",
+        "expressions": [
+          {
+            "xmlid": null,
+            "source": "aggregation_formula",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_gr_381.balance +\n                                    l10n_gr_382.balance +\n                                    l10n_gr_383.balance +\n                                    l10n_gr_384.balance +\n                                    l10n_gr_385.balance +\n                                    l10n_gr_386.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_gr_381",
+                "l10n_gr_382",
+                "l10n_gr_383",
+                "l10n_gr_384",
+                "l10n_gr_385",
+                "l10n_gr_386"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_section_d",
+        "code": null,
+        "name": {
+          "en_US": "d. Amounts added to the input tax total",
+          "el_GR": "d. Ποσά που προστίθενται στο σύνολο του φόρου εισροών"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "l10n_gr_tr_table_B",
+        "sequence": 450,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_gr_tr_400",
+        "code": "l10n_gr_400",
+        "name": {
+          "en_US": "400 - Tax refund (sales of agricultural products x 3%)",
+          "el_GR": "400 - Επιστροφή φόρου (πωλήσεις γεωργικών προϊόντων x 3%)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_d",
+        "sequence": 460,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_400_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_402",
+        "code": "l10n_gr_402",
+        "name": {
+          "en_US": "402 - Other added amounts",
+          "el_GR": "402 - Άλλα προστιθέμενα ποσά"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_d",
+        "sequence": 470,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_402_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_407",
+        "code": "l10n_gr_407",
+        "name": {
+          "en_US": "407 - Amounts of adjustments of previous tax year for deduction",
+          "el_GR": "407 - Ποσά προσαρμογών προηγούμενου φορολογικού έτους για έκπτωση"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_d",
+        "sequence": 480,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_407_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_410",
+        "code": "l10n_gr_410",
+        "name": {
+          "en_US": "410 - Added amounts to total inputs tax",
+          "el_GR": "410 - Προστιθέμενα ποσά στο συνολικό φόρο εισροών"
+        },
+        "hierarchyLevel": 2,
+        "parentXmlid": "l10n_gr_tr_section_d",
+        "sequence": 490,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_410_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_gr_400.balance + l10n_gr_402.balance + l10n_gr_407.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_gr_400", "l10n_gr_402", "l10n_gr_407"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_section_e",
+        "code": null,
+        "name": {
+          "en_US": "e. Deductible amounts from the total input tax",
+          "el_GR": "e. Εκπιπτόμενα ποσά από το συνολικό φόρο εισροών"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "l10n_gr_tr_table_B",
+        "sequence": 500,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_gr_tr_411",
+        "code": "l10n_gr_411",
+        "name": {
+          "en_US": "411 - Inputs VAT reduced under prorata scheme",
+          "el_GR": "411 - Μείωση του ΦΠΑ εισροών στο πλαίσιο του καθεστώτος prorata"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_e",
+        "sequence": 510,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_411_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_422",
+        "code": "l10n_gr_422",
+        "name": {
+          "en_US": "422 - Other removable amounts",
+          "el_GR": "422 - Άλλα αφαιρούμενα ποσά"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_e",
+        "sequence": 520,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_422_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_423",
+        "code": "l10n_gr_423",
+        "name": {
+          "en_US": "423 - Amount of adjustments of previous tax year to be paid",
+          "el_GR": "423 - Ποσό προσαρμογών του προηγούμενου φορολογικού έτους που πρέπει να καταβληθεί"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_section_e",
+        "sequence": 530,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_423_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_428",
+        "code": "l10n_gr_428",
+        "name": {
+          "en_US": "428 - Amounts removable from total inputs tax",
+          "el_GR": "428 - Ποσά που αφαιρούνται από το συνολικό φόρο εισροών"
+        },
+        "hierarchyLevel": 2,
+        "parentXmlid": "l10n_gr_tr_section_e",
+        "sequence": 540,
+        "foldability": "never_unfolded",
+        "aggregationFormula": "l10n_gr_411.balance +\n                                    l10n_gr_422.balance +\n                                    l10n_gr_423.balance",
+        "expressions": [
+          {
+            "xmlid": null,
+            "source": "aggregation_formula",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_gr_411.balance +\n                                    l10n_gr_422.balance +\n                                    l10n_gr_423.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_gr_411", "l10n_gr_422", "l10n_gr_423"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_430",
+        "code": "l10n_gr_430",
+        "name": {
+          "en_US": "430 - Remaining inputs VAT",
+          "el_GR": "430 - Υπόλοιπο εισροών ΦΠΑ"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 550,
+        "foldability": "never_unfolded",
+        "aggregationFormula": "l10n_gr_387.balance +\n                    l10n_gr_410.balance -\n                    l10n_gr_428.balance",
+        "expressions": [
+          {
+            "xmlid": null,
+            "source": "aggregation_formula",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_gr_387.balance +\n                    l10n_gr_410.balance -\n                    l10n_gr_428.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_gr_387", "l10n_gr_410", "l10n_gr_428"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_table_C",
+        "code": null,
+        "name": {
+          "en_US": "C. TABLE OF TAX SETTLEMENT to be paid, deducted or refunded",
+          "el_GR": "C. ΠΙΝΑΚΑΣ ΦΟΡΟΛΟΓΙΚΟΥ ΔΙΑΚΑΝΟΝΙΣΜΟΥ που πρέπει να καταβληθεί, να αφαιρεθεί ή να επιστραφεί"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 560,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_gr_tr_470",
+        "code": "l10n_gr_470",
+        "name": {
+          "en_US": "470 - Credit balance",
+          "el_GR": "470 - Πιστωτικό υπόλοιπο"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_table_C",
+        "sequence": 570,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_470_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_gr_430.balance - l10n_gr_337.balance",
+            "subformula": "if_above(EUR(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_gr_430", "l10n_gr_337"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_480",
+        "code": "l10n_gr_480",
+        "name": {
+          "en_US": "480 - Debit balance",
+          "el_GR": "480 - Χρεωστικό υπόλοιπο"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_table_C",
+        "sequence": 580,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_480_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_gr_337.balance - l10n_gr_430.balance",
+            "subformula": "if_above(EUR(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_gr_337", "l10n_gr_430"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_401",
+        "code": "l10n_gr_401",
+        "name": {
+          "en_US": "401 - Credit balance of previous taxable period",
+          "el_GR": "401 - Πιστωτικό υπόλοιπο προηγούμενης φορολογικής περιόδου"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_table_C",
+        "sequence": 590,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_401_applied_carryover",
+            "source": "xml",
+            "label": "_applied_carryover_balance",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": null,
+            "dateScope": "previous_return_period",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_gr_tr_401_tag",
+            "source": "xml",
+            "label": "tag",
+            "engine": "tax_tags",
+            "formula": "401",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["401"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_gr_tr_401_balance",
+            "source": "xml",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_gr_401._applied_carryover_balance + l10n_gr_401.tag",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_gr_401"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_403",
+        "code": "l10n_gr_403",
+        "name": {
+          "en_US": "403 - Assessed amount of previous return of this taxable period (= code 511)",
+          "el_GR": "403 - Εκτιμώμενο ποσό της προηγούμενης δήλωσης αυτής της φορολογικής περιόδου (= κωδικός 511)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_table_C",
+        "sequence": 600,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_403_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_404",
+        "code": "l10n_gr_404",
+        "name": {
+          "en_US": "404 - Tax that is committed through banks",
+          "el_GR": "404 - Φόρος που δεσμεύεται μέσω τραπεζών"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_table_C",
+        "sequence": 610,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_404_tag",
+            "source": "xml",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_483",
+        "code": "l10n_gr_483",
+        "name": {
+          "en_US": "483 - Debit amount less than 30€ of previous taxable period",
+          "el_GR": "483 - Χρεωστικό ποσό μικρότερο των 30€ της προηγούμενης φορολογικής περιόδου"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_table_C",
+        "sequence": 620,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_483_applied_carryover",
+            "source": "xml",
+            "label": "_applied_carryover_balance",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": null,
+            "dateScope": "previous_return_period",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_gr_tr_483_tag",
+            "source": "xml",
+            "label": "tag",
+            "engine": "tax_tags",
+            "formula": "483",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["483"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_gr_tr_483_balance",
+            "source": "xml",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_gr_483._applied_carryover_balance + l10n_gr_483.tag",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_gr_483"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_505",
+        "code": "l10n_gr_505",
+        "name": {
+          "en_US": "505 - Amount which has been refunded or requested to be refund",
+          "el_GR": "505 - Ποσό που επιστράφηκε ή ζητήθηκε να επιστραφεί"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_gr_tr_table_C",
+        "sequence": 630,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_505_balance",
+            "source": "xml",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_502",
+        "code": "l10n_gr_502",
+        "name": {
+          "en_US": "502 - AMOUNT for deduction",
+          "el_GR": "502 - ΠΟΣΟ για έκπτωση"
+        },
+        "hierarchyLevel": 2,
+        "parentXmlid": "l10n_gr_tr_table_C",
+        "sequence": 640,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_502_balance",
+            "source": "xml",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_gr_470.balance +\n                                    l10n_gr_401.balance +\n                                    l10n_gr_403.balance +\n                                    l10n_gr_404.balance -\n                                    l10n_gr_480.balance -\n                                    l10n_gr_483.balance -\n                                    l10n_gr_505.balance",
+            "subformula": "if_above(EUR(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_gr_470",
+                "l10n_gr_401",
+                "l10n_gr_403",
+                "l10n_gr_404",
+                "l10n_gr_480",
+                "l10n_gr_483",
+                "l10n_gr_505"
+              ],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_gr_tr_502_carryover",
+            "source": "xml",
+            "label": "_carryover_balance",
+            "engine": "aggregation",
+            "formula": "l10n_gr_502.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": "l10n_gr_401._applied_carryover_balance",
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_gr_502"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_503",
+        "code": "l10n_gr_503",
+        "name": {
+          "en_US": "503 - AMOUNT REQUESTED for refund",
+          "el_GR": "503 - ΑΙΤΟΥΜΕΝΟ ΠΟΣΟ για επιστροφή χρημάτων"
+        },
+        "hierarchyLevel": 2,
+        "parentXmlid": "l10n_gr_tr_table_C",
+        "sequence": 650,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_503_balance",
+            "source": "xml",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_gr_tr_511",
+        "code": "l10n_gr_511",
+        "name": {
+          "en_US": "511 - AMOUNT TO BE PAID",
+          "el_GR": "511 - ΚΑΤΑΒΛΗΤΈΟ ΠΟΣΌ"
+        },
+        "hierarchyLevel": 2,
+        "parentXmlid": "l10n_gr_tr_table_C",
+        "sequence": 660,
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "l10n_gr_tr_511_balance",
+            "source": "xml",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "l10n_gr_480.balance +\n                                    l10n_gr_483.balance +\n                                    l10n_gr_505.balance -\n                                    l10n_gr_470.balance -\n                                    l10n_gr_401.balance -\n                                    l10n_gr_403.balance -\n                                    l10n_gr_404.balance",
+            "subformula": "if_above(EUR(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "l10n_gr_480",
+                "l10n_gr_483",
+                "l10n_gr_505",
+                "l10n_gr_470",
+                "l10n_gr_401",
+                "l10n_gr_403",
+                "l10n_gr_404"
+              ],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "l10n_gr_tr_511_carryover_amount",
+            "source": "xml",
+            "label": "_carryover_balance",
+            "engine": "aggregation",
+            "formula": "l10n_gr_511.balance",
+            "subformula": "if_below(EUR(30))",
+            "dateScope": "strict_range",
+            "carryoverTarget": "l10n_gr_483._applied_carryover_balance",
+            "references": {
+              "tags": [],
+              "lineCodes": ["l10n_gr_511"],
+              "accountCodes": []
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

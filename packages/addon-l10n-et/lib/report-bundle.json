@@ -1,0 +1,824 @@
+{
+  "xmlid": "tax_report",
+  "name": "Tax Report",
+  "countryRef": "base.et",
+  "rootReportRef": "account.generic_tax_report",
+  "sequence": 10,
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "columns": [
+    {
+      "xmlid": "tax_report_balance",
+      "sequence": 20,
+      "name": "Balance",
+      "expressionLabel": "balance",
+      "figureType": "monetary"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "account_tax_report_purch_vt",
+      "code": null,
+      "name": "Taxable Purchases - VAT",
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 30,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "ET_TAXABLE_PURCHASE_VAT_OUT_OF_SCOPE.balance + ET_TAXABLE_PURCHASE_VAT_EXEMPT.balance + ET_TAXABLE_PURCHASE_VAT_RATED_0.balance + ET_TAXABLE_PURCHASE_VAT_RATED_15.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "ET_TAXABLE_PURCHASE_VAT_OUT_OF_SCOPE.balance + ET_TAXABLE_PURCHASE_VAT_EXEMPT.balance + ET_TAXABLE_PURCHASE_VAT_RATED_0.balance + ET_TAXABLE_PURCHASE_VAT_RATED_15.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 0,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "ET_TAXABLE_PURCHASE_VAT_OUT_OF_SCOPE",
+              "ET_TAXABLE_PURCHASE_VAT_EXEMPT",
+              "ET_TAXABLE_PURCHASE_VAT_RATED_0",
+              "ET_TAXABLE_PURCHASE_VAT_RATED_15"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_purch_vt_out_scope",
+      "code": "ET_TAXABLE_PURCHASE_VAT_OUT_OF_SCOPE",
+      "name": "Taxable Purchase VAT Out of Scope",
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_purch_vt",
+      "sequence": 40,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_purch_vt_out_scope_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Taxable Purchase VAT Out of Scope",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 50,
+          "references": {
+            "tags": ["Taxable Purchase VAT Out of Scope"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_purch_vt_exmpt",
+      "code": "ET_TAXABLE_PURCHASE_VAT_EXEMPT",
+      "name": "Taxable Purchase VAT Exempt",
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_purch_vt",
+      "sequence": 60,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_purch_vt_exmpt_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Taxable Purchase VAT Exempt",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 70,
+          "references": {
+            "tags": ["Taxable Purchase VAT Exempt"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_purch_vt_ratd_0",
+      "code": "ET_TAXABLE_PURCHASE_VAT_RATED_0",
+      "name": "Taxable Purchase VAT Rated 0%",
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_purch_vt",
+      "sequence": 80,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_purch_vt_ratd_0_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Taxable Purchase VAT Rated 0%",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 90,
+          "references": {
+            "tags": ["Taxable Purchase VAT Rated 0%"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_purch_vt_ratd_15",
+      "code": "ET_TAXABLE_PURCHASE_VAT_RATED_15",
+      "name": "Taxable Purchase VAT Rated 15%",
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_purch_vt",
+      "sequence": 100,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_purch_vt_ratd_15_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Taxable Purchase VAT Rated 15%",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 110,
+          "references": {
+            "tags": ["Taxable Purchase VAT Rated 15%"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_purch_withholding",
+      "code": null,
+      "name": "Taxable Purchases - Witholding",
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 120,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "ET_TAXABLE_ET_2_WITHHOLDING_ON_PURCHASES.balance + ET_TAXABLE_ET_35_WITHHOLDING_ON_PURCHASES.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "ET_TAXABLE_ET_2_WITHHOLDING_ON_PURCHASES.balance + ET_TAXABLE_ET_35_WITHHOLDING_ON_PURCHASES.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 0,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "ET_TAXABLE_ET_2_WITHHOLDING_ON_PURCHASES",
+              "ET_TAXABLE_ET_35_WITHHOLDING_ON_PURCHASES"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_purch_withholding_2",
+      "code": "ET_TAXABLE_ET_2_WITHHOLDING_ON_PURCHASES",
+      "name": "Taxable 2% Withholding on Purchases",
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_purch_withholding",
+      "sequence": 130,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_purch_withholding_2_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Taxable 2% Withholding on Purchases",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 140,
+          "references": {
+            "tags": ["Taxable 2% Withholding on Purchases"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_purch_withholding_35",
+      "code": "ET_TAXABLE_ET_35_WITHHOLDING_ON_PURCHASES",
+      "name": "Taxable 35% Withholding on Purchases",
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_purch_withholding",
+      "sequence": 150,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_purch_withholding_35_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Taxable 35% Withholding on Purchases",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 160,
+          "references": {
+            "tags": ["Taxable 35% Withholding on Purchases"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_sale_vat",
+      "code": null,
+      "name": "Taxable Sales - VAT",
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 170,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "ET_TAXABLE_SALES_VAT_OUT_OF_SCOPE_SALES.balance + ET_TAXABLE_SALES_VAT_EXEMPT.balance + ET_TAXABLE_SALES_VAT_RATED_0.balance + ET_TAXABLE_ET_SALES_VAT_RATED_15.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "ET_TAXABLE_SALES_VAT_OUT_OF_SCOPE_SALES.balance + ET_TAXABLE_SALES_VAT_EXEMPT.balance + ET_TAXABLE_SALES_VAT_RATED_0.balance + ET_TAXABLE_ET_SALES_VAT_RATED_15.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 0,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "ET_TAXABLE_SALES_VAT_OUT_OF_SCOPE_SALES",
+              "ET_TAXABLE_SALES_VAT_EXEMPT",
+              "ET_TAXABLE_SALES_VAT_RATED_0",
+              "ET_TAXABLE_ET_SALES_VAT_RATED_15"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_sale_vat_out_scope",
+      "code": "ET_TAXABLE_SALES_VAT_OUT_OF_SCOPE_SALES",
+      "name": "Taxable Sales VAT Out of Scope (Sales)",
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_sale_vat",
+      "sequence": 180,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_sale_vat_out_scope_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-Taxable Sales VAT Out of Scope (Sales)",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 190,
+          "references": {
+            "tags": ["Taxable Sales VAT Out of Scope (Sales)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_sale_vat_exmpt",
+      "code": "ET_TAXABLE_SALES_VAT_EXEMPT",
+      "name": "Taxable Sales VAT Exempt",
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_sale_vat",
+      "sequence": 200,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_sale_vat_exmpt_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-Taxable Sales VAT Exempt",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 210,
+          "references": {
+            "tags": ["Taxable Sales VAT Exempt"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_sale_vat_rated_0",
+      "code": "ET_TAXABLE_SALES_VAT_RATED_0",
+      "name": "Taxable Sales VAT Rated 0%",
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_sale_vat",
+      "sequence": 220,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_sale_vat_rated_0_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Taxable Sales VAT Rated 0%",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 230,
+          "references": {
+            "tags": ["Taxable Sales VAT Rated 0%"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_sale_vat_rated_15",
+      "code": "ET_TAXABLE_ET_SALES_VAT_RATED_15",
+      "name": "Taxable Sales VAT Rated 15%",
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_sale_vat",
+      "sequence": 240,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_sale_vat_rated_15_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Taxable Sales VAT Rated 15%",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 250,
+          "references": {
+            "tags": ["Taxable Sales VAT Rated 15%"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_sale_withholding",
+      "code": null,
+      "name": "Taxable Sales - Withholding",
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 260,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "ET_TAXABLE_2_WITHHOLDING_ON_SALES.balance + ET_TAXABLE_35_WITHHOLDING_ON_SALES.balance + ET_TAXABLE_VAT_WITHHOLDING_ON_SALES.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "ET_TAXABLE_2_WITHHOLDING_ON_SALES.balance + ET_TAXABLE_35_WITHHOLDING_ON_SALES.balance + ET_TAXABLE_VAT_WITHHOLDING_ON_SALES.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 0,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "ET_TAXABLE_2_WITHHOLDING_ON_SALES",
+              "ET_TAXABLE_35_WITHHOLDING_ON_SALES",
+              "ET_TAXABLE_VAT_WITHHOLDING_ON_SALES"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_sale_withholding_2",
+      "code": "ET_TAXABLE_2_WITHHOLDING_ON_SALES",
+      "name": "Taxable 2% Withholding on Sales",
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_sale_withholding",
+      "sequence": 270,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_sale_withholding_2_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Taxable 2% Withholding on Sales",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 280,
+          "references": {
+            "tags": ["Taxable 2% Withholding on Sales"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_sale_withholding_35",
+      "code": "ET_TAXABLE_35_WITHHOLDING_ON_SALES",
+      "name": "Taxable 35% Withholding on Sales",
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_sale_withholding",
+      "sequence": 290,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_sale_withholding_35_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-Taxable 35% Withholding on Sales",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 300,
+          "references": {
+            "tags": ["Taxable 35% Withholding on Sales"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_sale_vat_withholding",
+      "code": "ET_TAXABLE_VAT_WITHHOLDING_ON_SALES",
+      "name": "Taxable VAT Withholding on Sales",
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_sale_withholding",
+      "sequence": 310,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_sale_vat_withholding_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-Taxable VAT Withholding on Sales",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 320,
+          "references": {
+            "tags": ["Taxable VAT Withholding on Sales"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_net_vat",
+      "code": null,
+      "name": "Net VAT to be Paid/Reclaimed",
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 330,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "ET_PURCHASE_VAT.balance + ET_SALES_VAT.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "ET_PURCHASE_VAT.balance + ET_SALES_VAT.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 0,
+          "references": {
+            "tags": [],
+            "lineCodes": ["ET_PURCHASE_VAT", "ET_SALES_VAT"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_purch_vat",
+      "code": "ET_PURCHASE_VAT",
+      "name": "Purchase VAT",
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_net_vat",
+      "sequence": 340,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "ET_PURCHASE_VAT_RATED_15.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "ET_PURCHASE_VAT_RATED_15.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 0,
+          "references": {
+            "tags": [],
+            "lineCodes": ["ET_PURCHASE_VAT_RATED_15"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_purch_vat_rated_15",
+      "code": "ET_PURCHASE_VAT_RATED_15",
+      "name": "Purchase VAT Rated 15%",
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_purch_vat",
+      "sequence": 350,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_purch_vat_rated_15_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Purchase VAT Rated 15%",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 360,
+          "references": {
+            "tags": ["Purchase VAT Rated 15%"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_net_sale_vat",
+      "code": "ET_SALES_VAT",
+      "name": "Sales VAT",
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_net_vat",
+      "sequence": 370,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "ET_SALES_VAT_RATED_15.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "ET_SALES_VAT_RATED_15.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 0,
+          "references": {
+            "tags": [],
+            "lineCodes": ["ET_SALES_VAT_RATED_15"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_net_sale_vat_15",
+      "code": "ET_SALES_VAT_RATED_15",
+      "name": "Sales VAT Rated 15%",
+      "hierarchyLevel": 5,
+      "parentXmlid": "account_tax_report_net_sale_vat",
+      "sequence": 380,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_net_sale_vat_15_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Sales VAT Rated 15%",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 390,
+          "references": {
+            "tags": ["Sales VAT Rated 15%"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_net_purch_witholding",
+      "code": null,
+      "name": "Withholding on Purchases",
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 400,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "ET_2_WITHHOLDING_ON_PURCHASES.balance + ET_35_WITHHOLDING_ON_PURCHASES.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "ET_2_WITHHOLDING_ON_PURCHASES.balance + ET_35_WITHHOLDING_ON_PURCHASES.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 0,
+          "references": {
+            "tags": [],
+            "lineCodes": ["ET_2_WITHHOLDING_ON_PURCHASES", "ET_35_WITHHOLDING_ON_PURCHASES"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_net_purch_witholding_2",
+      "code": "ET_2_WITHHOLDING_ON_PURCHASES",
+      "name": "2% Withholding on Purchases",
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_net_purch_witholding",
+      "sequence": 410,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_net_purch_witholding_2_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "2% Withholding on Purchases",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 420,
+          "references": {
+            "tags": ["2% Withholding on Purchases"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_net_purch_witholding_35",
+      "code": "ET_35_WITHHOLDING_ON_PURCHASES",
+      "name": "35% Withholding on Purchases",
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_net_purch_witholding",
+      "sequence": 430,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_net_purch_witholding_35_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "35% Withholding on Purchases",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 440,
+          "references": {
+            "tags": ["35% Withholding on Purchases"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_net_sale_witholding",
+      "code": null,
+      "name": "Withholding on Sales",
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 450,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "ET_2_WITHHELD_ON_SALES.balance + ET_35_WITHHELD_ON_SALES.balance + ET_VAT_WITHHELD_ON_SALES.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "ET_2_WITHHELD_ON_SALES.balance + ET_35_WITHHELD_ON_SALES.balance + ET_VAT_WITHHELD_ON_SALES.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 0,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "ET_2_WITHHELD_ON_SALES",
+              "ET_35_WITHHELD_ON_SALES",
+              "ET_VAT_WITHHELD_ON_SALES"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_net_sale_witheld_2",
+      "code": "ET_2_WITHHELD_ON_SALES",
+      "name": "2% Withheld on Sales",
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_net_sale_witholding",
+      "sequence": 460,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_net_sale_witheld_2_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "2% Withheld on Sales",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 470,
+          "references": {
+            "tags": ["2% Withheld on Sales"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_net_sale_witheld_35",
+      "code": "ET_35_WITHHELD_ON_SALES",
+      "name": "35% Withheld on Sales",
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_net_sale_witholding",
+      "sequence": 480,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_net_sale_witheld_35_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-35% Withheld on Sales",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 490,
+          "references": {
+            "tags": ["35% Withheld on Sales"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_net_sale_vat_witheld",
+      "code": "ET_VAT_WITHHELD_ON_SALES",
+      "name": "VAT Withheld on Sales",
+      "hierarchyLevel": 3,
+      "parentXmlid": "account_tax_report_net_sale_witholding",
+      "sequence": 500,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_net_sale_vat_witheld_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-VAT Withheld on Sales",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 510,
+          "references": {
+            "tags": ["VAT Withheld on Sales"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

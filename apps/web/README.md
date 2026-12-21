@@ -86,10 +86,15 @@ Every call the client makes at boot and on the home menu goes to the API:
 | `res.users.has_group` | `POST /web/dataset/call_kw` |
 | `res.lang.get_installed` | `POST /web/dataset/call_kw` |
 | `res.currency.get_all_currencies` | `POST /web/dataset/call_kw` |
-| `read`/`search_read`/`search_count`/`fields_get`/`name_search`/`get_views` on the API's allow-listed models | `POST /web/dataset/call_kw` |
+| `ir.http.lazy_session_info` | `POST /web/dataset/call_kw` |
+| `ir.model.display_name_for`, `ir.model.get_available_models` | `POST /web/dataset/call_kw` |
+| `read`/`search`/`search_read`/`search_count`/`fields_get`/`name_search`/`get_views` on the API's allow-listed models | `POST /web/dataset/call_kw` |
 
-The allow-list is mirrored in `routes.ts` (`ROUTED_MODELS`, `ROUTED_METHODS`)
-and enforced by the API (`apps/api/src/web/web.models.ts`).
+The generic allow-list is mirrored in `routes.ts` (`ROUTED_MODELS`,
+`ROUTED_METHODS`) and enforced by the API
+(`apps/api/src/web/web.models.ts`); model methods with their own route
+(`res.users.has_group`, `ir.http.lazy_session_info`, the `ir.model` helpers)
+are matched before the generic surface.
 
 ### Calls still on the legacy JSON-RPC fallback
 
@@ -98,9 +103,11 @@ route keeps using Odoo's JSON-RPC transport:
 
 - writes on any model (`create`, `write`, `unlink`, `web_save`, ...): the API
   model surface is read-only;
-- models outside the allow-list: `res.partner`, `ir.http`
-  (`lazy_session_info`), `ir.attachment`, `ir.model`, `ir.filters`,
-  `mail.*`, `res.users.settings.*`, `product.*`, and every other model;
+- models outside the allow-list: `ir.filters`, `mail.*`,
+  `res.users.settings.*`, `product.*`, and every other model;
+- reads on an allow-listed model that the dispatcher does not serve, such as
+  `ir.attachment.web_create_image_variants` (a model method) or
+  `web_read` on `res.partner`;
 - model methods the dispatcher does not serve, such as
   `res.users.action_get`, `web_search_read`, `web_read_group` and
   `formatted_read_group`;

@@ -1,0 +1,1754 @@
+{
+  "provenance": {
+    "module": "l10n_ge",
+    "odooCommit": "67611077d3ee",
+    "source": "data/account_tax_report_data.xml"
+  },
+  "counts": {
+    "columns": 2,
+    "lines": 42,
+    "expressions": 67,
+    "taxTags": 55,
+    "aggregation": 10,
+    "external": 2,
+    "lineCodes": 38
+  },
+  "reportOnlyTags": ["26(B)", "26(T)"],
+  "bundleOnlyTags": [],
+  "xmlid": "tax_report_ge",
+  "name": "VAT Report",
+  "countryRef": "base.ge",
+  "rootReportRef": "account.generic_tax_report",
+  "sequence": 10,
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "columns": [
+    {
+      "xmlid": "tax_report_base",
+      "sequence": 20,
+      "name": "Base",
+      "expressionLabel": "base",
+      "figureType": "monetary"
+    },
+    {
+      "xmlid": "tax_report_tax",
+      "sequence": 30,
+      "name": "Tax",
+      "expressionLabel": "tax",
+      "figureType": "monetary"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "tax_report_line_taxable_supplies",
+      "code": null,
+      "name": {
+        "en_US": "Annex A - Part I: Output (taxable supplies)",
+        "ka": "დანართი A - ნაწილი I: გამომავალი (დასაბეგრი მარაგები)"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 40,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_standard_supplies",
+      "code": "ge_1",
+      "name": {
+        "en_US": "1. Supply of goods and/or provision of services in exchange for remuneration",
+        "ka": "1. ანაზღაურების სანაცვლოდ საქონლის მიწოდება ან/და მომსახურების გაწევა"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_taxable_supplies",
+      "sequence": 50,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_standard_supplies_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-1(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 60,
+          "references": {
+            "tags": ["1(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_standard_supplies_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-1(T)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 70,
+          "references": {
+            "tags": ["1(T)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_special_scheme",
+      "code": "ge_2",
+      "name": {
+        "en_US": "1.1 VAT on transactions taxable under a special scheme (margin)",
+        "ka": "1.1 დღგ, სპეციალური სქემით (მარჟით) დასაბეგრ ოპერაციებზე"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "tax_report_line_taxable_supplies",
+      "sequence": 80,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_special_scheme_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-2(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 90,
+          "references": {
+            "tags": ["2(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_special_scheme_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-2(T)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 100,
+          "references": {
+            "tags": ["2(T)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_advance",
+      "code": "ge_3",
+      "name": {
+        "en_US": "2. Amount paid before delivery of goods and/or provision of services (advances)",
+        "ka": "2. საქონლის მიწოდებამდე ან/და მომსახურების გაწევამდე ანაზღაურებული თანხა"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_taxable_supplies",
+      "sequence": 110,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_advance_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-3(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 120,
+          "references": {
+            "tags": ["3(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_advance_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-3(T)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 130,
+          "references": {
+            "tags": ["3(T)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_free_supply",
+      "code": "ge_4",
+      "name": {
+        "en_US": "3. Free supply of goods, if VAT is fully or partially included in the cost of these goods or the expenditure incurred on them",
+        "ka": "3. საქონლის უსასყიდლოდ მიწოდება, თუ ამ საქონელზე ან მასზე გაწეულ ხარჯზე დღგ სრულად ან ნაწილობრივ არის ჩათვლილი"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_taxable_supplies",
+      "sequence": 140,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_free_supply_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-4(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 150,
+          "references": {
+            "tags": ["4(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_free_supply_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-4(T)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 160,
+          "references": {
+            "tags": ["4(T)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_inventory_shortage",
+      "code": "ge_5",
+      "name": {
+        "en_US": "4. Inventory shortage",
+        "ka": "4. საქონლის დანაკლისი"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_taxable_supplies",
+      "sequence": 170,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_inventory_shortage_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-5(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 180,
+          "references": {
+            "tags": ["5(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_inventory_shortage_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-5(T)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 190,
+          "references": {
+            "tags": ["5(T)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_free_services",
+      "code": "ge_6",
+      "name": {
+        "en_US": "5. Providing services free of charge for the personal benefit of the hired person or for a purpose other than the purpose of his/her own work",
+        "ka": "5. უსასყიდლოდ მომსახურების გაწევა დაქირავებული პირის პირადი სარგებლობისთვის ან საკუთარი საქმიანობის მიზნიდან განსხვავებული მიზნით"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_taxable_supplies",
+      "sequence": 200,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_free_services_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-6(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 210,
+          "references": {
+            "tags": ["6(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_free_services_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-6(T)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 220,
+          "references": {
+            "tags": ["6(T)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_building",
+      "code": "ge_7",
+      "name": {
+        "en_US": "6. Use of a self-constructed building/structure as a fixed asset, where the right to input VAT deduction would be fully or partially restricted if acquired from a third party",
+        "ka": "6. საკუთარი წარმოების შენობის/ნაგებობის ძირითად საშუალებად გამოყენება თუ სხვა პირისგან შეძენის შემთხვევაში სრულად ან ნაწილობრივ შეიზღუდებოდა ჩათვლის უფლება"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_taxable_supplies",
+      "sequence": 230,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_building_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-7(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 240,
+          "references": {
+            "tags": ["7(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_building_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-7(T)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 250,
+          "references": {
+            "tags": ["7(T)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_building_repairs",
+      "code": "ge_8",
+      "name": {
+        "en_US": "6.1 Carrying out repairs of own fixed assets (buildings/structures), where the right to input VAT deduction would be fully or partially restricted if such services were acquired from a third party",
+        "ka": "6. 1 საკუთარი ძირითადი საშუალების (შენობის/ნაგებობის) რემონტის განხორციელება, თუ ამ მომსახურების სხვა პირისგან შეძენის შემთხვევაში სრულად ან ნაწილობრივ შეიზღუდებოდა ჩათვლის უფლება"
+      },
+      "hierarchyLevel": 4,
+      "parentXmlid": "tax_report_line_taxable_supplies",
+      "sequence": 260,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_building_repairs_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-8(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 270,
+          "references": {
+            "tags": ["8(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_building_repairs_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-8(T)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 280,
+          "references": {
+            "tags": ["8(T)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_barter",
+      "code": "ge_9",
+      "name": {
+        "en_US": "7. Barter transaction for the exchange of goods/services",
+        "ka": "7. საქონლის/მომსახურების გაცვლის (ბარტერული) ოპერაცია"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_taxable_supplies",
+      "sequence": 290,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_barter_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-9(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 300,
+          "references": {
+            "tags": ["9(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_barter_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-9(T)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 310,
+          "references": {
+            "tags": ["9(T)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_retention_of_goods",
+      "code": "ge_10",
+      "name": {
+        "en_US": "7.1 Retention of goods in own ownership after cessation of economic activity, or goods remaining in stock upon deregistration for VAT, where input VAT on such goods or related expenses has been fully or partially deducted",
+        "ka": "7.1 ეკონომიკური საქმიანობის შეწყვეტის შემდეგ საქონლის საკუთარ მფლობელობაში დატოვება ან დღგ-ის რეგისტრაციის გაუქმების შემთხვევაში ნაშთად დარჩენილი საქონელი, თუ ამ საქონელზე ან მასზე გაწეულ ხარჯზე დღგ სრულად ან ნაწილობრივ არის ჩათვლილი"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_taxable_supplies",
+      "sequence": 320,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_retention_of_goods_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-10(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 330,
+          "references": {
+            "tags": ["10(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_retention_of_goods_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-10(T)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 340,
+          "references": {
+            "tags": ["10(T)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_other_taxable",
+      "code": "ge_11",
+      "name": {
+        "en_US": "8. Other taxable transaction",
+        "ka": "8. სხვა დასაბეგრი ოპერაციები"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_taxable_supplies",
+      "sequence": 350,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_other_taxable_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-11(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 360,
+          "references": {
+            "tags": ["11(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_other_taxable_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-11(T)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 370,
+          "references": {
+            "tags": ["11(T)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_supply_part3",
+      "code": "ge_12",
+      "name": {
+        "en_US": "9. Supply of goods and/or provision of services to persons specified in Part 3 of Article 172 of the Tax Code of Georgia",
+        "ka": "9. საქონლის მიწოდება ან/და მომსახურების გაწევა საქართველოს საგადასახადო კოდექსის 172-ე მუხლის მე-3 ნაწილით გათვალისწინებულ პირთათვის 00"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_taxable_supplies",
+      "sequence": 380,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_supply_part3_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-12(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 390,
+          "references": {
+            "tags": ["12(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_supply_natural_gas",
+      "code": "ge_13",
+      "name": {
+        "en_US": "10. Supply of natural gas to thermal power plants",
+        "ka": "10. თბოელექტროსადგურებისათვის ბუნებრივი აირის მიწოდება"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_taxable_supplies",
+      "sequence": 400,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_supply_natural_gas_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-13(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 410,
+          "references": {
+            "tags": ["13(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_supply_part1",
+      "code": "ge_14",
+      "name": {
+        "en_US": "11. Supply of goods and/or provision of services in the cases provided for in Part 1 of Article 172 of the Tax Code of Georgia",
+        "ka": "11. საქონლის მიწოდება ან/და მომსახურების გაწევა საქართველოს საგადასახადო კოდექსის 172-ე მუხლის პირველი ან მეორე ნაწილით გათვალისწინებულ შემთხვევაში"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_taxable_supplies",
+      "sequence": 420,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_supply_part1_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-14(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 430,
+          "references": {
+            "tags": ["14(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_supply_international",
+      "code": "ge_15",
+      "name": {
+        "en_US": "12. The value of goods/services supplied within the framework of projects provided for by individual international agreements",
+        "ka": "12. ცალკეული საერთაშორისო ხელშეკრულებებით გათვალისწინებული პროექტის ფარგლებში მიწოდებული საქონელი ან/და გაწეული მომსახურება"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_taxable_supplies",
+      "sequence": 440,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_supply_international_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-15(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 450,
+          "references": {
+            "tags": ["15(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_other_exempt",
+      "code": "ge_16",
+      "name": {
+        "en_US": "13. Other transactions exempt from VAT on goods, identified as a result of inventory by the tax authority",
+        "ka": "13. ჩათვლის უფლებით დღგ-სგან გათავისუფლებული სხვა ოპერაციები მათ შორის: საგადასახადო ორგანოს მიერ ინვერტარიზაციის შედეგად გამოვლენილი სასაქონლო- მატერიალური ფასეულობების დანაკლისი"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_taxable_supplies",
+      "sequence": 460,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_other_exempt_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-16(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 470,
+          "references": {
+            "tags": ["16(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_export",
+      "code": "ge_17",
+      "name": {
+        "en_US": "14. Export / re-export (customs value)",
+        "ka": "14. საქონლის მიწოდება საქართველოს ფარგლების გარეთ (საქონლის ექსპორტი/რეექსპორტი)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_taxable_supplies",
+      "sequence": 480,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_export_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-17(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 490,
+          "references": {
+            "tags": ["17(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_financial_operations",
+      "code": "ge_18",
+      "name": {
+        "en_US": "14.1 Financial operations/financial services",
+        "ka": "14.1 ფინანსური ოპერაციები/ფინანსური მომსახურება"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_taxable_supplies",
+      "sequence": 500,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_financial_operations_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-18(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 510,
+          "references": {
+            "tags": ["18(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_immovable_property",
+      "code": "ge_19",
+      "name": {
+        "en_US": "14.2 Supply of immovable property (land plot)",
+        "ka": "14.2 უძრავი ნივთის (მიწის ნაკვეთის) მიწოდება"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_taxable_supplies",
+      "sequence": 520,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_immovable_property_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-19(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 530,
+          "references": {
+            "tags": ["19(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_other_exempt_no_deduction",
+      "code": "ge_20",
+      "name": {
+        "en_US": "14.3 Other operations exempt without the right of deduction",
+        "ka": "14.3 ჩათვლის უფლების გარეშე გათავისუფლებული სხვა ოპერაციები"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_taxable_supplies",
+      "sequence": 540,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_other_exempt_no_deduction_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-20(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 550,
+          "references": {
+            "tags": ["20(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_total_sales",
+      "code": "ge_001",
+      "name": {
+        "en_US": "15. Total sales VAT",
+        "ka": "15. გაყიდვების დღგ-ს ჯამი"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_taxable_supplies",
+      "sequence": 560,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_total_sales_base",
+          "label": "base",
+          "engine": "aggregation",
+          "formula": "ge_1.base+ge_2.base+ge_3.base+ge_4.base+ge_5.base+ge_6.base+ge_7.base+ge_8.base+ge_9.base+ge_10.base+ge_11.base+ge_12.base+ge_13.base+ge_14.base+ge_15.base+ge_16.base+ge_17.base+ge_18.base+ge_19.base+ge_20.base",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 570,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "ge_1",
+              "ge_2",
+              "ge_3",
+              "ge_4",
+              "ge_5",
+              "ge_6",
+              "ge_7",
+              "ge_8",
+              "ge_9",
+              "ge_10",
+              "ge_11",
+              "ge_12",
+              "ge_13",
+              "ge_14",
+              "ge_15",
+              "ge_16",
+              "ge_17",
+              "ge_18",
+              "ge_19",
+              "ge_20"
+            ],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_total_sales_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "ge_1.tax+ge_2.tax+ge_3.tax+ge_4.tax+ge_5.tax+ge_6.tax+ge_7.tax+ge_8.tax+ge_9.tax+ge_10.tax+ge_11.tax",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 580,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "ge_1",
+              "ge_2",
+              "ge_3",
+              "ge_4",
+              "ge_5",
+              "ge_6",
+              "ge_7",
+              "ge_8",
+              "ge_9",
+              "ge_10",
+              "ge_11"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_reverse_charge",
+      "code": null,
+      "name": {
+        "en_US": "Annex A - Part II: Reverse charge VAT (output)",
+        "ka": "უკუდაბეგვრის წესით დარიცხული დღგ"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 590,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_reverse_charge_non_resident",
+      "code": "ge_21",
+      "name": {
+        "en_US": "1. Services from non-resident (no PE)",
+        "ka": "საქართველოს ტერიტორიაზე საანგარიშო პერიოდში მიღებული მომსახურება, დასაბეგრი პირისგან, რომელიც არ არის დაფუძნებული ან ჩვეულებრივ არ ცხოვრობს საქართველოში, ან საქართველოში არ გააჩნია ფიქსირებული დაწესებულება, რომელიც მონაწილეობს ამ მომსახურების გაწევაში"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_reverse_charge",
+      "sequence": 600,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_reverse_charge_non_resident_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "21(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 610,
+          "references": {
+            "tags": ["21(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_reverse_charge_non_resident_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-21(T)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 620,
+          "references": {
+            "tags": ["21(T)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_reverse_charge_foreign_goods",
+      "code": "ge_22",
+      "name": {
+        "en_US": "2. Foreign goods purchased from a person in a customs warehouse",
+        "ka": "საბაჟო საწყობში საგადასახადო კოდექსის 1641-ე მუხლის მე-4 ნაწილით გათვალისწინებულ შემთხვევაში პირისგან შეძენილი უცხოური საქონელი, რომელიც თავისუფალ მიმოქცევაში გაშვების საბაჟო პროცედურაში ექცევა"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_reverse_charge",
+      "sequence": 630,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_reverse_charge_foreign_goods_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "22(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 640,
+          "references": {
+            "tags": ["22(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_reverse_charge_foreign_goods_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-22(T)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 650,
+          "references": {
+            "tags": ["22(T)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_reverse_charge_fiz",
+      "code": "ge_23",
+      "name": {
+        "en_US": "3. Foreign goods purchased from a FIZ enterprise and placed under the customs procedure",
+        "ka": "საგადასახადო კოდექსის 1641-ე მუხლის მე-5 ნაწილით გათვალისწინებულ შემთხვევაში თიზ-ის საწარმოსგან შეძენილი უცხოური საქონელი, რომელიც თავისუფალ მიმოქცევაში გაშვების საბაჟო პროცედურაში ექცევა"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_reverse_charge",
+      "sequence": 660,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_reverse_charge_fiz_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "23(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 670,
+          "references": {
+            "tags": ["23(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_reverse_charge_fiz_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-23(T)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 680,
+          "references": {
+            "tags": ["23(T)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_reverse_charge_total",
+      "code": "ge_002",
+      "name": {
+        "en_US": "4. Total RC VAT charged",
+        "ka": "სულ"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_reverse_charge",
+      "sequence": 690,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_reverse_charge_total_base",
+          "label": "base",
+          "engine": "aggregation",
+          "formula": "ge_21.base+ge_22.base+ge_23.base",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 700,
+          "references": {
+            "tags": [],
+            "lineCodes": ["ge_21", "ge_22", "ge_23"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_reverse_charge_total_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "ge_21.tax+ge_22.tax+ge_23.tax",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 710,
+          "references": {
+            "tags": [],
+            "lineCodes": ["ge_21", "ge_22", "ge_23"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_deductible_vat",
+      "code": null,
+      "name": {
+        "en_US": "Annex A - Part III: Deductible (input) VAT",
+        "ka": "დღგ-ის ჩასათვლელი თანხა"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 720,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_deductible_vat_registered",
+      "code": "ge_24",
+      "name": {
+        "en_US": "1. Purchases from Georgian VAT-registered suppliers",
+        "ka": "საქართველოს ტერიტორიაზე სხვა დასაბეგრი პირისგან საქონლის /მომსახურების შეძენისთვის გადახდილი / გადასახდელი დღგ"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_deductible_vat",
+      "sequence": 730,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_deductible_vat_registered_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "24(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 740,
+          "references": {
+            "tags": ["24(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_deductible_vat_registered_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "24(T)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 750,
+          "references": {
+            "tags": ["24(T)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_deductible_vat_import",
+      "code": "ge_25",
+      "name": {
+        "en_US": "2. VAT paid/payable on import of goods",
+        "ka": "საქონლის იმპორტისას გადახდილი /გადასახდელი დღგ"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_deductible_vat",
+      "sequence": 760,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_deductible_vat_import_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "25(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 770,
+          "references": {
+            "tags": ["25(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_deductible_vat_import_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "25(T)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 780,
+          "references": {
+            "tags": ["25(T)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_deductible_vat_import_tax_authority",
+      "code": "ge_26",
+      "name": {
+        "en_US": "3. VAT accrued on the import of goods based on the decision of the tax authority",
+        "ka": "საგადასახადო ორგანოს გადაწყვეტილების საფუძველზე საქონლის იმპორტთან დაკავშირებით დარიცხული დღგ"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_deductible_vat",
+      "sequence": 790,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_deductible_vat_import_tax_authority_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "26(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 800,
+          "references": {
+            "tags": ["26(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_deductible_vat_import_tax_authority_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "26(T)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 810,
+          "references": {
+            "tags": ["26(T)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_deductible_vat_reverse_charge",
+      "code": "ge_27",
+      "name": {
+        "en_US": "4. VAT, charged by reverse charge",
+        "ka": "დღგ, დარიცხული უკუდაბეგვრის წესით"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_deductible_vat",
+      "sequence": 820,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_deductible_vat_reverse_charge_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "27(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 830,
+          "references": {
+            "tags": ["27(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_deductible_vat_reverse_charge_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "27(T)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 840,
+          "references": {
+            "tags": ["27(T)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_deductible_vat_rc_mechanism",
+      "code": "ge_28",
+      "name": {
+        "en_US": "4.1 VAT reflected in the calculation of the VAT amount accrued under the reverse charge mechanism",
+        "ka": "უკუდაბეგვრის წესით დარიცხული დღგ-ის თანხის გაანგარიშებაში ასახული დღგ"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_deductible_vat",
+      "sequence": 850,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_deductible_vat_rc_mechanism_base",
+          "label": "base",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "figureType": "monetary",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 860,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_deductible_vat_rc_mechanism_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "figureType": "monetary",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 870,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_deductible_vat_retaining_fixed_assets",
+      "code": "ge_29",
+      "name": {
+        "en_US": "5. In case of retaining fixed assets in one's own possession after the cessation of economic activity or cancellation of VAT payer registration",
+        "ka": "ეკონომიკური საქმიანობის შეწყვეტის შემდეგ ძირითადი საშუალებების საკუთარ მფლობელობაში დატოვების ან დღგ-ის გადამხდელის რეგისტრაციის გაუქმების შემთხვევაში, ნაშთად არსებულ ძირითად საშუალებასთან მიმართებაში, ამ ოპერაციებთან დაკავშირებით დარიცხული დღგ-ის ჩასათვლელი თანხა ამ ინსტრუქციით გათვალისწინებული წესის შესაბამისად"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_deductible_vat",
+      "sequence": 880,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_deductible_vat_retaining_fixed_assets_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "29(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 890,
+          "references": {
+            "tags": ["29(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_deductible_vat_retaining_fixed_assets_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "29(T)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 900,
+          "references": {
+            "tags": ["29(T)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_deductible_vat_self_produced_building",
+      "code": "ge_30",
+      "name": {
+        "en_US": "6. The deductible amount of VAT accrued (payable) in case of using a self-produced building/structure as a fixed asset",
+        "ka": "საკუთარი წარმოების შენობა-ნაგებობის ძირითად საშუალებად გამოყენების შემთხვევაში დარიცხული (გადასახდელი) დღგ-ის ჩასათვლელი თანხა"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_deductible_vat",
+      "sequence": 910,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_deductible_vat_self_produced_building_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "30(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 920,
+          "references": {
+            "tags": ["30(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_deductible_vat_self_produced_building_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "30(T)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 930,
+          "references": {
+            "tags": ["30(T)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_deductible_vat_repairs_own_means",
+      "code": "ge_31",
+      "name": {
+        "en_US": "6.1 The deductible amount of VAT accrued (payable) in case of repairs of one's own fixed asset (building/structure) carried out by one's own means",
+        "ka": "საკუთარი ძალებით განხორციელებული ძირითადი საშუალების (შენობის/ნაგებობის) რემონტის შემთხვევაში დარიცხული (გადასახდელი) დღგ-ის ჩასათვლელი თანხა"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_deductible_vat",
+      "sequence": 940,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_deductible_vat_repairs_own_means_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "31(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 950,
+          "references": {
+            "tags": ["31(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_deductible_vat_repairs_own_means_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "31(T)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 960,
+          "references": {
+            "tags": ["31(T)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_deductible_vat_barter",
+      "code": "ge_32",
+      "name": {
+        "en_US": "7. VAT accrued in case of goods/services exchange (barter) operation",
+        "ka": "დღგ, დარიცხული საქონლის/მომსახურების გაცვლის (ბარტერული) ოპერაციის შემთხვევაში"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_deductible_vat",
+      "sequence": 970,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_deductible_vat_barter_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "32(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 980,
+          "references": {
+            "tags": ["32(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_deductible_vat_barter_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "32(T)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 990,
+          "references": {
+            "tags": ["32(T)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_deductible_vat_auction",
+      "code": "ge_33",
+      "name": {
+        "en_US": "8. VAT paid on goods purchased through auction or enforcement proceedings",
+        "ka": "დღგ, გადახდილი საქართველოს საგადასახადო კოდექსის 1611 მუხლით გათვალისწინებულ შემთხვევებში1 მუხლით გათვალისწინებულ შემთხვევებში"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_deductible_vat",
+      "sequence": 1000,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_deductible_vat_auction_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "33(B)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 1010,
+          "references": {
+            "tags": ["33(B)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_deductible_vat_auction_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "33(T)",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 1020,
+          "references": {
+            "tags": ["33(T)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_deductible_vat_total",
+      "code": "ge_003",
+      "name": {
+        "en_US": "9. Total deductible VAT",
+        "ka": "სულ"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_deductible_vat",
+      "sequence": 1030,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_deductible_vat_total_base",
+          "label": "base",
+          "engine": "aggregation",
+          "formula": "ge_24.base+ge_25.base+ge_26.base+ge_27.base+ge_28.base+ge_29.base+ge_30.base+ge_31.base+ge_32.base+ge_33.base",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 1040,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "ge_24",
+              "ge_25",
+              "ge_26",
+              "ge_27",
+              "ge_28",
+              "ge_29",
+              "ge_30",
+              "ge_31",
+              "ge_32",
+              "ge_33"
+            ],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_deductible_vat_total_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "ge_24.tax+ge_25.tax+ge_26.tax+ge_27.tax+ge_28.tax+ge_29.tax+ge_30.tax+ge_31.tax+ge_32.tax+ge_33.tax",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 1050,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "ge_24",
+              "ge_25",
+              "ge_26",
+              "ge_27",
+              "ge_28",
+              "ge_29",
+              "ge_30",
+              "ge_31",
+              "ge_32",
+              "ge_33"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_net_vat",
+      "code": null,
+      "name": {
+        "en_US": "Net VAT calculation",
+        "ka": "წმინდა დღგ-ს გაანგარიშება"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 1060,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_total_output_vat",
+      "code": "ge_34",
+      "name": {
+        "en_US": "1. Total output VAT",
+        "ka": "მთლიანი გამომავალი დღგ"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_net_vat",
+      "sequence": 1070,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_total_output_vat_base",
+          "label": "base",
+          "engine": "aggregation",
+          "formula": "ge_001.base+ge_002.base",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 1080,
+          "references": {
+            "tags": [],
+            "lineCodes": ["ge_001", "ge_002"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_total_output_vat_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "ge_001.tax+ge_002.tax",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 1090,
+          "references": {
+            "tags": [],
+            "lineCodes": ["ge_001", "ge_002"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_net_vat_payable",
+      "code": "ge_35",
+      "name": {
+        "en_US": "2. Net VAT payable to budget",
+        "ka": "ბიუჯეტში გადასახდელი წმინდა დღგ"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_line_net_vat",
+      "sequence": 1100,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_net_vat_payable_base",
+          "label": "base",
+          "engine": "aggregation",
+          "formula": "ge_34.base-ge_003.base",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 1110,
+          "references": {
+            "tags": [],
+            "lineCodes": ["ge_34", "ge_003"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_net_vat_payable_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "ge_34.tax-ge_003.tax",
+          "subformula": null,
+          "figureType": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "sequence": 1120,
+          "references": {
+            "tags": [],
+            "lineCodes": ["ge_34", "ge_003"],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

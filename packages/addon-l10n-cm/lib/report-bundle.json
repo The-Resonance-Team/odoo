@@ -1,0 +1,867 @@
+{
+  "provenance": {
+    "addon": "l10n_cm",
+    "odooCommit": "67611077d3eee3553491e6e6a8afe5d538dbeb7b",
+    "source": "data/account_tax_report_data.xml"
+  },
+  "report": {
+    "xmlid": "account_tax_report_cm",
+    "name": {
+      "en_US": "VAT Report",
+      "fr": "Déclaration TVA"
+    },
+    "countryRef": "base.cm",
+    "rootReportRef": "account.generic_tax_report",
+    "sequence": 10,
+    "allowForeignVat": true,
+    "availabilityCondition": "country",
+    "columns": [
+      {
+        "xmlid": "account_tax_report_cm_balance",
+        "sequence": 20,
+        "name": {
+          "en_US": "Base",
+          "fr": "Base"
+        },
+        "expressionLabel": "base",
+        "figureType": "monetary"
+      },
+      {
+        "xmlid": "account_tax_report_cm_tax",
+        "sequence": 30,
+        "name": {
+          "en_US": "Tax",
+          "fr": "Taxe"
+        },
+        "expressionLabel": "tax",
+        "figureType": "monetary"
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "account_tax_report_line_cm_turnover",
+        "code": "CM_TURNOVER",
+        "name": {
+          "en_US": "2-Turnover achieved",
+          "fr": "2-Chiffre d'affaires réalisé"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 40,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_turnover_normal",
+        "code": "CM_NORMAL",
+        "name": {
+          "en_US": "10. Taxable operations at normal rate",
+          "fr": "10. Opérations taxables au taux normal"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cm_turnover",
+        "sequence": 50,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cm_turnover_normal_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-CM_10_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["CM_10_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "account_tax_report_line_cm_turnover_normal_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-CM_10_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["CM_10_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_turnover_excises",
+        "code": "CM_EXCISE",
+        "name": {
+          "en_US": "11. Amount of Excise Duty",
+          "fr": "11. Montant du Droit d'Accises"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cm_turnover",
+        "sequence": 60,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cm_turnover_excises_base",
+            "label": "base",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "account_tax_report_line_cm_turnover_excises_tax",
+            "label": "tax",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_turnover_other",
+        "code": "CM_OTHER",
+        "name": {
+          "en_US": "12. Other taxable operations",
+          "fr": "12. Autres opérations taxables"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cm_turnover",
+        "sequence": 70,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cm_turnover_other_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "CM_12_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["CM_12_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "account_tax_report_line_cm_turnover_other_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "CM_12_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["CM_12_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_turnover_export",
+        "code": "CM_EXPORT",
+        "name": {
+          "en_US": "13. Exports",
+          "fr": "13. Exportations"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cm_turnover",
+        "sequence": 80,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cm_turnover_export_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-CM_13",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["CM_13"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_turnover_exempt",
+        "code": "CM_EXEMPT",
+        "name": {
+          "en_US": "14. Exempted turnover",
+          "fr": "14. Chiffre d'affaires exonéré"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cm_turnover",
+        "sequence": 90,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cm_turnover_exempt_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-CM_14",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["CM_14"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_turnover_global",
+        "code": "CM_GLOBAL",
+        "name": {
+          "en_US": "15. Global turnover",
+          "fr": "15. CA global hors taxes"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cm_turnover",
+        "sequence": 100,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cm_turnover_global_base",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "CM_NORMAL.base + CM_EXCISE.base + CM_OTHER.base + CM_EXPORT.base + CM_EXEMPT.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["CM_NORMAL", "CM_EXCISE", "CM_OTHER", "CM_EXPORT", "CM_EXEMPT"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "account_tax_report_line_cm_turnover_global_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "CM_NORMAL.tax + CM_EXCISE.tax + CM_OTHER.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["CM_NORMAL", "CM_EXCISE", "CM_OTHER"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_deductible",
+        "code": "CM_DEDUCTIBLE",
+        "name": {
+          "en_US": "3-Deductible VAT",
+          "fr": "3-TVA déductible"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 110,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_credit_report",
+        "code": "CM_CREDIT_REPORTED",
+        "name": {
+          "en_US": "17. Previous credit's report",
+          "fr": "17. Report du crédit antérieur"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cm_deductible",
+        "sequence": 120,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cm_credit_report_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "CM_CREDIT_REPORTED._applied_carryover_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["CM_CREDIT_REPORTED"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "account_tax_report_line_cm_credit_report_tax_carryover",
+            "label": "_applied_carryover_tax",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": null,
+            "dateScope": "previous_return_period",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_credit_deductible_local_purchase",
+        "code": "CM_LOCAL_PURCHASE",
+        "name": {
+          "en_US": "18. Deductible VAT on local purchases",
+          "fr": "18. TVA déductible sur achats locaux"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cm_deductible",
+        "sequence": 130,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cm_credit_deductible_local_purchase_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "CM_18",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["CM_18"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_credit_deductible_local_service",
+        "code": "CM_LOCAL_SERVICE",
+        "name": {
+          "en_US": "19. Deductible VAT on local services",
+          "fr": "19. TVA déductible sur services locaux"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cm_deductible",
+        "sequence": 140,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cm_credit_deductible_local_service_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "CM_19",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["CM_19"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_credit_deductible_foreign_purchase",
+        "code": "CM_FOREIGN_PURCHASE",
+        "name": {
+          "en_US": "20. Deductible VAT on foreign purchases",
+          "fr": "20. TVA déductible sur achats à l’étranger"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cm_deductible",
+        "sequence": 150,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cm_credit_deductible_foreign_purchase_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "CM_20",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["CM_20"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_credit_deductible_foreign_service",
+        "code": "CM_FOREIGN_SERVICE",
+        "name": {
+          "en_US": "21. Deductible VAT on services and other remuneration paid abroad",
+          "fr": "21. TVA déductible sur services et autres rémunérations versés à l’étranger"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cm_deductible",
+        "sequence": 160,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cm_credit_deductible_foreign_service_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "CM_21",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["CM_21"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_credit_deductible_total",
+        "code": "CM_DEDUCTIBLE_VAT",
+        "name": {
+          "en_US": "22. Total VAT deductible (L17+L18+L19+L20+L21)",
+          "fr": "22. Total TVA déductible (L17+L18+L19+L20+L21)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cm_deductible",
+        "sequence": 170,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cm_credit_deductible_total_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "CM_CREDIT_REPORTED.tax + CM_LOCAL_PURCHASE.tax + CM_LOCAL_SERVICE.tax + CM_FOREIGN_PURCHASE.tax + CM_FOREIGN_SERVICE.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "CM_CREDIT_REPORTED",
+                "CM_LOCAL_PURCHASE",
+                "CM_LOCAL_SERVICE",
+                "CM_FOREIGN_PURCHASE",
+                "CM_FOREIGN_SERVICE"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_adjustment",
+        "code": "CM_ADJUSTMENTS",
+        "name": {
+          "en_US": "4-Exceptional adjustments",
+          "fr": "4-Régularisations exceptionnelles"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 180,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_adjustment_deductible",
+        "code": "CM_ADJUSTMENT_DEDUCTIBLE",
+        "name": {
+          "en_US": "24. Adjustment of deductible VAT or VAT already withheld at source",
+          "fr": "24. Régularisation de TVA déductible ou TVA déjà retenue à la source"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cm_adjustment",
+        "sequence": 190,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cm_adjustment_deductible_tax",
+            "label": "tax",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_adjustment_state",
+        "code": "CM_ADJUSTMENT_STATE",
+        "name": {
+          "en_US": "25. Adjustment of VAT borne by the State",
+          "fr": "25. Régularisation de TVA prise en charge par l’Etat"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cm_adjustment",
+        "sequence": 200,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cm_adjustment_state_tax",
+            "label": "tax",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_adjustment_fixed",
+        "code": "CM_ADJUSTMENT_FIXED",
+        "name": {
+          "en_US": "26. Adjustment on disposal of fixed assets to be repaid",
+          "fr": "26. Régularisation sur cession d’éléments de l’actif immobilisé à reverser"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cm_adjustment",
+        "sequence": 210,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cm_adjustment_fixed_tax",
+            "label": "tax",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_adjustment_other",
+        "code": "CM_ADJUSTMENT_OTHER",
+        "name": {
+          "en_US": "27. Adjustment of VAT to be repaid and others",
+          "fr": "27. Régularisation de TVA à reverser et autres"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cm_adjustment",
+        "sequence": 220,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cm_adjustment_other_tax",
+            "label": "tax",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_to_pay",
+        "code": "CM_TO_PAY",
+        "name": {
+          "en_US": "5-VAT payable or VAT credit",
+          "fr": "5-TVA à payer ou crédit de TVA"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 230,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_collected",
+        "code": "CM_COLLECTED",
+        "name": {
+          "en_US": "28. Collected VAT (L10+L11+L12)",
+          "fr": "28. TVA collectée (L10+L11+L12)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cm_to_pay",
+        "sequence": 240,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cm_collected_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "CM_GLOBAL.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["CM_GLOBAL"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_deductible_vat",
+        "code": "CM_DEDUCTIBLE_VAT_29",
+        "name": {
+          "en_US": "29. Deductible VAT (L22)",
+          "fr": "29. TVA déductible (L22)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cm_to_pay",
+        "sequence": 250,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cm_deductible_vat_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "CM_DEDUCTIBLE_VAT.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["CM_DEDUCTIBLE_VAT"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_adjustment_to_deduct",
+        "code": "CM_ADJUSTMENT_TO_DEDUCT",
+        "name": {
+          "en_US": "30. Adjustment of VAT to be deducted (L24+L25)",
+          "fr": "30. Régularisation TVA à déduire (L24+L25)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cm_to_pay",
+        "sequence": 260,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cm_adjustment_to_deduct_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "CM_ADJUSTMENT_DEDUCTIBLE.tax + CM_ADJUSTMENT_STATE.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["CM_ADJUSTMENT_DEDUCTIBLE", "CM_ADJUSTMENT_STATE"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_adjustment_to_pay",
+        "code": "CM_ADJUSTMENT_TO_PAY",
+        "name": {
+          "en_US": "31. VAT adjustment to be repaid (L26+L27)",
+          "fr": "31. Régularisation TVA à reverser (L26+L27)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cm_to_pay",
+        "sequence": 270,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cm_adjustment_to_pay_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "CM_ADJUSTMENT_FIXED.tax + CM_ADJUSTMENT_OTHER.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["CM_ADJUSTMENT_FIXED", "CM_ADJUSTMENT_OTHER"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_vat_to_pay",
+        "code": "CM_VAT_TO_PAY",
+        "name": {
+          "en_US": "32. VAT to pay (L28-L29-L30+L31)",
+          "fr": "32. TVA à payer (L28-L29-L30+L31)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cm_to_pay",
+        "sequence": 280,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cm_vat_to_pay_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "CM_COLLECTED.tax - CM_DEDUCTIBLE_VAT_29.tax - CM_ADJUSTMENT_TO_DEDUCT.tax + CM_ADJUSTMENT_TO_PAY.tax",
+            "subformula": "if_above(XAF(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "CM_COLLECTED",
+                "CM_DEDUCTIBLE_VAT_29",
+                "CM_ADJUSTMENT_TO_DEDUCT",
+                "CM_ADJUSTMENT_TO_PAY"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_vat_credit",
+        "code": "CM_CREDIT",
+        "name": {
+          "en_US": "33. VAT credit",
+          "fr": "33. Crédit de TVA"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cm_to_pay",
+        "sequence": 290,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cm_vat_credit_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "CM_DEDUCTIBLE_VAT_29.tax + CM_ADJUSTMENT_TO_DEDUCT.tax - CM_COLLECTED.tax - CM_ADJUSTMENT_TO_PAY.tax",
+            "subformula": "if_above(XAF(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "CM_DEDUCTIBLE_VAT_29",
+                "CM_ADJUSTMENT_TO_DEDUCT",
+                "CM_COLLECTED",
+                "CM_ADJUSTMENT_TO_PAY"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_reimbursement",
+        "code": "CM_REIMBURSEMENT",
+        "name": {
+          "en_US": "34. Reimbursement asked",
+          "fr": "34. Remboursement demandé"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cm_to_pay",
+        "sequence": 300,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cm_reimbursement_tax",
+            "label": "tax",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cm_credit_to_report",
+        "code": "CM_CREDIT_REPORT",
+        "name": {
+          "en_US": "35. Credit to report (L33-L34)",
+          "fr": "35. Crédit à reporter (L33-L34)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cm_to_pay",
+        "sequence": 310,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cm_vat_credit_to_report_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "CM_CREDIT.tax - CM_REIMBURSEMENT.tax",
+            "subformula": "if_above(XAF(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["CM_CREDIT", "CM_REIMBURSEMENT"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "account_tax_report_line_cm_vat_credit_to_report_carryover",
+            "label": "_carryover_tax",
+            "engine": "aggregation",
+            "formula": "CM_CREDIT_REPORT.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": "CM_CREDIT_REPORTED._applied_carryover_tax",
+            "references": {
+              "tags": [],
+              "lineCodes": ["CM_CREDIT_REPORT"],
+              "accountCodes": []
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

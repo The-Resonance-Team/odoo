@@ -273,3 +273,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Lithuania localization](l10n-lt.md) | Lithuanian chart/tax/tag bundle, chart-template defaults, liquidity and utility-bank tag decisions and the FR0600 VAT declaration report structure |
 | [Luxembourg localization](l10n-lu.md) | LU chart/tax/tag/fiscal-position bundle, chart-template and reconcile defaults, account code padding, and the tax report structure |
 | [Morocco localization](l10n-ma.md) | Chart/tax data, chart-template defaults, VAT report structure and the ICE header/portal helpers |
+| [Malta localization](l10n-mt.md) | Chart-template defaults, the chart/tax/fiscal-position bundle, the VAT report structure and the 1.1 tax-grid migration plan |
+| [Mauritius localization](l10n-mu.md) | Chart-template defaults, the chart/tax/fiscal-position bundle, the VAT3 report structure, invoice report selection and company-details BRN |
+| [Nigeria localization](l10n-ng.md) | Chart-template mappings over the generic COA, tax/group/fiscal-position data and the VAT + withholding VAT report structures |
+| [Philippines localization](l10n-ph.md) | Partner name split and BIR identifiers, CAS invoice values and report selection, payment aggregation, chart/tax bundle and template defaults, 2550Q/2551Q report structure |

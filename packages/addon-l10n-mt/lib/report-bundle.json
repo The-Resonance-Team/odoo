@@ -1,0 +1,1202 @@
+{
+  "xmlid": "tax_report",
+  "name": {
+    "en_US": "Tax Report"
+  },
+  "countryRef": "base.mt",
+  "rootReportRef": "account.generic_tax_report",
+  "sequence": 10,
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "searchBar": false,
+  "loadMoreLimit": 500,
+  "defaultOpeningDateFilter": "previous_return_period",
+  "filterDateRange": true,
+  "filterUnfoldAll": false,
+  "filterGrowthComparison": true,
+  "filterPeriodComparison": true,
+  "filterJournals": false,
+  "filterPartner": false,
+  "filterShowDraft": true,
+  "filterUnreconciled": false,
+  "filterMultiCompany": "tax_units",
+  "columns": [
+    {
+      "xmlid": "tax_report_tax_base",
+      "sequence": 20,
+      "name": {
+        "en_US": "Tax base"
+      },
+      "expressionLabel": "tax_base",
+      "figureType": "monetary"
+    },
+    {
+      "xmlid": "tax_report_tax_amount",
+      "sequence": 30,
+      "name": {
+        "en_US": "Tax amount"
+      },
+      "expressionLabel": "tax_amount",
+      "figureType": "monetary"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "tax_report_title_intra_com",
+      "code": null,
+      "name": {
+        "en_US": "Intra-community and Non-EU Trade"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 40,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_I_1",
+      "code": "mt_I_1",
+      "name": {
+        "en_US": "Exempt IC Supplies of Goods and Supplies of Services where customer is liable for the tax"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_intra_com",
+      "sequence": 50,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_I_1_tag_column1",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "-I.1_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["I.1_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_I_2",
+      "code": "mt_I_2",
+      "name": {
+        "en_US": "Supplies of Goods and Services where place of supply is outside Malta - EU and non EU"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_intra_com",
+      "sequence": 70,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_I_2_tag_column1",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "-I.2_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["I.2_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_I_3",
+      "code": "mt_I_3",
+      "name": {
+        "en_US": "IC Acquisition of Goods and Services received from other EU member states"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_intra_com",
+      "sequence": 90,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_I_3_tag_column1",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "I.3_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["I.3_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_I_3_tag_column2",
+          "label": "tax_amount",
+          "engine": "tax_tags",
+          "formula": "I.3_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["I.3_tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_I_4",
+      "code": "mt_I_4",
+      "name": {
+        "en_US": "Goods and Services received where place of supply is Malta other than those reported in \"Box 3\""
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_intra_com",
+      "sequence": 120,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_I_4_tag_column1",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "I.4_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["I.4_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_I_4_tag_column2",
+          "label": "tax_amount",
+          "engine": "tax_tags",
+          "formula": "I.4_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["I.4_tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_I_5_subtotal",
+      "code": "mt_I_subtotal",
+      "name": {
+        "en_US": "Subtotal"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_intra_com",
+      "sequence": 150,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_I_5_tag_column1",
+          "label": "tax_base",
+          "engine": "aggregation",
+          "formula": "mt_I_1.tax_base + mt_I_2.tax_base + mt_I_3.tax_base + mt_I_4.tax_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["mt_I_1", "mt_I_2", "mt_I_3", "mt_I_4"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_I_5_tag_column1",
+          "label": "tax_amount",
+          "engine": "aggregation",
+          "formula": "mt_I_3.tax_amount + mt_I_4.tax_amount",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["mt_I_3", "mt_I_4"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_title_reverse_charge",
+      "code": null,
+      "name": {
+        "en_US": "Reverse charge"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 180,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_II_1",
+      "code": "mt_II_1",
+      "name": {
+        "en_US": "IC Acquisition of goods for re-sale"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_reverse_charge",
+      "sequence": 190,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_II_1_tag_column1",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "II.1_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["II.1_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_II_1_tag_column2",
+          "label": "tax_amount",
+          "engine": "tax_tags",
+          "formula": "II.1_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["II.1_tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_II_2",
+      "code": "mt_II_2",
+      "name": {
+        "en_US": "Services received from EU member stated where the purchaser is liable for vat"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_reverse_charge",
+      "sequence": 220,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_II_2_tag_column1",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "II.2_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["II.2_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_II_2_tag_column2",
+          "label": "tax_amount",
+          "engine": "tax_tags",
+          "formula": "II.2_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["II.2_tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_II_3",
+      "code": "mt_II_3",
+      "name": {
+        "en_US": "IC Acquisition of Capital Goods"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_reverse_charge",
+      "sequence": 250,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_II_3_tag_column1",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "II.3_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["II.3_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_II_3_tag_column2",
+          "label": "tax_amount",
+          "engine": "tax_tags",
+          "formula": "II.3_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["II.3_tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_II_4",
+      "code": "mt_II_4",
+      "name": {
+        "en_US": "Goods and Services received where place of supply is Malta"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_reverse_charge",
+      "sequence": 280,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_II_4_tag_column1",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "II.4_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["II.4_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_II_4_tag_column2",
+          "label": "tax_amount",
+          "engine": "tax_tags",
+          "formula": "II.4_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["II.4_tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_II_5_subtotal",
+      "code": "mt_II_subtotal",
+      "name": {
+        "en_US": "Subtotal"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_reverse_charge",
+      "sequence": 310,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_II_5_tag_column1",
+          "label": "tax_base",
+          "engine": "aggregation",
+          "formula": "mt_II_1.tax_base + mt_II_2.tax_base + mt_II_3.tax_base + mt_II_4.tax_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["mt_II_1", "mt_II_2", "mt_II_3", "mt_II_4"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_II_5_tag_column2",
+          "label": "tax_amount",
+          "engine": "aggregation",
+          "formula": "mt_II_1.tax_amount + mt_II_2.tax_amount + mt_II_3.tax_amount + mt_II_4.tax_amount",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["mt_II_1", "mt_II_2", "mt_II_3", "mt_II_4"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_title_domestic_sup",
+      "code": null,
+      "name": {
+        "en_US": "Domestic supplies and exports"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 340,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_III_1",
+      "code": "mt_III_1",
+      "name": {
+        "en_US": "Taxable Goods/Services at 18%"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_domestic_sup",
+      "sequence": 350,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_III_1_tag_column1",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "-III.1_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["III.1_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_III_1_tag_column2",
+          "label": "tax_amount",
+          "engine": "tax_tags",
+          "formula": "-III.1_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["III.1_tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_III_2",
+      "code": "mt_III_2",
+      "name": {
+        "en_US": "Taxable Services at 7%"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_domestic_sup",
+      "sequence": 380,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_III_2_tag_column1",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "-III.2_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["III.2_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_III_2_tag_column2",
+          "label": "tax_amount",
+          "engine": "tax_tags",
+          "formula": "-III.2_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["III.2_tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_III_3",
+      "code": "mt_III_3",
+      "name": {
+        "en_US": "Taxable Goods/Services at 5%"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_domestic_sup",
+      "sequence": 410,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_III_3_tag_column1",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "-III.3_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["III.3_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_III_3_tag_column2",
+          "label": "tax_amount",
+          "engine": "tax_tags",
+          "formula": "-III.3_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["III.3_tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_III_4",
+      "code": "mt_III_4",
+      "name": {
+        "en_US": "Exempt with Credit/Exports"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_domestic_sup",
+      "sequence": 440,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_III_4_tag_column1",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "-III.4_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["III.4_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_III_5",
+      "code": "mt_III_5",
+      "name": {
+        "en_US": "Exempt without Credit"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_domestic_sup",
+      "sequence": 460,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_III_5_tag_column1",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "-III.5_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["III.5_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_III_6_subtotal",
+      "code": "mt_III_subtotal",
+      "name": {
+        "en_US": "Subtotal"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_domestic_sup",
+      "sequence": 480,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_III_6_tag_column1",
+          "label": "tax_base",
+          "engine": "aggregation",
+          "formula": "mt_III_1.tax_base + mt_III_2.tax_base + mt_III_3.tax_base + mt_III_4.tax_base + mt_III_5.tax_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["mt_III_1", "mt_III_2", "mt_III_3", "mt_III_4", "mt_III_5"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_III_6_tag_column2",
+          "label": "tax_amount",
+          "engine": "aggregation",
+          "formula": "mt_III_1.tax_amount + mt_III_2.tax_amount + mt_III_3.tax_amount",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["mt_III_1", "mt_III_2", "mt_III_3"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_title_domestic_imp",
+      "code": null,
+      "name": {
+        "en_US": "Domestic purchases and imports"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 510,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_IV_1",
+      "code": "mt_IV_1",
+      "name": {
+        "en_US": "Taxable Purchases for re-sale at 18%"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_domestic_imp",
+      "sequence": 520,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_IV_1_tag_column1",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "IV.1_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["IV.1_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_IV_1_tag_column2",
+          "label": "tax_amount",
+          "engine": "tax_tags",
+          "formula": "IV.1_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["IV.1_tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_IV_2",
+      "code": "mt_IV_2",
+      "name": {
+        "en_US": "Taxable Purchases for re-sale at 5%"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_domestic_imp",
+      "sequence": 550,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_IV_2_tag_column1",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "IV.2_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["IV.2_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_IV_2_tag_column2",
+          "label": "tax_amount",
+          "engine": "tax_tags",
+          "formula": "IV.2_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["IV.2_tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_IV_3",
+      "code": "mt_IV_3",
+      "name": {
+        "en_US": "Exempt Purchases for re-sale"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_domestic_imp",
+      "sequence": 580,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_IV_3_tag_column1",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "IV.3_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["IV.3_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_IV_4",
+      "code": "mt_IV_4",
+      "name": {
+        "en_US": "Capital Goods"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_domestic_imp",
+      "sequence": 600,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_IV_4_tag_column1",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "IV.4_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["IV.4_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_IV_4_tag_column2",
+          "label": "tax_amount",
+          "engine": "tax_tags",
+          "formula": "IV.4_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["IV.4_tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_IV_5",
+      "code": "mt_IV_5",
+      "name": {
+        "en_US": "Services and overheads at 18%"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_domestic_imp",
+      "sequence": 630,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_IV_5_tag_column1",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "IV.5_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["IV.5_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_IV_5_tag_column2",
+          "label": "tax_amount",
+          "engine": "tax_tags",
+          "formula": "IV.5_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["IV.5_tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_IV_6",
+      "code": "mt_IV_6",
+      "name": {
+        "en_US": "Exempt without Credit"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_domestic_imp",
+      "sequence": 660,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_IV_6_tag_column1",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "IV.6_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["IV.6_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_IV_6_tag_column2",
+          "label": "tax_amount",
+          "engine": "tax_tags",
+          "formula": "IV.6_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["IV.6_tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_IV_7",
+      "code": "mt_IV_7",
+      "name": {
+        "en_US": "Exempt without Credit"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_domestic_imp",
+      "sequence": 690,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_IV_7_tag_column1",
+          "label": "tax_base",
+          "engine": "tax_tags",
+          "formula": "IV.7_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["IV.7_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_IV_7_tag_column2",
+          "label": "tax_amount",
+          "engine": "tax_tags",
+          "formula": "IV.7_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["IV.7_tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_IV_8_subtotal",
+      "code": "mt_IV_subtotal",
+      "name": {
+        "en_US": "Subtotal"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_domestic_imp",
+      "sequence": 720,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_IV_8_tag_column1",
+          "label": "tax_base",
+          "engine": "aggregation",
+          "formula": "mt_IV_1.tax_base + mt_IV_2.tax_base + mt_IV_3.tax_base + mt_IV_4.tax_base + mt_IV_5.tax_base + mt_IV_6.tax_base + mt_IV_7.tax_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "mt_IV_1",
+              "mt_IV_2",
+              "mt_IV_3",
+              "mt_IV_4",
+              "mt_IV_5",
+              "mt_IV_6",
+              "mt_IV_7"
+            ],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_IV_8_tag_column2",
+          "label": "tax_amount",
+          "engine": "aggregation",
+          "formula": "mt_IV_1.tax_amount + mt_IV_2.tax_amount + mt_IV_4.tax_amount + mt_IV_5.tax_amount + mt_IV_6.tax_amount + mt_IV_7.tax_amount",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["mt_IV_1", "mt_IV_2", "mt_IV_4", "mt_IV_5", "mt_IV_6", "mt_IV_7"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_title_adjustment_1",
+      "code": "mt_adjustment_1",
+      "name": {
+        "en_US": "Adjustment in favour of vat department"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 750,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_adjustment_1_tag_column1",
+          "label": "tax_base",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_title_adjustment_2",
+      "code": "mt_adjustment_2",
+      "name": {
+        "en_US": "Adjustment in favour of registered person"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": null,
+      "sequence": 770,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_adjustment_2_tag_column1",
+          "label": "tax_base",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_title_excess_credit",
+      "code": "mt_excess_credit",
+      "name": {
+        "en_US": "Excess Credit"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 790,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_excess_credit_tag_column1_subexp_1",
+          "label": "BOX17",
+          "engine": "aggregation",
+          "formula": "mt_I_subtotal.tax_amount - mt_II_subtotal.tax_amount ",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["mt_I_subtotal", "mt_II_subtotal"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_excess_credit_tag_column1_subexp_2",
+          "label": "BOX26",
+          "engine": "aggregation",
+          "formula": "mt_excess_credit.BOX17 + mt_III_subtotal.tax_amount ",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["mt_excess_credit", "mt_III_subtotal"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_excess_credit_tag_column1",
+          "label": "tax_base",
+          "engine": "aggregation",
+          "formula": "(mt_IV_subtotal.tax_amount - mt_excess_credit.BOX26) + (mt_adjustment_2.tax_base - mt_adjustment_1.tax_base)",
+          "subformula": "if_above(EUR(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "mt_IV_subtotal",
+              "mt_excess_credit",
+              "mt_adjustment_2",
+              "mt_adjustment_1"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_title_excess_credit_BF",
+      "code": "mt_excess_credit_BF",
+      "name": {
+        "en_US": "Excess Credit B/F"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 830,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_excess_credit_BF_tag_column1",
+          "label": "tax_base",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_title_tax_payable",
+      "code": "mt_tax_payable",
+      "name": {
+        "en_US": "Tax Payable"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 850,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_tax_payable_tag_column1_subexp_1",
+          "label": "BOX43",
+          "engine": "aggregation",
+          "formula": "(mt_excess_credit.BOX26 - mt_IV_subtotal.tax_amount) + (mt_adjustment_1.tax_base - mt_adjustment_2.tax_base)",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "mt_excess_credit",
+              "mt_IV_subtotal",
+              "mt_adjustment_1",
+              "mt_adjustment_2"
+            ],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_line_excess_tax_payable_column1",
+          "label": "tax_base",
+          "engine": "aggregation",
+          "formula": "mt_tax_payable.BOX43 - mt_excess_credit_BF.tax_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["mt_tax_payable", "mt_excess_credit_BF"],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

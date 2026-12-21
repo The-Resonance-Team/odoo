@@ -1,0 +1,676 @@
+{
+  "provenance": {
+    "module": "l10n_ng",
+    "template": "ng",
+    "odooCommit": "67611077d3ee",
+    "sources": [
+      "data/template/account.tax-ng.csv",
+      "data/template/account.tax.group-ng.csv",
+      "data/template/account.fiscal.position-ng.csv"
+    ],
+    "accounts": "no account.account CSV: template_ng.py reuses the generic COA"
+  },
+  "counts": {
+    "taxGroups": 4,
+    "fiscalPositions": 2,
+    "taxes": 12,
+    "repartitionLines": 48,
+    "tagNames": 42,
+    "fiscalPositionLinks": 8,
+    "originalTaxLinks": 1
+  },
+  "taxGroups": [
+    {
+      "xmlid": "l10n_ng_tax_group_vat_0",
+      "name": {
+        "en_US": "VAT 0%"
+      },
+      "countryCode": "NG"
+    },
+    {
+      "xmlid": "l10n_ng_tax_group_vat_7_5",
+      "name": {
+        "en_US": "VAT 7.5%"
+      },
+      "countryCode": "NG"
+    },
+    {
+      "xmlid": "l10n_ng_tax_group_wh_5",
+      "name": {
+        "en_US": "Withholding 5%"
+      },
+      "countryCode": "NG"
+    },
+    {
+      "xmlid": "l10n_ng_tax_group_wh_10",
+      "name": {
+        "en_US": "Withholding 10%"
+      },
+      "countryCode": "NG"
+    }
+  ],
+  "fiscalPositions": [
+    {
+      "xmlid": "l10n_ng_fp_domestic",
+      "sequence": 10,
+      "name": {
+        "en_US": "Domestic"
+      },
+      "autoApply": true,
+      "vatRequired": false,
+      "countryCode": "NG"
+    },
+    {
+      "xmlid": "l10n_ng_fp_import",
+      "sequence": 20,
+      "name": {
+        "en_US": "Import"
+      },
+      "autoApply": true,
+      "vatRequired": false,
+      "countryCode": null
+    }
+  ],
+  "taxes": [
+    {
+      "xmlid": "l10n_ng_vat_out_7_5",
+      "sequence": 10,
+      "name": {
+        "en_US": "7.5%"
+      },
+      "description": {
+        "en_US": "7.5%"
+      },
+      "amount": "7.5",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_ng_tax_group_vat_7_5",
+      "active": true,
+      "taxExigibility": "on_invoice",
+      "cashBasisTransitionAccountXmlid": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["l10n_ng_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["20"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["45"],
+          "accountXmlid": "l10n_ng_tax_received"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["20"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["45"],
+          "accountXmlid": "l10n_ng_tax_received"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_ng_vat_out_0",
+      "sequence": 20,
+      "name": {
+        "en_US": "0%"
+      },
+      "description": {
+        "en_US": "0%"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_ng_tax_group_vat_0",
+      "active": true,
+      "taxExigibility": "on_invoice",
+      "cashBasisTransitionAccountXmlid": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["l10n_ng_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["20", "30"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["20", "30"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_ng_vat_out_exempt",
+      "sequence": 30,
+      "name": {
+        "en_US": "7.5% Exempt"
+      },
+      "description": {
+        "en_US": "7.5% Exempt"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_ng_tax_group_vat_7_5",
+      "active": true,
+      "taxExigibility": "on_invoice",
+      "cashBasisTransitionAccountXmlid": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["l10n_ng_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["20", "25"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_ng_tax_received"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["20", "25"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_ng_tax_received"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_ng_vat_out_5_wh",
+      "sequence": 40,
+      "name": {
+        "en_US": "5% WH"
+      },
+      "description": {
+        "en_US": "5% Withholding"
+      },
+      "amount": "-5",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_ng_tax_group_wh_5",
+      "active": true,
+      "taxExigibility": "on_invoice",
+      "cashBasisTransitionAccountXmlid": null,
+      "priceIncludeOverride": "tax_excluded",
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["20"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["35"],
+          "accountXmlid": "l10n_ng_tax_received"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["20"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["35"],
+          "accountXmlid": "l10n_ng_tax_received"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_ng_vat_out_10_wh",
+      "sequence": 50,
+      "name": {
+        "en_US": "10% WH"
+      },
+      "description": {
+        "en_US": "10% Withholding"
+      },
+      "amount": "-10",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxGroupXmlid": "l10n_ng_tax_group_wh_10",
+      "active": true,
+      "taxExigibility": "on_invoice",
+      "cashBasisTransitionAccountXmlid": null,
+      "priceIncludeOverride": "tax_excluded",
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["20"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["35"],
+          "accountXmlid": "l10n_ng_tax_received"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["20"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["35"],
+          "accountXmlid": "l10n_ng_tax_received"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_ng_vat_in_7_5",
+      "sequence": 60,
+      "name": {
+        "en_US": "7.5%"
+      },
+      "description": {
+        "en_US": "7.5%"
+      },
+      "amount": "7.5",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_ng_tax_group_vat_7_5",
+      "active": true,
+      "taxExigibility": "on_invoice",
+      "cashBasisTransitionAccountXmlid": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["l10n_ng_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["50"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["75"],
+          "accountXmlid": "l10n_ng_tax_paid"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["50"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["75"],
+          "accountXmlid": "l10n_ng_tax_paid"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_ng_vat_in_0",
+      "sequence": 70,
+      "name": {
+        "en_US": "0%"
+      },
+      "description": {
+        "en_US": "0%"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_ng_tax_group_vat_0",
+      "active": true,
+      "taxExigibility": "on_invoice",
+      "cashBasisTransitionAccountXmlid": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["l10n_ng_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["55"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_ng_tax_paid"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["55"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": "l10n_ng_tax_paid"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_ng_vat_in_7_5_import",
+      "sequence": 80,
+      "name": {
+        "en_US": "7.5% IM"
+      },
+      "description": {
+        "en_US": "7.5% Import"
+      },
+      "amount": "7.5",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_ng_tax_group_vat_7_5",
+      "active": true,
+      "taxExigibility": "on_invoice",
+      "cashBasisTransitionAccountXmlid": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["l10n_ng_fp_import"],
+      "originalTaxXmlids": ["l10n_ng_vat_in_7_5"],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["65"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["75"],
+          "accountXmlid": "l10n_ng_tax_paid"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["65"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["75"],
+          "accountXmlid": "l10n_ng_tax_paid"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_ng_vat_in_7_5_auto",
+      "sequence": 90,
+      "name": {
+        "en_US": "7.5% Auto"
+      },
+      "description": {
+        "en_US": "7.5% Automatic/electronic"
+      },
+      "amount": "7.5",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_ng_tax_group_vat_7_5",
+      "active": true,
+      "taxExigibility": "on_invoice",
+      "cashBasisTransitionAccountXmlid": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["l10n_ng_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["50"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["85"],
+          "accountXmlid": "l10n_ng_tax_paid"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["50"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["85"],
+          "accountXmlid": "l10n_ng_tax_paid"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_ng_vat_in_7_5_oil",
+      "sequence": 100,
+      "name": {
+        "en_US": "7.5% Oil & Gas"
+      },
+      "description": {
+        "en_US": "7.5% Oil & Gas"
+      },
+      "amount": "7.5",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_ng_tax_group_vat_7_5",
+      "active": true,
+      "taxExigibility": "on_invoice",
+      "cashBasisTransitionAccountXmlid": null,
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": ["l10n_ng_fp_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["50"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["90"],
+          "accountXmlid": "l10n_ng_tax_paid"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["50"],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["90"],
+          "accountXmlid": "l10n_ng_tax_paid"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_ng_vat_in_5_wh",
+      "sequence": 110,
+      "name": {
+        "en_US": "5% WH"
+      },
+      "description": {
+        "en_US": "5% Withholding"
+      },
+      "amount": "-5",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_ng_tax_group_wh_5",
+      "active": true,
+      "taxExigibility": "on_payment",
+      "cashBasisTransitionAccountXmlid": "l10n_ng_withholding_transitional",
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["10"],
+          "accountXmlid": "l10n_ng_withholding"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["10"],
+          "accountXmlid": "l10n_ng_withholding"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_ng_vat_in_10_wh",
+      "sequence": 120,
+      "name": {
+        "en_US": "10% WH"
+      },
+      "description": {
+        "en_US": "10% Withholding"
+      },
+      "amount": "-10",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxGroupXmlid": "l10n_ng_tax_group_wh_10",
+      "active": true,
+      "taxExigibility": "on_payment",
+      "cashBasisTransitionAccountXmlid": "l10n_ng_withholding_transitional",
+      "priceIncludeOverride": null,
+      "fiscalPositionXmlids": [],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "factorPercent": "100",
+          "tagNames": ["10"],
+          "accountXmlid": "l10n_ng_withholding"
+        },
+        {
+          "repartitionType": "base",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": [],
+          "accountXmlid": null
+        },
+        {
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "factorPercent": "100",
+          "tagNames": ["10"],
+          "accountXmlid": "l10n_ng_withholding"
+        }
+      ]
+    }
+  ]
+}

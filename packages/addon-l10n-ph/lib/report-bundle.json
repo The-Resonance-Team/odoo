@@ -1,0 +1,2352 @@
+{
+  "reports": [
+    {
+      "xmlid": "vat",
+      "name": "2550Q",
+      "countryRef": "base.ph",
+      "rootReportRef": "account.generic_tax_report",
+      "sequence": 10,
+      "activeFallback": true,
+      "filterMultiCompany": "tax_units",
+      "defaultOpeningDateFilter": "previous_return_period",
+      "onlyTaxExigible": true,
+      "columns": [
+        {
+          "xmlid": "l10n_ph_2550Q_tax_base",
+          "name": "Tax Base",
+          "expressionLabel": "tax_base",
+          "figureType": "monetary",
+          "sequence": 20
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_balance",
+          "name": "Amount",
+          "expressionLabel": "balance",
+          "figureType": "monetary",
+          "sequence": 30
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_ttp",
+          "code": "2550Q_TTP",
+          "name": "Part II - Total Tax Payable",
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 40,
+          "hideIfZero": false,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_15",
+          "code": "2550Q_15",
+          "name": "15 Net VAT Payable(Excess Input Tax)",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_ttp",
+          "sequence": 50,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_15_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "2550Q_61.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2550Q_61"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_ltc",
+          "code": "2550Q_LTC",
+          "name": "Less: Tax Credits/Payments",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_ttp",
+          "sequence": 60,
+          "hideIfZero": false,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_16",
+          "code": "2550Q_16",
+          "name": "16 Creditable VAT Withheld",
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ph_2550Q_2550q_ltc",
+          "sequence": 70,
+          "hideIfZero": false,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_16_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "16B",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["16B"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_17",
+          "code": "2550Q_17",
+          "name": "17 Advance VAT Payments",
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ph_2550Q_2550q_ltc",
+          "sequence": 80,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_17_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_18",
+          "code": "2550Q_18",
+          "name": "18 VAT paid in return previously filed, if this is an amended return",
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ph_2550Q_2550q_ltc",
+          "sequence": 90,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_18_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_19",
+          "code": "2550Q_19",
+          "name": "19 Other Credits/Payment",
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ph_2550Q_2550q_ltc",
+          "sequence": 100,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_19_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_20",
+          "code": "2550Q_20",
+          "name": "20 Total Tax Credits/Payment",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_ttp",
+          "sequence": 110,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_20_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "2550Q_16.balance + 2550Q_17.balance + 2550Q_18.balance + 2550Q_19.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2550Q_16", "2550Q_17", "2550Q_18", "2550Q_19"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_21",
+          "code": "2550Q_21",
+          "name": "21 Tax Still Payable/(Excess Credits)",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": 120,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_21_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "2550Q_15.balance - 2550Q_20.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2550Q_15", "2550Q_20"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_apen",
+          "code": "2550Q_APEN",
+          "name": "Add: Penalties",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": 130,
+          "hideIfZero": false,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_22",
+          "code": "2550Q_22",
+          "name": "22 Surcharge",
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ph_2550Q_2550q_apen",
+          "sequence": 140,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_22_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_23",
+          "code": "2550Q_23",
+          "name": "23 Interest",
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ph_2550Q_2550q_apen",
+          "sequence": 150,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_23_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_24",
+          "code": "2550Q_24",
+          "name": "24 Compromise",
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ph_2550Q_2550q_apen",
+          "sequence": 160,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_24_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_25",
+          "code": "2550Q_25",
+          "name": "25 Total Penalties",
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ph_2550Q_2550q_apen",
+          "sequence": 170,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_25_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "2550Q_22.balance + 2550Q_23.balance + 2550Q_24.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2550Q_22", "2550Q_23", "2550Q_24"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_26",
+          "code": "2550Q_26",
+          "name": "26 TOTAL AMOUNT PAYABLE/(Excess Credits)",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": 180,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_26_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "2550Q_21.balance + 2550Q_25.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2550Q_21", "2550Q_25"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_dovc",
+          "code": "2550Q_DOVC",
+          "name": "Part IV - Details of VAT Computation",
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 190,
+          "hideIfZero": false,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_31",
+          "code": "2550Q_31",
+          "name": "31 VATable Sales",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_dovc",
+          "sequence": 200,
+          "hideIfZero": false,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_31_tax_base",
+              "label": "tax_base",
+              "engine": "tax_tags",
+              "formula": "-31A",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["31A"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_31_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-31B",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["31B"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_32",
+          "code": "2550Q_32",
+          "name": "32 Zero-Rated Sales",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_dovc",
+          "sequence": 210,
+          "hideIfZero": false,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_32_tax_base",
+              "label": "tax_base",
+              "engine": "tax_tags",
+              "formula": "-32A",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["32A"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_33",
+          "code": "2550Q_33",
+          "name": "33 Exempt Sales",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_dovc",
+          "sequence": 220,
+          "hideIfZero": false,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_33_tax_base",
+              "label": "tax_base",
+              "engine": "tax_tags",
+              "formula": "-33A",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["33A"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_34",
+          "code": "2550Q_34",
+          "name": "34 Total Sales & Output Tax Due",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_dovc",
+          "sequence": 230,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_34_tax_base",
+              "label": "tax_base",
+              "engine": "aggregation",
+              "formula": "2550Q_31.tax_base + 2550Q_32.tax_base + 2550Q_33.tax_base",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2550Q_31", "2550Q_32", "2550Q_33"],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_34_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "2550Q_31.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2550Q_31"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_35",
+          "code": "2550Q_35",
+          "name": "35 Less: Output VAT on Uncollected Receivables",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_dovc",
+          "sequence": 240,
+          "hideIfZero": false,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_35_balance",
+              "label": "balance",
+              "engine": "account_codes",
+              "formula": "200307",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": ["200307"]
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_36",
+          "code": "2550Q_36",
+          "name": "36 Add: Output VAT on Recovered Uncollected Receivables Previously Deducted",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_dovc",
+          "sequence": 250,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_36_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_37",
+          "code": "2550Q_37",
+          "name": "37 Total Adjusted Output Tax Due",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_dovc",
+          "sequence": 260,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_37_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "2550Q_34.balance - 2550Q_35.balance + 2550Q_36.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2550Q_34", "2550Q_35", "2550Q_36"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_ait",
+          "code": "2550Q_AIT",
+          "name": "Less: Allowable Input Tax",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_dovc",
+          "sequence": 270,
+          "hideIfZero": false,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_38",
+          "code": "2550Q_38",
+          "name": "38 Input Tax Carried Over from Previous Quarter",
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ph_2550Q_2550q_ait",
+          "sequence": 280,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_38_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_39",
+          "code": "2550Q_39",
+          "name": "39 Input Tax Deferred on Capital Goods Exceeding P1 Million from Previous Quarter (From Part V - Schedule 1 Col E)",
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ph_2550Q_2550q_ait",
+          "sequence": 290,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_39_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_40",
+          "code": "2550Q_40",
+          "name": "40 Transitional Input Tax",
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ph_2550Q_2550q_ait",
+          "sequence": 300,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_40_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_41",
+          "code": "2550Q_41",
+          "name": "41 Presumptive Input Tax",
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ph_2550Q_2550q_ait",
+          "sequence": 310,
+          "hideIfZero": false,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_41_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "41B",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["41B"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_42",
+          "code": "2550Q_42",
+          "name": "42 Others",
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ph_2550Q_2550q_ait",
+          "sequence": 320,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_42_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_43",
+          "code": "2550Q_43",
+          "name": "43 Total",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_dovc",
+          "sequence": 330,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_43_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "2550Q_38.balance + 2550Q_39.balance + 2550Q_40.balance + 2550Q_41.balance + 2550Q_42.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2550Q_38", "2550Q_39", "2550Q_40", "2550Q_41", "2550Q_42"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_44",
+          "code": "2550Q_44",
+          "name": "44 Domestic Purchases",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_dovc",
+          "sequence": 340,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_44__vat_base_1",
+              "label": "_vat_base_1",
+              "engine": "tax_tags",
+              "formula": "44A",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["44A"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_44__vat_base_2",
+              "label": "_vat_base_2",
+              "engine": "tax_tags",
+              "formula": "53A",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["53A"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_44__vat_balance_1",
+              "label": "_vat_balance_1",
+              "engine": "tax_tags",
+              "formula": "44B",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["44B"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_44__service_base",
+              "label": "_service_base",
+              "engine": "tax_tags",
+              "formula": "44SA",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["44SA"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_44__service_balance",
+              "label": "_service_balance",
+              "engine": "tax_tags",
+              "formula": "44SB",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["44SB"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_44__capital_base",
+              "label": "_capital_base",
+              "engine": "tax_tags",
+              "formula": "CAPA",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["CAPA"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_44__capital_balance",
+              "label": "_capital_balance",
+              "engine": "tax_tags",
+              "formula": "CAPB",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["CAPB"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_44_tax_base",
+              "label": "tax_base",
+              "engine": "aggregation",
+              "formula": "2550Q_44._vat_base_1 + 2550Q_44._vat_base_2 + 2550Q_44._service_base + 2550Q_44._capital_base",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2550Q_44"],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_44_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "2550Q_44._vat_balance_1 + 2550Q_53.tax_base + 2550Q_44._service_balance + 2550Q_44._capital_balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2550Q_44", "2550Q_53"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_45",
+          "code": "2550Q_45",
+          "name": "45 Services Rendered by Non-residents",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_dovc",
+          "sequence": 350,
+          "hideIfZero": false,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_45_tax_base",
+              "label": "tax_base",
+              "engine": "tax_tags",
+              "formula": "45A",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["45A"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_45_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "45B",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["45B"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_46",
+          "code": "2550Q_46",
+          "name": "46 Importations",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_dovc",
+          "sequence": 360,
+          "hideIfZero": false,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_46_tax_base",
+              "label": "tax_base",
+              "engine": "tax_tags",
+              "formula": "46A",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["46A"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_46_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "46B",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["46B"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_47",
+          "code": "2550Q_47",
+          "name": "47 Others",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_dovc",
+          "sequence": 370,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_47_tax_base",
+              "label": "tax_base",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_47_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_48",
+          "code": "2550Q_48",
+          "name": "48 Domestic Purchases with No Input Tax",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_dovc",
+          "sequence": 380,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_48__exempt_base",
+              "label": "_exempt_base",
+              "engine": "tax_tags",
+              "formula": "48E",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["48E"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_48__zr_base",
+              "label": "_zr_base",
+              "engine": "tax_tags",
+              "formula": "48ZR",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["48ZR"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_48_tax_base",
+              "label": "tax_base",
+              "engine": "aggregation",
+              "formula": "2550Q_48._exempt_base + 2550Q_48._zr_base",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2550Q_48"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_49",
+          "code": "2550Q_49",
+          "name": "49 VAT-Exempt Importations",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_dovc",
+          "sequence": 390,
+          "hideIfZero": false,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_49_tax_base",
+              "label": "tax_base",
+              "engine": "tax_tags",
+              "formula": "49A",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["49A"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_50",
+          "code": "2550Q_50",
+          "name": "50 Total Current Purchase/Input Tax",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_dovc",
+          "sequence": 400,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_50_tax_base",
+              "label": "tax_base",
+              "engine": "aggregation",
+              "formula": "2550Q_44.tax_base + 2550Q_45.tax_base + 2550Q_46.tax_base + 2550Q_47.tax_base + 2550Q_48.tax_base + 2550Q_49.tax_base",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [
+                  "2550Q_44",
+                  "2550Q_45",
+                  "2550Q_46",
+                  "2550Q_47",
+                  "2550Q_48",
+                  "2550Q_49"
+                ],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_50_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "2550Q_44.balance + 2550Q_45.balance + 2550Q_46.balance + 2550Q_47.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2550Q_44", "2550Q_45", "2550Q_46", "2550Q_47"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_51",
+          "code": "2550Q_51",
+          "name": "51 Total Available Input Tax",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_dovc",
+          "sequence": 410,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_51_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "2550Q_43.balance + 2550Q_50.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2550Q_43", "2550Q_50"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_ltcit",
+          "code": "2550Q_LTCIT",
+          "name": "Less: Adjustment/Deductions from Input Tax",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_dovc",
+          "sequence": 420,
+          "hideIfZero": false,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_52",
+          "code": "2550Q_52",
+          "name": "52 Input Tax on Purchases/Importation of Capital Goods exceeding P1 Million deferred for the succeeding period",
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ph_2550Q_2550q_ltcit",
+          "sequence": 430,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_52_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_53",
+          "code": "2550Q_53",
+          "name": "53 Input Tax Attributable to VAT Exempt Sales",
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ph_2550Q_2550q_ltcit",
+          "sequence": 440,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_53_tax_base",
+              "label": "tax_base",
+              "engine": "tax_tags",
+              "formula": "53B",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["53B"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_53_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "2550Q_33.tax_base * 2550Q_53.tax_base / 2550Q_34.tax_base",
+              "subformula": "ignore_zero_division",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2550Q_33", "2550Q_53", "2550Q_34"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_54",
+          "code": "2550Q_54",
+          "name": "54 VAT refund/TCC claimed",
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ph_2550Q_2550q_ltcit",
+          "sequence": 450,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_54_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_55",
+          "code": "2550Q_55",
+          "name": "55 Input VAT on Unpaid Payables",
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ph_2550Q_2550q_ltcit",
+          "sequence": 460,
+          "hideIfZero": false,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_55_balance",
+              "label": "balance",
+              "engine": "account_codes",
+              "formula": "110202",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": ["110202"]
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_56",
+          "code": "2550Q_56",
+          "name": "56 Others",
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ph_2550Q_2550q_ltcit",
+          "sequence": 470,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_56_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_57",
+          "code": "2550Q_57",
+          "name": "57 Total Deductions from Input Tax",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_dovc",
+          "sequence": 480,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_57_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "2550Q_52.balance + 2550Q_53.balance + 2550Q_54.balance + 2550Q_55.balance + 2550Q_56.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2550Q_52", "2550Q_53", "2550Q_54", "2550Q_55", "2550Q_56"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_58",
+          "code": "2550Q_58",
+          "name": "58 Add: Input VAT on Settled Unpaid Payables Previously Deducted",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_dovc",
+          "sequence": 490,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_58_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_59",
+          "code": "2550Q_59",
+          "name": "59 Adjusted Deductions from Input Tax",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_dovc",
+          "sequence": 500,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_59_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "2550Q_57.balance + 2550Q_58.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2550Q_57", "2550Q_58"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_60",
+          "code": "2550Q_60",
+          "name": "60 Total Allowable Input Tax",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_dovc",
+          "sequence": 510,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_60_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "2550Q_51.balance - 2550Q_59.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2550Q_51", "2550Q_59"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2550Q_2550q_61",
+          "code": "2550Q_61",
+          "name": "61 Net VAT Payable/(Excess Input Tax)",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2550Q_2550q_dovc",
+          "sequence": 520,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_61_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "2550Q_37.balance - 2550Q_60.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2550Q_37", "2550Q_60"],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_1601_1604a_balance",
+              "label": "1601/1604A",
+              "engine": "tax_tags",
+              "formula": "1601/1604A",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": false,
+              "references": {
+                "tags": ["1601/1604A"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_1601_1604b_balance",
+              "label": "1601/1604B",
+              "engine": "tax_tags",
+              "formula": "-1601/1604B",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": false,
+              "references": {
+                "tags": ["1601/1604B"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_1601_1604EX_balance",
+              "label": "1601/1604EX",
+              "engine": "tax_tags",
+              "formula": "1601/1604EX",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": false,
+              "references": {
+                "tags": ["1601/1604EX"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_1601_1604FA_balance",
+              "label": "1601/1604FA",
+              "engine": "tax_tags",
+              "formula": "1601/1604FA",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": false,
+              "references": {
+                "tags": ["1601/1604FA"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_1601_1604FB_balance",
+              "label": "1601/1604FB",
+              "engine": "tax_tags",
+              "formula": "1601/1604FB",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": false,
+              "references": {
+                "tags": ["1601/1604FB"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_1600VTA_balance",
+              "label": "1600VTA",
+              "engine": "tax_tags",
+              "formula": "1600VTA",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": false,
+              "references": {
+                "tags": ["1600VTA"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_1600VTB_balance",
+              "label": "1600VTB",
+              "engine": "tax_tags",
+              "formula": "-1600VTB",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": false,
+              "references": {
+                "tags": ["1600VTB"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_1701_1702A_balance",
+              "label": "1701/1702A",
+              "engine": "tax_tags",
+              "formula": "-1701/1702A",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": false,
+              "references": {
+                "tags": ["1701/1702A"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_1701_1702b_balance",
+              "label": "1701/1702B",
+              "engine": "tax_tags",
+              "formula": "1701/1702B",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": false,
+              "references": {
+                "tags": ["1701/1702B"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2550Q_2550q_41A_balance",
+              "label": "41A",
+              "engine": "tax_tags",
+              "formula": "41A",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": false,
+              "references": {
+                "tags": ["41A"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "percentage_tax",
+      "name": "2551Q",
+      "countryRef": "base.ph",
+      "rootReportRef": "account.generic_tax_report",
+      "sequence": 530,
+      "activeFallback": false,
+      "filterMultiCompany": "tax_units",
+      "defaultOpeningDateFilter": "previous_return_period",
+      "onlyTaxExigible": true,
+      "columns": [
+        {
+          "xmlid": "l10n_ph_2551Q_tax_base",
+          "name": "Taxable Amount",
+          "expressionLabel": "tax_base",
+          "figureType": "monetary",
+          "sequence": 540
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_tax",
+          "name": "Tax Due",
+          "expressionLabel": "tax",
+          "figureType": "monetary",
+          "sequence": 550
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_balance",
+          "name": "Amount",
+          "expressionLabel": "balance",
+          "figureType": "monetary",
+          "sequence": 560
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "l10n_ph_2551Q_2551q_ttp",
+          "code": "2551Q_TTP",
+          "name": "Part II - Total Tax Payable",
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 570,
+          "hideIfZero": false,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_2551q_14",
+          "code": "2551Q_14",
+          "name": "14 Total Tax Due (From Schedule 1 Item 7)",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2551Q_2551q_ttp",
+          "sequence": 580,
+          "hideIfZero": false,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2551Q_2551q_14_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "2551Q_PT010.tax + 2551Q_PT040.tax + 2551Q_PT105.tax + 2551Q_PT113.tax + 2551Q_PT115.tax + 2551Q_PT130.tax",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [
+                  "2551Q_PT010",
+                  "2551Q_PT040",
+                  "2551Q_PT105",
+                  "2551Q_PT113",
+                  "2551Q_PT115",
+                  "2551Q_PT130"
+                ],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_2551q_l",
+          "code": "2551Q_L",
+          "name": "Less: Tax Credit/Payment (attach proof)",
+          "hierarchyLevel": 2,
+          "parentXmlid": "l10n_ph_2551Q_2551q_14",
+          "sequence": 590,
+          "hideIfZero": false,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_2551q_15",
+          "code": "2551Q_15",
+          "name": "15 Creditable Percentage Tax Withheld per BIR Form No. 2307",
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ph_2551Q_2551q_l",
+          "sequence": 600,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2551Q_2551q_15_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_2551q_16",
+          "code": "2551Q_16",
+          "name": "16 Tax Paid in Return Previously filed, if this is an Amended Return",
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ph_2551Q_2551q_l",
+          "sequence": 610,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2551Q_2551q_16_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_2551q_17",
+          "code": "2551Q_17",
+          "name": "17 Other Tax Credit/Payment (specify)",
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ph_2551Q_2551q_l",
+          "sequence": 620,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2551Q_2551q_17_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_2551q_18",
+          "code": "2551Q_18",
+          "name": "18 Total Tax Credits/Payments (Sum of Items 15 to 17)",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2551Q_2551q_ttp",
+          "sequence": 630,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2551Q_2551q_18_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "2551Q_15.balance + 2551Q_16.balance + 2551Q_17.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2551Q_15", "2551Q_16", "2551Q_17"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_2551q_19",
+          "code": "2551Q_19",
+          "name": "19 Tax Still Payable(Overpayment) (Item 14 Less Item 18)",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2551Q_2551q_ttp",
+          "sequence": 640,
+          "hideIfZero": false,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2551Q_2551q_19_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "2551Q_14.balance - 2551Q_18.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2551Q_14", "2551Q_18"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_2551q_a",
+          "code": "2551Q_A",
+          "name": "Add: Penalties",
+          "hierarchyLevel": 2,
+          "parentXmlid": "l10n_ph_2551Q_2551q_19",
+          "sequence": 650,
+          "hideIfZero": false,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_2551q_20",
+          "code": "2551Q_20",
+          "name": "20  Surcharge",
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ph_2551Q_2551q_a",
+          "sequence": 660,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2551Q_2551q_20_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_2551q_21",
+          "code": "2551Q_21",
+          "name": "21 Interest",
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ph_2551Q_2551q_a",
+          "sequence": 670,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2551Q_2551q_21_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_2551q_22",
+          "code": "2551Q_22",
+          "name": "22 Compromise",
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_ph_2551Q_2551q_a",
+          "sequence": 680,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2551Q_2551q_22_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_2551q_23",
+          "code": "2551Q_23",
+          "name": "23 Total Penalties (Sum of Items 20 to 22)",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2551Q_2551q_ttp",
+          "sequence": 690,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2551Q_2551q_23_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "2551Q_20.balance + 2551Q_21.balance + 2551Q_22.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2551Q_20", "2551Q_21", "2551Q_22"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_2551q_24",
+          "code": "2551Q_24",
+          "name": "24 Total Amount Payable(Overpayment) (Sum of Items 19 and 23)",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2551Q_2551q_ttp",
+          "sequence": 700,
+          "hideIfZero": false,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2551Q_2551q_24_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "2551Q_19.balance + 2551Q_23.balance",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2551Q_19", "2551Q_23"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_2551q_sched1",
+          "code": "2551Q_Sched1",
+          "name": "Schedule 1 - Computation of Tax",
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 710,
+          "hideIfZero": false,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_2551q_pto",
+          "code": "2551Q_PTO",
+          "name": "Percentage Tax On",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2551Q_2551q_sched1",
+          "sequence": 720,
+          "hideIfZero": true,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_2551q_pt010",
+          "code": "2551Q_PT010",
+          "name": "PT010 - 3% Persons exempt from VAT under Sec. 109(BB) (Sec. 116)",
+          "hierarchyLevel": 2,
+          "parentXmlid": "l10n_ph_2551Q_2551q_pto",
+          "sequence": 730,
+          "hideIfZero": true,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2551Q_2551q_pt010_tax_base",
+              "label": "tax_base",
+              "engine": "tax_tags",
+              "formula": "-PT010A",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["PT010A"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2551Q_2551q_pt010_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "2551Q_PT010.tax_base * 0.03",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2551Q_PT010"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_2551q_pt040",
+          "code": "2551Q_PT040",
+          "name": "PT040 - 3% Domestic carriers and keepers of garages (Sec. 117)",
+          "hierarchyLevel": 2,
+          "parentXmlid": "l10n_ph_2551Q_2551q_pto",
+          "sequence": 740,
+          "hideIfZero": true,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2551Q_2551q_pt040_tax_base",
+              "label": "tax_base",
+              "engine": "tax_tags",
+              "formula": "-PT040A",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["PT040A"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2551Q_2551q_pt040_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "2551Q_PT040.tax_base * 0.03",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2551Q_PT040"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_2551q_b",
+          "code": "2551Q_B",
+          "name": "Tax on Banks & Non-bank Financial Intermediaries Performing Quasi-Banking Functions (Sec.121)",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2551Q_2551q_sched1",
+          "sequence": 750,
+          "hideIfZero": true,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_2551q_pt105",
+          "code": "2551Q_PT105",
+          "name": "PT105 - 5% On interest, commissions and discounts from lending activities (5 years or less)",
+          "hierarchyLevel": 2,
+          "parentXmlid": "l10n_ph_2551Q_2551q_b",
+          "sequence": 760,
+          "hideIfZero": true,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2551Q_2551q_pt105_tax_base",
+              "label": "tax_base",
+              "engine": "tax_tags",
+              "formula": "-PT105A",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["PT105A"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2551Q_2551q_pt105_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "2551Q_PT105.tax_base * 0.05",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2551Q_PT105"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_2551q_nb",
+          "code": "2551Q_NB",
+          "name": "Tax on Other Non-Bank Financial Intermediaries Performing Quasi-Banking Functions (Sec.122)",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2551Q_2551q_sched1",
+          "sequence": 770,
+          "hideIfZero": true,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_2551q_pt113",
+          "code": "2551Q_PT113",
+          "name": "PT113 - 5% On interest, commissions and discounts from lending activities (5 years or less)",
+          "hierarchyLevel": 2,
+          "parentXmlid": "l10n_ph_2551Q_2551q_nb",
+          "sequence": 780,
+          "hideIfZero": true,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2551Q_2551q_pt113_tax_base",
+              "label": "tax_base",
+              "engine": "tax_tags",
+              "formula": "-PT113A",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["PT113A"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2551Q_2551q_pt113_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "2551Q_PT113.tax_base * 0.05",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2551Q_PT113"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_2551q_pt115",
+          "code": "2551Q_PT115",
+          "name": "PT115 - 5% From all other items treated as gross income under the code",
+          "hierarchyLevel": 2,
+          "parentXmlid": "l10n_ph_2551Q_2551q_nb",
+          "sequence": 790,
+          "hideIfZero": true,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2551Q_2551q_pt115_tax_base",
+              "label": "tax_base",
+              "engine": "tax_tags",
+              "formula": "-PT115A",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["PT115A"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2551Q_2551q_pt115_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "2551Q_PT115.tax_base * 0.05",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2551Q_PT115"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_2551q_f",
+          "code": "2551Q_F",
+          "name": "Agents of Foreign Insurance Companies (Sec.124)",
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_ph_2551Q_2551q_sched1",
+          "sequence": 800,
+          "hideIfZero": true,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_ph_2551Q_2551q_pt130",
+          "code": "2551Q_PT130",
+          "name": "PT130 - 4% Insurance Agents",
+          "hierarchyLevel": 2,
+          "parentXmlid": "l10n_ph_2551Q_2551q_f",
+          "sequence": 810,
+          "hideIfZero": true,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_ph_2551Q_2551q_pt130_tax_base",
+              "label": "tax_base",
+              "engine": "tax_tags",
+              "formula": "-PT130A",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": ["PT130A"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_ph_2551Q_2551q_pt130_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "2551Q_PT130.tax_base * 0.04",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "auditable": true,
+              "references": {
+                "tags": [],
+                "lineCodes": ["2551Q_PT130"],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

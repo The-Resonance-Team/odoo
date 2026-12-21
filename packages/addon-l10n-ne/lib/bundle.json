@@ -1,0 +1,1142 @@
+{
+  "provenance": {
+    "module": "l10n_ne",
+    "odooCommit": "67611077d3ee",
+    "sources": [
+      "data/template/account.tax.group-ne.csv",
+      "data/template/account.tax.group-ne_syscebnl.csv",
+      "data/template/account.fiscal.position-ne.csv",
+      "data/template/account.fiscal.position-ne_syscebnl.csv",
+      "data/template/account.tax-ne.csv",
+      "data/template/account.tax-ne_syscebnl.csv"
+    ]
+  },
+  "counts": {
+    "taxGroups": 4,
+    "fiscalPositions": 4,
+    "taxes": 20,
+    "repartitionLines": 92,
+    "tagNames": 11
+  },
+  "tagNames": [
+    "NE_1",
+    "NE_10",
+    "NE_11",
+    "NE_12",
+    "NE_13",
+    "NE_16",
+    "NE_2",
+    "NE_3",
+    "NE_5",
+    "NE_6",
+    "NE_8"
+  ],
+  "charts": {
+    "ne": {
+      "taxGroups": [
+        {
+          "xmlid": "tax_group_0",
+          "name": {
+            "en_US": "VAT 0%",
+            "fr_FR": "T.V.A. 0%"
+          }
+        },
+        {
+          "xmlid": "tax_group_19",
+          "name": {
+            "en_US": "VAT 19%",
+            "fr_FR": "T.V.A. 19%"
+          }
+        }
+      ],
+      "fiscalPositions": [
+        {
+          "xmlid": "fiscal_position_template_1",
+          "sequence": 1,
+          "name": {
+            "en_US": "National"
+          },
+          "autoApply": true,
+          "vatRequired": false,
+          "countryCode": "NE",
+          "countryGroupXmlid": null
+        },
+        {
+          "xmlid": "fiscal_position_template_2",
+          "sequence": 3,
+          "name": {
+            "en_US": "International"
+          },
+          "autoApply": true,
+          "vatRequired": false,
+          "countryCode": null,
+          "countryGroupXmlid": null
+        }
+      ],
+      "taxes": [
+        {
+          "xmlid": "tva_sale_19",
+          "name": {
+            "en_US": "19% G"
+          },
+          "description": {
+            "en_US": "19% goods",
+            "fr_FR": "19% biens"
+          },
+          "invoiceLabel": null,
+          "amount": "19.0",
+          "amountType": "percent",
+          "typeTaxUse": "sale",
+          "taxGroupXmlid": "tax_group_19",
+          "fiscalPositionXmlids": ["fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": ["NE_1"],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": ["NE_8"],
+              "accountXmlid": "pcg_4431"
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": ["NE_1"],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": ["NE_8"],
+              "accountXmlid": "pcg_4431"
+            }
+          ]
+        },
+        {
+          "xmlid": "tva_sale_service_19",
+          "name": {
+            "en_US": "19% S"
+          },
+          "description": {
+            "en_US": "19% services"
+          },
+          "invoiceLabel": null,
+          "amount": "19.0",
+          "amountType": "percent",
+          "typeTaxUse": "sale",
+          "taxGroupXmlid": "tax_group_19",
+          "fiscalPositionXmlids": ["fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": ["NE_2"],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": ["NE_8"],
+              "accountXmlid": "pcg_4431"
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": ["NE_2"],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": ["NE_8"],
+              "accountXmlid": "pcg_4431"
+            }
+          ]
+        },
+        {
+          "xmlid": "tva_sale_self_19",
+          "name": {
+            "en_US": "19% SD",
+            "fr_FR": "19% LASM"
+          },
+          "description": {
+            "en_US": "19% Self-delivery",
+            "fr_FR": "19% Livraison à soi-même"
+          },
+          "invoiceLabel": null,
+          "amount": "19.0",
+          "amountType": "percent",
+          "typeTaxUse": "none",
+          "taxGroupXmlid": "tax_group_19",
+          "fiscalPositionXmlids": ["fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": ["NE_3"],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": ["NE_8"],
+              "accountXmlid": "pcg_4431"
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "-100",
+              "tagNames": ["NE_16"],
+              "accountXmlid": "pcg_4452"
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": ["NE_3"],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": ["NE_8"],
+              "accountXmlid": "pcg_4431"
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "-100",
+              "tagNames": ["NE_16"],
+              "accountXmlid": "pcg_4452"
+            }
+          ]
+        },
+        {
+          "xmlid": "tva_purchase_19",
+          "name": {
+            "en_US": "19%"
+          },
+          "description": null,
+          "invoiceLabel": null,
+          "amount": "19.0",
+          "amountType": "percent",
+          "typeTaxUse": "purchase",
+          "taxGroupXmlid": "tax_group_19",
+          "fiscalPositionXmlids": ["fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": ["NE_13"],
+              "accountXmlid": "pcg_4452"
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": ["NE_13"],
+              "accountXmlid": "pcg_4452"
+            }
+          ]
+        },
+        {
+          "xmlid": "tva_purchase_invest_19",
+          "name": {
+            "en_US": "19% INV"
+          },
+          "description": {
+            "en_US": "19% (local invest purchases)",
+            "fr_FR": "19% (achats d'investissements locaux)"
+          },
+          "invoiceLabel": null,
+          "amount": "19.0",
+          "amountType": "percent",
+          "typeTaxUse": "purchase",
+          "taxGroupXmlid": "tax_group_19",
+          "fiscalPositionXmlids": ["fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": ["NE_11"],
+              "accountXmlid": "pcg_4452"
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": ["NE_11"],
+              "accountXmlid": "pcg_4452"
+            }
+          ]
+        },
+        {
+          "xmlid": "tva_export_0",
+          "name": {
+            "en_US": "0% EX"
+          },
+          "description": {
+            "en_US": "0% (export)",
+            "fr_FR": "0% (exportation)"
+          },
+          "invoiceLabel": null,
+          "amount": "0.0",
+          "amountType": "percent",
+          "typeTaxUse": "sale",
+          "taxGroupXmlid": "tax_group_0",
+          "fiscalPositionXmlids": ["fiscal_position_template_2"],
+          "originalTaxXmlids": ["tva_sale_19", "tva_sale_service_19"],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": ["NE_5"],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": ["NE_5"],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tva_import_19",
+          "name": {
+            "en_US": "19% EX"
+          },
+          "description": {
+            "en_US": "19% (import)",
+            "fr_FR": "19% (importation)"
+          },
+          "invoiceLabel": null,
+          "amount": "19.0",
+          "amountType": "percent",
+          "typeTaxUse": "purchase",
+          "taxGroupXmlid": "tax_group_19",
+          "fiscalPositionXmlids": ["fiscal_position_template_2"],
+          "originalTaxXmlids": ["tva_purchase_19"],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "-100",
+              "tagNames": ["NE_8"],
+              "accountXmlid": "pcg_4431"
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": ["NE_12"],
+              "accountXmlid": "pcg_4452"
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "-100",
+              "tagNames": ["NE_8"],
+              "accountXmlid": "pcg_4431"
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": ["NE_12"],
+              "accountXmlid": "pcg_4452"
+            }
+          ]
+        },
+        {
+          "xmlid": "tva_import_invest_19",
+          "name": {
+            "en_US": "19% INV EX"
+          },
+          "description": {
+            "en_US": "19% (import of invest purchases)",
+            "fr_FR": "19% (importation d'achats d'investissements)"
+          },
+          "invoiceLabel": null,
+          "amount": "19.0",
+          "amountType": "percent",
+          "typeTaxUse": "purchase",
+          "taxGroupXmlid": "tax_group_19",
+          "fiscalPositionXmlids": ["fiscal_position_template_2"],
+          "originalTaxXmlids": ["tva_purchase_invest_19"],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "-100",
+              "tagNames": ["NE_8"],
+              "accountXmlid": "pcg_4431"
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": ["NE_10"],
+              "accountXmlid": "pcg_4452"
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "-100",
+              "tagNames": ["NE_8"],
+              "accountXmlid": "pcg_4431"
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": ["NE_10"],
+              "accountXmlid": "pcg_4452"
+            }
+          ]
+        },
+        {
+          "xmlid": "tva_exempt_0",
+          "name": {
+            "en_US": "0%"
+          },
+          "description": {
+            "en_US": "0% (exempt)",
+            "fr_FR": "0% (exonéré)"
+          },
+          "invoiceLabel": null,
+          "amount": "0.0",
+          "amountType": "percent",
+          "typeTaxUse": "sale",
+          "taxGroupXmlid": "tax_group_0",
+          "fiscalPositionXmlids": ["fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": ["NE_6"],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": ["NE_6"],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tva_purchase_exempt_0",
+          "name": {
+            "en_US": "0%"
+          },
+          "description": {
+            "en_US": "0% (exempt)",
+            "fr_FR": "0% (exonéré)"
+          },
+          "invoiceLabel": null,
+          "amount": "0.0",
+          "amountType": "percent",
+          "typeTaxUse": "purchase",
+          "taxGroupXmlid": "tax_group_0",
+          "fiscalPositionXmlids": ["fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            }
+          ]
+        }
+      ]
+    },
+    "ne_syscebnl": {
+      "taxGroups": [
+        {
+          "xmlid": "syscebnl_tax_group_0",
+          "name": {
+            "en_US": "VAT 0%",
+            "fr_FR": "T.V.A. 0%"
+          }
+        },
+        {
+          "xmlid": "syscebnl_tax_group_19",
+          "name": {
+            "en_US": "VAT 19%",
+            "fr_FR": "T.V.A. 19%"
+          }
+        }
+      ],
+      "fiscalPositions": [
+        {
+          "xmlid": "syscebnl_fiscal_position_template_1",
+          "sequence": 1,
+          "name": {
+            "en_US": "National"
+          },
+          "autoApply": true,
+          "vatRequired": false,
+          "countryCode": "NE",
+          "countryGroupXmlid": null
+        },
+        {
+          "xmlid": "syscebnl_fiscal_position_template_2",
+          "sequence": 3,
+          "name": {
+            "en_US": "International"
+          },
+          "autoApply": true,
+          "vatRequired": false,
+          "countryCode": null,
+          "countryGroupXmlid": null
+        }
+      ],
+      "taxes": [
+        {
+          "xmlid": "syscebnl_tva_sale_19",
+          "name": {
+            "en_US": "19% G"
+          },
+          "description": {
+            "en_US": "19% goods",
+            "fr_FR": "19% biens"
+          },
+          "invoiceLabel": null,
+          "amount": "19.0",
+          "amountType": "percent",
+          "typeTaxUse": "sale",
+          "taxGroupXmlid": "syscebnl_tax_group_19",
+          "fiscalPositionXmlids": ["syscebnl_fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": ["NE_1"],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": ["NE_8"],
+              "accountXmlid": "syscebnl_443"
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": ["NE_1"],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": ["NE_8"],
+              "accountXmlid": "syscebnl_443"
+            }
+          ]
+        },
+        {
+          "xmlid": "syscebnl_tva_sale_service_19",
+          "name": {
+            "en_US": "19% S"
+          },
+          "description": {
+            "en_US": "19% services"
+          },
+          "invoiceLabel": null,
+          "amount": "19.0",
+          "amountType": "percent",
+          "typeTaxUse": "sale",
+          "taxGroupXmlid": "syscebnl_tax_group_19",
+          "fiscalPositionXmlids": ["syscebnl_fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": ["NE_2"],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": ["NE_8"],
+              "accountXmlid": "syscebnl_443"
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": ["NE_2"],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": ["NE_8"],
+              "accountXmlid": "syscebnl_443"
+            }
+          ]
+        },
+        {
+          "xmlid": "syscebnl_tva_sale_self_19",
+          "name": {
+            "en_US": "19% SD",
+            "fr_FR": "19% LASM"
+          },
+          "description": {
+            "en_US": "19% Self-delivery",
+            "fr_FR": "19% Livraison à soi-même"
+          },
+          "invoiceLabel": null,
+          "amount": "19.0",
+          "amountType": "percent",
+          "typeTaxUse": "none",
+          "taxGroupXmlid": "syscebnl_tax_group_19",
+          "fiscalPositionXmlids": ["syscebnl_fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": ["NE_3"],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": ["NE_8"],
+              "accountXmlid": "syscebnl_443"
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "-100",
+              "tagNames": ["NE_16"],
+              "accountXmlid": "syscebnl_445"
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": ["NE_3"],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": ["NE_8"],
+              "accountXmlid": "syscebnl_443"
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "-100",
+              "tagNames": ["NE_16"],
+              "accountXmlid": "syscebnl_445"
+            }
+          ]
+        },
+        {
+          "xmlid": "syscebnl_tva_purchase_19",
+          "name": {
+            "en_US": "19%"
+          },
+          "description": null,
+          "invoiceLabel": null,
+          "amount": "19.0",
+          "amountType": "percent",
+          "typeTaxUse": "purchase",
+          "taxGroupXmlid": "syscebnl_tax_group_19",
+          "fiscalPositionXmlids": ["syscebnl_fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": ["NE_13"],
+              "accountXmlid": "syscebnl_445"
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": ["NE_13"],
+              "accountXmlid": "syscebnl_445"
+            }
+          ]
+        },
+        {
+          "xmlid": "syscebnl_tva_purchase_invest_19",
+          "name": {
+            "en_US": "19% INV"
+          },
+          "description": {
+            "en_US": "19% (local invest purchases)",
+            "fr_FR": "19% (achats d'investissements locaux)"
+          },
+          "invoiceLabel": null,
+          "amount": "19.0",
+          "amountType": "percent",
+          "typeTaxUse": "purchase",
+          "taxGroupXmlid": "syscebnl_tax_group_19",
+          "fiscalPositionXmlids": ["syscebnl_fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": ["NE_11"],
+              "accountXmlid": "syscebnl_445"
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": ["NE_11"],
+              "accountXmlid": "syscebnl_445"
+            }
+          ]
+        },
+        {
+          "xmlid": "syscebnl_tva_export_0",
+          "name": {
+            "en_US": "0% EX"
+          },
+          "description": {
+            "en_US": "0% (export)",
+            "fr_FR": "0% (exportation)"
+          },
+          "invoiceLabel": null,
+          "amount": "0.0",
+          "amountType": "percent",
+          "typeTaxUse": "sale",
+          "taxGroupXmlid": "syscebnl_tax_group_0",
+          "fiscalPositionXmlids": ["syscebnl_fiscal_position_template_2"],
+          "originalTaxXmlids": ["syscebnl_tva_sale_service_19", "syscebnl_tva_sale_19"],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": ["NE_5"],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": ["NE_5"],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            }
+          ]
+        },
+        {
+          "xmlid": "syscebnl_tva_import_19",
+          "name": {
+            "en_US": "19% EX"
+          },
+          "description": {
+            "en_US": "19% (import)",
+            "fr_FR": "19% (importation)"
+          },
+          "invoiceLabel": null,
+          "amount": "19.0",
+          "amountType": "percent",
+          "typeTaxUse": "purchase",
+          "taxGroupXmlid": "syscebnl_tax_group_19",
+          "fiscalPositionXmlids": ["syscebnl_fiscal_position_template_2"],
+          "originalTaxXmlids": ["syscebnl_tva_purchase_19"],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "-100",
+              "tagNames": ["NE_8"],
+              "accountXmlid": "syscebnl_443"
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": ["NE_12"],
+              "accountXmlid": "syscebnl_445"
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "-100",
+              "tagNames": ["NE_8"],
+              "accountXmlid": "syscebnl_443"
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": ["NE_12"],
+              "accountXmlid": "syscebnl_445"
+            }
+          ]
+        },
+        {
+          "xmlid": "syscebnl_tva_import_invest_19",
+          "name": {
+            "en_US": "19% INV EX"
+          },
+          "description": {
+            "en_US": "19% (import of invest purchases)",
+            "fr_FR": "19% (importation d'achats d'investissements)"
+          },
+          "invoiceLabel": null,
+          "amount": "19.0",
+          "amountType": "percent",
+          "typeTaxUse": "purchase",
+          "taxGroupXmlid": "syscebnl_tax_group_19",
+          "fiscalPositionXmlids": ["syscebnl_fiscal_position_template_2"],
+          "originalTaxXmlids": ["syscebnl_tva_purchase_invest_19"],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "-100",
+              "tagNames": ["NE_8"],
+              "accountXmlid": "syscebnl_443"
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": ["NE_10"],
+              "accountXmlid": "syscebnl_445"
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "-100",
+              "tagNames": ["NE_8"],
+              "accountXmlid": "syscebnl_443"
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": ["NE_10"],
+              "accountXmlid": "syscebnl_445"
+            }
+          ]
+        },
+        {
+          "xmlid": "syscebnl_tva_exempt_0",
+          "name": {
+            "en_US": "0%"
+          },
+          "description": {
+            "en_US": "0% (exempt)",
+            "fr_FR": "0% (exonéré)"
+          },
+          "invoiceLabel": null,
+          "amount": "0.0",
+          "amountType": "percent",
+          "typeTaxUse": "sale",
+          "taxGroupXmlid": "syscebnl_tax_group_0",
+          "fiscalPositionXmlids": ["syscebnl_fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": ["NE_6"],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": ["NE_6"],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            }
+          ]
+        },
+        {
+          "xmlid": "syscebnl_tva_purchase_exempt_0",
+          "name": {
+            "en_US": "0%"
+          },
+          "description": {
+            "en_US": "0% (exempt)",
+            "fr_FR": "0% (exonéré)"
+          },
+          "invoiceLabel": null,
+          "amount": "0.0",
+          "amountType": "percent",
+          "typeTaxUse": "purchase",
+          "taxGroupXmlid": "syscebnl_tax_group_0",
+          "fiscalPositionXmlids": ["syscebnl_fiscal_position_template_1"],
+          "originalTaxXmlids": [],
+          "repartitionLines": [
+            {
+              "repartitionType": "base",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "invoice",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "base",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            },
+            {
+              "repartitionType": "tax",
+              "documentType": "refund",
+              "factorPercent": "100",
+              "tagNames": [],
+              "accountXmlid": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

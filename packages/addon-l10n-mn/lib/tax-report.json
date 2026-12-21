@@ -1,0 +1,2137 @@
+{
+  "xmlid": "account_report_vat_report",
+  "name": {
+    "en_US": "VAT Repayment Report",
+    "mn_MN": "НӨАТ-ын тайлан"
+  },
+  "countryRef": "base.mn",
+  "rootReportRef": "account.generic_tax_report",
+  "sequence": 10,
+  "filterMultiCompany": "tax_units",
+  "columns": [
+    {
+      "xmlid": "account_report_vat_report_column",
+      "sequence": 20,
+      "name": {
+        "en_US": "Balance",
+        "mn_MN": "Үлдэгдэл"
+      },
+      "expressionLabel": "balance",
+      "figureType": "monetary"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "vat_report_lineA",
+      "code": "VAT_LINEA",
+      "name": {
+        "en_US": "A. CALCULATION OF VAT ON GOODS, WORKS AND SERVICES SOLD FOR THAT MONTH",
+        "mn_MN": "А. ТУХАЙН САРЫН БОРЛУУЛСАН БАРАА, АЖИЛ, ҮЙЛЧИЛГЭЭНИЙ НӨАТ-ЫН ТООЦОО"
+      },
+      "parentXmlid": null,
+      "sequence": 30,
+      "hierarchyLevel": 0,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": []
+    },
+    {
+      "xmlid": "vat_report_line1",
+      "code": "VAT_LINE1",
+      "name": {
+        "en_US": "Total sales revenue for that month (1=2+3)",
+        "mn_MN": "Тухайн сарын нийт борлуулалтын орлого (1=2+3)"
+      },
+      "parentXmlid": "vat_report_lineA",
+      "sequence": 40,
+      "hierarchyLevel": 3,
+      "foldability": "never_unfolded",
+      "groupby": null,
+      "aggregationFormula": "VAT_LINE2.balance + VAT_LINE3.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "VAT_LINE2.balance + VAT_LINE3.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "aggregation_formula",
+          "references": {
+            "tags": [],
+            "lineCodes": ["VAT_LINE2", "VAT_LINE3"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line2",
+      "code": "VAT_LINE2",
+      "name": {
+        "en_US": "VAT-exempt sales for the month specified in Article 13 of the Law (2)",
+        "mn_MN": "Хуулийн 13-р зүйлд заасан тухайн сарын НӨАТ-аас чөлөөлөгдөх борлуулалт (2)"
+      },
+      "parentXmlid": "vat_report_lineA",
+      "sequence": 50,
+      "hierarchyLevel": 3,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line2_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-TT3a[2]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[2]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line3",
+      "code": "VAT_LINE3",
+      "name": {
+        "en_US": "Total revenue from sales of goods, works and services subject to value added tax (3=4+10+29)",
+        "mn_MN": "Нэмэгдсэн өртгийн албан татвар ногдох бараа, ажил, үйлчилгээний нийт борлуулалтын орлого (3=4+10+29)"
+      },
+      "parentXmlid": "vat_report_lineA",
+      "sequence": 60,
+      "hierarchyLevel": 3,
+      "foldability": "never_unfolded",
+      "groupby": null,
+      "aggregationFormula": "VAT_LINE4.balance + VAT_LINE10.balance + VAT_LINE29.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "VAT_LINE4.balance + VAT_LINE10.balance + VAT_LINE29.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "aggregation_formula",
+          "references": {
+            "tags": [],
+            "lineCodes": ["VAT_LINE4", "VAT_LINE10", "VAT_LINE29"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line4",
+      "code": "VAT_LINE4",
+      "name": {
+        "en_US": "Income from sales of goods subject to VAT (4=5+...+9)",
+        "mn_MN": "НӨАТ ногдох бараа борлуулсны орлого (4=5+...+9)"
+      },
+      "parentXmlid": "vat_report_lineA",
+      "sequence": 70,
+      "hierarchyLevel": 3,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": "VAT_LINE5.balance + VAT_LINE6.balance + VAT_LINE7.balance + VAT_LINE8.balance + VAT_LINE9.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "VAT_LINE5.balance + VAT_LINE6.balance + VAT_LINE7.balance + VAT_LINE8.balance + VAT_LINE9.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "aggregation_formula",
+          "references": {
+            "tags": [],
+            "lineCodes": ["VAT_LINE5", "VAT_LINE6", "VAT_LINE7", "VAT_LINE8", "VAT_LINE9"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line5",
+      "code": "VAT_LINE5",
+      "name": {
+        "en_US": "Revenue from sales of goods sold in the domestic market (5)",
+        "mn_MN": "Дотоодын зах зээлд борлуулсан барааны борлуулалтын орлого (5)"
+      },
+      "parentXmlid": "vat_report_line4",
+      "sequence": 80,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line5_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-TT3a[5]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[5]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line6",
+      "code": "VAT_LINE6",
+      "name": {
+        "en_US": "Revenue from sales of other goods (6)",
+        "mn_MN": "Бусад барааны борлуулалтын орлого (6)"
+      },
+      "parentXmlid": "vat_report_line4",
+      "sequence": 90,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line6_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-TT3a[6]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[6]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line7",
+      "code": "VAT_LINE7",
+      "name": {
+        "en_US": "Revenue from the sale of rights (7)",
+        "mn_MN": "Эрх борлуулсны орлого (7)"
+      },
+      "parentXmlid": "vat_report_line4",
+      "sequence": 100,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line7_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-TT3a[7]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[7]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line8",
+      "code": "VAT_LINE8",
+      "name": {
+        "en_US": "Proceeds from retained goods on liquidation (8)",
+        "mn_MN": "Татан буугдах үед өөрт үлдээсэн барааны орлого (8)"
+      },
+      "parentXmlid": "vat_report_line4",
+      "sequence": 110,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line8_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-TT3a[8]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[8]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line9",
+      "code": "VAT_LINE9",
+      "name": {
+        "en_US": "Income from goods transferred for debt payment (9)",
+        "mn_MN": "Өрийн төлбөрт шилжүүлсэн  барааны орлого (9)"
+      },
+      "parentXmlid": "vat_report_line4",
+      "sequence": 120,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line9_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-TT3a[9]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[9]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line10",
+      "code": "VAT_LINE10",
+      "name": {
+        "en_US": "Income from work and services per VAT (10=11+...+24)",
+        "mn_MN": "НӨАТ ногдох ажил, үйлчилгээний орлого (10=11+...+24)"
+      },
+      "parentXmlid": "vat_report_lineA",
+      "sequence": 130,
+      "hierarchyLevel": 3,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": "VAT_LINE11.balance + VAT_LINE12.balance + VAT_LINE13.balance + VAT_LINE14.balance + VAT_LINE15.balance + VAT_LINE16.balance + VAT_LINE17.balance + VAT_LINE18.balance + VAT_LINE19.balance + VAT_LINE20.balance + VAT_LINE21.balance + VAT_LINE22.balance + VAT_LINE23.balance + VAT_LINE24.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "VAT_LINE11.balance + VAT_LINE12.balance + VAT_LINE13.balance + VAT_LINE14.balance + VAT_LINE15.balance + VAT_LINE16.balance + VAT_LINE17.balance + VAT_LINE18.balance + VAT_LINE19.balance + VAT_LINE20.balance + VAT_LINE21.balance + VAT_LINE22.balance + VAT_LINE23.balance + VAT_LINE24.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "aggregation_formula",
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "VAT_LINE11",
+              "VAT_LINE12",
+              "VAT_LINE13",
+              "VAT_LINE14",
+              "VAT_LINE15",
+              "VAT_LINE16",
+              "VAT_LINE17",
+              "VAT_LINE18",
+              "VAT_LINE19",
+              "VAT_LINE20",
+              "VAT_LINE21",
+              "VAT_LINE22",
+              "VAT_LINE23",
+              "VAT_LINE24"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line11",
+      "code": "VAT_LINE11",
+      "name": {
+        "en_US": "Income from performing work and providing services calculated for debt payment (11)",
+        "mn_MN": "Өрийн төлбөрт тооцсон ажил гүйцэтгэх, үйлчилгээ үзүүлсний орлого (11)"
+      },
+      "parentXmlid": "vat_report_line10",
+      "sequence": 140,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line11_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-TT3a[11]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[11]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line12",
+      "code": "VAT_LINE12",
+      "name": {
+        "en_US": "Income from electricity, heat, gas, water supply, sewerage, postal, telecommunications and other services (12)",
+        "mn_MN": "Цахилгаан, дулаан, хий, ус хангамж, ариутгах татуурга, шуудан, харилцаа холбооны болон бусад үйлчилгээ үзүүлсний орлого (12)"
+      },
+      "parentXmlid": "vat_report_line10",
+      "sequence": 150,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line12_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-TT3a[12]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[12]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line13",
+      "code": "VAT_LINE13",
+      "name": {
+        "en_US": "Income from services for leasing, owning and using goods in other forms (13)",
+        "mn_MN": "Бараа түрээслүүлэх, бусад хэлбэрээр эзэмшүүлэх, ашиглуулах үйлчилгээний орлого (13)"
+      },
+      "parentXmlid": "vat_report_line10",
+      "sequence": 160,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line13_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-TT3a[13]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[13]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line14",
+      "code": "VAT_LINE14",
+      "name": {
+        "en_US": "Income from services for renting, owning and using hotels and similar premises (14)",
+        "mn_MN": "Зочид буудал ба түүнтэй адилтгах байр түрээслүүлэх, эзэмшүүлэх, ашиглуулах үйлчилгээний орлого (14)"
+      },
+      "parentXmlid": "vat_report_line10",
+      "sequence": 170,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line14_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-TT3a[14]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[14]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line15",
+      "code": "VAT_LINE15",
+      "name": {
+        "en_US": "Income from rental and ownership of immovable and movable property (15)",
+        "mn_MN": "Үл хөдлөх, хөдлөх эд хөрөнгө түрээслүүлэх ба эзэмшүүлэх ашиглуулах үйлчилгээий орлого (15)"
+      },
+      "parentXmlid": "vat_report_line10",
+      "sequence": 180,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line15_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-TT3a[15]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[15]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line16",
+      "code": "VAT_LINE16",
+      "name": {
+        "en_US": "Income from the transfer, rental, or sale of inventions, product designs, copyrighted works, trademarks, and know-how (16)",
+        "mn_MN": "Шинэ бүтээл, бүтээгдэхүүний загвар, зохиогчийн эрхэд хамаарах бүтээл, барааны тэмдэг, ноу-хау шилжүүлсэн, түрээсэлсэн, худалдсаны орлого (16)"
+      },
+      "parentXmlid": "vat_report_line10",
+      "sequence": 190,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line16_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-TT3a[16]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[16]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line17",
+      "code": "VAT_LINE17",
+      "name": {
+        "en_US": "Income from cash lotteries and paid guessing games (17)",
+        "mn_MN": "Эд мөнгөний хонжворт сугалаа, төлбөрт таавар бооцоот тоглоомын үйл ажиллагааны орлого (17)"
+      },
+      "parentXmlid": "vat_report_line10",
+      "sequence": 200,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line17_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-TT3a[17]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[17]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line18",
+      "code": "VAT_LINE18",
+      "name": {
+        "en_US": "Income from brokerage services (18)",
+        "mn_MN": "Зуучлалын үйлчилгээний орлого (18)"
+      },
+      "parentXmlid": "vat_report_line10",
+      "sequence": 210,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line18_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-TT3a[18]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[18]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line19",
+      "code": "VAT_LINE19",
+      "name": {
+        "en_US": "Income from interest, fines and penalties received due to wrongful actions of others (19)",
+        "mn_MN": "Бусдын буруутай үйл ажиллагааны улмаас авсан хүү, торгууль, алдангийн орлого (19)"
+      },
+      "parentXmlid": "vat_report_line10",
+      "sequence": 220,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line19_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-TT3a[19]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[19]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line20",
+      "code": "VAT_LINE20",
+      "name": {
+        "en_US": "Income from property valuation services (20)",
+        "mn_MN": "Хөрөнгийн үнэлгээний үйлчилгээний орлого (20)"
+      },
+      "parentXmlid": "vat_report_line10",
+      "sequence": 230,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line20_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-TT3a[20]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[20]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line21",
+      "code": "VAT_LINE21",
+      "name": {
+        "en_US": "Budget funding, subsidies, and incentive income provided by the government (21)",
+        "mn_MN": "Төрөөс олгож буй төсвийн санхүүжилт, татаас, урамшууллын орлого (21)"
+      },
+      "parentXmlid": "vat_report_line10",
+      "sequence": 240,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line21_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-TT3a[21]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[21]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line22",
+      "code": "VAT_LINE22",
+      "name": {
+        "en_US": "Income from advocacy and legal advice services (22)",
+        "mn_MN": "Өмгөөлөл, хууль зүйн зөвлөлгөө өгөх үйлчилгээний орлого (22)"
+      },
+      "parentXmlid": "vat_report_line10",
+      "sequence": 250,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line22_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-TT3a[22]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[22]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line23",
+      "code": "VAT_LINE23",
+      "name": {
+        "en_US": "Income from hairdressing, beauty, maintenance, laundry and dry cleaning services (23)",
+        "mn_MN": "Үсчин, гоо сайхан, засвар үйлчилгээ, угаалга, хими цэвэрлэгээний үйлчилгээний орлого (23)"
+      },
+      "parentXmlid": "vat_report_line10",
+      "sequence": 260,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line23_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-TT3a[23]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[23]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line24",
+      "code": "VAT_LINE24",
+      "name": {
+        "en_US": "Income from all types of services other than those specified in Article 13 of the Law (24)",
+        "mn_MN": "Хуулийн 13 дугаар зүйлд зааснаас бусад бүх төрлийн үйлчилгээний орлого (24)"
+      },
+      "parentXmlid": "vat_report_line10",
+      "sequence": 270,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line24_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-TT3a[24]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[24]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line25",
+      "code": "VAT_LINE25",
+      "name": {
+        "en_US": "Revenue of domestic goods, works and services per VAT for the month (25=4+10)",
+        "mn_MN": "Тухайн сарын НӨАТ ногдох дотоодын бараа, ажил, үйлчилгээний орлого (25=4+10)"
+      },
+      "parentXmlid": "vat_report_lineA",
+      "sequence": 280,
+      "hierarchyLevel": 3,
+      "foldability": "never_unfolded",
+      "groupby": null,
+      "aggregationFormula": "VAT_LINE4.balance + VAT_LINE10.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "VAT_LINE4.balance + VAT_LINE10.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "aggregation_formula",
+          "references": {
+            "tags": [],
+            "lineCodes": ["VAT_LINE4", "VAT_LINE10"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line26",
+      "code": "VAT_LINE26",
+      "name": {
+        "en_US": "Tax imposed (26=25*10%)",
+        "mn_MN": "Ногдуулсан татвар (26=25*10%)"
+      },
+      "parentXmlid": "vat_report_lineA",
+      "sequence": 290,
+      "hierarchyLevel": 3,
+      "foldability": "never_unfolded",
+      "groupby": null,
+      "aggregationFormula": "VAT_LINE25.balance * 0.10",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "VAT_LINE25.balance * 0.10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "aggregation_formula",
+          "references": {
+            "tags": [],
+            "lineCodes": ["VAT_LINE25"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line27",
+      "code": "VAT_LINE27",
+      "name": {
+        "en_US": "Income from the sale of goods subject to zero value added tax (27)",
+        "mn_MN": "Нэмэгдсэн өртгийн албан татварын 0 хувь хэрэглэх бараа борлуулсны орлого (27)"
+      },
+      "parentXmlid": "vat_report_lineA",
+      "sequence": 300,
+      "hierarchyLevel": 3,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line27_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-TT3a[27]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[27]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line28",
+      "code": "VAT_LINE28",
+      "name": {
+        "en_US": "Income from services subject to 0% value added tax (28)",
+        "mn_MN": "Нэмэгдсэн өртгийн албан татварын 0 хувь хэрэглэх үйлчилгээ үзүүлсний орлого (28)"
+      },
+      "parentXmlid": "vat_report_lineA",
+      "sequence": 310,
+      "hierarchyLevel": 3,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line28_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-TT3a[28]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[28]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line29",
+      "code": "VAT_LINE29",
+      "name": {
+        "en_US": "Revenue of export goods, works and services per VAT for the month (29=27+28)",
+        "mn_MN": "Тухайн сарын НӨАТ ногдох экспортын бараа, ажил, үйлчилгээний орлого (29=27+28)"
+      },
+      "parentXmlid": "vat_report_lineA",
+      "sequence": 320,
+      "hierarchyLevel": 3,
+      "foldability": "never_unfolded",
+      "groupby": null,
+      "aggregationFormula": "VAT_LINE27.balance + VAT_LINE28.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "VAT_LINE27.balance + VAT_LINE28.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "aggregation_formula",
+          "references": {
+            "tags": [],
+            "lineCodes": ["VAT_LINE27", "VAT_LINE28"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line30",
+      "code": "VAT_LINE30",
+      "name": {
+        "en_US": "Tax imposed (30=29*0%)",
+        "mn_MN": "Ногдуулсан татвар (30=29*0%)"
+      },
+      "parentXmlid": "vat_report_lineA",
+      "sequence": 330,
+      "hierarchyLevel": 3,
+      "foldability": "never_unfolded",
+      "groupby": null,
+      "aggregationFormula": "(VAT_LINE27.balance + VAT_LINE28.balance) * 0",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "(VAT_LINE27.balance + VAT_LINE28.balance) * 0",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "aggregation_formula",
+          "references": {
+            "tags": [],
+            "lineCodes": ["VAT_LINE27", "VAT_LINE28"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line31",
+      "code": "VAT_LINE31",
+      "name": {
+        "en_US": "Total VAT tax imposed in that month (31=26+30)",
+        "mn_MN": "Тухайн сард ногдуулсан НӨАТ-ын нийт татвар (31=26+30)"
+      },
+      "parentXmlid": "vat_report_lineA",
+      "sequence": 340,
+      "hierarchyLevel": 3,
+      "foldability": "never_unfolded",
+      "groupby": null,
+      "aggregationFormula": "VAT_LINE26.balance + VAT_LINE30.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "VAT_LINE26.balance + VAT_LINE30.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "aggregation_formula",
+          "references": {
+            "tags": [],
+            "lineCodes": ["VAT_LINE26", "VAT_LINE30"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_lineB",
+      "code": "VAT_LINEB",
+      "name": {
+        "en_US": "B. CALCULATION OF VAT ON GOODS, WORKS AND SERVICES PURCHASED IN THAT MONTH",
+        "mn_MN": "Б. ТУХАЙН САРД ХУДАЛДАН АВСАН БАРАА, АЖИЛ, ҮЙЛЧИЛГЭЭНИЙ НӨАТ-ЫН ТООЦОО"
+      },
+      "parentXmlid": null,
+      "sequence": 350,
+      "hierarchyLevel": 0,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": []
+    },
+    {
+      "xmlid": "vat_report_line32",
+      "code": "VAT_LINE32",
+      "name": {
+        "en_US": "Total amount of goods and services purchased in that month (32)",
+        "mn_MN": "Тухайн сард худалдан авсан бараа, ажил үйлчилгээний нийт дүн (32)"
+      },
+      "parentXmlid": "vat_report_lineB",
+      "sequence": 360,
+      "hierarchyLevel": 3,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line32_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "TT3a[32]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[32]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line33",
+      "code": "VAT_LINE33",
+      "name": {
+        "en_US": "The amount of goods, works and services purchased with VAT from BAU purchased in that month (33=34+...+41)",
+        "mn_MN": "Тухайн сард худалдан авсан БАҮ-нээс НӨАТ-тай худалдан авсан бараа, ажил, үйлчилгээний дүн (33=34+...+41)"
+      },
+      "parentXmlid": "vat_report_lineB",
+      "sequence": 370,
+      "hierarchyLevel": 3,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": "VAT_LINE34.balance + VAT_LINE35.balance + VAT_LINE36.balance + VAT_LINE37.balance + VAT_LINE38.balance + VAT_LINE39.balance + VAT_LINE40.balance + VAT_LINE41.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "VAT_LINE34.balance + VAT_LINE35.balance + VAT_LINE36.balance + VAT_LINE37.balance + VAT_LINE38.balance + VAT_LINE39.balance + VAT_LINE40.balance + VAT_LINE41.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "aggregation_formula",
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "VAT_LINE34",
+              "VAT_LINE35",
+              "VAT_LINE36",
+              "VAT_LINE37",
+              "VAT_LINE38",
+              "VAT_LINE39",
+              "VAT_LINE40",
+              "VAT_LINE41"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line34",
+      "code": "VAT_LINE34",
+      "name": {
+        "en_US": "Amount of imported goods and services /Amount without VAT/ (34)",
+        "mn_MN": "Импортын бараа, ажил үйлчилгээний дүн /НӨАТ-гүй дүн/ (34)"
+      },
+      "parentXmlid": "vat_report_line33",
+      "sequence": 380,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line34_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "TT3a[34]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[34]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line35",
+      "code": "VAT_LINE35",
+      "name": {
+        "en_US": "Amount paid for goods, works, and services purchased from the domestic market /Amount without VAT/ (35)",
+        "mn_MN": "Дотоодын зах зээлээс худалдан авсан бараа, ажил, үйлчилгээнд төлсөн дүн /НӨАТ-гүй дүн/ (35)"
+      },
+      "parentXmlid": "vat_report_line33",
+      "sequence": 390,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line35_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "TT3a[35]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[35]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line36",
+      "code": "VAT_LINE36",
+      "name": {
+        "en_US": "VAT-free amount of imported goods and services at the time of registration as a withholding tax payer (36)",
+        "mn_MN": "Суутган төлөгчөөр бүртгүүлэх үед импортоор худалдан авсан бараа, үйлчилгээний НӨАТ-гүй дүн (36)"
+      },
+      "parentXmlid": "vat_report_line33",
+      "sequence": 400,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line36_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "TT3a[36]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[36]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line37",
+      "code": "VAT_LINE37",
+      "name": {
+        "en_US": "Amount without VAT paid for import purchases for the preparation of fixed assets for the month: buildings and structures (37)",
+        "mn_MN": "Тухайн сард хамаарах үндсэн хөрөнгө бэлтгэхэд зориулж импортоор худалдан авахад төлсөн НӨАТ-гүй дүн: барилга байгууламж (37)"
+      },
+      "parentXmlid": "vat_report_line33",
+      "sequence": 410,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line37_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "TT3a[37]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[37]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line38",
+      "code": "VAT_LINE38",
+      "name": {
+        "en_US": "Amount without VAT paid for import purchases for the preparation of fixed assets for the month: machinery and equipment (38)",
+        "mn_MN": "Тухайн сард хамаарах үндсэн хөрөнгө бэлтгэхэд зориулж импортоор худалдан авахад төлсөн НӨАТ-гүй дүн: машин тоног төхөөрөмж (38)"
+      },
+      "parentXmlid": "vat_report_line33",
+      "sequence": 420,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line38_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "TT3a[38]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[38]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line39",
+      "code": "VAT_LINE39",
+      "name": {
+        "en_US": "Amounts without VAT paid for import purchases for the preparation of fixed assets for the month: other fixed assets (39)",
+        "mn_MN": "Тухайн сард хамаарах үндсэн хөрөнгө бэлтгэхэд зориулж импортоор худалдан авахад төлсөн НӨАТ-гүй дүн: бусад үндсэн хөрөнгө (39)"
+      },
+      "parentXmlid": "vat_report_line33",
+      "sequence": 430,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line39_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "TT3a[39]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[39]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line40",
+      "code": "VAT_LINE40",
+      "name": {
+        "en_US": "Amount excluding VAT paid for import purchases for the preparation of fixed assets applicable to the month: exploratory valuation assets (40)",
+        "mn_MN": "Тухайн сард хамаарах үндсэн хөрөнгө бэлтгэхэд зориулж импортоор худалдан авахад төлсөн НӨАТ-гүй дүн: хайгуулын үнэлгээний хөрөнгө (40)"
+      },
+      "parentXmlid": "vat_report_line33",
+      "sequence": 440,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line40_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "TT3a[40]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[40]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line41",
+      "code": "VAT_LINE41",
+      "name": {
+        "en_US": "Amount without VAT of goods and services purchased from livestock and agricultural producers (41)",
+        "mn_MN": "Мал аж ахуй, газар тариалан эрхлэгчээс худалдан авсан бараа, үйлчилгээний НӨАТ-гүй дүн (41)"
+      },
+      "parentXmlid": "vat_report_line33",
+      "sequence": 450,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line41_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "TT3a[41]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[41]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line42",
+      "code": "VAT_LINE42",
+      "name": {
+        "en_US": "· Total amount of VAT paid on purchased goods, works and services (42=33*10%)",
+        "mn_MN": "· Худалдан авсан бараа, ажил, үйлчилгээнд төлсөн НӨАТ-ын нийт дүн (42=33*10%)"
+      },
+      "parentXmlid": "vat_report_lineB",
+      "sequence": 470,
+      "hierarchyLevel": 3,
+      "foldability": "never_unfolded",
+      "groupby": null,
+      "aggregationFormula": "VAT_LINE33.balance * 0.10",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "VAT_LINE33.balance * 0.10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "aggregation_formula",
+          "references": {
+            "tags": [],
+            "lineCodes": ["VAT_LINE33"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line43",
+      "code": "VAT_LINE43",
+      "name": {
+        "en_US": "· Amount of non-deductible VAT paid on purchased goods, works and services (43=44+..+48)",
+        "mn_MN": "· Худалдан авсан бараа, ажил, үйлчилгээнд төлсөн хасагдахгүй НӨАТ-ын дүн (43=44+..+48)"
+      },
+      "parentXmlid": "vat_report_lineB",
+      "sequence": 480,
+      "hierarchyLevel": 3,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": "VAT_LINE44.balance + VAT_LINE45.balance + VAT_LINE46.balance + VAT_LINE47.balance + VAT_LINE48.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "VAT_LINE44.balance + VAT_LINE45.balance + VAT_LINE46.balance + VAT_LINE47.balance + VAT_LINE48.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "aggregation_formula",
+          "references": {
+            "tags": [],
+            "lineCodes": ["VAT_LINE44", "VAT_LINE45", "VAT_LINE46", "VAT_LINE47", "VAT_LINE48"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line44",
+      "code": "VAT_LINE44",
+      "name": {
+        "en_US": "VAT paid on passenger cars and their spare parts (44)",
+        "mn_MN": "Суудлын автомашин, түүний эд анги сэлбэгт төлсөн НӨАТ (44)"
+      },
+      "parentXmlid": "vat_report_line43",
+      "sequence": 490,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line44_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "TT3a[44]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[44]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line45",
+      "code": "VAT_LINE45",
+      "name": {
+        "en_US": "VAT paid on goods and services for personal and employee use (45)",
+        "mn_MN": "Хувьдаа болон ажиллагсдын хэрэгцээнд зориулж авсан бараа, үйлчилгээнд төлсөн НӨАТ (45)"
+      },
+      "parentXmlid": "vat_report_line43",
+      "sequence": 500,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line45_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "TT3a[45]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[45]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line46",
+      "code": "VAT_LINE46",
+      "name": {
+        "en_US": "VAT paid on goods and services imported for exempted production and services under Article 13 of the Act (46)",
+        "mn_MN": "Хуулийн 13-р зүйлд заасан чөлөөлөгдөх үйлдвэрлэл, үйлчилгээнд зориулж импортолсон бараа, үйлчилгээнд төлсөн НӨАТ (46)"
+      },
+      "parentXmlid": "vat_report_line43",
+      "sequence": 510,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line46_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "TT3a[46]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[46]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line47",
+      "code": "VAT_LINE47",
+      "name": {
+        "en_US": "VAT paid on imported goods and services for pre-use operations (47)",
+        "mn_MN": "Ашиглалтын өмнөх ажиллагаанд зориулж импортоор авсан бараа, үйлчилгээнд төлсөн НӨАТ (47)"
+      },
+      "parentXmlid": "vat_report_line43",
+      "sequence": 520,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line47_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "TT3a[47]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[47]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line48",
+      "code": "VAT_LINE48",
+      "name": {
+        "en_US": "VAT paid on imported goods and services regardless of taxable goods and services during the reporting period (48)",
+        "mn_MN": "Тайлант хугацааны албан татвар ногдох бараа, үйлчилгээтэй хамааралгүйгээр импортоор авсан бараа, үйлчилгээнд төлсөн НӨАТ (48)"
+      },
+      "parentXmlid": "vat_report_line43",
+      "sequence": 530,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line48_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "TT3a[48]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[48]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line49",
+      "code": "VAT_LINE49",
+      "name": {
+        "en_US": "The amount of VAT to be deducted in that month (49=42-43)",
+        "mn_MN": "Тухайн сард хасагдах НӨАТ-ын дүн (49=42-43)"
+      },
+      "parentXmlid": "vat_report_lineB",
+      "sequence": 540,
+      "hierarchyLevel": 3,
+      "foldability": "never_unfolded",
+      "groupby": null,
+      "aggregationFormula": "VAT_LINE42.balance - VAT_LINE43.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "VAT_LINE42.balance - VAT_LINE43.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "aggregation_formula",
+          "references": {
+            "tags": [],
+            "lineCodes": ["VAT_LINE42", "VAT_LINE43"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_lineC",
+      "code": "VAT_LINEC",
+      "name": {
+        "en_US": "C. VAT CALCULATION FOR FINANCIAL LEASE AND FINANCING DEALINGS",
+        "mn_MN": "В. САНХҮҮГИЙН ТҮРЭЭС БОЛОН САНХҮҮЖИЛТИЙН ХЭЛЭЛЦЭЭРИЙН ЗҮЙЛИЙН НӨАТ-ЫН ТООЦОО"
+      },
+      "parentXmlid": null,
+      "sequence": 550,
+      "hierarchyLevel": 0,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": []
+    },
+    {
+      "xmlid": "vat_report_line50",
+      "code": "VAT_LINE50",
+      "name": {
+        "en_US": "Income from sale of financial lease items in the domestic market under financial lease (50)",
+        "mn_MN": "Санхүүгийн түрээсийн зүйлийг санхүүгийн түрээсээр дотоодын зах зээлд борлуулсны орлого (50)"
+      },
+      "parentXmlid": "vat_report_lineC",
+      "sequence": 560,
+      "hierarchyLevel": 3,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line50_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-TT3a[50]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[50]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line51",
+      "code": "VAT_LINE51",
+      "name": {
+        "en_US": "Revenue from similar transaction services such as factoring and forfeiting (51)",
+        "mn_MN": "Факторинг, форфайтинг зэрэг тэдгээртэй адилтгах хэлцлийн үйлчилгээний орлого (51)"
+      },
+      "parentXmlid": "vat_report_lineC",
+      "sequence": 570,
+      "hierarchyLevel": 3,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line51_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-TT3a[51]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[51]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line52",
+      "code": "VAT_LINE52",
+      "name": {
+        "en_US": "Charged VAT (52=(50+51)*10%)",
+        "mn_MN": "Ногдуулсан НӨАТ (52=(50+51)*10%)"
+      },
+      "parentXmlid": "vat_report_lineC",
+      "sequence": 590,
+      "hierarchyLevel": 3,
+      "foldability": "never_unfolded",
+      "groupby": null,
+      "aggregationFormula": "(VAT_LINE50.balance + VAT_LINE51.balance) * 0.10",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "(VAT_LINE50.balance + VAT_LINE51.balance) * 0.10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "aggregation_formula",
+          "references": {
+            "tags": [],
+            "lineCodes": ["VAT_LINE50", "VAT_LINE51"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line53",
+      "code": "VAT_LINE53",
+      "name": {
+        "en_US": "Financial Leases Rents paid for domestic market purchases under financial leases (53)",
+        "mn_MN": "Санхүүгийн түрээсийг санхүүгийн түрээсээр дотоодын зах зээлээс худалдан авахад төлсөн түрээсийн төлбөр (53)"
+      },
+      "parentXmlid": "vat_report_lineC",
+      "sequence": 600,
+      "hierarchyLevel": 3,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line53_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "TT3a[53]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[53]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line54",
+      "code": "VAT_LINE54",
+      "name": {
+        "en_US": "Payments made for the purchase of factoring and forfeiting equivalents (54)",
+        "mn_MN": "Факторинг, форфайтинг зэрэг тэдгээртэй адилтгах хэлцлийг худалдан авахад төлсөн төлбөр (54)"
+      },
+      "parentXmlid": "vat_report_lineC",
+      "sequence": 610,
+      "hierarchyLevel": 3,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line54_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "TT3a[54]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[54]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line55",
+      "code": "VAT_LINE55",
+      "name": {
+        "en_US": "Deductible VAT (55=(53+54)*10%)",
+        "mn_MN": "Хасагдах НӨАТ (55=(53+54)*10%)"
+      },
+      "parentXmlid": "vat_report_lineC",
+      "sequence": 620,
+      "hierarchyLevel": 3,
+      "foldability": "never_unfolded",
+      "groupby": null,
+      "aggregationFormula": "(VAT_LINE53.balance + VAT_LINE54.balance) * 0.10",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "(VAT_LINE53.balance + VAT_LINE54.balance) * 0.10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "aggregation_formula",
+          "references": {
+            "tags": [],
+            "lineCodes": ["VAT_LINE53", "VAT_LINE54"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_lineD",
+      "code": "VAT_LINED",
+      "name": {
+        "en_US": "C. OFFICIAL CALCULATION OF VALUE ADDED TAX FOR THE MONTH"
+      },
+      "parentXmlid": null,
+      "sequence": 630,
+      "hierarchyLevel": 0,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": []
+    },
+    {
+      "xmlid": "vat_report_line56",
+      "code": "VAT_LINE56",
+      "name": {
+        "en_US": "VAT payable in that month (56=31+52)",
+        "mn_MN": "Тухайн сард төлбөл зохих НӨАТ (56=31+52)"
+      },
+      "parentXmlid": "vat_report_lineD",
+      "sequence": 640,
+      "hierarchyLevel": 3,
+      "foldability": "never_unfolded",
+      "groupby": null,
+      "aggregationFormula": "VAT_LINE31.balance + VAT_LINE52.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "VAT_LINE31.balance + VAT_LINE52.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "aggregation_formula",
+          "references": {
+            "tags": [],
+            "lineCodes": ["VAT_LINE31", "VAT_LINE52"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line57",
+      "code": "VAT_LINE57",
+      "name": {
+        "en_US": "VAT to be refunded in that month (57=49+55)",
+        "mn_MN": "Тухайн сард буцаан авах НӨАТ (57=49+55)"
+      },
+      "parentXmlid": "vat_report_lineD",
+      "sequence": 650,
+      "hierarchyLevel": 3,
+      "foldability": "never_unfolded",
+      "groupby": null,
+      "aggregationFormula": "VAT_LINE49.balance + VAT_LINE55.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "VAT_LINE49.balance + VAT_LINE55.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "aggregation_formula",
+          "references": {
+            "tags": [],
+            "lineCodes": ["VAT_LINE49", "VAT_LINE55"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_lineE",
+      "code": "VAT_LINEE",
+      "name": {
+        "en_US": "E. CORRECTION TO PREVIOUS MONTH'S REPORT",
+        "mn_MN": "Д. ӨМНӨХ САРЫН ТАЙЛАНГИЙН ЗАЛРУУЛГА"
+      },
+      "parentXmlid": null,
+      "sequence": 660,
+      "hierarchyLevel": 0,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": []
+    },
+    {
+      "xmlid": "vat_report_line58",
+      "code": "VAT_LINE58",
+      "name": {
+        "en_US": "Sales revenue returns and discounts (58)",
+        "mn_MN": "Борлуулалтын орлогын буцаалт, хөнгөлөлтийн дүн (58)"
+      },
+      "parentXmlid": "vat_report_lineE",
+      "sequence": 670,
+      "hierarchyLevel": 3,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line58_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "TT3a[58]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[58]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line59",
+      "code": "VAT_LINE59",
+      "name": {
+        "en_US": "Paid VAT (59)",
+        "mn_MN": "Төлсөн НӨАТ (59)"
+      },
+      "parentXmlid": "vat_report_lineE",
+      "sequence": 680,
+      "hierarchyLevel": 3,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line59_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "TT3a[59]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[59]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line60",
+      "code": "VAT_LINE60",
+      "name": {
+        "en_US": "Purchase returns and discounts (60)",
+        "mn_MN": "Худалдан авалтын буцаалт, хөнгөлөлтийн дүн (60)"
+      },
+      "parentXmlid": "vat_report_lineE",
+      "sequence": 690,
+      "hierarchyLevel": 3,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line60_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "TT3a[60]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[60]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line61",
+      "code": "VAT_LINE61",
+      "name": {
+        "en_US": "Deductible VAT (61)",
+        "mn_MN": "Хасагдах НӨАТ (61)"
+      },
+      "parentXmlid": "vat_report_lineE",
+      "sequence": 700,
+      "hierarchyLevel": 3,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line61_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "TT3a[61]",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": ["TT3a[61]"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_lineF",
+      "code": "VAT_LINEF",
+      "name": {
+        "en_US": "F. OFFICIAL CALCULATION OF VALUE ADDED TAX FOR THE MONTH",
+        "mn_MN": "Е. ТУХАЙН САРЫН НЭМЭГДСЭН ӨРТГИЙН АЛБАН ТАТВАРЫН ТООЦООЛОЛ"
+      },
+      "parentXmlid": null,
+      "sequence": 710,
+      "hierarchyLevel": 0,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": []
+    },
+    {
+      "xmlid": "vat_report_line62",
+      "code": "VAT_LINE62",
+      "name": {
+        "en_US": "TOTAL PAYMENT APPROPRIATE VAT (62=56+61)",
+        "mn_MN": "НИЙТ ТӨЛБӨЛ ЗОХИХ НӨАТ (62=56+61)"
+      },
+      "parentXmlid": "vat_report_lineF",
+      "sequence": 720,
+      "hierarchyLevel": 3,
+      "foldability": "never_unfolded",
+      "groupby": null,
+      "aggregationFormula": "VAT_LINE56.balance + VAT_LINE61.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "VAT_LINE56.balance + VAT_LINE61.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "aggregation_formula",
+          "references": {
+            "tags": [],
+            "lineCodes": ["VAT_LINE56", "VAT_LINE61"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line63",
+      "code": "VAT_LINE63",
+      "name": {
+        "en_US": "TOTAL RECOVERY VAT (63=57+59)",
+        "mn_MN": "НИЙТ БУЦААН АВАХ НӨАТ (63=57+59)"
+      },
+      "parentXmlid": "vat_report_lineF",
+      "sequence": 730,
+      "hierarchyLevel": 3,
+      "foldability": "never_unfolded",
+      "groupby": null,
+      "aggregationFormula": "VAT_LINE57.balance + VAT_LINE59.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "VAT_LINE57.balance + VAT_LINE59.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "aggregation_formula",
+          "references": {
+            "tags": [],
+            "lineCodes": ["VAT_LINE57", "VAT_LINE59"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_report_line64",
+      "code": "VAT_LINE64",
+      "name": {
+        "en_US": "VAT TO BE PAYABLE IN THE FINAL CALCULATION (64=62-63)",
+        "mn_MN": "ЭЦСИЙН ТООЦООГООР ТӨЛБӨЛ ЗОХИХ НӨАТ (64=62-63)"
+      },
+      "parentXmlid": "vat_report_lineF",
+      "sequence": 740,
+      "hierarchyLevel": 3,
+      "foldability": "always_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": []
+    },
+    {
+      "xmlid": "vat_report_line65",
+      "code": "VAT_LINE65",
+      "name": {
+        "en_US": "VAT RECOVERED IN FINAL CALCULATION (65=63-62)",
+        "mn_MN": "ЭЦСИЙН ТООЦООГООР БУЦААН АВАХ НӨАТ (65=63-62)"
+      },
+      "parentXmlid": "vat_report_lineF",
+      "sequence": 750,
+      "hierarchyLevel": 3,
+      "foldability": "never_unfolded",
+      "groupby": null,
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "vat_report_line64_balance",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "VAT_LINE63.balance - VAT_LINE62.balance",
+          "subformula": "if_above(MNT(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "origin": "xml",
+          "references": {
+            "tags": [],
+            "lineCodes": ["VAT_LINE63", "VAT_LINE62"],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

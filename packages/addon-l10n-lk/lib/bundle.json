@@ -1,0 +1,5719 @@
+{
+  "provenance": {
+    "module": "l10n_lk",
+    "template": "lk",
+    "odooCommit": "67611077d3ee",
+    "sources": [
+      "data/template/account.account-lk.csv",
+      "data/template/account.tax-lk.csv",
+      "data/template/account.tax.group-lk.csv",
+      "data/template/account.fiscal.position-lk.csv",
+      "data/template/account.depreciation.model-lk.csv",
+      "data/account.account.tag.csv"
+    ]
+  },
+  "counts": {
+    "accountRows": 145,
+    "taxGroups": 5,
+    "fiscalPositions": 2,
+    "taxes": 57,
+    "percentTaxes": 57,
+    "groupTaxes": 0,
+    "repartitionLines": 236,
+    "tagNames": 149,
+    "fiscalPositionLinks": 79,
+    "depreciationModels": 9,
+    "accountTags": 3
+  },
+  "accounts": [
+    {
+      "xmlid": "l10n_lk_110000",
+      "code": "110000",
+      "name": {
+        "en_US": "Cash and cash equivalents"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_cash",
+      "description": "Parent account for cash and bank balances",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_110100",
+      "code": "110100",
+      "name": {
+        "en_US": "Bank"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_cash",
+      "description": "Main operating bank accounts",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_110000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_110200",
+      "code": "110200",
+      "name": {
+        "en_US": "Cash on Hand"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_cash",
+      "description": "Petty cash and till balances",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_110000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_110300",
+      "code": "110300",
+      "name": {
+        "en_US": "Bank Suspense Account"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_current",
+      "description": "Unidentified bank lines",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_110000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "account_journal_payment_debit_account_id",
+      "code": "110400",
+      "name": {
+        "en_US": "Outstanding Receipts"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_current",
+      "description": "Incoming payments pending reconciliation",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_110000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "account_journal_payment_credit_account_id",
+      "code": "110500",
+      "name": {
+        "en_US": "Outstanding Payments"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_current",
+      "description": "Outgoing payments pending reconciliation",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_110000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_110600",
+      "code": "110600",
+      "name": {
+        "en_US": "Funds in Transit"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_current",
+      "description": "Funds moving between accounts",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_110000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_120000",
+      "code": "120000",
+      "name": {
+        "en_US": "Trade and other receivables"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_current",
+      "description": "Parent account for receivables and prepayments",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_120100",
+      "code": "120100",
+      "name": {
+        "en_US": "Trade Receivables"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_receivable",
+      "description": "Due from customers",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_120000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_120200",
+      "code": "120200",
+      "name": {
+        "en_US": "POS Receivables"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_receivable",
+      "description": "Due from Point of Sale transactions",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_120000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_120300",
+      "code": "120300",
+      "name": {
+        "en_US": "Other Receivables"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_receivable",
+      "description": "Non-trade related dues",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_120000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_120400",
+      "code": "120400",
+      "name": {
+        "en_US": "Amount Due from Directors"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_current",
+      "description": "Amounts owed to company by directors",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_120000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_120500",
+      "code": "120500",
+      "name": {
+        "en_US": "Utility & Rental Deposits"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_current",
+      "description": "Deposits held for rent and utilities",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_120000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_120600",
+      "code": "120600",
+      "name": {
+        "en_US": "Supplier Prepayments"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_prepayments",
+      "description": "Advances paid to suppliers",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_120000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_120700",
+      "code": "120700",
+      "name": {
+        "en_US": "Prepaid Expenses"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_prepayments",
+      "description": "Expenses paid in advance",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_120000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_125000",
+      "code": "125000",
+      "name": {
+        "en_US": "Financial assets (Current)"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_current",
+      "description": "Parent account for short-term financial assets",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_125100",
+      "code": "125100",
+      "name": {
+        "en_US": "Short-Term Investments"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_current",
+      "description": "Short-term deposits and trading assets",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_125000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_130000",
+      "code": "130000",
+      "name": {
+        "en_US": "Inventories"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_current",
+      "description": "Parent account for stock and WIP",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_130100",
+      "code": "130100",
+      "name": {
+        "en_US": "Raw Materials"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_current",
+      "description": "Materials for production",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_130000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_130200",
+      "code": "130200",
+      "name": {
+        "en_US": "Work in Progress"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_current",
+      "description": "Partially completed goods",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_130000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_130300",
+      "code": "130300",
+      "name": {
+        "en_US": "Finished Goods"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_current",
+      "description": "Goods ready for sale",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_130000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_130400",
+      "code": "130400",
+      "name": {
+        "en_US": "Goods for Resale"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_current",
+      "description": "Goods purchased for resale",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_130000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_140000",
+      "code": "140000",
+      "name": {
+        "en_US": "Property, plant and equipment"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_fixed",
+      "description": "Parent account for tangible operational assets",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_140100",
+      "code": "140100",
+      "name": {
+        "en_US": "Land"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "description": "Owned land",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_140000",
+      "depreciationModelXmlid": "asset_no_depreciation"
+    },
+    {
+      "xmlid": "l10n_lk_140200",
+      "code": "140200",
+      "name": {
+        "en_US": "Buildings"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "description": "Owned buildings",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_140000",
+      "depreciationModelXmlid": "asset_20_year_linear"
+    },
+    {
+      "xmlid": "l10n_lk_140210",
+      "code": "140210",
+      "name": {
+        "en_US": "Acc. Depr - Buildings"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "description": "Accumulated depreciation for buildings",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_140000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_140300",
+      "code": "140300",
+      "name": {
+        "en_US": "Machinery and Equipment"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "description": "Production machinery",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_140000",
+      "depreciationModelXmlid": "asset_10_year_linear"
+    },
+    {
+      "xmlid": "l10n_lk_140310",
+      "code": "140310",
+      "name": {
+        "en_US": "Acc. Depr - Machinery"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "description": "Accumulated depreciation for machinery",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_140000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_140400",
+      "code": "140400",
+      "name": {
+        "en_US": "Furniture and Fixtures"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "description": "Office furniture",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_140000",
+      "depreciationModelXmlid": "asset_10_year_linear"
+    },
+    {
+      "xmlid": "l10n_lk_140410",
+      "code": "140410",
+      "name": {
+        "en_US": "Acc. Depr - Furniture"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "description": "Accumulated depreciation for furniture",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_140000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_140500",
+      "code": "140500",
+      "name": {
+        "en_US": "Motor Vehicles"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "description": "Company vehicles",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_140000",
+      "depreciationModelXmlid": "asset_5_year_linear"
+    },
+    {
+      "xmlid": "l10n_lk_140510",
+      "code": "140510",
+      "name": {
+        "en_US": "Acc. Depr - Vehicles"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "description": "Accumulated depreciation for vehicles",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_140000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_140600",
+      "code": "140600",
+      "name": {
+        "en_US": "Computer Equipment"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "description": "IT hardware",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_140000",
+      "depreciationModelXmlid": "asset_4_year_linear"
+    },
+    {
+      "xmlid": "l10n_lk_140610",
+      "code": "140610",
+      "name": {
+        "en_US": "Acc. Depr - Computers"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "description": "Accumulated depreciation for IT equipment",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_140000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_150000",
+      "code": "150000",
+      "name": {
+        "en_US": "Intangible assets"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_non_current",
+      "description": "Parent account for non-physical assets",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_150100",
+      "code": "150100",
+      "name": {
+        "en_US": "Software and Licenses"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_non_current",
+      "description": "Purchased software",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_150000",
+      "depreciationModelXmlid": "asset_5_year_linear"
+    },
+    {
+      "xmlid": "l10n_lk_150110",
+      "code": "150110",
+      "name": {
+        "en_US": "Acc. Amortization - Software"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_non_current",
+      "description": "Accumulated amortization for software",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_150000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_155000",
+      "code": "155000",
+      "name": {
+        "en_US": "Investment property"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_fixed",
+      "description": "Parent account for investment properties",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_155100",
+      "code": "155100",
+      "name": {
+        "en_US": "Investment Property - Fair Value"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "description": "Property held for rental or capital gain",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_155000",
+      "depreciationModelXmlid": "asset_no_depreciation"
+    },
+    {
+      "xmlid": "l10n_lk_155200",
+      "code": "155200",
+      "name": {
+        "en_US": "Investment Property - Cost"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "description": "Investment property carried at cost",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_155000",
+      "depreciationModelXmlid": "asset_20_year_linear"
+    },
+    {
+      "xmlid": "l10n_lk_155210",
+      "code": "155210",
+      "name": {
+        "en_US": "Acc. Depr - Investment Property"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_fixed",
+      "description": "Accumulated depreciation for investment property carried at cost",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_155000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_160000",
+      "code": "160000",
+      "name": {
+        "en_US": "Biological assets"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_non_current",
+      "description": "Parent account for biological assets",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_160100",
+      "code": "160100",
+      "name": {
+        "en_US": "Biological Assets - Fair Value"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_non_current",
+      "description": "Living plants or animals at fair value",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_160000",
+      "depreciationModelXmlid": "asset_no_depreciation"
+    },
+    {
+      "xmlid": "l10n_lk_160200",
+      "code": "160200",
+      "name": {
+        "en_US": "Biological Assets - Cost"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_non_current",
+      "description": "Living plants or animals at cost",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_160000",
+      "depreciationModelXmlid": "asset_20_year_linear"
+    },
+    {
+      "xmlid": "l10n_lk_160210",
+      "code": "160210",
+      "name": {
+        "en_US": "Acc. Depr - Biological Assets"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_non_current",
+      "description": "Accumulated depreciation for biological assets",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_160000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_170000",
+      "code": "170000",
+      "name": {
+        "en_US": "Investments in associates & JVs"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_non_current",
+      "description": "Parent account for strategic investments",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_170100",
+      "code": "170100",
+      "name": {
+        "en_US": "Investments in Associates"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_non_current",
+      "description": "Equity investments in associates",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_170000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_170200",
+      "code": "170200",
+      "name": {
+        "en_US": "Investments in Joint Ventures"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_non_current",
+      "description": "Equity investments in JVs",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_170000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_175000",
+      "code": "175000",
+      "name": {
+        "en_US": "Financial assets (Non-Current)"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_non_current",
+      "description": "Parent account for long-term financial assets",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_175100",
+      "code": "175100",
+      "name": {
+        "en_US": "Long-Term Securities"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "asset_non_current",
+      "description": "Bonds and long-term securities",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_175000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_180000",
+      "code": "180000",
+      "name": {
+        "en_US": "Assets for current tax"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_current",
+      "description": "Parent account for tax assets",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_180100",
+      "code": "180100",
+      "name": {
+        "en_US": "Prepaid Tax"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_current",
+      "description": "Income tax prepayments",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_180000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_180200",
+      "code": "180200",
+      "name": {
+        "en_US": "Input VAT"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_current",
+      "description": "VAT incurred on purchases",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_180000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_180300",
+      "code": "180300",
+      "name": {
+        "en_US": "VAT Receivable"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_receivable",
+      "description": "VAT refunds due from authority",
+      "reconcile": true,
+      "nonTrade": true,
+      "active": true,
+      "parentXmlid": "l10n_lk_180000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_180400",
+      "code": "180400",
+      "name": {
+        "en_US": "WHT Receivable"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_receivable",
+      "description": "Withholding tax deducted by customers",
+      "reconcile": true,
+      "nonTrade": true,
+      "active": true,
+      "parentXmlid": "l10n_lk_180000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_180500",
+      "code": "180500",
+      "name": {
+        "en_US": "AIT Receivable"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_receivable",
+      "description": "Advance Income Tax claims",
+      "reconcile": true,
+      "nonTrade": true,
+      "active": true,
+      "parentXmlid": "l10n_lk_180000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_180600",
+      "code": "180600",
+      "name": {
+        "en_US": "Withholding Tax Asset"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_current",
+      "description": "WHT deducted by customers to be claimed",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_180000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_190000",
+      "code": "190000",
+      "name": {
+        "en_US": "Deferred tax assets"
+      },
+      "tagXmlids": [],
+      "accountType": "asset_non_current",
+      "description": "Parent account for deferred tax assets",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_190100",
+      "code": "190100",
+      "name": {
+        "en_US": "Deferred Tax Asset"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "asset_non_current",
+      "description": "Future tax recoveries",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_190000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_210000",
+      "code": "210000",
+      "name": {
+        "en_US": "Trade and other payables"
+      },
+      "tagXmlids": [],
+      "accountType": "liability_current",
+      "description": "Parent account for trade debts and accruals",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_210100",
+      "code": "210100",
+      "name": {
+        "en_US": "Trade Payables"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_payable",
+      "description": "Amounts due to suppliers",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_210000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_210200",
+      "code": "210200",
+      "name": {
+        "en_US": "Other Payables"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_payable",
+      "description": "Non-trade payables",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_210000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_210300",
+      "code": "210300",
+      "name": {
+        "en_US": "Receipt in Advance"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_current",
+      "description": "Customer prepayments",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_210000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_210400",
+      "code": "210400",
+      "name": {
+        "en_US": "Amount Due to Directors"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_current",
+      "description": "Amounts owed to company directors",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_210000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_210500",
+      "code": "210500",
+      "name": {
+        "en_US": "Accrued Expenses"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_current",
+      "description": "General accrued expenses",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_210000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_210600",
+      "code": "210600",
+      "name": {
+        "en_US": "Salaries and Wages Payable"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_current",
+      "description": "Unpaid employee salaries",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_210000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_210700",
+      "code": "210700",
+      "name": {
+        "en_US": "EPF/ETF Payable (Employer)"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_current",
+      "description": "Employer EPF/ETF contributions due",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_210000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_210800",
+      "code": "210800",
+      "name": {
+        "en_US": "EPF Withheld (Employee)"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_current",
+      "description": "Employee EPF deductions to be remitted",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_210000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_210900",
+      "code": "210900",
+      "name": {
+        "en_US": "Deferred Government Grants"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_current",
+      "description": "Grants pending performance conditions",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_210000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_220000",
+      "code": "220000",
+      "name": {
+        "en_US": "Financial liabilities (Current)"
+      },
+      "tagXmlids": [],
+      "accountType": "liability_current",
+      "description": "Parent account for short-term borrowings",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_220100",
+      "code": "220100",
+      "name": {
+        "en_US": "Bank Overdrafts"
+      },
+      "tagXmlids": ["account.account_tag_financing"],
+      "accountType": "liability_current",
+      "description": "Overdrawn bank balances",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_220000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_220200",
+      "code": "220200",
+      "name": {
+        "en_US": "Short-Term Bank Loans"
+      },
+      "tagXmlids": ["account.account_tag_financing"],
+      "accountType": "liability_current",
+      "description": "Loans due within 1 year",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_220000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_220300",
+      "code": "220300",
+      "name": {
+        "en_US": "Credit Card"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_credit_card",
+      "description": "Credit card balances payable",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_220000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_230000",
+      "code": "230000",
+      "name": {
+        "en_US": "Liabilities for current tax"
+      },
+      "tagXmlids": [],
+      "accountType": "liability_current",
+      "description": "Parent account for tax payables",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_230100",
+      "code": "230100",
+      "name": {
+        "en_US": "Output VAT"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_current",
+      "description": "VAT collected on sales",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_230000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_230200",
+      "code": "230200",
+      "name": {
+        "en_US": "VAT Payable"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_payable",
+      "description": "VAT due to authority",
+      "reconcile": true,
+      "nonTrade": true,
+      "active": true,
+      "parentXmlid": "l10n_lk_230000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_230300",
+      "code": "230300",
+      "name": {
+        "en_US": "WHT Payable"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_payable",
+      "description": "WHT to be remitted",
+      "reconcile": true,
+      "nonTrade": true,
+      "active": true,
+      "parentXmlid": "l10n_lk_230000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_230400",
+      "code": "230400",
+      "name": {
+        "en_US": "AIT Payable"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_payable",
+      "description": "AIT to be remitted",
+      "reconcile": true,
+      "nonTrade": true,
+      "active": true,
+      "parentXmlid": "l10n_lk_230000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_230500",
+      "code": "230500",
+      "name": {
+        "en_US": "PAYE Withheld"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_current",
+      "description": "PAYE deducted from staff",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_230000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_230600",
+      "code": "230600",
+      "name": {
+        "en_US": "Withholding Tax Liability"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_current",
+      "description": "WHT deducted and to be remitted",
+      "reconcile": true,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_230000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_240000",
+      "code": "240000",
+      "name": {
+        "en_US": "Provisions (Current)"
+      },
+      "tagXmlids": [],
+      "accountType": "liability_current",
+      "description": "Parent account for short-term provisions",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_240100",
+      "code": "240100",
+      "name": {
+        "en_US": "Warranty Provisions"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_current",
+      "description": "Product warranty estimates",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_240000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_250000",
+      "code": "250000",
+      "name": {
+        "en_US": "Financial liabilities (Non-Current)"
+      },
+      "tagXmlids": [],
+      "accountType": "liability_non_current",
+      "description": "Parent account for long-term borrowings",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_250100",
+      "code": "250100",
+      "name": {
+        "en_US": "Long-Term Bank Loans"
+      },
+      "tagXmlids": ["account.account_tag_financing"],
+      "accountType": "liability_non_current",
+      "description": "Loans due after 1 year",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_250000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_260000",
+      "code": "260000",
+      "name": {
+        "en_US": "Provisions (Non-Current)"
+      },
+      "tagXmlids": [],
+      "accountType": "liability_non_current",
+      "description": "Parent account for long-term provisions",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_260100",
+      "code": "260100",
+      "name": {
+        "en_US": "Retirement Benefit Obligations"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_non_current",
+      "description": "Gratuity provision",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_260000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_270000",
+      "code": "270000",
+      "name": {
+        "en_US": "Deferred tax liabilities"
+      },
+      "tagXmlids": [],
+      "accountType": "liability_non_current",
+      "description": "Parent account for deferred tax liabilities",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_270100",
+      "code": "270100",
+      "name": {
+        "en_US": "Deferred Tax Liability"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "liability_non_current",
+      "description": "Future tax liabilities",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_270000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_310000",
+      "code": "310000",
+      "name": {
+        "en_US": "Equity attributable to owners"
+      },
+      "tagXmlids": [],
+      "accountType": "equity",
+      "description": "Parent account for share capital and reserves",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_310100",
+      "code": "310100",
+      "name": {
+        "en_US": "Share Capital"
+      },
+      "tagXmlids": ["account.account_tag_financing"],
+      "accountType": "equity",
+      "description": "Issued capital",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_310000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_310200",
+      "code": "310200",
+      "name": {
+        "en_US": "Share Premium"
+      },
+      "tagXmlids": ["account.account_tag_financing"],
+      "accountType": "equity",
+      "description": "Capital paid in excess of par value",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_310000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_310300",
+      "code": "310300",
+      "name": {
+        "en_US": "Retained Earnings"
+      },
+      "tagXmlids": [],
+      "accountType": "equity",
+      "description": "Accumulated profit or loss",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_310000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_310400",
+      "code": "310400",
+      "name": {
+        "en_US": "Current Year Earnings"
+      },
+      "tagXmlids": [],
+      "accountType": "equity_unaffected",
+      "description": "Automatically calculated profit",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_310000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_310500",
+      "code": "310500",
+      "name": {
+        "en_US": "Dividends Paid"
+      },
+      "tagXmlids": ["account.account_tag_financing"],
+      "accountType": "equity",
+      "description": "Distributions to owners",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_310000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_310600",
+      "code": "310600",
+      "name": {
+        "en_US": "Revaluation Surplus"
+      },
+      "tagXmlids": ["l10n_lk.account_tag_oci"],
+      "accountType": "equity",
+      "description": "Asset revaluation gains",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_310000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_310900",
+      "code": "310900",
+      "name": {
+        "en_US": "Actuarial Gains/Losses on Defined Benefits"
+      },
+      "tagXmlids": ["l10n_lk.account_tag_oci"],
+      "accountType": "equity",
+      "description": "Actuarial adjustments to gratuity",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_310000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_320000",
+      "code": "320000",
+      "name": {
+        "en_US": "Non-controlling interest"
+      },
+      "tagXmlids": [],
+      "accountType": "equity",
+      "description": "Parent account for non-controlling interest",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_320100",
+      "code": "320100",
+      "name": {
+        "en_US": "Non-Controlling Interest"
+      },
+      "tagXmlids": [],
+      "accountType": "equity",
+      "description": "Equity belonging to minority shareholders",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_320000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_410100",
+      "code": "410100",
+      "name": {
+        "en_US": "Sales of Goods"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "income",
+      "description": "Revenue from product sales",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_410200",
+      "code": "410200",
+      "name": {
+        "en_US": "Service Revenue"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "income",
+      "description": "Revenue from services rendered",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_420100",
+      "code": "420100",
+      "name": {
+        "en_US": "Interest Income"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "income_other",
+      "description": "Interest earned",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_420200",
+      "code": "420200",
+      "name": {
+        "en_US": "Foreign Exchange Gain"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "income_other",
+      "description": "Gains from currency exchange",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_420300",
+      "code": "420300",
+      "name": {
+        "en_US": "Share of Profit of Associates & JVs"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "income_other",
+      "description": "Equity method investment profits",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_420400",
+      "code": "420400",
+      "name": {
+        "en_US": "Cash Difference Gain"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "income_other",
+      "description": "Till overages",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_420500",
+      "code": "420500",
+      "name": {
+        "en_US": "Cash/Early Payment Discount Gain"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "income_other",
+      "description": "Discounts received from suppliers for early settlement",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_420600",
+      "code": "420600",
+      "name": {
+        "en_US": "Fair Value Adjustment Gain"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "income_other",
+      "description": "Gains from fair value adjustments on assets",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_420700",
+      "code": "420700",
+      "name": {
+        "en_US": "Government Grant Income"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "income_other",
+      "description": "Income recognized from grants",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_510100",
+      "code": "510100",
+      "name": {
+        "en_US": "Raw Materials Consumed"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_direct_cost",
+      "description": "Cost of materials used",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_510200",
+      "code": "510200",
+      "name": {
+        "en_US": "Goods for Resale"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_direct_cost",
+      "description": "Purchases for sale",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_510300",
+      "code": "510300",
+      "name": {
+        "en_US": "Direct Labor"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_direct_cost",
+      "description": "Production wages",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_510400",
+      "code": "510400",
+      "name": {
+        "en_US": "Freight and Transport"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_direct_cost",
+      "description": "Inbound freight costs",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_510500",
+      "code": "510500",
+      "name": {
+        "en_US": "Stock Variation"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_direct_cost",
+      "description": "Change in inventory levels",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_510600",
+      "code": "510600",
+      "name": {
+        "en_US": "Inventory Impairment / Write-down"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_direct_cost",
+      "description": "Loss from inventory obsolescence",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_520100",
+      "code": "520100",
+      "name": {
+        "en_US": "Wages & Salaries"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "description": "Employee salaries",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_520200",
+      "code": "520200",
+      "name": {
+        "en_US": "EPF/ETF Contribution"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "description": "Employer EPF/ETF costs",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_520300",
+      "code": "520300",
+      "name": {
+        "en_US": "Directors Remuneration"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "description": "Director fees",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_520400",
+      "code": "520400",
+      "name": {
+        "en_US": "Rent & Rates"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "description": "Facility rent",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_520500",
+      "code": "520500",
+      "name": {
+        "en_US": "Utilities"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "description": "Electricity/Water/Gas",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_520600",
+      "code": "520600",
+      "name": {
+        "en_US": "Telecommunication"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "description": "Phone and internet",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_520700",
+      "code": "520700",
+      "name": {
+        "en_US": "Printing & Stationery"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "description": "Office supplies",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_520800",
+      "code": "520800",
+      "name": {
+        "en_US": "Repairs & Maintenance"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "description": "General repairs",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_520900",
+      "code": "520900",
+      "name": {
+        "en_US": "Professional Fees"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "description": "Audit/Legal fees",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_521000",
+      "code": "521000",
+      "name": {
+        "en_US": "Foreign Exchange Loss"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_other",
+      "description": "Losses from currency exchange",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_521100",
+      "code": "521100",
+      "name": {
+        "en_US": "Impairment of Receivables"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "description": "Bad debts and receivable impairment",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_521200",
+      "code": "521200",
+      "name": {
+        "en_US": "Impairment of Fixed Assets"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "description": "Fixed asset impairment",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_521300",
+      "code": "521300",
+      "name": {
+        "en_US": "Share of Loss of Associates & JVs"
+      },
+      "tagXmlids": ["account.account_tag_investing"],
+      "accountType": "expense",
+      "description": "Equity method investment losses",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_521400",
+      "code": "521400",
+      "name": {
+        "en_US": "Cash Difference Loss"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_other",
+      "description": "Till shortages",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_521500",
+      "code": "521500",
+      "name": {
+        "en_US": "Non-Recoverable Taxes"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "description": "Non-deductible WHT and VAT absorbed",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_521600",
+      "code": "521600",
+      "name": {
+        "en_US": "Cash/Early Payment Discount Loss"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "description": "Discounts granted to customers for early settlement",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_521700",
+      "code": "521700",
+      "name": {
+        "en_US": "Fair Value Adjustment Loss"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_other",
+      "description": "Losses from fair value adjustments on assets",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_521800",
+      "code": "521800",
+      "name": {
+        "en_US": "Retirement Benefit Expense"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "description": "Annual gratuity and pension charges",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_521900",
+      "code": "521900",
+      "name": {
+        "en_US": "Warranty Expense"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "description": "Estimated cost of product warranties",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_610000",
+      "code": "610000",
+      "name": {
+        "en_US": "Depreciation and Amortization"
+      },
+      "tagXmlids": [],
+      "accountType": "expense_depreciation",
+      "description": "Parent account for depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": false,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_610100",
+      "code": "610100",
+      "name": {
+        "en_US": "Depr - Buildings"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_depreciation",
+      "description": "Building depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_610000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_610200",
+      "code": "610200",
+      "name": {
+        "en_US": "Depr - Machinery"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_depreciation",
+      "description": "Machinery depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_610000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_610300",
+      "code": "610300",
+      "name": {
+        "en_US": "Depr - Furniture"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_depreciation",
+      "description": "Furniture depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_610000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_610400",
+      "code": "610400",
+      "name": {
+        "en_US": "Depr - Vehicles"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_depreciation",
+      "description": "Vehicle depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_610000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_610500",
+      "code": "610500",
+      "name": {
+        "en_US": "Depr - Computers"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_depreciation",
+      "description": "Computer depreciation",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_610000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_610600",
+      "code": "610600",
+      "name": {
+        "en_US": "Amortization Exp - Software"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_depreciation",
+      "description": "Intangible amortization",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_610000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_610700",
+      "code": "610700",
+      "name": {
+        "en_US": "Depr - Investment Property"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_depreciation",
+      "description": "Depreciation on investment property",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_610000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_610800",
+      "code": "610800",
+      "name": {
+        "en_US": "Depr - Biological Assets"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense_depreciation",
+      "description": "Depreciation on biological assets carried at cost",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": "l10n_lk_610000",
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_810100",
+      "code": "810100",
+      "name": {
+        "en_US": "Interest Expense"
+      },
+      "tagXmlids": ["l10n_lk.account_tag_fc", "account.account_tag_financing"],
+      "accountType": "expense",
+      "description": "Loan interest",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_810200",
+      "code": "810200",
+      "name": {
+        "en_US": "Bank Charges"
+      },
+      "tagXmlids": ["account.account_tag_operating"],
+      "accountType": "expense",
+      "description": "Routine bank fees",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_910100",
+      "code": "910100",
+      "name": {
+        "en_US": "Income Tax Charge"
+      },
+      "tagXmlids": ["l10n_lk.account_tag_ite", "account.account_tag_operating"],
+      "accountType": "expense",
+      "description": "Current year tax expense",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    },
+    {
+      "xmlid": "l10n_lk_999999",
+      "code": "999999",
+      "name": {
+        "en_US": "Undistributed Profits/Losses"
+      },
+      "tagXmlids": [],
+      "accountType": "equity_unaffected",
+      "description": "System account for unallocated profit or loss",
+      "reconcile": false,
+      "nonTrade": false,
+      "active": true,
+      "parentXmlid": null,
+      "depreciationModelXmlid": null
+    }
+  ],
+  "taxGroups": [
+    {
+      "xmlid": "l10n_lk_tax_group_18",
+      "name": {
+        "en_US": "18%"
+      },
+      "countryCode": "LK"
+    },
+    {
+      "xmlid": "l10n_lk_tax_group_zero_rated",
+      "name": {
+        "en_US": "Zero-rated"
+      },
+      "countryCode": "LK"
+    },
+    {
+      "xmlid": "l10n_lk_tax_group_exempt",
+      "name": {
+        "en_US": "Exempt"
+      },
+      "countryCode": "LK"
+    },
+    {
+      "xmlid": "l10n_lk_tax_group_wht",
+      "name": {
+        "en_US": "WHT"
+      },
+      "countryCode": "LK"
+    },
+    {
+      "xmlid": "l10n_lk_tax_group_ait",
+      "name": {
+        "en_US": "AIT"
+      },
+      "countryCode": "LK"
+    }
+  ],
+  "fiscalPositions": [
+    {
+      "xmlid": "l10n_lk_fiscal_position_domestic",
+      "sequence": 0,
+      "name": {
+        "en_US": "Domestic"
+      },
+      "autoApply": true,
+      "countryCode": "LK"
+    },
+    {
+      "xmlid": "l10n_lk_fiscal_position_foreign_trade",
+      "sequence": 0,
+      "name": {
+        "en_US": "Foreign Trade"
+      },
+      "autoApply": true,
+      "countryCode": null
+    }
+  ],
+  "taxes": [
+    {
+      "xmlid": "l10n_lk_tax_sale_18",
+      "name": {
+        "en_US": "18%"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "Taxable Supplies"
+      },
+      "invoiceLabel": {
+        "en_US": "18%"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_18",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["VAT_A"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["VAT_A"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": ["VAT_0"],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": ["VAT_0"],
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_18_d_sp",
+      "name": {
+        "en_US": "18% D SP"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "Deemed Taxable Supplies (Specified Projects)"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_18",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["VAT_A1"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["VAT_A1"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": ["VAT_1", "VAT_R"],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": ["VAT_1", "VAT_R"],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "-100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": [],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "-100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": [],
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_18_d_sdp",
+      "name": {
+        "en_US": "18% D SDP"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "Deemed Taxable Supplies (Strategic Development Project)"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_18",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["VAT_A2"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["VAT_A2"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": ["VAT_1A", "VAT_R1"],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": ["VAT_1A", "VAT_R1"],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "-100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": [],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "-100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": [],
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_18_m",
+      "name": {
+        "en_US": "18% M"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "Wholesale and Retail Taxable Supplies"
+      },
+      "invoiceLabel": {
+        "en_US": "18%"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_18",
+      "isWithholdingTax": false,
+      "active": false,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["VAT_B"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["VAT_B"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": ["VAT_2"],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": ["VAT_2"],
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_18_svat",
+      "name": {
+        "en_US": "18% SVAT"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "VAT Suspended Taxable Supplies"
+      },
+      "invoiceLabel": {
+        "en_US": "18%"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_18",
+      "isWithholdingTax": false,
+      "active": false,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["VAT_C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["VAT_C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": ["VAT_2A", "VAT_R2"],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": ["VAT_2A", "VAT_R2"],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "-100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": [],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "-100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": [],
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_0_g",
+      "name": {
+        "en_US": "0% G"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "Zero Rated Supplies (Goods)"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": "consu",
+      "taxGroupXmlid": "l10n_lk_tax_group_zero_rated",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["VAT_D"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["VAT_D"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": [],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": [],
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_0_s",
+      "name": {
+        "en_US": "0% S"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "Zero Rated Supplies (Services)"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": "service",
+      "taxGroupXmlid": "l10n_lk_tax_group_zero_rated",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["VAT_D1"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["VAT_D1"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": [],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": [],
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_0_ex_g",
+      "name": {
+        "en_US": "0% EX G"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "Export (Goods)"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": "consu",
+      "taxGroupXmlid": "l10n_lk_tax_group_zero_rated",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_foreign_trade"],
+      "originalTaxXmlids": ["l10n_lk_tax_sale_18"],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["VAT_D"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["VAT_D"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": [],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": [],
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_0_ex_s",
+      "name": {
+        "en_US": "0% EX S"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "Export (Services)"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": "service",
+      "taxGroupXmlid": "l10n_lk_tax_group_zero_rated",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_foreign_trade"],
+      "originalTaxXmlids": ["l10n_lk_tax_sale_18"],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["VAT_D1"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["VAT_D1"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": [],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": [],
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_0_exempt",
+      "name": {
+        "en_US": "0% Exempt"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "Exempt Supplies"
+      },
+      "invoiceLabel": {
+        "en_US": "Exempt"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_exempt",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["VAT_E"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["VAT_E"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": [],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": [],
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_0_excluded",
+      "name": {
+        "en_US": "0% Excluded"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "Excluded Supplies"
+      },
+      "invoiceLabel": {
+        "en_US": "Excluded"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_exempt",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["VAT_E1"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["VAT_E1"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": [],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230100",
+          "tagNames": [],
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_18_im",
+      "name": {
+        "en_US": "18% IM"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "Imports"
+      },
+      "invoiceLabel": {
+        "en_US": "18%"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_18",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_foreign_trade"],
+      "originalTaxXmlids": ["l10n_lk_tax_purchase_18"],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["VAT_H"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["VAT_H"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180200",
+          "tagNames": ["VAT_5"],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180200",
+          "tagNames": ["VAT_5"],
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_18_im_deferred",
+      "name": {
+        "en_US": "18% IM Deferred"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "Imports Deferred"
+      },
+      "invoiceLabel": {
+        "en_US": "18%"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_18",
+      "isWithholdingTax": false,
+      "active": false,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_foreign_trade"],
+      "originalTaxXmlids": ["l10n_lk_tax_purchase_18"],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["VAT_H"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["VAT_H"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180200",
+          "tagNames": ["VAT_4"],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180200",
+          "tagNames": ["VAT_4"],
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_18",
+      "name": {
+        "en_US": "18%"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "Local Purchases"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_18",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["VAT_I"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["VAT_I"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180200",
+          "tagNames": ["VAT_6"],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180200",
+          "tagNames": ["VAT_6"],
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_18_svat",
+      "name": {
+        "en_US": "18% SVAT"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "VAT Suspended Purchases"
+      },
+      "invoiceLabel": {
+        "en_US": "0%"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_18",
+      "isWithholdingTax": false,
+      "active": false,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": ["l10n_lk_tax_purchase_18"],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["VAT_J"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["VAT_J"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180200",
+          "tagNames": ["VAT_K", "VAT_8A"],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180200",
+          "tagNames": ["VAT_K", "VAT_8A"],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "-100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180200",
+          "tagNames": [],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "-100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180200",
+          "tagNames": [],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_18_ep",
+      "name": {
+        "en_US": "18% EP"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "Non-Foreign Exchange Purchases"
+      },
+      "invoiceLabel": {
+        "en_US": "18%"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_18",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_foreign_trade"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["VAT_J1"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["VAT_J1"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180200",
+          "tagNames": ["VAT_K1"],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180200",
+          "tagNames": ["VAT_K1"],
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_0_exempt_im",
+      "name": {
+        "en_US": "0% Exempt IM"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "Imports on which VAT is not charged"
+      },
+      "invoiceLabel": {
+        "en_US": "Exempt"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": "consu",
+      "taxGroupXmlid": "l10n_lk_tax_group_exempt",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_foreign_trade"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["VAT_J2"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["VAT_J2"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180200",
+          "tagNames": [],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180200",
+          "tagNames": [],
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_0_exempt",
+      "name": {
+        "en_US": "0% Exempt"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "Local Purchases on which VAT is not charged"
+      },
+      "invoiceLabel": {
+        "en_US": "Exempt"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": "service",
+      "taxGroupXmlid": "l10n_lk_tax_group_exempt",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["VAT_J3"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["VAT_J3"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180200",
+          "tagNames": [],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180200",
+          "tagNames": [],
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_0_exempt_n_vat",
+      "name": {
+        "en_US": "0% Exempt N-VAT"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "Goods Purchased from Non VAT Registered Persons"
+      },
+      "invoiceLabel": {
+        "en_US": "Exempt"
+      },
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_exempt",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["VAT_J4"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["VAT_J4"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180200",
+          "tagNames": [],
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180200",
+          "tagNames": [],
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_18_dis_im",
+      "name": {
+        "en_US": "18% Dis IM"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "Disallowable Input Tax on Imports, other Purchases and Adjustments"
+      },
+      "invoiceLabel": {
+        "en_US": "18%"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_18",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_foreign_trade"],
+      "originalTaxXmlids": ["l10n_lk_tax_purchase_18_dis"],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["VAT_H"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["VAT_H"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_521500",
+          "tagNames": ["VAT_5", "VAT_8"],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_521500",
+          "tagNames": ["VAT_5", "VAT_8"],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_18_dis",
+      "name": {
+        "en_US": "18% Dis"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "Disallowable Input Tax on Local Purchases"
+      },
+      "invoiceLabel": {
+        "en_US": "18%"
+      },
+      "amount": "18",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_18",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["VAT_I"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["VAT_I"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_521500",
+          "tagNames": ["VAT_6", "VAT_8"],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_521500",
+          "tagNames": ["VAT_6"],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_5_wht_i_d",
+      "name": {
+        "en_US": "5% WHT I D"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "WHT Interest or Discount"
+      },
+      "invoiceLabel": null,
+      "amount": "-5",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_wht",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": [
+        "l10n_lk_fiscal_position_domestic",
+        "l10n_lk_fiscal_position_foreign_trade"
+      ],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["WHTD_1C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["WHTD_1C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["WHTD_1D"],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["WHTD_1D"],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_14_wht_c",
+      "name": {
+        "en_US": "14% WHT C"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "WHT Charges"
+      },
+      "invoiceLabel": null,
+      "amount": "-14",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_wht",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": [
+        "l10n_lk_fiscal_position_domestic",
+        "l10n_lk_fiscal_position_foreign_trade"
+      ],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["WHTD_2C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["WHTD_2C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["WHTD_2D"],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["WHTD_2D"],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_14_wht_nr",
+      "name": {
+        "en_US": "14% WHT NR"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "WHT Natural resource payment"
+      },
+      "invoiceLabel": null,
+      "amount": "-14",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_wht",
+      "isWithholdingTax": true,
+      "active": false,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": [
+        "l10n_lk_fiscal_position_domestic",
+        "l10n_lk_fiscal_position_foreign_trade"
+      ],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["WHTD_3C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["WHTD_3C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["WHTD_3D"],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["WHTD_3D"],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_14_wht_rent",
+      "name": {
+        "en_US": "14% WHT Rent"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "WHT Rent"
+      },
+      "invoiceLabel": null,
+      "amount": "-14",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_wht",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": [
+        "l10n_lk_fiscal_position_domestic",
+        "l10n_lk_fiscal_position_foreign_trade"
+      ],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["WHTD_4C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["WHTD_4C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["WHTD_4D"],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["WHTD_4D"],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_14_wht_rent_not_liable",
+      "name": {
+        "en_US": "14% WHT Rent Not Liable"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "WHT Rent - Below Threshold"
+      },
+      "invoiceLabel": null,
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_wht",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": [
+        "l10n_lk_fiscal_position_domestic",
+        "l10n_lk_fiscal_position_foreign_trade"
+      ],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["WHTD_4B"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["WHTD_4B"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_14_wht_royalty",
+      "name": {
+        "en_US": "14% WHT Royalty"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "WHT Royalty"
+      },
+      "invoiceLabel": null,
+      "amount": "-14",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_wht",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": [
+        "l10n_lk_fiscal_position_domestic",
+        "l10n_lk_fiscal_position_foreign_trade"
+      ],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["WHTD_5C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["WHTD_5C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["WHTD_5D"],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["WHTD_5D"],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_14_wht_s",
+      "name": {
+        "en_US": "14% WHT S"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "WHT Service fee or insurance premium"
+      },
+      "invoiceLabel": null,
+      "amount": "-14",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_wht",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": [
+        "l10n_lk_fiscal_position_domestic",
+        "l10n_lk_fiscal_position_foreign_trade"
+      ],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["WHTD_6C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["WHTD_6C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["WHTD_6D"],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["WHTD_6D"],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_14_wht_s_not_liable",
+      "name": {
+        "en_US": "14% WHT S Not Liable"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "WHT Service fee or insurance premium - Below Threshold"
+      },
+      "invoiceLabel": null,
+      "amount": "0",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_wht",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": [
+        "l10n_lk_fiscal_position_domestic",
+        "l10n_lk_fiscal_position_foreign_trade"
+      ],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["WHTD_6B"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["WHTD_6B"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_2_wht_t",
+      "name": {
+        "en_US": "2% WHT T"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "WHT Fee on Transport or Telecommunications Service"
+      },
+      "invoiceLabel": null,
+      "amount": "-2",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_wht",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": [
+        "l10n_lk_fiscal_position_domestic",
+        "l10n_lk_fiscal_position_foreign_trade"
+      ],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["WHTD_7C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["WHTD_7C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["WHTD_7D"],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["WHTD_7D"],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_15_wht_op",
+      "name": {
+        "en_US": "15% WHT OP"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "WHT Any other payments (Dividend, etc)"
+      },
+      "invoiceLabel": null,
+      "amount": "-15",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_wht",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": [
+        "l10n_lk_fiscal_position_domestic",
+        "l10n_lk_fiscal_position_foreign_trade"
+      ],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["WHTD_8C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["WHTD_8C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["WHTD_8D"],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["WHTD_8D"],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_14_wht_reward",
+      "name": {
+        "en_US": "14% WHT Reward"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "WHT Rewards, or winnings from lottery / betting / gambling"
+      },
+      "invoiceLabel": null,
+      "amount": "-14",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_wht",
+      "isWithholdingTax": true,
+      "active": false,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": [
+        "l10n_lk_fiscal_position_domestic",
+        "l10n_lk_fiscal_position_foreign_trade"
+      ],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["WHTD_9C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["WHTD_9C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["WHTD_9D"],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["WHTD_9D"],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_2_5_wht_g",
+      "name": {
+        "en_US": "2.5% WHT G"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "WHT Sale of gem at an auction"
+      },
+      "invoiceLabel": null,
+      "amount": "-2.5",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_wht",
+      "isWithholdingTax": true,
+      "active": false,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": [
+        "l10n_lk_fiscal_position_domestic",
+        "l10n_lk_fiscal_position_foreign_trade"
+      ],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["WHTD_10C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["WHTD_10C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["WHTD_10D"],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["WHTD_10D"],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_5_ait_i_d",
+      "name": {
+        "en_US": "5% AIT I D"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "AIT Interest or Discount"
+      },
+      "invoiceLabel": null,
+      "amount": "-5",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_ait",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["AITD_1C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["AITD_1C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["AITD_1D"],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["AITD_1D"],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_14_ait_c",
+      "name": {
+        "en_US": "14% AIT C"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "AIT Charges"
+      },
+      "invoiceLabel": null,
+      "amount": "-14",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_ait",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["AITD_2C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["AITD_2C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["AITD_2D"],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["AITD_2D"],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_14_ait_nr",
+      "name": {
+        "en_US": "14% AIT NR"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "AIT Natural resource payment"
+      },
+      "invoiceLabel": null,
+      "amount": "-14",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_ait",
+      "isWithholdingTax": true,
+      "active": false,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["AITD_3C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["AITD_3C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["AITD_3D"],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["AITD_3D"],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_14_ait_rent",
+      "name": {
+        "en_US": "14% AIT Rent"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "AIT Rent"
+      },
+      "invoiceLabel": null,
+      "amount": "-10",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_ait",
+      "isWithholdingTax": true,
+      "active": false,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["AITD_4C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["AITD_4C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["AITD_4D"],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["AITD_4D"],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_14_ait_royalty",
+      "name": {
+        "en_US": "14% AIT Royalty"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "AIT Royalty"
+      },
+      "invoiceLabel": null,
+      "amount": "-14",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_ait",
+      "isWithholdingTax": true,
+      "active": false,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["AITD_5C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["AITD_5C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["AITD_5D"],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["AITD_5D"],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_14_ait_d",
+      "name": {
+        "en_US": "14% AIT D"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "AIT Dividend"
+      },
+      "invoiceLabel": null,
+      "amount": "-15",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_ait",
+      "isWithholdingTax": true,
+      "active": false,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["AITD_6C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["AITD_6C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["AITD_6D"],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["AITD_6D"],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_purchase_14_ait_p",
+      "name": {
+        "en_US": "14% AIT P"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "AIT Premium or Similar Periodic Payment or payment on services"
+      },
+      "invoiceLabel": null,
+      "amount": "-14",
+      "amountType": "percent",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_ait",
+      "isWithholdingTax": true,
+      "active": false,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": ["AITD_7C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": ["AITD_7C"],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["AITD_7D"],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_230600",
+          "tagNames": ["AITD_7D"],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_5_wht_i_d",
+      "name": {
+        "en_US": "5% WHT I D"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "WHT Interest or Discount"
+      },
+      "invoiceLabel": null,
+      "amount": "-5",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_wht",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": [
+        "l10n_lk_fiscal_position_domestic",
+        "l10n_lk_fiscal_position_foreign_trade"
+      ],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_14_wht_c",
+      "name": {
+        "en_US": "14% WHT C"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "WHT Charges"
+      },
+      "invoiceLabel": null,
+      "amount": "-14",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_wht",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": [
+        "l10n_lk_fiscal_position_domestic",
+        "l10n_lk_fiscal_position_foreign_trade"
+      ],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_14_wht_nr",
+      "name": {
+        "en_US": "14% WHT NR"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "WHT Natural resource payment"
+      },
+      "invoiceLabel": null,
+      "amount": "-14",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_wht",
+      "isWithholdingTax": true,
+      "active": false,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": [
+        "l10n_lk_fiscal_position_domestic",
+        "l10n_lk_fiscal_position_foreign_trade"
+      ],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_14_wht_rent",
+      "name": {
+        "en_US": "14% WHT Rent"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "WHT Rent"
+      },
+      "invoiceLabel": null,
+      "amount": "-14",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_wht",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": [
+        "l10n_lk_fiscal_position_domestic",
+        "l10n_lk_fiscal_position_foreign_trade"
+      ],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_14_wht_royalty",
+      "name": {
+        "en_US": "14% WHT Royalty"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "WHT Royalty"
+      },
+      "invoiceLabel": null,
+      "amount": "-14",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_wht",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": [
+        "l10n_lk_fiscal_position_domestic",
+        "l10n_lk_fiscal_position_foreign_trade"
+      ],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_14_wht_s",
+      "name": {
+        "en_US": "14% WHT S"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "WHT Service fee or insurance premium"
+      },
+      "invoiceLabel": null,
+      "amount": "-14",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_wht",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": [
+        "l10n_lk_fiscal_position_domestic",
+        "l10n_lk_fiscal_position_foreign_trade"
+      ],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_2_wht_t",
+      "name": {
+        "en_US": "2% WHT T"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "WHT Fee on Transport or Telecommunications Service"
+      },
+      "invoiceLabel": null,
+      "amount": "-2",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_wht",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": [
+        "l10n_lk_fiscal_position_domestic",
+        "l10n_lk_fiscal_position_foreign_trade"
+      ],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_15_wht_op",
+      "name": {
+        "en_US": "15% WHT OP"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "WHT Any other payments (Dividend, ect)"
+      },
+      "invoiceLabel": null,
+      "amount": "-15",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_wht",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": [
+        "l10n_lk_fiscal_position_domestic",
+        "l10n_lk_fiscal_position_foreign_trade"
+      ],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_14_wht_reward",
+      "name": {
+        "en_US": "14% WHT Reward"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "WHT Rewards, or winnings from lottery / betting / gambling"
+      },
+      "invoiceLabel": null,
+      "amount": "-14",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_wht",
+      "isWithholdingTax": true,
+      "active": false,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": [
+        "l10n_lk_fiscal_position_domestic",
+        "l10n_lk_fiscal_position_foreign_trade"
+      ],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_2_5_wht_g",
+      "name": {
+        "en_US": "2.5% WHT G"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "WHT Sale of gem at an auction"
+      },
+      "invoiceLabel": null,
+      "amount": "-2.5",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_wht",
+      "isWithholdingTax": true,
+      "active": false,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": [
+        "l10n_lk_fiscal_position_domestic",
+        "l10n_lk_fiscal_position_foreign_trade"
+      ],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_5_ait_i_d",
+      "name": {
+        "en_US": "5% AIT I D"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "AIT Interest or Discount"
+      },
+      "invoiceLabel": null,
+      "amount": "-5",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_ait",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_14_ait_c",
+      "name": {
+        "en_US": "14% AIT C"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "AIT Charges"
+      },
+      "invoiceLabel": null,
+      "amount": "-14",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_ait",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_14_ait_nr",
+      "name": {
+        "en_US": "14% AIT NR"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "AIT Natural resource payment"
+      },
+      "invoiceLabel": null,
+      "amount": "-14",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_ait",
+      "isWithholdingTax": true,
+      "active": false,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_14_ait_rent",
+      "name": {
+        "en_US": "14% AIT Rent"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "AIT Rent"
+      },
+      "invoiceLabel": null,
+      "amount": "-10",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_ait",
+      "isWithholdingTax": true,
+      "active": false,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_14_ait_royalty",
+      "name": {
+        "en_US": "14% AIT Royalty"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "AIT Royalty"
+      },
+      "invoiceLabel": null,
+      "amount": "-14",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_ait",
+      "isWithholdingTax": true,
+      "active": false,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_14_ait_d",
+      "name": {
+        "en_US": "14% AIT D"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "AIT Dividend"
+      },
+      "invoiceLabel": null,
+      "amount": "-15",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_ait",
+      "isWithholdingTax": true,
+      "active": false,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_lk_tax_sale_14_ait_p",
+      "name": {
+        "en_US": "14% AIT P"
+      },
+      "sequence": null,
+      "description": {
+        "en_US": "AIT Premium or Similar Periodic Payment or payment on services"
+      },
+      "invoiceLabel": null,
+      "amount": "-14",
+      "amountType": "percent",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "taxGroupXmlid": "l10n_lk_tax_group_ait",
+      "isWithholdingTax": true,
+      "active": false,
+      "countryCode": "LK",
+      "taxExigibility": "on_invoice",
+      "fiscalPositionXmlids": ["l10n_lk_fiscal_position_domestic"],
+      "originalTaxXmlids": [],
+      "repartitionLines": [
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "tagNames": [],
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_lk_180600",
+          "tagNames": [],
+          "useInTaxClosing": false
+        }
+      ]
+    }
+  ],
+  "depreciationModels": [
+    {
+      "xmlid": "asset_no_depreciation",
+      "method": "no_depreciation",
+      "methodNumber": 0,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_3_year_linear",
+      "method": "linear",
+      "methodNumber": 3,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_4_year_linear",
+      "method": "linear",
+      "methodNumber": 4,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_5_year_linear",
+      "method": "linear",
+      "methodNumber": 5,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_10_year_linear",
+      "method": "linear",
+      "methodNumber": 10,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_20_year_linear",
+      "method": "linear",
+      "methodNumber": 20,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_25_year_linear",
+      "method": "linear",
+      "methodNumber": 25,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_40_year_linear",
+      "method": "linear",
+      "methodNumber": 40,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    },
+    {
+      "xmlid": "asset_50_year_linear",
+      "method": "linear",
+      "methodNumber": 50,
+      "methodPeriod": 12,
+      "methodProgressFactor": null
+    }
+  ],
+  "accountTags": [
+    {
+      "xmlid": "account_tag_ite",
+      "name": {
+        "en_US": "Income Tax Expense"
+      },
+      "applicability": "accounts",
+      "countryCode": "LK"
+    },
+    {
+      "xmlid": "account_tag_fc",
+      "name": {
+        "en_US": "Finance Costs"
+      },
+      "applicability": "accounts",
+      "countryCode": "LK"
+    },
+    {
+      "xmlid": "account_tag_oci",
+      "name": {
+        "en_US": "Other Comprehensive Income"
+      },
+      "applicability": "accounts",
+      "countryCode": "LK"
+    }
+  ]
+}

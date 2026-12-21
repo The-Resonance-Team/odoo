@@ -1,0 +1,785 @@
+{
+  "provenance": {
+    "module": "l10n_mz",
+    "odooCommit": "67611077d3ee",
+    "source": "data/tax_report.xml"
+  },
+  "counts": {
+    "reports": 1,
+    "columns": 1,
+    "lines": 33,
+    "rootLines": 3,
+    "expressions": 23,
+    "explicitExpressions": 19,
+    "taxTagExpressions": 10,
+    "aggregationExpressions": 8,
+    "externalExpressions": 5,
+    "tagNames": 10,
+    "aggregationLineCodes": 18
+  },
+  "report": {
+    "xmlid": "l10n_mz_tax_report",
+    "name": {
+      "en_US": "Tax Report"
+    },
+    "countryRef": "base.mz",
+    "rootReportRef": "account.generic_tax_report",
+    "allowForeignVat": true,
+    "availabilityCondition": "country",
+    "sequence": 10,
+    "columns": [
+      {
+        "xmlid": "l10n_mz_tax_report_balance",
+        "sequence": 20,
+        "name": {
+          "en_US": "Balance"
+        },
+        "expressionLabel": "balance",
+        "figureType": null
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "l10n_mz_tax_report_frame_5",
+        "code": null,
+        "name": {
+          "en_US": "Frame 5 - CALCULATION OF THE TAX REGARDING THE PERIOD TO WHICH THE DECLARATION REFERS"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 30,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_line_1",
+        "code": null,
+        "name": {
+          "en_US": "1. Transfer of goods and/or rendering of services carried out by the taxable person and respective tax assessed"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_mz_tax_report_frame_5",
+        "sequence": 40,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_field_1",
+        "code": "MZ_TR_F_1",
+        "name": {
+          "en_US": "Field 1 - Transfer of goods and/or rendering of services carried out by the taxable person"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "l10n_mz_tax_report_line_1",
+        "sequence": 50,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_mz_tax_report_1_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-1",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["1"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_field_2",
+        "code": "MZ_TR_F_2",
+        "name": {
+          "en_US": "Field 2 - Tax assessed"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "l10n_mz_tax_report_line_1",
+        "sequence": 60,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_mz_tax_report_2_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-2",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["2"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_exempt",
+        "code": null,
+        "name": {
+          "en_US": "Exempt"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_mz_tax_report_frame_5",
+        "sequence": 70,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_field_3",
+        "code": "MZ_TR_F_3",
+        "name": {
+          "en_US": "Field 3 -  Operations of paragraph 1, subparagraph b, of Article 18 of the VAT law"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "l10n_mz_tax_report_exempt",
+        "sequence": 80,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_mz_tax_report_3_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-3",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["3"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_field_4",
+        "code": "MZ_TR_F_4",
+        "name": {
+          "en_US": "Field 4 - Operations that do not confer the right to deduction"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "l10n_mz_tax_report_exempt",
+        "sequence": 90,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_mz_tax_report_4_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-4",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["4"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_line_2",
+        "code": null,
+        "name": {
+          "en_US": "Deductible tax relating to transfers of goods and provision of services made to the declarant taxable person"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_mz_tax_report_frame_5",
+        "sequence": 100,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_field_5",
+        "code": "MZ_TR_F_5",
+        "name": {
+          "en_US": "Field 5 - Deductible tax on tangible and intangible assets"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "l10n_mz_tax_report_line_2",
+        "sequence": 110,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_mz_tax_report_5_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "5",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["5"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_field_6",
+        "code": "MZ_TR_F_6",
+        "name": {
+          "en_US": "Field 6 - Deductible tax on Inventories"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "l10n_mz_tax_report_line_2",
+        "sequence": 120,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_mz_tax_report_6_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "6",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["6"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_field_7",
+        "code": "MZ_TR_F_7",
+        "name": {
+          "en_US": "Field 7 - Deductible tax on Other goods and services"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "l10n_mz_tax_report_line_2",
+        "sequence": 130,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_mz_tax_report_7_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "7",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["7"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_line_3",
+        "code": "MZ_TR_F_8",
+        "name": {
+          "en_US": "3. Deductible tax incurred on imports of goods carried out by the taxable person (Field 08)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_mz_tax_report_frame_5",
+        "sequence": 140,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_mz_tax_report_8_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "8",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["8"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_line_4",
+        "code": null,
+        "name": {
+          "en_US": "4. Monthly or annual adjustments, with the exception of those communicated by the Tax Administration"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_mz_tax_report_frame_5",
+        "sequence": 150,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_field_9",
+        "code": "MZ_TR_F_9",
+        "name": {
+          "en_US": "Field 9 - Adjustments in favor of taxable person"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "l10n_mz_tax_report_line_4",
+        "sequence": 160,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_mz_tax_report_9_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "9",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["9"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_field_10",
+        "code": "MZ_TR_F_10",
+        "name": {
+          "en_US": "Field 10 - Adjustments in favor of the state"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "l10n_mz_tax_report_line_4",
+        "sequence": 170,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_mz_tax_report_10_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "10",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["10"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_line_sum",
+        "code": null,
+        "name": {
+          "en_US": "Settlement Amount"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_mz_tax_report_frame_5",
+        "sequence": 180,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_field_11",
+        "code": null,
+        "name": {
+          "en_US": "Field 11 - Tax base Total"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "l10n_mz_tax_report_line_sum",
+        "sequence": 190,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "MZ_TR_F_1.balance + MZ_TR_F_3.balance + MZ_TR_F_4.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["MZ_TR_F_1", "MZ_TR_F_3", "MZ_TR_F_4"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_field_12",
+        "code": "MZ_TR_F_12",
+        "name": {
+          "en_US": "Field 12 - Total tax in favor of the taxable person"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "l10n_mz_tax_report_line_sum",
+        "sequence": 200,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "MZ_TR_F_5.balance + MZ_TR_F_6.balance + MZ_TR_F_7.balance + MZ_TR_F_8.balance + MZ_TR_F_9.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["MZ_TR_F_5", "MZ_TR_F_6", "MZ_TR_F_7", "MZ_TR_F_8", "MZ_TR_F_9"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_field_13",
+        "code": "MZ_TR_F_13",
+        "name": {
+          "en_US": "Field 13 - Total tax in favor of the state"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "l10n_mz_tax_report_line_sum",
+        "sequence": 210,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "MZ_TR_F_2.balance + MZ_TR_F_10.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["MZ_TR_F_2", "MZ_TR_F_10"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_line_final",
+        "code": null,
+        "name": {
+          "en_US": "Value before the use of the excess to be reported and other credits relating to previous periods"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_mz_tax_report_frame_5",
+        "sequence": 220,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_field_14",
+        "code": "MZ_TR_F_14",
+        "name": {
+          "en_US": "Field 14 - If the value entered in field 13 is greater than that in field 12, enter the difference in field 14 (13-12)"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "l10n_mz_tax_report_line_final",
+        "sequence": 230,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_mz_tax_report_14_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "MZ_TR_F_13.balance - MZ_TR_F_12.balance",
+            "subformula": "if_above(MZN(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["MZ_TR_F_13", "MZ_TR_F_12"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_field_15",
+        "code": "MZ_TR_F_15",
+        "name": {
+          "en_US": "Field 15 - If the value entered in field 12 is greater than that in field 13, enter the difference in field 15 (12-13)"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "l10n_mz_tax_report_line_final",
+        "sequence": 240,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_mz_tax_report_15_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "MZ_TR_F_12.balance - MZ_TR_F_13.balance",
+            "subformula": "if_above(MZN(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["MZ_TR_F_12", "MZ_TR_F_13"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_line_credits",
+        "code": null,
+        "name": {
+          "en_US": "Use of credits from previous periods. Important: values ​​can only be entered in fields 16 and 17 if this declaration is presented within the legal deadline."
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_mz_tax_report_frame_5",
+        "sequence": 250,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_field_16",
+        "code": "MZ_TR_F_16",
+        "name": {
+          "en_US": "Field 16 - Excess to be reported from the previous period"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "l10n_mz_tax_report_line_credits",
+        "sequence": 260,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_mz_tax_report_16_balance",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=0",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_field_17",
+        "code": "MZ_TR_F_17",
+        "name": {
+          "en_US": "Field 17 - Credits communicated by the services"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "l10n_mz_tax_report_line_credits",
+        "sequence": 270,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_mz_tax_report_17_balance",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=0",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_frame_6",
+        "code": null,
+        "name": {
+          "en_US": "Frame 6 - Tax to be delivered to the state (This table should only be completed if field 14 of table 05 has been completed)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 280,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_field_18",
+        "code": "MZ_TR_F_18",
+        "name": {
+          "en_US": "Field 18 - Payable VAT"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_mz_tax_report_frame_6",
+        "sequence": 290,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_mz_tax_report_18_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "MZ_TR_F_14.balance - MZ_TR_F_16.balance - MZ_TR_F_17.balance",
+            "subformula": "if_above(MZN(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["MZ_TR_F_14", "MZ_TR_F_16", "MZ_TR_F_17"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_field_19",
+        "code": "MZ_TR_F_19",
+        "name": {
+          "en_US": "Field 19 - Late payment fine"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_mz_tax_report_frame_6",
+        "sequence": 300,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_mz_tax_report_19_balance",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=0",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_field_20",
+        "code": "MZ_TR_F_20",
+        "name": {
+          "en_US": "Field 20 - Total payable"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_mz_tax_report_frame_6",
+        "sequence": 310,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "MZ_TR_F_18.balance + MZ_TR_F_19.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["MZ_TR_F_18", "MZ_TR_F_19"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_frame_7",
+        "code": null,
+        "name": {
+          "en_US": "Frame 7 - Tax to be recovered by taxable person"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 320,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_field_21",
+        "code": "MZ_TR_F_21",
+        "name": {
+          "en_US": "Field 21 - Tax credit"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_mz_tax_report_frame_7",
+        "sequence": 330,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_mz_tax_report_21_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "MZ_TR_F_15.balance + MZ_TR_F_16.balance + MZ_TR_F_17.balance - MZ_TR_F_14.balance",
+            "subformula": "if_above(MZN(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["MZ_TR_F_15", "MZ_TR_F_16", "MZ_TR_F_17", "MZ_TR_F_14"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_field_22",
+        "code": "MZ_TR_F_22",
+        "name": {
+          "en_US": "Field 22 - Report for the following period (If this declaration is submitted within the deadline)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_mz_tax_report_frame_7",
+        "sequence": 340,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_mz_tax_report_22_balance",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=0",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "l10n_mz_tax_report_field_23",
+        "code": "MZ_TR_F_23",
+        "name": {
+          "en_US": "Field 23 - Refund request (If this declaration is submitted after the deadline)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "l10n_mz_tax_report_frame_7",
+        "sequence": 350,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "l10n_mz_tax_report_23_balance",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=0",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

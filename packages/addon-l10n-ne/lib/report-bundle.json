@@ -1,0 +1,714 @@
+{
+  "provenance": {
+    "module": "l10n_ne",
+    "odooCommit": "67611077d3ee",
+    "source": "data/account_tax_report_data.xml"
+  },
+  "counts": {
+    "reports": 1,
+    "columns": 1,
+    "lines": 25,
+    "expressions": 22,
+    "byEngine": {
+      "tax_tags": 12,
+      "aggregation": 7,
+      "external": 3
+    }
+  },
+  "report": {
+    "xmlid": "account_tax_report_ne",
+    "name": {
+      "en_US": "VAT Report",
+      "fr_FR": "Déclaration TVA"
+    },
+    "countryCode": "NE",
+    "rootReportRef": "account.generic_tax_report",
+    "allowForeignVat": true,
+    "availabilityCondition": "country",
+    "sequence": 10,
+    "columns": [
+      {
+        "xmlid": "account_tax_report_ne_balance",
+        "name": {
+          "en_US": "Balance",
+          "fr_FR": "Solde"
+        },
+        "expressionLabel": "balance",
+        "sequence": 20
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "account_tax_report_line_ne_turnover",
+        "code": "NE_TURNOVER",
+        "name": {
+          "en_US": "I. Turnover (Without Tax)",
+          "fr_FR": "I. Chiffre d'affaires (Hors Taxe)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 30,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "account_tax_report_line_ne_sales_goods",
+        "code": "NE_GOODS",
+        "name": {
+          "en_US": "1. Goods sales",
+          "fr_FR": "1. Ventes de biens"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_ne_turnover",
+        "sequence": 40,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_ne_sales_goods_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-NE_1",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["NE_1"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_ne_sales_service",
+        "code": "NE_SERVICE",
+        "name": {
+          "en_US": "2. Service sales",
+          "fr_FR": "2. Ventes de prestations"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_ne_turnover",
+        "sequence": 50,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_ne_sales_service_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-NE_2",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["NE_2"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_ne_sales_self",
+        "code": "NE_SELF",
+        "name": {
+          "en_US": "3. Self Deliveries",
+          "fr_FR": "3. Livraisons à soi-même"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_ne_turnover",
+        "sequence": 60,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_ne_sales_self_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "NE_3",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["NE_3"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_ne_sales_imposable",
+        "code": "NE_TAXABLE",
+        "name": {
+          "en_US": "4. Taxable turnover (1+2+3)",
+          "fr_FR": "4. Chiffre d'affaires imposable (lignes 1 à 3)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_ne_turnover",
+        "sequence": 70,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_ne_sales_imposable_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "NE_GOODS.balance + NE_SERVICE.balance + NE_SELF.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["NE_GOODS", "NE_SERVICE", "NE_SELF"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_ne_sales_export",
+        "code": "NE_EXPORT",
+        "name": {
+          "en_US": "5. Export turnover",
+          "fr_FR": "5. Chiffre d'affaires exportation"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_ne_turnover",
+        "sequence": 80,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_ne_sales_export_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-NE_5",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["NE_5"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_ne_sales_exempt",
+        "code": "NE_EXEMPT",
+        "name": {
+          "en_US": "6. Other exempted turnover",
+          "fr_FR": "6. Autres chiffres d'affaires exonérés"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_ne_turnover",
+        "sequence": 90,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_ne_sales_exempt_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-NE_6",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["NE_6"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_ne_sales_total_turnover",
+        "code": "NE_TOTAL_TURNOVER",
+        "name": {
+          "en_US": "7. Total turnover (4+5+6)",
+          "fr_FR": "7. Chiffre d'affaires total (lignes 4 + 5 + 6)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_ne_turnover",
+        "sequence": 100,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_ne_sales_total_turnover_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "NE_TAXABLE.balance + NE_EXPORT.balance + NE_EXEMPT.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["NE_TAXABLE", "NE_EXPORT", "NE_EXEMPT"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_ne_gross",
+        "code": "NE_GROSS",
+        "name": {
+          "en_US": "II. Gross VAT ",
+          "fr_FR": "II. TVA Brute"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 110,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "account_tax_report_line_ne_gross_vat",
+        "code": "NE_GROSS_VAT",
+        "name": {
+          "en_US": "8. Gross VAT (line 4x19%)",
+          "fr_FR": "8. TVA brute (ligne 4*19%)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_ne_gross",
+        "sequence": 120,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_ne_gross_vat_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-NE_8",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["NE_8"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_ne_deductible",
+        "code": "NE_DEDUCTIBLE",
+        "name": {
+          "en_US": "III. Deductible VAT",
+          "fr_FR": "III. TVA Déductible"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 130,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "account_tax_report_line_ne_deductible_imported_invest",
+        "code": "NE_IMPORT_INVEST",
+        "name": {
+          "en_US": "10. VAT on imported investments",
+          "fr_FR": "10. TVA sur investissements importés"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_ne_deductible",
+        "sequence": 140,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_ne_deductible_imported_invest_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "NE_10",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["NE_10"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_ne_deductible_local_invest",
+        "code": "NE_LOCAL_INVEST",
+        "name": {
+          "en_US": "11. VAT on local investments",
+          "fr_FR": "11. TVA sur achats d'investissements locaux"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_ne_deductible",
+        "sequence": 150,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_ne_deductible_local_invest_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "NE_11",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["NE_11"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_ne_deductible_imported_goods_services",
+        "code": "NE_IMPORT_GOODS_SERVICES",
+        "name": {
+          "en_US": "12. VAT on imported goods and services",
+          "fr_FR": "12. TVA sur achats, services et charges importés"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_ne_deductible",
+        "sequence": 160,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_ne_deductible_imported_goods_services_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "NE_12",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["NE_12"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_ne_deductible_local_goods_services",
+        "code": "NE_LOCAL_GOODS_SERVICES",
+        "name": {
+          "en_US": "13. VAT on local goods and services",
+          "fr_FR": "13. TVA sur achats et services locaux"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_ne_deductible",
+        "sequence": 170,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_ne_deductible_local_goods_services_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "NE_13",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["NE_13"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_ne_deductible_withheld",
+        "code": "NE_WITHHELD",
+        "name": {
+          "en_US": "14. VAT withheld by customers",
+          "fr_FR": "14. TVA retenue à la source par les clients"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_ne_deductible",
+        "sequence": 180,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_ne_deductible_withheld_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "NE_14",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["NE_14"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_ne_deductible_reported",
+        "code": "NE_REPORTED",
+        "name": {
+          "en_US": "15. Credit reported (line 21 of last month)",
+          "fr_FR": "15. Report de crédit (ligne 21 mois précédent)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_ne_deductible",
+        "sequence": 190,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_ne_deductible_reported_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "NE_REPORTED._applied_carryover_balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["NE_REPORTED"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "account_tax_report_line_ne_deductible_reported_balance_carryover",
+            "label": "_applied_carryover_balance",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": null,
+            "dateScope": "previous_return_period",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_ne_deductible_self",
+        "code": "NE_VAT_SELF_DELIVERIES",
+        "name": {
+          "en_US": "16. VAT on self deliveries",
+          "fr_FR": "16. TVA sur livraisons à soi-même"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_ne_deductible",
+        "sequence": 200,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_ne_deductible_self_balance",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "NE_16",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["NE_16"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_ne_deductible_total",
+        "code": "NE_DEDUCTIBLE_TOTAL",
+        "name": {
+          "en_US": "17. Total deductible VAT (10 to 16)",
+          "fr_FR": "17. Total TVA déductible (lignes 10 à 16)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_ne_deductible",
+        "sequence": 210,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_ne_deductible_total_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "NE_IMPORT_INVEST.balance + NE_LOCAL_INVEST.balance + NE_IMPORT_GOODS_SERVICES.balance + NE_LOCAL_GOODS_SERVICES.balance + NE_WITHHELD.balance + NE_REPORTED.balance + NE_VAT_SELF_DELIVERIES.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "NE_IMPORT_INVEST",
+                "NE_LOCAL_INVEST",
+                "NE_IMPORT_GOODS_SERVICES",
+                "NE_LOCAL_GOODS_SERVICES",
+                "NE_WITHHELD",
+                "NE_REPORTED",
+                "NE_VAT_SELF_DELIVERIES"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_ne_net_vat",
+        "code": "NE_NET",
+        "name": {
+          "en_US": "IV. Net VAT",
+          "fr_FR": "IV. TVA Nette"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 220,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "account_tax_report_line_ne_net_regularisation",
+        "code": "NE_REGULARISATION",
+        "name": {
+          "en_US": "Regularisation",
+          "fr_FR": "Régularisations"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_ne_net_vat",
+        "sequence": 230,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "account_tax_report_line_ne_net_deductible_addition",
+        "code": "NE_DEDUCTIBLE_ADDITION",
+        "name": {
+          "en_US": "18. - Additional deductible vat",
+          "fr_FR": "18. - TVA déductible complémentaire"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_ne_net_regularisation",
+        "sequence": 240,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_ne_net_deductible_addition_balance",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_ne_net_repay",
+        "code": "NE_REPAY",
+        "name": {
+          "en_US": "19. - VAT to repay",
+          "fr_FR": "19. - TVA à reverser"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_ne_net_regularisation",
+        "sequence": 250,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_ne_net_repay_balance",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_ne_net_to_pay",
+        "code": "NE_TO_PAY",
+        "name": {
+          "en_US": "20. Net VAT to pay (8+19-17-18)",
+          "fr_FR": "20. TVA nette à payer (8+19-17-18)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_ne_net_vat",
+        "sequence": 260,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_ne_net_to_pay_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "NE_GROSS_VAT.balance + NE_REPAY.balance - NE_DEDUCTIBLE_TOTAL.balance - NE_DEDUCTIBLE_ADDITION.balance",
+            "subformula": "if_above(XOF(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "NE_GROSS_VAT",
+                "NE_REPAY",
+                "NE_DEDUCTIBLE_TOTAL",
+                "NE_DEDUCTIBLE_ADDITION"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_ne_credit_to_report",
+        "code": "NE_CREDIT_TO_REPORT",
+        "name": {
+          "en_US": "21. Credit VAT to report (17+18-8-19)",
+          "fr_FR": "21. Crédit de TVA à reporter (17+18-8-19)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": "account_tax_report_line_ne_net_vat",
+        "sequence": 270,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_ne_credit_to_report_balance",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "NE_DEDUCTIBLE_TOTAL.balance + NE_DEDUCTIBLE_ADDITION.balance - NE_GROSS_VAT.balance - NE_REPAY.balance",
+            "subformula": "if_above(XOF(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "NE_DEDUCTIBLE_TOTAL",
+                "NE_DEDUCTIBLE_ADDITION",
+                "NE_GROSS_VAT",
+                "NE_REPAY"
+              ],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "account_tax_report_line_ne_credit_to_report_carryover",
+            "label": "_carryover_balance",
+            "engine": "aggregation",
+            "formula": "NE_CREDIT_TO_REPORT.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": "NE_REPORTED._applied_carryover_balance",
+            "references": {
+              "tags": [],
+              "lineCodes": ["NE_CREDIT_TO_REPORT"],
+              "accountCodes": []
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

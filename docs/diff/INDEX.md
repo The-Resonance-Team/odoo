@@ -293,3 +293,9 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Kazakhstan localization](l10n-kz.md) | Chart/tax bundle (280 accounts, 4 groups, 3 fiscal positions, 24 taxes, 15 tags), chart template defaults and code padding, Form 300.00 report structure and formula reference readers |
 | [Laos localization](l10n-la.md) | Chart-template defaults and account parent prefixes, the chart/tax/group/fiscal-position/depreciation bundle and the Form 01/ອມພ VAT return structure |
 | [Monaco localization](l10n-mc.md) | Monaco manifest metadata, six-digit account codes on the French company chart parent, French tax-tag reuse, and the out-of-scope parent chart |
+| [Martinique localization](l10n-mq.md) | MQ chart template chain and code digits, tag-template rewrite, country facts and groups, France/DOM-TOM company helpers, FEC legal-data decision, MQ fiscal positions |
+| [Mongolia localization](l10n-mn.md) | Chart/tax bundle, chart-template defaults and the VAT repayment report structure |
+| [Mozambique localization](l10n-mz.md) | Chart/tax/group/fiscal-position bundle counts and references, template defaults, account code padding, ancestor and tax-account closure, tax tag cross-reference and the 23-expression MZ tax report structure |
+| [Myanmar localization](l10n-mm.md) | MMQR payload builder, merchant id/terminal id constraints, QR error messages, chart-template defaults and the MM chart/tax bundle |
+| [Niger localization](l10n-ne.md) | NE chart-template defaults, SYSCOHADA/SYSCEBNL tax, tax-group and fiscal-position data, and the VAT Report structure |
+| [Sri Lanka localization](l10n-lk.md) | Tax invoice sequence format and qualification, VAT registration detection, chart-template defaults and bundle, VAT-001/WHT-001 report structure and invoice-report display decisions |

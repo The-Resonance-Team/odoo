@@ -1,0 +1,2837 @@
+{
+  "provenance": {
+    "odooCommit": "67611077d3ee",
+    "sources": [
+      "l10n_mm/data/template/account.account-mm.csv",
+      "l10n_mm/data/template/account.tax-mm.csv",
+      "l10n_mm/data/template/account.tax.group-mm.csv"
+    ]
+  },
+  "counts": {
+    "accountRows": 131,
+    "taxGroups": 10,
+    "taxes": 18,
+    "repartitionLines": 72,
+    "tagNames": 108
+  },
+  "accounts": [
+    {
+      "xmlid": "l10n_mm_account_1000",
+      "parentXmlid": null,
+      "active": false,
+      "code": "1000",
+      "name": {
+        "en_US": "Cash and Cash Equivalents",
+        "my_MM": "ငွေသားနှင့် ငွေသားတူပစ္စည်းများ"
+      },
+      "accountType": "asset_cash",
+      "reconcile": false,
+      "tagXmlids": [],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1010",
+      "parentXmlid": "l10n_mm_account_1000",
+      "active": true,
+      "code": "1010",
+      "name": {
+        "en_US": "Cash on Hand",
+        "my_MM": "လက်ဝယ်ရှိငွေသား"
+      },
+      "accountType": "asset_cash",
+      "reconcile": false,
+      "tagXmlids": [],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1020",
+      "parentXmlid": "l10n_mm_account_1000",
+      "active": true,
+      "code": "1020",
+      "name": {
+        "en_US": "Petty Cash Fund",
+        "my_MM": "သေးငယ်သောအသုံးစရိတ် ရန်ပုံငွေ"
+      },
+      "accountType": "asset_cash",
+      "reconcile": false,
+      "tagXmlids": [],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1030",
+      "parentXmlid": "l10n_mm_account_1000",
+      "active": true,
+      "code": "1030",
+      "name": {
+        "en_US": "Cash in Bank - MMK",
+        "my_MM": "ဘဏ်လက်ကျန်ငွေ (မြန်မာကျပ်)"
+      },
+      "accountType": "asset_cash",
+      "reconcile": false,
+      "tagXmlids": [],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1035",
+      "parentXmlid": "l10n_mm_account_1000",
+      "active": true,
+      "code": "1035",
+      "name": {
+        "en_US": "Cash in Bank - USD",
+        "my_MM": "ဘဏ်လက်ကျန်ငွေ (အမေရိကန်ဒေါ်လာ)"
+      },
+      "accountType": "asset_cash",
+      "reconcile": false,
+      "tagXmlids": [],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1040",
+      "parentXmlid": "l10n_mm_account_1000",
+      "active": true,
+      "code": "1040",
+      "name": {
+        "en_US": "Bank Suspense Account",
+        "my_MM": "ဘဏ်ဆိုင်းငံ့စာရင်း"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "tagXmlids": [],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1050",
+      "parentXmlid": "l10n_mm_account_1000",
+      "active": true,
+      "code": "1050",
+      "name": {
+        "en_US": "Liquidity Transfer",
+        "my_MM": "ငွေဖြစ်လွယ်မှု လွှဲပြောင်းမှု"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "tagXmlids": [],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1100",
+      "parentXmlid": null,
+      "active": false,
+      "code": "1100",
+      "name": {
+        "en_US": "Trade Receivables",
+        "my_MM": "ရရန်ရှိသော ကုန်သွယ်မှုစာရင်းများ"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "tagXmlids": [],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1105",
+      "parentXmlid": "l10n_mm_account_1100",
+      "active": true,
+      "code": "1105",
+      "name": {
+        "en_US": "Accounts Receivable - Trade",
+        "my_MM": "ရရန်ရှိသော ကုန်သွယ်မှုစာရင်းများ"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1110",
+      "parentXmlid": "l10n_mm_account_1100",
+      "active": true,
+      "code": "1110",
+      "name": {
+        "en_US": "Accounts Receivable (POS)",
+        "my_MM": "ရရန်ရှိစာရင်းများ (POS)"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1115",
+      "parentXmlid": "l10n_mm_account_1100",
+      "active": true,
+      "code": "1115",
+      "name": {
+        "en_US": "Accounts Receivable - Other Trade and Non-Trade",
+        "my_MM": "ရရန်ရှိစာရင်းများ - အခြားကုန်သွယ်မှုနှင့် ကုန်သွယ်မှုမဟုတ်သော"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": true
+    },
+    {
+      "xmlid": "l10n_mm_account_1120",
+      "parentXmlid": "l10n_mm_account_1100",
+      "active": true,
+      "code": "1120",
+      "name": {
+        "en_US": "Input Commercial Tax Receivable",
+        "my_MM": "ကုန်သွယ်လုပ်ငန်းခွန် (အဝယ်) ရရန်ရှိ"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": true
+    },
+    {
+      "xmlid": "l10n_mm_account_1130",
+      "parentXmlid": "l10n_mm_account_1100",
+      "active": true,
+      "code": "1130",
+      "name": {
+        "en_US": "Withholding Tax Credit/Receivable",
+        "my_MM": "ပင်ရင်းမှနုတ်ယူခွန် (WHT) ရရန်ရှိ"
+      },
+      "accountType": "asset_receivable",
+      "reconcile": true,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": true
+    },
+    {
+      "xmlid": "l10n_mm_account_1200",
+      "parentXmlid": null,
+      "active": false,
+      "code": "1200",
+      "name": {
+        "en_US": "Allowances and Advances",
+        "my_MM": "ဆုံးရှုံးနိုင်ခြေ ပြင်ဆင်မှုနှင့် ကြိုတင်ထုတ်ပေးငွေများ"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "tagXmlids": [],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1210",
+      "parentXmlid": "l10n_mm_account_1200",
+      "active": true,
+      "code": "1210",
+      "name": {
+        "en_US": "Allowance for Bad Debts/Doubtful Accounts",
+        "my_MM": "ဆုံးရှုံးနိုင်သော ကြွေးကြိုတင်ပြင်ဆင်မှု"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1220",
+      "parentXmlid": "l10n_mm_account_1200",
+      "active": true,
+      "code": "1220",
+      "name": {
+        "en_US": "Allowance for POS Errors",
+        "my_MM": "POS အမှားအယွင်းများအတွက် ပြင်ဆင်စာရင်း"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1300",
+      "parentXmlid": null,
+      "active": false,
+      "code": "1300",
+      "name": {
+        "en_US": "Inventories",
+        "my_MM": "ကုန်ပစ္စည်းလက်ကျန်များ"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "tagXmlids": [],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1305",
+      "parentXmlid": "l10n_mm_account_1300",
+      "active": true,
+      "code": "1305",
+      "name": {
+        "en_US": "Inventory",
+        "my_MM": "ကုန်ပစ္စည်းလက်ကျန်"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1400",
+      "parentXmlid": null,
+      "active": false,
+      "code": "1400",
+      "name": {
+        "en_US": "Other Receivables",
+        "my_MM": "အခြား ရရန်ရှိသော စာရင်းများ"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "tagXmlids": [],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1410",
+      "parentXmlid": "l10n_mm_account_1400",
+      "active": true,
+      "code": "1410",
+      "name": {
+        "en_US": "Input Commercial Tax",
+        "my_MM": "ကုန်သွယ်လုပ်ငန်းခွန် (အဝယ်)"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1420",
+      "parentXmlid": "l10n_mm_account_1400",
+      "active": true,
+      "code": "1420",
+      "name": {
+        "en_US": "Creditable Income Tax",
+        "my_MM": "ခုနှိမ်ခွင့်ရှိ ဝင်ငွေခွန်"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1430",
+      "parentXmlid": "l10n_mm_account_1400",
+      "active": true,
+      "code": "1430",
+      "name": {
+        "en_US": "Notes and Loans Receivable",
+        "my_MM": "ရရန်ရှိသော ကတိဝန်ခံလွှာများနှင့် ချေးငွေများ"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1440",
+      "parentXmlid": "l10n_mm_account_1400",
+      "active": true,
+      "code": "1440",
+      "name": {
+        "en_US": "Interests Receivable",
+        "my_MM": "ရရန်ရှိသော အတိုးငွေ"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1450",
+      "parentXmlid": "l10n_mm_account_1400",
+      "active": true,
+      "code": "1450",
+      "name": {
+        "en_US": "Dividends Receivable",
+        "my_MM": "ရရန်ရှိသော အမြတ်ဝေစုငွေ"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1460",
+      "parentXmlid": "l10n_mm_account_1400",
+      "active": true,
+      "code": "1460",
+      "name": {
+        "en_US": "Advances to Related Parties",
+        "my_MM": "ဆက်စပ်အဖွဲ့အစည်းများထံ ကြိုတင်ထုတ်ပေးငွေ"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1470",
+      "parentXmlid": "l10n_mm_account_1400",
+      "active": true,
+      "code": "1470",
+      "name": {
+        "en_US": "Advances to Officers and Employees Receivables",
+        "my_MM": "အရာရှိများနှင့် ဝန်ထမ်းများထံ ကြိုတင်ထုတ်ပေးငွေ"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1500",
+      "parentXmlid": null,
+      "active": false,
+      "code": "1500",
+      "name": {
+        "en_US": "Prepayments  & Other Current Assets",
+        "my_MM": "ကြိုတင်ပေးငွေများနှင့် အခြားလက်ရှိရပိုင်ခွင့်များ"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "tagXmlids": [],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1505",
+      "parentXmlid": "l10n_mm_account_1500",
+      "active": true,
+      "code": "1505",
+      "name": {
+        "en_US": "Prepaid Rent",
+        "my_MM": "ကြိုတင်ပေး အိမ်ငှားခ"
+      },
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1510",
+      "parentXmlid": "l10n_mm_account_1500",
+      "active": true,
+      "code": "1510",
+      "name": {
+        "en_US": "Prepaid Insurance",
+        "my_MM": "ကြိုတင်ပေး အာမခံကြေး"
+      },
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1520",
+      "parentXmlid": "l10n_mm_account_1500",
+      "active": true,
+      "code": "1520",
+      "name": {
+        "en_US": "Prepaid Expense - Others",
+        "my_MM": "ကြိုတင်ပေး အသုံးစရိတ်များ (အခြား)"
+      },
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1530",
+      "parentXmlid": "l10n_mm_account_1500",
+      "active": true,
+      "code": "1530",
+      "name": {
+        "en_US": "Advances to Suppliers/Contractors",
+        "my_MM": "ပစ္စည်းရောင်းချသူများ/ကန်ထရိုက်တာများထံ ကြိုတင်ပေးငွေ"
+      },
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1540",
+      "parentXmlid": "l10n_mm_account_1500",
+      "active": true,
+      "code": "1540",
+      "name": {
+        "en_US": "Deposits",
+        "my_MM": "အာမခံစက်ကြေး / စကားစပ်ငွေ"
+      },
+      "accountType": "asset_prepayments",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1550",
+      "parentXmlid": "l10n_mm_account_1500",
+      "active": true,
+      "code": "1550",
+      "name": {
+        "en_US": "Other Current Assets",
+        "my_MM": "အခြား လက်ရှိပိုင်ဆိုင်မှုများ"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1600",
+      "parentXmlid": null,
+      "active": false,
+      "code": "1600",
+      "name": {
+        "en_US": "Property, Plant and Equipment",
+        "my_MM": "မြေ၊ အဆောက်အအုံနှင့် စက်ကိရိယာများ"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "tagXmlids": [],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1605",
+      "parentXmlid": "l10n_mm_account_1600",
+      "active": true,
+      "code": "1605",
+      "name": {
+        "en_US": "Building and Other Structures",
+        "my_MM": "အဆောက်အအုံနှင့် အခြားဖွဲ့စည်းတည်ဆောက်မှုများ"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1610",
+      "parentXmlid": "l10n_mm_account_1600",
+      "active": true,
+      "code": "1610",
+      "name": {
+        "en_US": "Accumulated Depreciation - Building and Other Structures",
+        "my_MM": "စုစည်းတန်ဖိုးလျော့ - အဆောက်အအုံနှင့် အခြားဖွဲ့စည်းတည်ဆောက်မှုများ"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1615",
+      "parentXmlid": "l10n_mm_account_1600",
+      "active": true,
+      "code": "1615",
+      "name": {
+        "en_US": "Machinery and Equipment",
+        "my_MM": "စက်ပစ္စည်းနှင့် ကိရိယာများ"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1620",
+      "parentXmlid": "l10n_mm_account_1600",
+      "active": true,
+      "code": "1620",
+      "name": {
+        "en_US": "Accumulated Depreciation - Machinery and Equipment",
+        "my_MM": "စုစည်းတန်ဖိုးလျော့ - စက်ပစ္စည်းနှင့် ကိရိယာများ"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1625",
+      "parentXmlid": "l10n_mm_account_1600",
+      "active": true,
+      "code": "1625",
+      "name": {
+        "en_US": "Furniture, Fixtures and Books",
+        "my_MM": "ပရိဘောဂ၊ တပ်ဆင်ပစ္စည်းများနှင့် စာအုပ်များ"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1630",
+      "parentXmlid": "l10n_mm_account_1600",
+      "active": true,
+      "code": "1630",
+      "name": {
+        "en_US": "Accumulated Depreciation - Furniture, Fixtures and Books",
+        "my_MM": "စုစည်းတန်ဖိုးလျော့ - ပရိဘောဂ၊ တပ်ဆင်ပစ္စည်းများနှင့် စာအုပ်များ"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1635",
+      "parentXmlid": "l10n_mm_account_1600",
+      "active": true,
+      "code": "1635",
+      "name": {
+        "en_US": "Leasehold Improvements",
+        "my_MM": "ငှားရမ်းထားသော ပိုင်ဆိုင်မှု မွမ်းမံမှုများ"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1640",
+      "parentXmlid": "l10n_mm_account_1600",
+      "active": true,
+      "code": "1640",
+      "name": {
+        "en_US": "Accumulated Depreciation - Leasehold Improvements",
+        "my_MM": "စုစည်းတန်ဖိုးလျော့ - ငှားရမ်းထားသော ပိုင်ဆိုင်မှု မွမ်းမံမှုများ"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1655",
+      "parentXmlid": "l10n_mm_account_1600",
+      "active": true,
+      "code": "1655",
+      "name": {
+        "en_US": "Vehicles",
+        "my_MM": "မော်တော်ယာဉ်များ"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1660",
+      "parentXmlid": "l10n_mm_account_1600",
+      "active": true,
+      "code": "1660",
+      "name": {
+        "en_US": "Accumulated Depreciation - Vehicles",
+        "my_MM": "စုစည်းတန်ဖိုးလျော့ - မော်တော်ယာဉ်များ"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1665",
+      "parentXmlid": "l10n_mm_account_1600",
+      "active": true,
+      "code": "1665",
+      "name": {
+        "en_US": "Land",
+        "my_MM": "မြေနေရာ"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1670",
+      "parentXmlid": "l10n_mm_account_1600",
+      "active": true,
+      "code": "1670",
+      "name": {
+        "en_US": "Other Property, Plant and Equipment",
+        "my_MM": "အခြား ပိုင်ဆိုင်မှု၊ စက်ရုံနှင့် ကိရိယာများ"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1675",
+      "parentXmlid": "l10n_mm_account_1600",
+      "active": true,
+      "code": "1675",
+      "name": {
+        "en_US": "Accumulated Depreciation - Other Property, Plant and Equipment",
+        "my_MM": "စုစည်းတန်ဖိုးလျော့ - အခြား ပိုင်ဆိုင်မှု၊ စက်ရုံနှင့် ကိရိယာများ"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1700",
+      "parentXmlid": null,
+      "active": false,
+      "code": "1700",
+      "name": {
+        "en_US": "Intangible Assets",
+        "my_MM": "ဒရုပ်မဲ့ ရပိုင်ခွင့်များ"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "tagXmlids": [],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1705",
+      "parentXmlid": "l10n_mm_account_1700",
+      "active": true,
+      "code": "1705",
+      "name": {
+        "en_US": "Computer Software",
+        "my_MM": "ကွန်ပျူတာဆော့ဖ်ဝဲလ်"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1710",
+      "parentXmlid": "l10n_mm_account_1700",
+      "active": true,
+      "code": "1710",
+      "name": {
+        "en_US": "Accumulated Depreciation - Computer Software",
+        "my_MM": "စုစည်းတန်ဖိုးလျော့ - ကွန်ပျူတာဆော့ဖ်ဝဲလ်"
+      },
+      "accountType": "asset_fixed",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1800",
+      "parentXmlid": null,
+      "active": false,
+      "code": "1800",
+      "name": {
+        "en_US": "Other Non-Current Assets",
+        "my_MM": "အခြား လက်ရှိမဟုတ်သော ရပိုင်ခွင့်များ"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "tagXmlids": [],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1810",
+      "parentXmlid": "l10n_mm_account_1800",
+      "active": true,
+      "code": "1810",
+      "name": {
+        "en_US": "Deferred Tax Asset",
+        "my_MM": "ဆိုင်းငံ့ ဝင်ငွေခွန် ပိုင်ဆိုင်မှု"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_1900",
+      "parentXmlid": "l10n_mm_account_1800",
+      "active": true,
+      "code": "1900",
+      "name": {
+        "en_US": "Other Non-Current Assets",
+        "my_MM": "အခြား လက်ရှိမဟုတ်သော ပိုင်ဆိုင်မှုများ"
+      },
+      "accountType": "asset_non_current",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_2000",
+      "parentXmlid": null,
+      "active": false,
+      "code": "2000",
+      "name": {
+        "en_US": "Trade Payables & Other Payables",
+        "my_MM": "ပေးရန်ရှိသော ကုန်သွယ်မှုနှင့် အခြားပေးရန်ရှိစာရင်းများ"
+      },
+      "accountType": "liability_payable",
+      "reconcile": null,
+      "tagXmlids": [],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_2005",
+      "parentXmlid": "l10n_mm_account_2000",
+      "active": true,
+      "code": "2005",
+      "name": {
+        "en_US": "Accounts Payable - Trade",
+        "my_MM": "ပေးရန်ရှိသော ကုန်သွယ်မှုစာရင်းများ"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_2010",
+      "parentXmlid": "l10n_mm_account_2000",
+      "active": true,
+      "code": "2010",
+      "name": {
+        "en_US": "Accounts Payable - Other Trade and Non-Trade",
+        "my_MM": "ပေးရန်ရှိစာရင်းများ - အခြားကုန်သွယ်မှုနှင့် ကုန်သွယ်မှုမဟုတ်သော"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_2020",
+      "parentXmlid": "l10n_mm_account_2000",
+      "active": true,
+      "code": "2020",
+      "name": {
+        "en_US": "Output Commercial Tax Payable",
+        "my_MM": "ကုန်သွယ်လုပ်ငန်းခွန် (အရောင်း) ပေးရန်ရှိ"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": true
+    },
+    {
+      "xmlid": "l10n_mm_account_2025",
+      "parentXmlid": "l10n_mm_account_2000",
+      "active": true,
+      "code": "2025",
+      "name": {
+        "en_US": "Withholding Tax Payable",
+        "my_MM": "ပင်ရင်းမှနုတ်ယူခွန် (WHT) ပေးရန်ရှိ"
+      },
+      "accountType": "liability_payable",
+      "reconcile": true,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": true
+    },
+    {
+      "xmlid": "l10n_mm_account_2100",
+      "parentXmlid": "l10n_mm_account_2000",
+      "active": true,
+      "code": "2100",
+      "name": {
+        "en_US": "Dividends Payable - Common Shares",
+        "my_MM": "ပေးရန်ရှိသော အမြတ်ဝေစု - သာမန်ရှယ်ယာများ"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_2110",
+      "parentXmlid": "l10n_mm_account_2000",
+      "active": true,
+      "code": "2110",
+      "name": {
+        "en_US": "Unearned Revenue",
+        "my_MM": "မရရှိသေးသော ဝင်ငွေ (ကြိုတင်ရ ဝင်ငွေ)"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_2120",
+      "parentXmlid": "l10n_mm_account_2000",
+      "active": true,
+      "code": "2120",
+      "name": {
+        "en_US": "Due to Officers and Employees",
+        "my_MM": "အရာရှိများနှင့် ဝန်ထမ်းများသို့ ပေးရန်ရှိငွေ"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_2130",
+      "parentXmlid": "l10n_mm_account_2000",
+      "active": true,
+      "code": "2130",
+      "name": {
+        "en_US": "Notes Payable",
+        "my_MM": "ပေးရန်ရှိသော ကတိဝန်ခံလွှာများ"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_2140",
+      "parentXmlid": "l10n_mm_account_2000",
+      "active": true,
+      "code": "2140",
+      "name": {
+        "en_US": "Interest Payable",
+        "my_MM": "ပေးရန်ရှိသော အတိုးငွေ"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_2150",
+      "parentXmlid": "l10n_mm_account_2000",
+      "active": true,
+      "code": "2150",
+      "name": {
+        "en_US": "Customers Deposits Received",
+        "my_MM": "ဝယ်ယူသူများထံမှ လက်ခံရရှိသော အာမခံစက်ကြေး"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_2200",
+      "parentXmlid": null,
+      "active": false,
+      "code": "2200",
+      "name": {
+        "en_US": "Other Current Liabilities",
+        "my_MM": "အခြား လက်ရှိပေးရန်တာဝန်များ"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "tagXmlids": [],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_2210",
+      "parentXmlid": "l10n_mm_account_2200",
+      "active": true,
+      "code": "2210",
+      "name": {
+        "en_US": "Output Commercial Tax",
+        "my_MM": "ကုန်သွယ်လုပ်ငန်းခွန် (အရောင်း)"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_2220",
+      "parentXmlid": "l10n_mm_account_2200",
+      "active": true,
+      "code": "2220",
+      "name": {
+        "en_US": "Income Tax Payable",
+        "my_MM": "ပေးရန်ရှိ ဝင်ငွေခွန်"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_2230",
+      "parentXmlid": "l10n_mm_account_2200",
+      "active": true,
+      "code": "2230",
+      "name": {
+        "en_US": "Other Current Liabilities",
+        "my_MM": "အခြား လက်ရှိပေးရန်တာဝန်များ"
+      },
+      "accountType": "liability_current",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_2300",
+      "parentXmlid": null,
+      "active": false,
+      "code": "2300",
+      "name": {
+        "en_US": "Other Non-Current Liabilities",
+        "my_MM": "အခြား လက်ရှိမဟုတ်သော ပေးရန်တာဝန်များ"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "tagXmlids": [],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_2310",
+      "parentXmlid": "l10n_mm_account_2300",
+      "active": true,
+      "code": "2310",
+      "name": {
+        "en_US": "Other Non-Current Liabilities",
+        "my_MM": "အခြား လက်ရှိမဟုတ်သော ပေးရန်တာဝန်များ"
+      },
+      "accountType": "liability_non_current",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_3000",
+      "parentXmlid": null,
+      "active": false,
+      "code": "3000",
+      "name": {
+        "en_US": "Equity",
+        "my_MM": "ပိုင်ရှင်အကျိုးအမြတ်"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "tagXmlids": [],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_3005",
+      "parentXmlid": "l10n_mm_account_3000",
+      "active": true,
+      "code": "3005",
+      "name": {
+        "en_US": "Common Capital Stock",
+        "my_MM": "သာမန်ရှယ်ယာ မတည်ငွေ"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_3010",
+      "parentXmlid": "l10n_mm_account_3000",
+      "active": true,
+      "code": "3010",
+      "name": {
+        "en_US": "Preferred Capital Stock",
+        "my_MM": "ဦးစားပေးရှယ်ယာ မတည်ငွေ"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_3020",
+      "parentXmlid": "l10n_mm_account_3000",
+      "active": true,
+      "code": "3020",
+      "name": {
+        "en_US": "Additional Paid In Capital (APIC)",
+        "my_MM": "အပိုထပ်ဆောင်း ထည့်ဝင်မတည်ငွေ"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_3030",
+      "parentXmlid": "l10n_mm_account_3000",
+      "active": true,
+      "code": "3030",
+      "name": {
+        "en_US": "Retained Earnings - Unappropriated",
+        "my_MM": "ထိန်းသိမ်းထားသော အမြတ်ငွေ - ခွဲဝေထားခြင်းမရှိသေးသော"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_3040",
+      "parentXmlid": "l10n_mm_account_3000",
+      "active": true,
+      "code": "3040",
+      "name": {
+        "en_US": "Retained Earnings - Appropriated",
+        "my_MM": "ထိန်းသိမ်းထားသော အမြတ်ငွေ - သီးသန့်ခွဲဝေထားသော"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_3050",
+      "parentXmlid": "l10n_mm_account_3000",
+      "active": true,
+      "code": "3050",
+      "name": {
+        "en_US": "Treasury Stock",
+        "my_MM": "ပြန်လည်ဝယ်ယူထားသော ရှယ်ယာများ"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_3060",
+      "parentXmlid": "l10n_mm_account_3000",
+      "active": true,
+      "code": "3060",
+      "name": {
+        "en_US": "Dividends Declared",
+        "my_MM": "ကြေညာထားသော အမြတ်ဝေစုများ"
+      },
+      "accountType": "equity",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_3100",
+      "parentXmlid": "l10n_mm_account_3000",
+      "active": true,
+      "code": "3100",
+      "name": {
+        "en_US": "Undistributed Profits/Losses",
+        "my_MM": "မခွဲဝေရသေးသော အမြတ်/အရှုံးများ"
+      },
+      "accountType": "equity_unaffected",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_financing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_4000",
+      "parentXmlid": null,
+      "active": false,
+      "code": "4000",
+      "name": {
+        "en_US": "Revenue & Cost of Sales",
+        "my_MM": "ဝင်ငွေနှင့် အရောင်းစရိတ်"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "tagXmlids": [],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_4005",
+      "parentXmlid": "l10n_mm_account_4000",
+      "active": true,
+      "code": "4005",
+      "name": {
+        "en_US": "Sales/Revenues",
+        "my_MM": "အရောင်း / ဝင်ငွေများ"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_4010",
+      "parentXmlid": "l10n_mm_account_4000",
+      "active": true,
+      "code": "4010",
+      "name": {
+        "en_US": "Sales Discounts",
+        "my_MM": "အရောင်း အထူးလျှော့ဈေးများ"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_4020",
+      "parentXmlid": "l10n_mm_account_4000",
+      "active": true,
+      "code": "4020",
+      "name": {
+        "en_US": "Sales Returns and Allowances",
+        "my_MM": "အရောင်း ပြန်အပ်ငွေနှင့် လျှော့ပေးငွေများ"
+      },
+      "accountType": "income",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_5000",
+      "parentXmlid": "l10n_mm_account_4000",
+      "active": true,
+      "code": "5000",
+      "name": {
+        "en_US": "Cost of Sales / Cost of Goods Sold",
+        "my_MM": "ရောင်းရသောကုန်ပစ္စည်း စရိတ် / အရောင်းစရိတ်"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_5100",
+      "parentXmlid": "l10n_mm_account_4000",
+      "active": true,
+      "code": "5100",
+      "name": {
+        "en_US": "Inventory/Stock Variation",
+        "my_MM": "ကုန်ပစ္စည်းလက်ကျန် ပြောင်းလဲမှု"
+      },
+      "accountType": "asset_current",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_5105",
+      "parentXmlid": "l10n_mm_account_4000",
+      "active": true,
+      "code": "5105",
+      "name": {
+        "en_US": "Overhead Absorption",
+        "my_MM": "အထွေထွေစရိတ် ခွဲဝေစုပ်ယူမှု"
+      },
+      "accountType": "expense_direct_cost",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6000",
+      "parentXmlid": null,
+      "active": false,
+      "code": "6000",
+      "name": {
+        "en_US": "Operating Expenses",
+        "my_MM": "လုပ်ငန်းလည်ပတ်မှု အသုံးစရိတ်များ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": [],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6005",
+      "parentXmlid": "l10n_mm_account_6000",
+      "active": true,
+      "code": "6005",
+      "name": {
+        "en_US": "Administrative Expenses",
+        "my_MM": "စီမံခန့်ခွဲမှု အသုံးစရိတ်များ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6010",
+      "parentXmlid": "l10n_mm_account_6000",
+      "active": true,
+      "code": "6010",
+      "name": {
+        "en_US": "Rent/Lease Expenses",
+        "my_MM": "အိမ်ငှားခ / ငှားရမ်းခ အသုံးစရိတ်များ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6015",
+      "parentXmlid": "l10n_mm_account_6000",
+      "active": true,
+      "code": "6015",
+      "name": {
+        "en_US": "Utilities Expenses",
+        "my_MM": "ရေ၊ မီးနှင့် အသုံးဆောင်စရိတ်များ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6020",
+      "parentXmlid": "l10n_mm_account_6000",
+      "active": true,
+      "code": "6020",
+      "name": {
+        "en_US": "Communication and Information Expenses",
+        "my_MM": "ဆက်သွယ်ရေးနှင့် နည်းပညာ အသုံးစရိတ်များ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6025",
+      "parentXmlid": "l10n_mm_account_6000",
+      "active": true,
+      "code": "6025",
+      "name": {
+        "en_US": "Professional Fees",
+        "my_MM": "ကျွမ်းကျင်ပညာရှင် အကြံပေးကြေးများ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6030",
+      "parentXmlid": "l10n_mm_account_6000",
+      "active": true,
+      "code": "6030",
+      "name": {
+        "en_US": "Taxes and Licenses",
+        "my_MM": "အခွန်နှင့် လိုင်စင်ကြေးများ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6035",
+      "parentXmlid": "l10n_mm_account_6000",
+      "active": true,
+      "code": "6035",
+      "name": {
+        "en_US": "Insurance Expense",
+        "my_MM": "အာမခံ အသုံးစရိတ်"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6040",
+      "parentXmlid": "l10n_mm_account_6000",
+      "active": true,
+      "code": "6040",
+      "name": {
+        "en_US": "Repairs and Maintenance",
+        "my_MM": "ပြင်ဆင်စရိတ်နှင့် ထိန်းသိမ်းစရိတ်"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6045",
+      "parentXmlid": "l10n_mm_account_6000",
+      "active": true,
+      "code": "6045",
+      "name": {
+        "en_US": "Security and Janitorial Services",
+        "my_MM": "လုံခြုံရေးနှင့် သန့်ရှင်းရေး ဝန်ဆောင်မှုစရိတ်များ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6050",
+      "parentXmlid": "l10n_mm_account_6000",
+      "active": true,
+      "code": "6050",
+      "name": {
+        "en_US": "Supplies and Consumables",
+        "my_MM": "ရုံးသုံးပစ္စည်းများနှင့် ကုန်လွယ်ပစ္စည်းများ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6055",
+      "parentXmlid": "l10n_mm_account_6000",
+      "active": true,
+      "code": "6055",
+      "name": {
+        "en_US": "Advertising & Marketing Expenses",
+        "my_MM": "ကြော်ငြာနှင့် ဈေးကွက်မြှင့်တင်ရေး အသုံးစရိတ်များ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6060",
+      "parentXmlid": "l10n_mm_account_6000",
+      "active": true,
+      "code": "6060",
+      "name": {
+        "en_US": "Travel and Transportation",
+        "my_MM": "ခရီးစရိတ်နှင့် သယ်ယူပို့ဆောင်ရေး စရိတ်များ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6065",
+      "parentXmlid": "l10n_mm_account_6000",
+      "active": true,
+      "code": "6065",
+      "name": {
+        "en_US": "Representation and Entertainment",
+        "my_MM": "ဧည့်ခံပြုစုရေး အသုံးစရိတ်များ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6070",
+      "parentXmlid": "l10n_mm_account_6000",
+      "active": true,
+      "code": "6070",
+      "name": {
+        "en_US": "Commission Expense",
+        "my_MM": "ကော်မရှင် အသုံးစရိတ်"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6075",
+      "parentXmlid": "l10n_mm_account_6000",
+      "active": true,
+      "code": "6075",
+      "name": {
+        "en_US": "Freight-out / Delivery Expenses",
+        "my_MM": "ပစ္စည်းပို့ဆောင်ခ / အရောင်းသယ်ယူစရိတ်များ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6080",
+      "parentXmlid": "l10n_mm_account_6000",
+      "active": true,
+      "code": "6080",
+      "name": {
+        "en_US": "Bank Fees and Charges",
+        "my_MM": "ဘဏ်ဝန်ဆောင်ခနှင့် စရိတ်များ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6085",
+      "parentXmlid": "l10n_mm_account_6000",
+      "active": true,
+      "code": "6085",
+      "name": {
+        "en_US": "Donations and Contributions",
+        "my_MM": "လှူဒါန်းငွေနှင့် ထောက်ပံ့ငွေများ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6090",
+      "parentXmlid": "l10n_mm_account_6000",
+      "active": true,
+      "code": "6090",
+      "name": {
+        "en_US": "Research and Development Expenses",
+        "my_MM": "သုတေသနနှင့် ဖွံ့ဖြိုးရေး အသုံးစရိတ်များ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6095",
+      "parentXmlid": "l10n_mm_account_6000",
+      "active": true,
+      "code": "6095",
+      "name": {
+        "en_US": "Miscellaneous Expenses",
+        "my_MM": "အထွေထွေ အသုံးစရိတ်များ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6100",
+      "parentXmlid": null,
+      "active": false,
+      "code": "6100",
+      "name": {
+        "en_US": "Depreciation & Amortization",
+        "my_MM": "တန်ဖိုးလျော့ အသုံးစရိတ်များ"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "tagXmlids": [],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6105",
+      "parentXmlid": "l10n_mm_account_6100",
+      "active": true,
+      "code": "6105",
+      "name": {
+        "en_US": "Depreciation - Buildings & Other Structures",
+        "my_MM": "တန်ဖိုးလျော့ - အဆောက်အအုံနှင့် အခြားဖွဲ့စည်းတည်ဆောက်မှုများ"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6110",
+      "parentXmlid": "l10n_mm_account_6100",
+      "active": true,
+      "code": "6110",
+      "name": {
+        "en_US": "Depreciation - Machinery and Equipment",
+        "my_MM": "တန်ဖိုးလျော့ - စက်ပစ္စည်းနှင့် ကိရိယာများ"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6115",
+      "parentXmlid": "l10n_mm_account_6100",
+      "active": true,
+      "code": "6115",
+      "name": {
+        "en_US": "Depreciation - Furniture, Fixtures and Books",
+        "my_MM": "တန်ဖိုးလျော့ - ပရိဘောဂ၊ တပ်ဆင်ပစ္စည်းများနှင့် စာအုပ်များ"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6120",
+      "parentXmlid": "l10n_mm_account_6100",
+      "active": true,
+      "code": "6120",
+      "name": {
+        "en_US": "Depreciation - Leasehold Improvements",
+        "my_MM": "တန်ဖိုးလျော့ - ငှားရမ်းထားသော ပိုင်ဆိုင်မှု မွမ်းမံမှုများ"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6125",
+      "parentXmlid": "l10n_mm_account_6100",
+      "active": true,
+      "code": "6125",
+      "name": {
+        "en_US": "Depreciation - Computer Software",
+        "my_MM": "တန်ဖိုးလျော့/အမောတိုဇေးရှင်း - ကွန်ပျူတာဆော့ဖ်ဝဲလ်"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6130",
+      "parentXmlid": "l10n_mm_account_6100",
+      "active": true,
+      "code": "6130",
+      "name": {
+        "en_US": "Depreciation - Vehicles",
+        "my_MM": "တန်ဖိုးလျော့ - မော်တော်ယာဉ်များ"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6135",
+      "parentXmlid": "l10n_mm_account_6100",
+      "active": true,
+      "code": "6135",
+      "name": {
+        "en_US": "Depreciation - Other Property, Plant and Equipment",
+        "my_MM": "တန်ဖိုးလျော့ - အခြား ပိုင်ဆိုင်မှု၊ စက်ရုံနှင့် ကိရိယာများ"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_6140",
+      "parentXmlid": "l10n_mm_account_6100",
+      "active": true,
+      "code": "6140",
+      "name": {
+        "en_US": "Amortization - Intangible Assets",
+        "my_MM": "အမောတိုဇေးရှင်း - ဒြပ်မဲ့ပိုင်ဆိုင်မှုများ"
+      },
+      "accountType": "expense_depreciation",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_7000",
+      "parentXmlid": null,
+      "active": false,
+      "code": "7000",
+      "name": {
+        "en_US": "Other Income, Losses & Taxes",
+        "my_MM": "အခြား ဝင်ငွေ၊ အရှုံးနှင့် အခွန်များ"
+      },
+      "accountType": "income_other",
+      "reconcile": false,
+      "tagXmlids": [],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_7005",
+      "parentXmlid": "l10n_mm_account_7000",
+      "active": true,
+      "code": "7005",
+      "name": {
+        "en_US": "Interest Income",
+        "my_MM": "အတိုး ဝင်ငွေ"
+      },
+      "accountType": "income_other",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_7010",
+      "parentXmlid": "l10n_mm_account_7000",
+      "active": true,
+      "code": "7010",
+      "name": {
+        "en_US": "Dividend Income",
+        "my_MM": "အမြတ်ဝေစု ဝင်ငွေ"
+      },
+      "accountType": "income_other",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_7020",
+      "parentXmlid": "l10n_mm_account_7000",
+      "active": true,
+      "code": "7020",
+      "name": {
+        "en_US": "Gain on Sale of Assets",
+        "my_MM": "ပိုင်ဆိုင်မှု ရောင်းချခြင်းမှ အမြတ်"
+      },
+      "accountType": "income_other",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_7025",
+      "parentXmlid": "l10n_mm_account_7000",
+      "active": true,
+      "code": "7025",
+      "name": {
+        "en_US": "Gain on Foreign Exchange (FOREX)",
+        "my_MM": "နိုင်ငံခြားငွေ လဲလှယ်မှုမှ အမြတ်"
+      },
+      "accountType": "income_other",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_7030",
+      "parentXmlid": "l10n_mm_account_7000",
+      "active": true,
+      "code": "7030",
+      "name": {
+        "en_US": "Gain on Cash Difference",
+        "my_MM": "ငွေသား ကွာခြားချက်မှ အမြတ်"
+      },
+      "accountType": "income_other",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_7035",
+      "parentXmlid": "l10n_mm_account_7000",
+      "active": true,
+      "code": "7035",
+      "name": {
+        "en_US": "Gain on Cash Discounts",
+        "my_MM": "ငွေသား လျှော့ဈေး ရရှိမှုမှ အမြတ်"
+      },
+      "accountType": "income_other",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_7050",
+      "parentXmlid": "l10n_mm_account_7000",
+      "active": true,
+      "code": "7050",
+      "name": {
+        "en_US": "Other Miscellaneous Income",
+        "my_MM": "အခြား အထွေထွေ ဝင်ငွေ"
+      },
+      "accountType": "income_other",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_8000",
+      "parentXmlid": "l10n_mm_account_7000",
+      "active": true,
+      "code": "8000",
+      "name": {
+        "en_US": "Loss on Foreign Exchange (FOREX)",
+        "my_MM": "နိုင်ငံခြားငွေ လဲလှယ်မှုမှ အရှုံး"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_8005",
+      "parentXmlid": "l10n_mm_account_7000",
+      "active": true,
+      "code": "8005",
+      "name": {
+        "en_US": "Loss on Sale of Assets",
+        "my_MM": "ပိုင်ဆိုင်မှု ရောင်းချခြင်းမှ အရှုံး"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_investing"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_8010",
+      "parentXmlid": "l10n_mm_account_7000",
+      "active": true,
+      "code": "8010",
+      "name": {
+        "en_US": "Loss on Cash Difference",
+        "my_MM": "ငွေသား ကွာခြားချက်မှ အရှုံး"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_8015",
+      "parentXmlid": "l10n_mm_account_7000",
+      "active": true,
+      "code": "8015",
+      "name": {
+        "en_US": "Loss on Cash Discounts",
+        "my_MM": "ငွေသား လျှော့ဈေး ပေးရမှုမှ အရှုံး"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_8020",
+      "parentXmlid": "l10n_mm_account_7000",
+      "active": true,
+      "code": "8020",
+      "name": {
+        "en_US": "Impairment Loss on Assets",
+        "my_MM": "ပိုင်ဆိုင်မှု တန်ဖိုးယိုယွင်း အရှုံး"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_8030",
+      "parentXmlid": "l10n_mm_account_7000",
+      "active": true,
+      "code": "8030",
+      "name": {
+        "en_US": "Other Losses",
+        "my_MM": "အခြား အရှုံးများ"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_9000",
+      "parentXmlid": "l10n_mm_account_7000",
+      "active": true,
+      "code": "9000",
+      "name": {
+        "en_US": "Provision for Income Tax",
+        "my_MM": "ဝင်ငွေခွန်အတွက် ကြိုတင်ပြင်ဆင်မှု"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    },
+    {
+      "xmlid": "l10n_mm_account_9010",
+      "parentXmlid": "l10n_mm_account_7000",
+      "active": true,
+      "code": "9010",
+      "name": {
+        "en_US": "Deferred Tax Expense",
+        "my_MM": "ဆိုင်းငံ့ ဝင်ငွေခွန် အသုံးစရိတ်"
+      },
+      "accountType": "expense",
+      "reconcile": false,
+      "tagXmlids": ["account.account_tag_operating"],
+      "nonTrade": false
+    }
+  ],
+  "taxGroups": [
+    {
+      "xmlid": "l10n_mm_tax_group_5_commercial_tax",
+      "name": {
+        "en_US": "5% Commercial Tax",
+        "my_MM": "၅% ကုန်သွယ်လုပ်ငန်းခွန်"
+      },
+      "countryCode": "MM"
+    },
+    {
+      "xmlid": "l10n_mm_tax_group_3_commercial_tax",
+      "name": {
+        "en_US": "3% Commercial Tax",
+        "my_MM": "၃% ကုန်သွယ်လုပ်ငန်းခွန်"
+      },
+      "countryCode": "MM"
+    },
+    {
+      "xmlid": "l10n_mm_tax_group_1_commercial_tax",
+      "name": {
+        "en_US": "1% Commercial Tax",
+        "my_MM": "၁% ကုန်သွယ်လုပ်ငန်းခွန်"
+      },
+      "countryCode": "MM"
+    },
+    {
+      "xmlid": "l10n_mm_tax_group_15_commercial_tax",
+      "name": {
+        "en_US": "15% Commercial Tax",
+        "my_MM": "၁၅% ကုန်သွယ်လုပ်ငန်းခွန်"
+      },
+      "countryCode": "MM"
+    },
+    {
+      "xmlid": "l10n_mm_tax_group_0_commercial_tax",
+      "name": {
+        "en_US": "0% Commercial Tax",
+        "my_MM": "၀% ကုန်သွယ်လုပ်ငန်းခွန်"
+      },
+      "countryCode": "MM"
+    },
+    {
+      "xmlid": "l10n_mm_tax_group_exempt",
+      "name": {
+        "en_US": "Exempt",
+        "my_MM": "အခွန်ကင်းလွတ်ခွင့် (သို့မဟုတ်) ကင်းလွတ်"
+      },
+      "countryCode": "MM"
+    },
+    {
+      "xmlid": "l10n_mm_tax_group_2_r_wht",
+      "name": {
+        "en_US": "2% R WHT",
+        "my_MM": "၂% နေထိုင်သူ ကြိုတင်နှုတ်ယူခွန်"
+      },
+      "countryCode": "MM"
+    },
+    {
+      "xmlid": "l10n_mm_tax_group_2_5_nr_wht",
+      "name": {
+        "en_US": "2.5% NR WHT",
+        "my_MM": "၂.၅% နေထိုင်သူမဟုတ်သူ ကြိုတင်နှုတ်ယူခွန်"
+      },
+      "countryCode": "MM"
+    },
+    {
+      "xmlid": "l10n_mm_tax_group_10_r_wht",
+      "name": {
+        "en_US": "10% R WHT",
+        "my_MM": "၁၀% နေထိုင်သူ ကြိုတင်နှုတ်ယူခွန်"
+      },
+      "countryCode": "MM"
+    },
+    {
+      "xmlid": "l10n_mm_tax_group_15_nr_wht",
+      "name": {
+        "en_US": "15% NR WHT",
+        "my_MM": "၁၅% နေထိုင်သူမဟုတ်သူ ကြိုတင်နှုတ်ယူခွန်"
+      },
+      "countryCode": "MM"
+    }
+  ],
+  "taxes": [
+    {
+      "xmlid": "l10n_mm_account_tax_sale_5_commercial_tax",
+      "name": {
+        "en_US": "5% Commercial Tax",
+        "my_MM": "၅% ကုန်သွယ်လုပ်ငန်းခွန် (အရောင်း)"
+      },
+      "description": {
+        "en_US": "Standard commercial tax rate applied to most goods & services",
+        "my_MM": "အများစုသော ကုန်ပစ္စည်းများနှင့် ဝန်ဆောင်မှုများပေါ် စည်းကြပ်သည့် ပုံမှန် ကုန်သွယ်လုပ်ငန်းခွန် နှုန်းထား"
+      },
+      "invoiceLabel": "5%",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "amountType": "percent",
+      "amount": "5.0",
+      "taxGroupXmlid": "l10n_mm_tax_group_5_commercial_tax",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "MM",
+      "repartitionLines": [
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_mm_account_2210",
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_mm_account_2210",
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mm_account_tax_sale_3_commercial_tax",
+      "name": {
+        "en_US": "3% Commercial Tax",
+        "my_MM": "၃% ကုန်သွယ်လုပ်ငန်းခွန် (အရောင်း)"
+      },
+      "description": {
+        "en_US": "Standard commercial tax rate applied to construction, repair,  hotel and tourism services",
+        "my_MM": "ဆောက်လုပ်ရေး၊ ပြင်ဆင်ထိန်းသိမ်းရေး၊ ဟိုတယ်နှင့် ခရီးသွားလာရေး ဝန်ဆောင်မှုများပေါ် စည်းကြပ်သည့် ပုံမှန် ကုန်သွယ်လုပ်ငန်းခွန် နှုန်းထား"
+      },
+      "invoiceLabel": "3%",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "amountType": "percent",
+      "amount": "3.0",
+      "taxGroupXmlid": "l10n_mm_tax_group_3_commercial_tax",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "MM",
+      "repartitionLines": [
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_mm_account_2210",
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_mm_account_2210",
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mm_account_tax_sale_1_commercial_tax",
+      "name": {
+        "en_US": "1% Commercial Tax",
+        "my_MM": "၁% ကုန်သွယ်လုပ်ငန်းခွန် (အရောင်း)"
+      },
+      "description": {
+        "en_US": "Standard commercial tax rate applied to sale of gold or jewellery or on the landed costs in case of imports from abroad.",
+        "my_MM": "ရွှေ သို့မဟုတ် ရွှေထည်ရတနာများ ရောင်းချခြင်း သို့မဟုတ် ပြည်ပမှ တင်သွင်းမှုတွင် ဆိပ်ကမ်းရောက်ရှိတန်ဖိုး (Landed Cost) ပေါ် စည်းကြပ်သည့် ပုံမှန် ကုန်သွယ်လုပ်ငန်းခွန် နှုန်းထား"
+      },
+      "invoiceLabel": "1%",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "amountType": "percent",
+      "amount": "1.0",
+      "taxGroupXmlid": "l10n_mm_tax_group_1_commercial_tax",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "MM",
+      "repartitionLines": [
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_mm_account_2210",
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_mm_account_2210",
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mm_account_tax_sale_15_commercial_tax",
+      "name": {
+        "en_US": "15% Commercial Tax",
+        "my_MM": "၁၅% ကုန်သွယ်လုပ်ငန်းခွန် (အရောင်း)"
+      },
+      "description": {
+        "en_US": "Standard commercial tax rate applied to income earned from internet services and etc.",
+        "my_MM": "အင်တာနက် ဝန်ဆောင်မှုစသည်တို့မှ ရရှိသော ဝင်ငွေပေါ် စည်းကြပ်သည့် ပုံမှန် ကုန်သွယ်လုပ်ငန်းခွန် နှုန်းထား"
+      },
+      "invoiceLabel": "15%",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "amountType": "percent",
+      "amount": "15.0",
+      "taxGroupXmlid": "l10n_mm_tax_group_15_commercial_tax",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "MM",
+      "repartitionLines": [
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_mm_account_2210",
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_mm_account_2210",
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mm_account_tax_sale_0_commercial_tax",
+      "name": {
+        "en_US": "0% Commercial Tax",
+        "my_MM": "၀% ကုန်သွယ်လုပ်ငန်းခွန် (အရောင်း)"
+      },
+      "description": {
+        "en_US": "Standard commercial tax rate applied to exports from Myanmar",
+        "my_MM": "မြန်မာနိုင်ငံမှ ပြည်ပသို့ တင်ပို့ရောင်းချမှုများပေါ် စည်းကြပ်သည့် ပုံမှန် ကုန်သွယ်လုပ်ငန်းခွန် နှုန်းထား"
+      },
+      "invoiceLabel": "0%",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "amountType": "percent",
+      "amount": "0.0",
+      "taxGroupXmlid": "l10n_mm_tax_group_0_commercial_tax",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "MM",
+      "repartitionLines": [
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_mm_account_2210",
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_mm_account_2210",
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mm_account_tax_sale_exempt_goods_and_services",
+      "name": {
+        "en_US": "Exempt Goods & Services",
+        "my_MM": "အခွန်ကင်းလွတ်ခွင့်ရ ကုန်ပစ္စည်းနှင့် ဝန်ဆောင်မှုများ"
+      },
+      "description": {
+        "en_US": "Goods and services specifically exempted from Commercial Tax under the prevailing Union Taxation Law and Commercial Tax Law.",
+        "my_MM": "ပြည်ထောင်စု၏ အခွန်အကောက်ဥပဒေနှင့် ကုန်သွယ်လုပ်ငန်းခွန်ဥပဒေအရ ကုန်သွယ်လုပ်ငန်းခွန် ကင်းလွတ်ခွင့်ပြုထားသော ကုန်ပစ္စည်းများနှင့် ဝန်ဆောင်မှုများ"
+      },
+      "invoiceLabel": "EXEMPT",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "amountType": "percent",
+      "amount": "0.0",
+      "taxGroupXmlid": "l10n_mm_tax_group_exempt",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "MM",
+      "repartitionLines": [
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_mm_account_2210",
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_mm_account_2210",
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mm_account_tax_sale_2_wht_on_govt_sales",
+      "name": {
+        "en_US": "2% WHT on Govt Sales",
+        "my_MM": "အစိုးရသို့ ရောင်းချခြင်းပေါ် ၂% ပင်ရင်းမှနုတ်ယူခွန်"
+      },
+      "description": {
+        "en_US": "Payment by governmental organizations and state-owned\r\nenterprises to resident citizens and resident foreigners for\r\nthe purchase of goods, work performed or supply of services\r\nwithin Myanmar",
+        "my_MM": "မြန်မာနိုင်ငံအတွင်း ကုန်ပစ္စည်းဝယ်ယူခြင်း၊ လုပ်ငန်းဆောင်ရွက်ခြင်း သို့မဟုတ် ဝန်ဆောင်မှုပေးခြင်းတို့အတွက် ပြည်တွင်းနေ နိုင်ငံသားများနှင့် ပြည်တွင်းနေ နိုင်ငံခြားသားများသို့ အစိုးရအဖွဲ့အစည်းများနှင့် နိုင်ငံပိုင်စီးပွားရေးအဖွဲ့အစည်းများမှ ပေးချေငွေ"
+      },
+      "invoiceLabel": "-2%",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "amountType": "percent",
+      "amount": "-2.0",
+      "taxGroupXmlid": "l10n_mm_tax_group_2_r_wht",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "MM",
+      "repartitionLines": [
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_mm_account_1130",
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_mm_account_1130",
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mm_account_tax_sale_10_r_wht_on_royalties",
+      "name": {
+        "en_US": "10% R WHT on Royalties",
+        "my_MM": "ပြည်တွင်း မူပိုင်ခွင့်ကြေးပေါ် ၁၀% ပင်ရင်းမှနုတ်ယူခွန်"
+      },
+      "description": {
+        "en_US": "Royalty payments to resident citizens and resident foreigners shall be subject to 10% Withholding Tax.",
+        "my_MM": "ပြည်တွင်းနေ နိုင်ငံသားများနှင့် ပြည်တွင်းနေ နိုင်ငံခြားသားများသို့ မူပိုင်ခွင့်ကြေး (Royalty) ပေးချေမှုများသည် ၁၀% ပင်ရင်းမှနုတ်ယူခွန် ပေးဆောင်ရမည်။"
+      },
+      "invoiceLabel": "-10%",
+      "typeTaxUse": "sale",
+      "taxScope": null,
+      "amountType": "percent",
+      "amount": "-10.0",
+      "taxGroupXmlid": "l10n_mm_tax_group_10_r_wht",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "MM",
+      "repartitionLines": [
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_mm_account_1130",
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_mm_account_1130",
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mm_account_tax_purchase_5_commercial_tax",
+      "name": {
+        "en_US": "5% Commercial Tax",
+        "my_MM": "၅% ကုန်သွယ်လုပ်ငန်းခွန် (အဝယ်)"
+      },
+      "description": {
+        "en_US": "Standard commercial tax rate applied to most goods & services",
+        "my_MM": "အများစုသော ကုန်ပစ္စည်းများနှင့် ဝန်ဆောင်မှုများပေါ် စည်းကြပ်သည့် ပုံမှန် ကုန်သွယ်လုပ်ငန်းခွန် နှုန်းထား"
+      },
+      "invoiceLabel": "5%",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "amountType": "percent",
+      "amount": "5.0",
+      "taxGroupXmlid": "l10n_mm_tax_group_5_commercial_tax",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "MM",
+      "repartitionLines": [
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_mm_account_1410",
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_mm_account_1410",
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mm_account_tax_purchase_3_commercial_tax",
+      "name": {
+        "en_US": "3% Commercial Tax",
+        "my_MM": "၃% ကုန်သွယ်လုပ်ငန်းခွန် (အဝယ်)"
+      },
+      "description": {
+        "en_US": "Standard commercial tax rate applied to construction, repair,  hotel and tourism services",
+        "my_MM": "ဆောက်လုပ်ရေး၊ ပြင်ဆင်ထိန်းသိမ်းရေး၊ ဟိုတယ်နှင့် ခရီးသွားလာရေး ဝန်ဆောင်မှုများပေါ် စည်းကြပ်သည့် ပုံမှန် ကုန်သွယ်လုပ်ငန်းခွန် နှုန်းထား"
+      },
+      "invoiceLabel": "3%",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "amountType": "percent",
+      "amount": "3.0",
+      "taxGroupXmlid": "l10n_mm_tax_group_3_commercial_tax",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "MM",
+      "repartitionLines": [
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_mm_account_1410",
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_mm_account_1410",
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mm_account_tax_purchase_1_commercial_tax",
+      "name": {
+        "en_US": "1% Commercial Tax",
+        "my_MM": "၁% ကုန်သွယ်လုပ်ငန်းခွန် (အဝယ်)"
+      },
+      "description": {
+        "en_US": "Standard commercial tax rate applied to sale of gold or jewellery or on the landed costs in case of imports from abroad.",
+        "my_MM": "ရွှေ သို့မဟုတ် ရွှေထည်ရတနာများ ရောင်းချခြင်း သို့မဟုတ် ပြည်ပမှ တင်သွင်းမှုတွင် ဆိပ်ကမ်းရောက်ရှိတန်ဖိုး (Landed Cost) ပေါ် စည်းကြပ်သည့် ပုံမှန် ကုန်သွယ်လုပ်ငန်းခွန် နှုန်းထား"
+      },
+      "invoiceLabel": "1%",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "amountType": "percent",
+      "amount": "1.0",
+      "taxGroupXmlid": "l10n_mm_tax_group_1_commercial_tax",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "MM",
+      "repartitionLines": [
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_mm_account_1410",
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_mm_account_1410",
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mm_account_tax_purchase_15_commercial_tax",
+      "name": {
+        "en_US": "15% Commercial Tax",
+        "my_MM": "၁၅% ကုန်သွယ်လုပ်ငန်းခွန် (အဝယ်)"
+      },
+      "description": {
+        "en_US": "Standard commercial tax rate applied to income earned from internet services and etc.",
+        "my_MM": "အင်တာနက် ဝန်ဆောင်မှုစသည်တို့မှ ရရှိသော ဝင်ငွေပေါ် စည်းကြပ်သည့် ပုံမှန် ကုန်သွယ်လုပ်ငန်းခွန် နှုန်းထား"
+      },
+      "invoiceLabel": "15%",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "amountType": "percent",
+      "amount": "15.0",
+      "taxGroupXmlid": "l10n_mm_tax_group_15_commercial_tax",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "MM",
+      "repartitionLines": [
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_mm_account_1410",
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_mm_account_1410",
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mm_account_tax_purchase_0_commercial_tax",
+      "name": {
+        "en_US": "0% Commercial Tax",
+        "my_MM": "၀% ကုန်သွယ်လုပ်ငန်းခွန် (အဝယ်)"
+      },
+      "description": {
+        "en_US": "Standard commercial tax rate applied to exports from Myanmar",
+        "my_MM": "မြန်မာနိုင်ငံမှ ပြည်ပသို့ တင်ပို့ရောင်းချမှုများပေါ် စည်းကြပ်သည့် ပုံမှန် ကုန်သွယ်လုပ်ငန်းခွန် နှုန်းထား"
+      },
+      "invoiceLabel": "0%",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "amountType": "percent",
+      "amount": "0.0",
+      "taxGroupXmlid": "l10n_mm_tax_group_0_commercial_tax",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "MM",
+      "repartitionLines": [
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_mm_account_1410",
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_mm_account_1410",
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mm_account_tax_purchase_exempt_goods_and_services",
+      "name": {
+        "en_US": "Exempt Goods & Services",
+        "my_MM": "အခွန်ကင်းလွတ်ခွင့်ရ ကုန်ပစ္စည်းနှင့် ဝန်ဆောင်မှုများ (အဝယ်)"
+      },
+      "description": {
+        "en_US": "Goods and services specifically exempted from Commercial Tax under the prevailing Union Taxation Law and Commercial Tax Law.",
+        "my_MM": "ပြည်ထောင်စု၏ အခွန်အကောက်ဥပဒေနှင့် ကုန်သွယ်လုပ်ငန်းခွန်ဥပဒေအရ ကုန်သွယ်လုပ်ငန်းခွန် ကင်းလွတ်ခွင့်ပြုထားသော ကုန်ပစ္စည်းများနှင့် ဝန်ဆောင်မှုများ"
+      },
+      "invoiceLabel": "EXEMPT",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "amountType": "percent",
+      "amount": "0.0",
+      "taxGroupXmlid": "l10n_mm_tax_group_exempt",
+      "isWithholdingTax": false,
+      "active": true,
+      "countryCode": "MM",
+      "repartitionLines": [
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_mm_account_1410",
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_mm_account_1410",
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mm_account_tax_purchase_2_5_nr_wht_on_purchases",
+      "name": {
+        "en_US": "2.5% NR WHT on Purchases",
+        "my_MM": "ပြည်ပမှ ဝယ်ယူမှုပေါ် ၂.၅% ပင်ရင်းမှနုတ်ယူခွန်"
+      },
+      "description": {
+        "en_US": "Payment by private enterprises registered in Myanmar to\r\nnon-resident foreigners for the purchase of goods within Myanmar",
+        "my_MM": "မြန်မာနိုင်ငံအတွင်း ကုန်ပစ္စည်းဝယ်ယူမှုများအတွက် မြန်မာနိုင်ငံ၌ မှတ်ပုံတင်ထားသော ပုဂ္ဂလိကလုပ်ငန်းများမှ ပြည်ပနေ နိုင်ငံခြားသားများသို့ ပေးချေငွေ"
+      },
+      "invoiceLabel": "-2.5%",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "amountType": "percent",
+      "amount": "-2.5",
+      "taxGroupXmlid": "l10n_mm_tax_group_2_5_nr_wht",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "MM",
+      "repartitionLines": [
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_mm_account_2025",
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_mm_account_2025",
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mm_account_tax_purchase_15_nr_interest_payments",
+      "name": {
+        "en_US": "15% NR Interest Payments",
+        "my_MM": "ပြည်ပ အတိုးပေးချေမှုပေါ် ၁၅% ပင်ရင်းမှနုတ်ယူခွန်"
+      },
+      "description": {
+        "en_US": "Any kind of interest payment to a non-resident foreigners shall be subject to 15% Withholding Tax",
+        "my_MM": "ပြည်ပနေ နိုင်ငံခြားသားများသို့ မည်သည့် အတိုးပေးချေမှုမဆို ၁၅% ပင်ရင်းမှနုတ်ယူခွန် ပေးဆောင်ရမည်။"
+      },
+      "invoiceLabel": "-15%",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "amountType": "percent",
+      "amount": "-15.0",
+      "taxGroupXmlid": "l10n_mm_tax_group_15_nr_wht",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "MM",
+      "repartitionLines": [
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_mm_account_2025",
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_mm_account_2025",
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mm_account_tax_purchase_15_nr_wht_on_purchases",
+      "name": {
+        "en_US": "15% NR WHT on Purchases",
+        "my_MM": "ပြည်ပ မူပိုင်ခွင့်/ဝန်ဆောင်မှုပေါ် ၁၅% ပင်ရင်းမှနုတ်ယူခွန်"
+      },
+      "description": {
+        "en_US": "Royalty payments to non-resident foreigners for the use of licenses, trademarks, copy rights, etc., shall be subject to 15% Withholding Tax.",
+        "my_MM": "လိုင်စင်၊ ကုန်အမှတ်တံဆိပ်၊ မူပိုင်ခွင့် စသည်တို့ အသုံးပြုခအတွက် ပြည်ပနေ နိုင်ငံခြားသားများသို့ မူပိုင်ခွင့်ကြေး ပေးချေမှုများသည် ၁၅% ပင်ရင်းမှနုတ်ယူခွန် ပေးဆောင်ရမည်။"
+      },
+      "invoiceLabel": "-15%",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "amountType": "percent",
+      "amount": "-15.0",
+      "taxGroupXmlid": "l10n_mm_tax_group_15_nr_wht",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "MM",
+      "repartitionLines": [
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_mm_account_2025",
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_mm_account_2025",
+          "useInTaxClosing": true
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_mm_account_tax_purchase_10_r_wht_on_purchases",
+      "name": {
+        "en_US": "10% R WHT on Purchases",
+        "my_MM": "ပြည်တွင်း မူပိုင်ခွင့်ကြေးပေါ် ၁၀% ပင်ရင်းမှနုတ်ယူခွန်"
+      },
+      "description": {
+        "en_US": "Royalty payments to resident citizens and resident foreigners shall be subject to 10% Withholding Tax.",
+        "my_MM": "ပြည်တွင်းနေ နိုင်ငံသားများနှင့် ပြည်တွင်းနေ နိုင်ငံခြားသားများသို့ မူပိုင်ခွင့်ကြေး (Royalty) ပေးချေမှုများသည် ၁၀% ပင်ရင်းမှနုတ်ယူခွန် ပေးဆောင်ရမည်။"
+      },
+      "invoiceLabel": "-10%",
+      "typeTaxUse": "purchase",
+      "taxScope": null,
+      "amountType": "percent",
+      "amount": "-10.0",
+      "taxGroupXmlid": "l10n_mm_tax_group_10_r_wht",
+      "isWithholdingTax": true,
+      "active": true,
+      "countryCode": "MM",
+      "repartitionLines": [
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "invoice",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "invoice",
+          "accountXmlid": "l10n_mm_account_2025",
+          "useInTaxClosing": true
+        },
+        {
+          "factorPercent": null,
+          "repartitionType": "base",
+          "documentType": "refund",
+          "accountXmlid": null,
+          "useInTaxClosing": null
+        },
+        {
+          "factorPercent": "100",
+          "repartitionType": "tax",
+          "documentType": "refund",
+          "accountXmlid": "l10n_mm_account_2025",
+          "useInTaxClosing": true
+        }
+      ]
+    }
+  ]
+}

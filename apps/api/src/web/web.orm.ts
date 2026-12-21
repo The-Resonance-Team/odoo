@@ -37,6 +37,7 @@ const READ_METHODS: readonly string[] = [
   'action_get',
   'get_formview_id',
   'get_record_default_action',
+  'web_name_search',
 ];
 
 /** Odoo's orm_plugin UPDATE_METHODS plus the other model methods that write. */
@@ -124,7 +125,7 @@ async function nameSearch(
   const operator = typeof operatorValue === 'string' ? operatorValue : 'ilike';
   const limitValue = args[3] ?? kwargs.limit;
   const limit = typeof limitValue === 'number' ? limitValue : 100;
-  const records = await matchingRecords(prisma, descriptor, args[1] ?? kwargs.args);
+  const records = await matchingRecords(prisma, descriptor, args[1] ?? kwargs.domain);
   const matched =
     name === ''
       ? records
@@ -139,6 +140,39 @@ async function nameSearch(
     Number(record.id),
     typeof record.name === 'string' ? record.name : String(record.name ?? ''),
   ]);
+}
+
+/**
+ * web_name_search(name, domain, operator, limit, specification): name_search
+ * plus a structured read of the matched records.
+ * Odoo 20: addons/web/models/models.py, web_name_search (lines 60-124).
+ */
+async function webNameSearch(
+  prisma: PrismaService,
+  descriptor: ModelDescriptor,
+  args: readonly unknown[],
+  kwargs: Readonly<Record<string, unknown>>,
+): Promise<OrmRecord[]> {
+  const specificationValue = args[4] ?? kwargs.specification;
+  const pairs = await nameSearch(prisma, descriptor, args, kwargs);
+  const values = await webRead(
+    prisma,
+    descriptor,
+    pairs.map(([id]) => id),
+    specificationValue,
+  );
+  if (
+    typeof specificationValue === 'object' &&
+    specificationValue !== null &&
+    !Array.isArray(specificationValue) &&
+    'display_name' in specificationValue
+  ) {
+    // Odoo adds the formatted display name next to the requested fields.
+    values.forEach((value, index) => {
+      value.__formatted_display_name = value.display_name ?? pairs[index]?.[1] ?? '';
+    });
+  }
+  return values;
 }
 
 /**
@@ -210,6 +244,10 @@ export async function callModel(
     if (method === 'read_progress_bar') {
       // The kanban progress bar counts per column and state.
       return await readProgressBar(prisma, descriptor, args, kwargs);
+    }
+    if (method === 'web_name_search') {
+      // The autocomplete's structured name search.
+      return await webNameSearch(prisma, descriptor, args, kwargs);
     }
     if (model === 'res.users' && method === 'action_get') {
       // res_users.py action_get: the user menu's preferences action.

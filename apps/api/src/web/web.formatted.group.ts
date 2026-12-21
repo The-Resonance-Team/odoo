@@ -38,8 +38,9 @@ export async function readGroupRows(
   offset: number,
   limit: number | undefined,
   order: string | undefined,
+  context?: unknown,
 ): Promise<Record<string, unknown>[]> {
-  const records = await matchingRecords(prisma, descriptor, domain);
+  const records = await matchingRecords(prisma, descriptor, domain, context);
   const rows = groupRecords(records, groupby, descriptor.fields);
   const sorted = sortGroups(rows, groupby, aggregates, order);
   const filtered =
@@ -82,6 +83,7 @@ export async function formattedReadGroup(
     offset,
     limit,
     order,
+    kwargs.context,
   );
 }
 
@@ -105,7 +107,18 @@ export async function formattedReadGroupingSets(
   const order = typeof orderValue === 'string' && orderValue.trim() !== '' ? orderValue : undefined;
   return Promise.all(
     sets.map((groupby) =>
-      readGroupRows(prisma, descriptor, domain, groupby, aggregates, [], 0, undefined, order),
+      readGroupRows(
+        prisma,
+        descriptor,
+        domain,
+        groupby,
+        aggregates,
+        [],
+        0,
+        undefined,
+        order,
+        kwargs.context,
+      ),
     ),
   );
 }

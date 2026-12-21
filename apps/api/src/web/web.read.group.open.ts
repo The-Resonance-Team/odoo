@@ -38,6 +38,8 @@ interface LevelOptions {
   readonly unfoldSpec: unknown;
   readonly unfoldDefaultLimit: number;
   readonly maxOpened: number;
+  /** The request context: active_test and max_number_opened_groups read it. */
+  readonly context?: unknown;
 }
 
 /** The records order of an opened group (Odoo's order_searches). */
@@ -79,7 +81,7 @@ async function readLevel(
   options: LevelOptions,
 ): Promise<{ groups: Record<string, unknown>[]; length: number }> {
   const spec = options.groupby[0];
-  const records = await matchingRecords(prisma, descriptor, parentDomain);
+  const records = await matchingRecords(prisma, descriptor, parentDomain, options.context);
   const rows = groupRecords(records, [spec], descriptor.fields);
   const sorted = sortGroups(rows, [...options.groupby], [...options.aggregates], options.order);
   const page = sorted.slice(offset, limit !== undefined && limit > 0 ? offset + limit : undefined);
@@ -247,6 +249,7 @@ export async function webReadGroup(
       unfoldSpec: kwargs.unfold_read_specification ?? {},
       unfoldDefaultLimit: numberOrUndefined(kwargs.unfold_read_default_limit) ?? 80,
       maxOpened: numberOrUndefined(context.max_number_opened_groups) ?? 10,
+      context: kwargs.context,
     },
   );
   await addGroupbyValues(

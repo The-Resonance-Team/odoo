@@ -49,6 +49,7 @@ export async function readProgressBar(
     0,
     undefined,
     undefined,
+    kwargs.context,
   );
   const result: Record<string, Record<string, number>> = {};
   for (const group of groups) {

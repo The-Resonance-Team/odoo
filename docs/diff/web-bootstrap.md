@@ -70,6 +70,10 @@ the action load of `ir.actions.actions`, and `/web/dataset/call_kw`. The copied 
 - `res.users.action_get` loads `base.action_res_users_my` by xmlid through the action
   loader; `get_formview_id` is the default `False` and `get_record_default_action`
   returns the current-record form action (`res_users.py:833`, `ir_ui_view.py:3296`).
+- Every search-like method applies Odoo's implicit active filter
+  (`_search`, `odoo/orm/models.py:4868`): inactive records are hidden when the
+  model has an `active` field, unless `context.active_test` is false or the domain
+  already conditions on `active`. Reads by id are not filtered.
 - `web_name_search(name, domain, operator, limit, specification)` runs `name_search`
   and reads the matched records per specification, adding `__formatted_display_name`
   when `display_name` is requested (`addons/web/models/models.py:60-124`). The domain

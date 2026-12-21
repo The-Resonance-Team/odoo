@@ -80,6 +80,7 @@ Every call the client makes at boot and on the home menu goes to the API:
 | `/web/session/authenticate` | `POST /web/session/authenticate` |
 | `/web/session/logout` (fetch) | `POST /web/session/logout` |
 | `/web/webclient/translations` (fetch) | `GET /web/webclient/translations` |
+| `/web/webclient/version_info` | `POST /web/webclient/version_info` |
 | `/web/webclient/load_menus` | `POST /web/webclient/load_menus` |
 | `/web/action/load` | `POST /web/action/load` |
 | `res.users.has_group` | `POST /web/dataset/call_kw` |
@@ -112,7 +113,9 @@ route keeps using Odoo's JSON-RPC transport:
   `formatted_read_group`;
 - controller paths, such as `/web/action/run`,
   `/web/action/load_breadcrumbs`, `/web/dataset/call_button/...`,
-  `/web/breadcrumb/...`, `/web/static/...` and `/web/image/...`.
+  `/web/breadcrumb/...`, `/web/static/...` and `/web/image/...`;
+- the identity-check flow (`/web/session/identity/check`,
+  `/web/session/fingerprint/check`), which the rewrite does not enable.
 ## Boot compatibility with the rewrite API
 
 The copied client expects Odoo's HTTP bootstrap endpoints, which the rewrite
@@ -124,9 +127,9 @@ documented where it lives:
 - the translations response carries the same (empty) hash as the request, so
   `LocalizationPlugin` never applies its `lang_parameters`; the boot applies
   them instead.
-- the first menu opens the `home` client action, which waits on
-  `/web/webclient/version_info` (not exposed) and reloads the page; the boot
-  keeps Odoo's redirect for deep links but stays at the root URL.
+- the first menu opens the `home` client action, which reloads the page
+  after its `/web/webclient/version_info` ping; the boot keeps Odoo's redirect
+  for deep links but stays at the root URL.
 - the API has no company yet, while Odoo's navbar requires one; the session
   mapping carries a placeholder company and an empty user context
   (`src/core/session.ts`).

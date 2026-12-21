@@ -12,8 +12,8 @@ const DEFAULT_LANGUAGE = 'en_US';
 /** odoo.http.DEFAULT_MAX_CONTENT_LENGTH (128 MiB), the web.max_file_upload_size default. */
 const DEFAULT_MAX_FILE_UPLOAD_SIZE = 128 * 1024 * 1024;
 const DEFAULT_ACTIVE_IDS_LIMIT = 20000;
-const SERVER_VERSION = '20.0';
-const SERVER_VERSION_INFO = [20, 0, 0, 'final', 0, ''] as const;
+export const SERVER_VERSION = '20.0';
+export const SERVER_VERSION_INFO = [20, 0, 0, 'final', 0, ''] as const;
 const SUPPORT_URL = 'https://www.odoo.com/buy';
 
 /** ir.ui.view._get_view_info() + get_view_info(): the view types the client registers. */

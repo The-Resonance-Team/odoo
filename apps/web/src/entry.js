@@ -74,10 +74,10 @@ async function boot() {
     locale: lang,
   });
 
-  // The API's first app opens Odoo's "home" client action, which waits on
-  // /web/webclient/version_info (not exposed by the API) and then reloads the
-  // page: at the root URL that retries or reloads forever. Keep Odoo's redirect
-  // for a deep link, and stay put when the URL is already the root.
+  // The API's first app opens Odoo's "home" client action, which reloads the
+  // page after its /web/webclient/version_info ping: at the root URL that
+  // reloads forever. Keep Odoo's redirect for a deep link, and stay put when
+  // the URL is already the root.
   const { registry } = await import('@web/core/registry');
   registry.category('actions').add(
     'home',

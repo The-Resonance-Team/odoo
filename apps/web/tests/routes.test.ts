@@ -50,6 +50,13 @@ describe('routes', () => {
     expect(calls[0]?.url).toBe('http://api.test/web/webclient/translations?lang=vi_VN');
   });
 
+  test('the version_info ping of the home action is routed', async () => {
+    const { calls, client } = recordingClient();
+    await client.rpc('/web/webclient/version_info', {});
+    expect(calls[0]?.url).toBe('http://api.test/web/webclient/version_info');
+    expect(calls[0]?.init?.method).toBe('POST');
+  });
+
   test('the menu and action bootstrap calls keep their routes', () => {
     const { client } = recordingClient();
     expect(client.routeFor(parseRpcCall('/web/webclient/load_menus', {}))).toBeDefined();

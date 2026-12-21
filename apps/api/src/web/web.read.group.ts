@@ -4,11 +4,11 @@ import type { AggregateSpec, GroupRow, GroupbySpec } from './web.groupby';
 import type { ModelDescriptor } from './web.models';
 import type { OrmRecord } from './web.types';
 
-/** A group after formatting: the webclient dict, its server value and its domain. */
+/** A group after formatting: the webclient dict, its server values and its domain. */
 export interface FormattedGroup {
   readonly dict: Record<string, unknown>;
-  /** The value the client sends back in opening_info. */
-  readonly serverValue: unknown;
+  /** The value per level the client sends back in opening_info. */
+  readonly serverValues: unknown[];
   readonly domain: unknown[];
 }
 
@@ -100,23 +100,26 @@ function orderTerms(
   aggregates: AggregateSpec[],
 ): OrderTerm[] {
   const terms: OrderTerm[] = [];
-  const field = groupby[0].field;
   for (const part of order ? order.split(',') : []) {
     const [name, direction, nulls, placement] = part.trim().split(/\s+/);
     if (!name) continue;
     const desc = direction?.toLowerCase() === 'desc';
     const nullsFirst =
       nulls?.toLowerCase() === 'nulls' ? placement?.toLowerCase() === 'first' : undefined;
-    if (name === field || name.startsWith(field + ':')) {
-      terms.push({ group: true, spec: name, desc, nullsFirst });
+    const level = groupby.find((spec) => name === spec.field || name.startsWith(spec.field + ':'));
+    if (level !== undefined) {
+      terms.push({ group: true, spec: level.spec, desc, nullsFirst });
     } else {
       const aggregate = aggregates.find((item) => item.spec.startsWith(name + ':'));
       if (aggregate) terms.push({ group: false, spec: aggregate.spec, desc, nullsFirst });
     }
   }
   // Remaining groupby fields are ordered ascending, like Odoo's order_spec + groupby.
-  if (!terms.some((term) => term.group))
-    terms.push({ group: true, spec: groupby[0].spec, desc: false });
+  for (const spec of groupby) {
+    if (!terms.some((term) => term.group && term.spec === spec.spec)) {
+      terms.push({ group: true, spec: spec.spec, desc: false });
+    }
+  }
   return terms;
 }
 
@@ -130,7 +133,10 @@ export function sortGroups(
   const terms = orderTerms(order, groupby, aggregates);
   const aggregateBySpec = new Map(aggregates.map((aggregate) => [aggregate.spec, aggregate]));
   const valueOf = (row: GroupRow, term: OrderTerm): unknown => {
-    if (term.group) return row.value;
+    if (term.group) {
+      const index = groupby.findIndex((spec) => spec.spec === term.spec);
+      return index === -1 ? undefined : row.values[index];
+    }
     const aggregate = aggregateBySpec.get(term.spec);
     return aggregate ? aggregateValue(aggregate, row.records) : undefined;
   };
@@ -168,53 +174,64 @@ export function groupLength(
   return shown + offset;
 }
 
-/**
- * One formatted group (odoo _web_read_group_format): the groupby value, the
- * extra domain and the aggregates.
- */
-export function formatGroup(
+/** One groupby value formatted like Odoo's _web_read_group_groupby_formatter. */
+function formatValue(
   descriptor: ModelDescriptor,
   spec: GroupbySpec,
-  aggregates: readonly AggregateSpec[],
-  row: GroupRow,
-): FormattedGroup {
+  value: unknown,
+): { formatted: unknown; serverValue: unknown; domain: unknown[] } {
   const metadata = descriptor.fields[spec.field];
-  const dict: Record<string, unknown> = {};
-  let domain: unknown[];
-  let serverValue: unknown = row.value;
   const isTimeGranularity =
     spec.granularity !== undefined &&
     ['hour', 'day', 'week', 'month', 'quarter', 'year'].includes(spec.granularity);
   if ((metadata.type === 'date' || metadata.type === 'datetime') && isTimeGranularity) {
-    if (typeof row.value !== 'string') {
-      dict[spec.spec] = false;
-      domain = [[spec.field, '=', false]];
-      serverValue = false;
-    } else {
-      const start = new Date(row.value.replace(' ', 'T') + 'Z');
-      const { end } = bucketBounds(start, spec.granularity);
-      dict[spec.spec] = [row.value, groupLabel(start, spec.granularity)];
-      domain = [
-        [spec.field, '>=', row.value],
-        [spec.field, '<', serializeDate(end, metadata.type)],
-      ];
+    if (typeof value !== 'string') {
+      return { formatted: false, serverValue: false, domain: [[spec.field, '=', false]] };
     }
-  } else if (metadata.type === 'many2one') {
-    const pair = Array.isArray(row.value)
-      ? row.value
-      : row.value === false
-        ? false
-        : [row.value, ''];
-    dict[spec.spec] = pair;
-    serverValue = pair === false ? false : pair[0];
-    domain = [[spec.field, '=', pair === false ? false : pair[0]]];
-  } else {
-    dict[spec.spec] = row.value;
-    domain = [[spec.field, '=', row.value]];
+    const start = new Date(value.replace(' ', 'T') + 'Z');
+    const { end } = bucketBounds(start, spec.granularity);
+    return {
+      formatted: [value, groupLabel(start, spec.granularity)],
+      serverValue: value,
+      domain: [
+        [spec.field, '>=', value],
+        [spec.field, '<', serializeDate(end, metadata.type)],
+      ],
+    };
   }
+  if (metadata.type === 'many2one') {
+    const pair = Array.isArray(value) ? value : value === false ? false : [value, ''];
+    return {
+      formatted: pair,
+      serverValue: pair === false ? false : pair[0],
+      domain: [[spec.field, '=', pair === false ? false : pair[0]]],
+    };
+  }
+  return { formatted: value, serverValue: value, domain: [[spec.field, '=', value]] };
+}
+
+/**
+ * One formatted group (odoo _web_read_group_format): every groupby value, the
+ * combined extra domain and the aggregates.
+ */
+export function formatGroup(
+  descriptor: ModelDescriptor,
+  specs: readonly GroupbySpec[],
+  aggregates: readonly AggregateSpec[],
+  row: GroupRow,
+): FormattedGroup {
+  const dict: Record<string, unknown> = {};
+  const serverValues: unknown[] = [];
+  const domain: unknown[] = [];
+  specs.forEach((spec, index) => {
+    const value = formatValue(descriptor, spec, row.values[index]);
+    dict[spec.spec] = value.formatted;
+    serverValues.push(value.serverValue);
+    domain.push(...value.domain);
+  });
   dict.__extra_domain = domain;
   for (const aggregate of aggregates) {
     dict[aggregate.spec] = aggregateValue(aggregate, row.records);
   }
-  return { dict, serverValue, domain };
+  return { dict, serverValues, domain };
 }

@@ -33,6 +33,8 @@ export const ROUTED_METHODS: readonly string[] = [
   'web_read',
   'web_search_read',
   'web_read_group',
+  'formatted_read_group',
+  'formatted_read_grouping_sets',
 ];
 
 /** A call the API dispatcher answers: one call_kw body with the parsed call. */

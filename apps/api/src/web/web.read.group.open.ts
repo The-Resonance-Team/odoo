@@ -1,3 +1,4 @@
+import { BadRequestException } from '@nestjs/common';
 import type { PrismaService } from '@odoo/pkg-db';
 
 import { matchesDomain } from './web.mappers';
@@ -79,11 +80,11 @@ async function readLevel(
 ): Promise<{ groups: Record<string, unknown>[]; length: number }> {
   const spec = options.groupby[0];
   const records = await matchingRecords(prisma, descriptor, parentDomain);
-  const rows = groupRecords(records, spec, descriptor.fields[spec.field]);
+  const rows = groupRecords(records, [spec], descriptor.fields);
   const sorted = sortGroups(rows, [...options.groupby], [...options.aggregates], options.order);
   const page = sorted.slice(offset, limit !== undefined && limit > 0 ? offset + limit : undefined);
   const length = groupLength(page.length, offset, limit, sorted.length);
-  const groups = page.map((row) => formatGroup(descriptor, spec, options.aggregates, row));
+  const groups = page.map((row) => formatGroup(descriptor, [spec], options.aggregates, row));
 
   const opening = new Map(
     (options.openingInfo ?? []).map((info) => [JSON.stringify(info.value ?? false), info]),
@@ -98,7 +99,7 @@ async function readLevel(
   let opened = 0;
   const pending: Promise<void>[] = [];
   for (const group of groups) {
-    const info = opening.get(JSON.stringify(group.serverValue));
+    const info = opening.get(JSON.stringify(group.serverValues[0]));
     let groupLimit = options.unfoldDefaultLimit;
     let groupOffset = 0;
     let progressbarDomain: unknown[] | undefined;
@@ -222,6 +223,7 @@ export async function webReadGroup(
 ): Promise<{ groups: Record<string, unknown>[]; length: number }> {
   const domain = domainOf(args, kwargs);
   const groupby = parseGroupby(args[1] ?? kwargs.groupby, descriptor.fields);
+  if (groupby.length === 0) throw new BadRequestException('Need at least one item to groupby');
   const aggregates = parseAggregates(args[2] ?? kwargs.aggregates, descriptor.fields);
   const limit = numberOrUndefined(args[3] ?? kwargs.limit);
   const offset = numberOrUndefined(args[4] ?? kwargs.offset) ?? 0;

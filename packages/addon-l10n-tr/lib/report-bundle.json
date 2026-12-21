@@ -1,0 +1,1656 @@
+{
+  "provenance": {
+    "module": "l10n_tr",
+    "odooCommit": "67611077d3ee",
+    "sources": ["data/account_tax_report_data.xml", "data/account_tax_report_stamp_tax.xml"]
+  },
+  "reports": [
+    {
+      "xmlid": "turkey_tax_report",
+      "name": {
+        "en_US": "Tax Report",
+        "tr_TR": "Vergi Raporu"
+      },
+      "rootReportRef": "account.generic_tax_report",
+      "countryRef": "base.tr",
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "sequence": 10,
+      "columns": [
+        {
+          "xmlid": "tr_base_column",
+          "sequence": 20,
+          "name": {
+            "en_US": "Base",
+            "tr_TR": "Temel"
+          },
+          "expressionLabel": "base",
+          "figureType": null
+        },
+        {
+          "xmlid": "tr_tax_column",
+          "sequence": 30,
+          "name": {
+            "en_US": "Tax",
+            "tr_TR": "Vergi"
+          },
+          "expressionLabel": "tax",
+          "figureType": null
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "purchases_vat",
+          "code": null,
+          "name": {
+            "en_US": "Purchases VAT",
+            "tr_TR": "KDV satın alma işlemleri"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 40,
+          "expressions": [],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "purchases_vat_line_0",
+          "code": "PUR_0",
+          "name": {
+            "en_US": "Purchases 0% VAT",
+            "tr_TR": "Satın alımlarda %0 KDV"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "purchases_vat",
+          "sequence": 50,
+          "expressions": [
+            {
+              "xmlid": "purchases_vat_expression_0_balance",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "PUR_BASE_0",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["PUR_BASE_0"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "purchases_vat_expression_0_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "PUR_TAX_0",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["PUR_TAX_0"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "purchases_vat_line_1",
+          "code": "PUR_1",
+          "name": {
+            "en_US": "Purchases 1% VAT",
+            "tr_TR": "Satın alımlarda %1 KDV"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "purchases_vat",
+          "sequence": 60,
+          "expressions": [
+            {
+              "xmlid": "purchases_vat_expression_1_balance",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "PUR_BASE_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["PUR_BASE_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "purchases_vat_expression_1_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "PUR_TAX_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["PUR_TAX_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "purchases_vat_line_10",
+          "code": "PUR_10",
+          "name": {
+            "en_US": "Purchases 10% VAT",
+            "tr_TR": "Satın alımlarda %10 KDV"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "purchases_vat",
+          "sequence": 70,
+          "expressions": [
+            {
+              "xmlid": "purchases_vat_expression_10_balance",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "PUR_BASE_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["PUR_BASE_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "purchases_vat_expression_10_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "PUR_TAX_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["PUR_TAX_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "purchases_vat_line_20",
+          "code": "PUR_20",
+          "name": {
+            "en_US": "Purchases 20% VAT",
+            "tr_TR": "Satın alımlarda %20 KDV"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "purchases_vat",
+          "sequence": 80,
+          "expressions": [
+            {
+              "xmlid": "purchases_vat_expression_20_balance",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "PUR_BASE_20",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["PUR_BASE_20"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "purchases_vat_expression_20_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "PUR_TAX_20",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["PUR_TAX_20"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "sales_vat",
+          "code": null,
+          "name": {
+            "en_US": "Sales VAT",
+            "tr_TR": "Satış KDV'si"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 90,
+          "expressions": [],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "sales_vat_line_0",
+          "code": "SAL_0",
+          "name": {
+            "en_US": "Export Sales 0%",
+            "tr_TR": "İhracat Satışları %0"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "sales_vat",
+          "sequence": 100,
+          "expressions": [
+            {
+              "xmlid": "sales_vat_expression_0_balance",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "-SAL_BASE_0",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SAL_BASE_0"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "sales_vat_line_1",
+          "code": "SAL_1",
+          "name": {
+            "en_US": "Sales 1% VAT",
+            "tr_TR": "Satışlar %1 KDV"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "sales_vat",
+          "sequence": 110,
+          "expressions": [
+            {
+              "xmlid": "sales_vat_expression_1_balance",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "-SAL_BASE_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SAL_BASE_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "sales_vat_expression_1_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-SAL_TAX_1",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SAL_TAX_1"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "sales_vat_line_10",
+          "code": "SAL_10",
+          "name": {
+            "en_US": "Sales 10% VAT",
+            "tr_TR": "Satışlar %10 KDV"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "sales_vat",
+          "sequence": 120,
+          "expressions": [
+            {
+              "xmlid": "sales_vat_expression_10_balance",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "-SAL_BASE_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SAL_BASE_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "sales_vat_expression_10_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-SAL_TAX_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SAL_TAX_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "sales_vat_line_20",
+          "code": "SAL_20",
+          "name": {
+            "en_US": "Sales 20% VAT",
+            "tr_TR": "Satışlar %20 KDV"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "sales_vat",
+          "sequence": 130,
+          "expressions": [
+            {
+              "xmlid": "sales_vat_expression_20_balance",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "-SAL_BASE_20",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SAL_BASE_20"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "sales_vat_expression_20_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-SAL_TAX_20",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SAL_TAX_20"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "purchases_wh",
+          "code": null,
+          "name": {
+            "en_US": "Purchases Withholding",
+            "tr_TR": "Satın Alma Stopajı"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 140,
+          "expressions": [],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "purchases_wh_line_2",
+          "code": "PUR_WH_2",
+          "name": {
+            "en_US": "Purchases Withholding 20% (2/10)",
+            "tr_TR": "Alımlarda Stopaj %20 (2/10)"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "purchases_wh",
+          "sequence": 150,
+          "expressions": [
+            {
+              "xmlid": "purchases_wh_expression_2_balance",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "PUR_20_BASE_2_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["PUR_20_BASE_2_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "purchases_wh_expression_2_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-PUR_20_TAX_2_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["PUR_20_TAX_2_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "purchases_wh_line_3",
+          "code": "PUR_WH_3",
+          "name": {
+            "en_US": "Purchases Withholding 20% (3/10)",
+            "tr_TR": "Alımlarda Stopaj %20 (3/10)"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "purchases_wh",
+          "sequence": 160,
+          "expressions": [
+            {
+              "xmlid": "purchases_wh_expression_3_balance",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "PUR_20_BASE_3_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["PUR_20_BASE_3_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "purchases_wh_expression_3_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-PUR_20_TAX_3_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["PUR_20_TAX_3_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "purchases_wh_line_4",
+          "code": "PUR_WH_4",
+          "name": {
+            "en_US": "Purchases Withholding 20% (4/10)",
+            "tr_TR": "Alımlarda Stopaj %20 (4/10)"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "purchases_wh",
+          "sequence": 170,
+          "expressions": [
+            {
+              "xmlid": "purchases_wh_expression_4_balance",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "PUR_20_BASE_4_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["PUR_20_BASE_4_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "purchases_wh_expression_4_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-PUR_20_TAX_4_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["PUR_20_TAX_4_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "purchases_wh_line_5",
+          "code": "PUR_WH_5",
+          "name": {
+            "en_US": "Purchases Withholding 20% (5/10)",
+            "tr_TR": "Alımlarda Stopaj %20 (5/10)"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "purchases_wh",
+          "sequence": 180,
+          "expressions": [
+            {
+              "xmlid": "purchases_wh_expression_5_balance",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "PUR_20_BASE_5_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["PUR_20_BASE_5_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "purchases_wh_expression_5_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-PUR_20_TAX_5_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["PUR_20_TAX_5_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "purchases_wh_line_7",
+          "code": "PUR_WH_7",
+          "name": {
+            "en_US": "Purchases Withholding 20% (7/10)",
+            "tr_TR": "Alımlarda Stopaj %20 (7/10)"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "purchases_wh",
+          "sequence": 190,
+          "expressions": [
+            {
+              "xmlid": "purchases_wh_expression_7_balance",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "PUR_20_BASE_7_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["PUR_20_BASE_7_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "purchases_wh_expression_7_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-PUR_20_TAX_7_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["PUR_20_TAX_7_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "purchases_wh_line_9",
+          "code": "PUR_WH_9",
+          "name": {
+            "en_US": "Purchases Withholding 20% (9/10)",
+            "tr_TR": "Alımlarda Stopaj %20 (9/10)"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "purchases_wh",
+          "sequence": 200,
+          "expressions": [
+            {
+              "xmlid": "purchases_wh_expression_9_balance",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "PUR_20_BASE_9_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["PUR_20_BASE_9_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "purchases_wh_expression_9_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-PUR_20_TAX_9_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["PUR_20_TAX_9_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "purchases_wh_line_10",
+          "code": "PUR_WH_10",
+          "name": {
+            "en_US": "Purchases Withholding 20% (10/10)",
+            "tr_TR": "Alımlarda Stopaj %20 (10/10)"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "purchases_wh",
+          "sequence": 210,
+          "expressions": [
+            {
+              "xmlid": "purchases_wh_expression_10_balance",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "PUR_20_BASE_10_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["PUR_20_BASE_10_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "purchases_wh_expression_10_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-PUR_20_TAX_10_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["PUR_20_TAX_10_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "sales_wh",
+          "code": null,
+          "name": {
+            "en_US": "Sales Withholding",
+            "tr_TR": "Satış Stopajı"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 220,
+          "expressions": [],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "sales_wh_line_2",
+          "code": "SAL_WH_2",
+          "name": {
+            "en_US": "Sales Withholding 20% (2/10)",
+            "tr_TR": "Satış Stopajı %20 (2/10)"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "sales_wh",
+          "sequence": 230,
+          "expressions": [
+            {
+              "xmlid": "sales_wh_expression_2_balance",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "-SAL_20_BASE_2_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SAL_20_BASE_2_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "sales_wh_expression_2_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "SAL_20_TAX_2_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SAL_20_TAX_2_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "sales_wh_line_3",
+          "code": "SAL_WH_3",
+          "name": {
+            "en_US": "Sales Withholding 20% (3/10)",
+            "tr_TR": "Satış Stopajı %20 (3/10)"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "sales_wh",
+          "sequence": 240,
+          "expressions": [
+            {
+              "xmlid": "sales_wh_expression_3_balance",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "-SAL_20_BASE_3_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SAL_20_BASE_3_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "sales_wh_expression_3_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "SAL_20_TAX_3_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SAL_20_TAX_3_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "sales_wh_line_4",
+          "code": "SAL_WH_4",
+          "name": {
+            "en_US": "Sales Withholding 20% (4/10)",
+            "tr_TR": "Satış Stopajı %20 (4/10)"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "sales_wh",
+          "sequence": 250,
+          "expressions": [
+            {
+              "xmlid": "sales_wh_expression_4_balance",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "-SAL_20_BASE_4_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SAL_20_BASE_4_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "sales_wh_expression_4_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "SAL_20_TAX_4_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SAL_20_TAX_4_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "sales_wh_line_5",
+          "code": "SAL_WH_5",
+          "name": {
+            "en_US": "Sales Withholding 20% (5/10)",
+            "tr_TR": "Satış Stopajı %20 (5/10)"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "sales_wh",
+          "sequence": 260,
+          "expressions": [
+            {
+              "xmlid": "sales_wh_expression_5_balance",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "-SAL_20_BASE_5_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SAL_20_BASE_5_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "sales_wh_expression_5_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "SAL_20_TAX_5_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SAL_20_TAX_5_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "sales_wh_line_7",
+          "code": "SAL_WH_7",
+          "name": {
+            "en_US": "Sales Withholding 20% (7/10)",
+            "tr_TR": "Satış Stopajı %20 (7/10)"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "sales_wh",
+          "sequence": 270,
+          "expressions": [
+            {
+              "xmlid": "sales_wh_expression_7_balance",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "-SAL_20_BASE_7_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SAL_20_BASE_7_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "sales_wh_expression_7_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "SAL_20_TAX_7_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SAL_20_TAX_7_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "sales_wh_line_9",
+          "code": "SAL_WH_9",
+          "name": {
+            "en_US": "Sales Withholding 20% (9/10)",
+            "tr_TR": "Satış Stopajı %20 (9/10)"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "sales_wh",
+          "sequence": 280,
+          "expressions": [
+            {
+              "xmlid": "sales_wh_expression_9_balance",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "-SAL_20_BASE_9_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SAL_20_BASE_9_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "sales_wh_expression_9_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "SAL_20_TAX_9_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SAL_20_TAX_9_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "sales_wh_line_10",
+          "code": "SAL_WH_10",
+          "name": {
+            "en_US": "Sales Withholding 20% (10/10)",
+            "tr_TR": "Satış Stopajı %20 (10/10)"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "sales_wh",
+          "sequence": 290,
+          "expressions": [
+            {
+              "xmlid": "sales_wh_expression_10_balance",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "-SAL_20_BASE_10_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SAL_20_BASE_10_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "sales_wh_expression_10_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "SAL_20_TAX_10_10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SAL_20_TAX_10_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "net_vat",
+          "code": null,
+          "name": {
+            "en_US": "Net VAT",
+            "tr_TR": "Net KDV"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 300,
+          "expressions": [],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "net_vat_line_p",
+          "code": "PUR_VAT_TOTAL",
+          "name": {
+            "en_US": "Total VAT on Purchases",
+            "tr_TR": "Satın Almalarda Toplam KDV"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "net_vat",
+          "sequence": 310,
+          "expressions": [
+            {
+              "xmlid": "net_vat_expression_p_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "PUR_0.tax + PUR_1.tax + PUR_10.tax + PUR_20.tax",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["PUR_0", "PUR_1", "PUR_10", "PUR_20"],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "never_unfolded"
+        },
+        {
+          "xmlid": "net_vat_line_s",
+          "code": "SAL_VAT_TOTAL",
+          "name": {
+            "en_US": "Total VAT on Sales",
+            "tr_TR": "Satışlarda Toplam KDV"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "net_vat",
+          "sequence": 320,
+          "expressions": [
+            {
+              "xmlid": "net_vat_expression_s_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "SAL_1.tax + SAL_10.tax + SAL_20.tax",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["SAL_1", "SAL_10", "SAL_20"],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "never_unfolded"
+        },
+        {
+          "xmlid": "net_vat_line_total",
+          "code": "TOTAL_NET_VAT",
+          "name": {
+            "en_US": "Total Net VAT",
+            "tr_TR": "Toplam Net KDV"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "net_vat",
+          "sequence": 330,
+          "expressions": [
+            {
+              "xmlid": "net_vat_expression_total",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "(SAL_1.tax + SAL_10.tax + SAL_20.tax) -\n                                                      (PUR_0.tax + PUR_1.tax + PUR_10.tax + PUR_20.tax)",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["SAL_1", "SAL_10", "SAL_20", "PUR_0", "PUR_1", "PUR_10", "PUR_20"],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "never_unfolded"
+        },
+        {
+          "xmlid": "wh_vat",
+          "code": null,
+          "name": {
+            "en_US": "Withholding Tax Total",
+            "tr_TR": "Stopaj Vergisi Toplamı"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 340,
+          "expressions": [],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "wh_vat_line_p",
+          "code": "PUR_WH_VAT_TOTAL",
+          "name": {
+            "en_US": "Total VAT on Purchases Withheld",
+            "tr_TR": "Tevkif Edilen Alımlarda Toplam KDV"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "wh_vat",
+          "sequence": 350,
+          "expressions": [
+            {
+              "xmlid": "wh_vat_expression_p_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "PUR_WH_2.tax + PUR_WH_3.tax + PUR_WH_4.tax + PUR_WH_5.tax\n                                                        + PUR_WH_7.tax + PUR_WH_9.tax + PUR_WH_10.tax",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": [
+                  "PUR_WH_2",
+                  "PUR_WH_3",
+                  "PUR_WH_4",
+                  "PUR_WH_5",
+                  "PUR_WH_7",
+                  "PUR_WH_9",
+                  "PUR_WH_10"
+                ],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "never_unfolded"
+        },
+        {
+          "xmlid": "wh_vat_line_s",
+          "code": "SAL_WH_VAT_TOTAL",
+          "name": {
+            "en_US": "Total VAT on Sales Withheld",
+            "tr_TR": "Satışlardan Kesilen Toplam KDV"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "wh_vat",
+          "sequence": 360,
+          "expressions": [
+            {
+              "xmlid": "wh_vat_expression_s_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "SAL_WH_2.tax + SAL_WH_3.tax + SAL_WH_4.tax + SAL_WH_5.tax\n                                                        + SAL_WH_7.tax + SAL_WH_9.tax + SAL_WH_10.tax",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": [
+                  "SAL_WH_2",
+                  "SAL_WH_3",
+                  "SAL_WH_4",
+                  "SAL_WH_5",
+                  "SAL_WH_7",
+                  "SAL_WH_9",
+                  "SAL_WH_10"
+                ],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "never_unfolded"
+        },
+        {
+          "xmlid": "vat_due",
+          "code": null,
+          "name": {
+            "en_US": "VAT Due",
+            "tr_TR": "KDV Ödenmesi"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 370,
+          "expressions": [],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "vat_due_line_p",
+          "code": "PUR_VAT_PAID_TOTAL",
+          "name": {
+            "en_US": "Total Purchase Taxes Paid",
+            "tr_TR": "Ödenen Toplam Satın Alma Vergileri"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "vat_due",
+          "sequence": 380,
+          "expressions": [
+            {
+              "xmlid": "vat_due_expression_p_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "PUR_VAT_TOTAL.tax - PUR_WH_VAT_TOTAL.tax",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["PUR_VAT_TOTAL", "PUR_WH_VAT_TOTAL"],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "never_unfolded"
+        },
+        {
+          "xmlid": "vat_due_line_s",
+          "code": "SAL_VAT_PAID_TOTAL",
+          "name": {
+            "en_US": "Total Sales Tax Collected",
+            "tr_TR": "Toplanan Toplam Satış Vergisi"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "vat_due",
+          "sequence": 390,
+          "expressions": [
+            {
+              "xmlid": "vat_due_expression_s_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "SAL_VAT_TOTAL.tax - SAL_WH_VAT_TOTAL.tax",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["SAL_VAT_TOTAL", "SAL_WH_VAT_TOTAL"],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "never_unfolded"
+        }
+      ]
+    },
+    {
+      "xmlid": "stamp_tax_report",
+      "name": {
+        "en_US": "Stamp Tax Report",
+        "tr_TR": "Damga Vergisi Raporu"
+      },
+      "rootReportRef": "account.generic_tax_report",
+      "countryRef": "base.tr",
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "sequence": 10,
+      "columns": [
+        {
+          "xmlid": "stamp_tax_base_column",
+          "sequence": 20,
+          "name": {
+            "en_US": "Base",
+            "tr_TR": "Temel"
+          },
+          "expressionLabel": "base",
+          "figureType": null
+        },
+        {
+          "xmlid": "stamp_tax_tax_column",
+          "sequence": 30,
+          "name": {
+            "en_US": "Tax",
+            "tr_TR": "Vergi"
+          },
+          "expressionLabel": "tax",
+          "figureType": null
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "stamp_tax_sale",
+          "code": null,
+          "name": {
+            "en_US": "Sales Tax",
+            "tr_TR": "Satış Vergisi"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 40,
+          "expressions": [],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "stamp_tax_sale_line_0948",
+          "code": "1STMP",
+          "name": {
+            "en_US": "Stamp Tax 0.948%",
+            "tr_TR": "Damga Vergisi %0.948"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "stamp_tax_sale",
+          "sequence": 50,
+          "expressions": [
+            {
+              "xmlid": "stamp_tax_sale_line_0948_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "-1_B",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["1_B"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "stamp_tax_sale_line_0948_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-1_T",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["1_T"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "stamp_tax_sale_line_0759",
+          "code": "2STMP",
+          "name": {
+            "en_US": "Stamp Tax 0.759%",
+            "tr_TR": "Damga Vergisi %0.759"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "stamp_tax_sale",
+          "sequence": 60,
+          "expressions": [
+            {
+              "xmlid": "stamp_tax_sale_line_0759_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "-2_B",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["2_B"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "stamp_tax_sale_line_0759_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-2_T",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["2_T"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "stamp_tax_sale_line_0189",
+          "code": "3STMP",
+          "name": {
+            "en_US": "Stamp Tax 0.189%",
+            "tr_TR": "Damga Vergisi %0.189"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "stamp_tax_sale",
+          "sequence": 70,
+          "expressions": [
+            {
+              "xmlid": "stamp_tax_sale_line_0189_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "-3_B",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["3_B"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "stamp_tax_sale_line_0189_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-3_T",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["3_T"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "stamp_tax_sale_total",
+          "code": null,
+          "name": {
+            "en_US": "Total",
+            "tr_TR": "Toplam"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "stamp_tax_sale",
+          "sequence": 80,
+          "expressions": [
+            {
+              "xmlid": "stamp_tax_sale_total_base",
+              "label": "base",
+              "engine": "aggregation",
+              "formula": "1STMP.base + 2STMP.base + 3STMP.base",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["1STMP", "2STMP", "3STMP"],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "stamp_tax_sale_total_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "1STMP.tax + 2STMP.tax + 3STMP.tax",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["1STMP", "2STMP", "3STMP"],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "never_unfolded"
+        },
+        {
+          "xmlid": "stamp_tax_purchase",
+          "code": null,
+          "name": {
+            "en_US": "Purchase Tax",
+            "tr_TR": "Alım Vergisi"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 90,
+          "expressions": [],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "stamp_tax_purchase_line_0948",
+          "code": "4STMP",
+          "name": {
+            "en_US": "Stamp Tax 0.948%",
+            "tr_TR": "Damga Vergisi %0.948"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "stamp_tax_purchase",
+          "sequence": 100,
+          "expressions": [
+            {
+              "xmlid": "stamp_tax_purchase_line_0948_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "4_B",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["4_B"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "stamp_tax_purchase_line_0948_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "4_T",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["4_T"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "stamp_tax_purchase_line_0759",
+          "code": "5STMP",
+          "name": {
+            "en_US": "Stamp Tax 0.759%",
+            "tr_TR": "Damga Vergisi %0.759"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "stamp_tax_purchase",
+          "sequence": 110,
+          "expressions": [
+            {
+              "xmlid": "stamp_tax_purchase_line_0759_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "5_B",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["5_B"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "stamp_tax_purchase_line_0759_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "5_T",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["5_T"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "stamp_tax_purchase_line_0189",
+          "code": "6STMP",
+          "name": {
+            "en_US": "Stamp Tax 0.189%",
+            "tr_TR": "Damga Vergisi %0.189"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "stamp_tax_purchase",
+          "sequence": 120,
+          "expressions": [
+            {
+              "xmlid": "stamp_tax_purchase_line_0189_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "6_B",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["6_B"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "stamp_tax_purchase_line_0189_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "6_T",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["6_T"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "always_unfolded"
+        },
+        {
+          "xmlid": "stamp_tax_purchase_total",
+          "code": null,
+          "name": {
+            "en_US": "Total",
+            "tr_TR": "Toplam"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "stamp_tax_purchase",
+          "sequence": 130,
+          "expressions": [
+            {
+              "xmlid": "stamp_tax_purchase_total_base",
+              "label": "base",
+              "engine": "aggregation",
+              "formula": "4STMP.base + 5STMP.base + 6STMP.base",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["4STMP", "5STMP", "6STMP"],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "stamp_tax_purchase_total_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "4STMP.tax + 5STMP.tax + 6STMP.tax",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["4STMP", "5STMP", "6STMP"],
+                "accountCodes": []
+              }
+            }
+          ],
+          "foldability": "never_unfolded"
+        }
+      ]
+    }
+  ]
+}

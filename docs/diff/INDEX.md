@@ -277,3 +277,5 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Mauritius localization](l10n-mu.md) | Chart-template defaults, the chart/tax/fiscal-position bundle, the VAT3 report structure, invoice report selection and company-details BRN |
 | [Nigeria localization](l10n-ng.md) | Chart-template mappings over the generic COA, tax/group/fiscal-position data and the VAT + withholding VAT report structures |
 | [Philippines localization](l10n-ph.md) | Partner name split and BIR identifiers, CAS invoice values and report selection, payment aggregation, chart/tax bundle and template defaults, 2550Q/2551Q report structure |
+| [Pakistan localization](l10n-pk.md) | Chart-template defaults, the PK chart/tax bundle data, NTN/CNIC identifier validation and e-invoicing onboarding decisions |
+| [Türkiye localization](l10n-tr.md) | Turkish tax number validation, partner/company/tax-office helpers, sales return account decisions, fiscal position tax map, chart-template defaults and the KDV and stamp tax report structures |

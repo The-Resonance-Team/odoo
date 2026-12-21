@@ -28,7 +28,7 @@ function aggregateDict(
 }
 
 /** The groups of one grouping, ordered, having-filtered, paged and formatted. */
-async function readGroupRows(
+export async function readGroupRows(
   prisma: PrismaService,
   descriptor: ModelDescriptor,
   domain: unknown,

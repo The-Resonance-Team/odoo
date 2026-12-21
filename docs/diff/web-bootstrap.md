@@ -49,6 +49,14 @@ the action load of `ir.actions.actions`, and `/web/dataset/call_kw`. The copied 
   `__extra_domain`, the aggregates), filters with the `having` domain on aggregate
   values, then pages; `formatted_read_grouping_sets` returns one such list per grouping
   set (`addons/web/models/models.py:1069, 969`).
+- `read_progress_bar(domain, group_by, progress_bar)` counts each progress state per
+  group column with the same keys the kanban client matches against
+  `formatted_read_group` (Python `str()` of the group value: m2o ids, capitalized
+  booleans, date bucket starts); states outside the colors dict are ignored
+  (`addons/web/models/models.py:1632`).
+- `res.users.action_get` loads `base.action_res_users_my` by xmlid through the action
+  loader; `get_formview_id` is the default `False` and `get_record_default_action`
+  returns the current-record form action (`res_users.py:833`, `ir_ui_view.py:3296`).
 
 ## Intentional differences (rewrite)
 - Translation terms: the catalog is empty (English source terms are the only ones the
@@ -78,6 +86,10 @@ the action load of `ir.actions.actions`, and `/web/dataset/call_kw`. The copied 
   not served. `__values` is served only when the grouped relation is an allow-listed
   model. `formatted_read_group` has the same date, fold, expand and temporal limits;
   its groups are computed in memory per grouping set, not in one SQL query.
+- `action_get` returns the webclient action dict (the subset the action service
+  reads), not Odoo's `read()[0]` of every stored column; no addon overrides
+  `get_formview_id`, so it is always `False` and `get_record_default_action` always
+  opens the plain form view.
 
 ## Unknown
 - Record rules and multi-company filtering of menus and ORM reads.

@@ -22,6 +22,14 @@ the action load of `ir.actions.actions`, and `/web/dataset/call_kw`. The copied 
   `ir.model.get_available_models` and `ir.http.lazy_session_info`. `lazy_session_info`
   returns the subset the rewrite can derive (is_demo from the addon registry, the access
   flags, uid, multi_lang); the copied client reads `is_demo` only.
+- `web_read(specification)` projects each record per specification (id always included),
+  keeps Odoo's id-only shortcut, and resolves a many2one `fields` sub-spec from the
+  stored `[id, display_name]` pair (`addons/web/models/models.py:362`).
+- `web_search_read(domain, specification, offset, limit, order, count_limit)` searches,
+  orders, pages and projects like Odoo, and computes `length` with Odoo's algorithm:
+  an empty page is length 0; a full page counts the domain (capped by `count_limit`);
+  a partial page reports `offset + len` (`addons/web/models/models.py:130` and
+  `_format_web_search_read_results`).
 
 ## Intentional differences (rewrite)
 - Translation terms: the catalog is empty (English source terms are the only ones the
@@ -37,6 +45,13 @@ the action load of `ir.actions.actions`, and `/web/dataset/call_kw`. The copied 
   address and the preferred identifier are not projected. `ir.attachment.raw` is filled
   only from `database_data`: an attachment stored in the file store reads as false until
   the API has a storage reader.
+- `web_read`/`web_search_read` nested many2one specifications are served only for `id`
+  and `display_name`; asking for other co-model fields is a 400 instead of a co-model
+  read. Nested one2many/many2many/properties specifications are not served (no
+  allow-listed model exposes those field types yet), and x2many `limit`/`order`
+  options are ignored.
+- `web_search_read` evaluates domains in memory over the model's loaded records, like
+  the other search methods; it is not a database query.
 
 ## Unknown
 - Record rules and multi-company filtering of menus and ORM reads.

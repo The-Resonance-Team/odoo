@@ -1,0 +1,3457 @@
+{
+  "provenance": {
+    "module": "l10n_tw",
+    "odooCommit": "67611077d3ee",
+    "sources": ["data/tax_report_401.xml", "data/tax_report_403.xml", "data/tax_report_404.xml"],
+    "translations": "i18n/zh_TW.po (report and column names only)"
+  },
+  "reports": [
+    {
+      "xmlid": "l10n_tw_tax_report_401",
+      "name": {
+        "en_US": "401 Tax Report",
+        "zh_TW": "401 稅務報表"
+      },
+      "sequence": 10,
+      "rootReportRef": "account.generic_tax_report",
+      "countryRef": "base.tw",
+      "filterMultiCompany": "tax_units",
+      "defaultOpeningDateFilter": "previous_return_period",
+      "onlyTaxExigible": true,
+      "columns": [
+        {
+          "xmlid": "l10n_tw_tax_report_401_balance",
+          "sequence": 20,
+          "name": {
+            "en_US": "Balance",
+            "zh_TW": "結餘"
+          },
+          "expressionLabel": "balance",
+          "figureType": null
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tax",
+          "sequence": 30,
+          "name": {
+            "en_US": "Tax",
+            "zh_TW": "稅項"
+          },
+          "expressionLabel": "tax",
+          "figureType": null
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_s",
+          "code": "TW_401_S",
+          "name": {
+            "en_US": "Sales",
+            "zh_TW": "銷項"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 40,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_ot",
+          "code": "TW_401_OT",
+          "name": {
+            "en_US": "Output - Sales & Tax",
+            "zh_TW": "產出 - 銷售和稅收"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_s",
+          "sequence": 50,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_5_vat",
+          "code": "TW_401_5_VAT",
+          "name": {
+            "en_US": "5% VAT Sales",
+            "zh_TW": "5% 增值稅銷售額"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_ot",
+          "sequence": 60,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_1",
+          "code": "TW_401_1",
+          "name": {
+            "en_US": "1 Triplicate Invoices / E-Invoices",
+            "zh_TW": "1 三聯式發票、電子計算機發票"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_5_vat",
+          "sequence": 70,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_1_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-T VAT 1",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_1_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-T VAT 2",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_5",
+          "code": "TW_401_5",
+          "name": {
+            "en_US": "5 Cash Register (Triplicate) / E-Invoices",
+            "zh_TW": "5 收銀機發票(三聯式)及電子發票"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_5_vat",
+          "sequence": 80,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_5_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-CR T VAT 5",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_5_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-CR T VAT 6",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_9",
+          "code": "TW_401_9",
+          "name": {
+            "en_US": "9 Duplicate Invoices / Cash Register (Duplicate)",
+            "zh_TW": "9 二聯式發票、收銀機發票(二聯式)"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_5_vat",
+          "sequence": 90,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_9_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-D VAT 9",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_9_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-D VAT 10",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_13",
+          "code": "TW_401_13",
+          "name": {
+            "en_US": "13 Non-invoice Sales",
+            "zh_TW": "13 免用發票"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_5_vat",
+          "sequence": 100,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_13_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-NI VAT 13",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_13_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-NI VAT 14",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_17",
+          "code": "TW_401_17",
+          "name": {
+            "en_US": "17 Less: Return & Allowances",
+            "zh_TW": "17 減：退回及折讓"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_5_vat",
+          "sequence": 110,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_17_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "T VAT 17",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_17_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "T VAT 18",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_21",
+          "code": "TW_401_21",
+          "name": {
+            "en_US": "21 Total Sales ①",
+            "zh_TW": "21 合計 ①"
+          },
+          "hierarchyLevel": 7,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_5_vat",
+          "sequence": 120,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_21_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_401_1.balance + TW_401_5.balance + TW_401_9.balance + TW_401_13.balance - TW_401_17.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_22",
+          "code": "TW_401_22",
+          "name": {
+            "en_US": "22 Total Output Tax ②",
+            "zh_TW": "22 合計稅額 ②"
+          },
+          "hierarchyLevel": 7,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_5_vat",
+          "sequence": 130,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_22_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "TW_401_1.tax + TW_401_5.tax + TW_401_9.tax + TW_401_13.tax - TW_401_17.tax",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_zs",
+          "code": "TW_401_ZS",
+          "name": {
+            "en_US": "Zero-rated Sales",
+            "zh_TW": "零稅率銷售額"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_ot",
+          "sequence": 140,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_3",
+          "code": "TW_401_3",
+          "name": {
+            "en_US": "3 Triplicate Invoices / E-Invoices",
+            "zh_TW": "3 三聯式發票、電子計算機發票"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_zs",
+          "sequence": 150,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_3_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-T VAT 3",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_7",
+          "code": "TW_401_7",
+          "name": {
+            "en_US": "7 Cash Register (Triplicate) / E-Invoices",
+            "zh_TW": "7 收銀機發票(三聯式)及電子發票"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_zs",
+          "sequence": 160,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_7_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-CR T VAT 7",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_11",
+          "code": "TW_401_11",
+          "name": {
+            "en_US": "11 Duplicate Invoices / Cash Register (Duplicate)",
+            "zh_TW": "11 二聯式發票、收銀機發票(二聯式)"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_zs",
+          "sequence": 170,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_11_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-D VAT 11",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_15",
+          "code": "TW_401_15",
+          "name": {
+            "en_US": "15 Non-invoice Sales",
+            "zh_TW": "15 免用發票"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_zs",
+          "sequence": 180,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_15_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-NI VAT 15",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_19",
+          "code": "TW_401_19",
+          "name": {
+            "en_US": "19 Less: Return & Allowances",
+            "zh_TW": "19 減：退回及折讓"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_zs",
+          "sequence": 190,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_19_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "Z VAT 19",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_23",
+          "code": "TW_401_23",
+          "name": {
+            "en_US": "23 Total Zero-rated Sales ③",
+            "zh_TW": "23 合計 ③"
+          },
+          "hierarchyLevel": 7,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_zs",
+          "sequence": 200,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_23_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_401_3.balance + TW_401_7.balance + TW_401_11.balance + TW_401_15.balance - TW_401_19.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_25",
+          "code": "TW_401_25",
+          "name": {
+            "en_US": "25 Total Sales (①＋③) ⑦",
+            "zh_TW": "25 銷售額總計 (①＋③) ⑦"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_s",
+          "sequence": 210,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_25_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_401_21.balance + TW_401_23.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_27",
+          "code": "TW_401_27",
+          "name": {
+            "en_US": "27 Total Sales (Other Fixed Assets)",
+            "zh_TW": "27 元(內含銷售固定資產)"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_s",
+          "sequence": 220,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_27_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-T VAT FA 27",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_p",
+          "code": "TW_401_P",
+          "name": {
+            "en_US": "Purchase / Business Inputs",
+            "zh_TW": "進項"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 230,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_28",
+          "code": "TW_401_28",
+          "name": {
+            "en_US": "28 Unified Invoice Deduction / Standard Invoice Credit - Purchase & Costs",
+            "zh_TW": "28 統一發票扣抵聯(包括一般稅額計算之電子計算機發票扣抵聯) - 進貨及費用"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_p",
+          "sequence": 240,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_28_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "P VAT 28",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_28_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "P VAT 29",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_30",
+          "code": "TW_401_30",
+          "name": {
+            "en_US": "30 Unified Invoice Deduction / Standard Invoice Credit - Fixed Assets",
+            "zh_TW": "30 統一發票扣抵聯(包括一般稅額計算之電子計算機發票扣抵聯) - 固 定 資 產"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_p",
+          "sequence": 250,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_30_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "P VAT 30",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_30_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "P VAT 31",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_32",
+          "code": "TW_401_32",
+          "name": {
+            "en_US": "32 Triplicate Cash Register Invoice Credit - Purchase & Costs",
+            "zh_TW": "32 三聯式收銀機發票扣抵聯及一般稅額計算之電子發票 - 進貨及費用"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_p",
+          "sequence": 260,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_32_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "P VAT 32",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_32_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "P VAT 33",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_34",
+          "code": "TW_401_34",
+          "name": {
+            "en_US": "34 Triplicate Cash Register Invoice Credit - Fixed Assets",
+            "zh_TW": "34 三聯式收銀機發票扣抵聯及一般稅額計算之電子發票 - 固定資產"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_p",
+          "sequence": 270,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_34_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "P VAT 34",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_34_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "P VAT 35",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_36",
+          "code": "TW_401_36",
+          "name": {
+            "en_US": "36 Other Tax Bearing Documents - Purchase & Costs",
+            "zh_TW": "36 載有稅額之其他憑證(包括二聯式收銀機發票) - 進貨及費用"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_p",
+          "sequence": 280,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_36_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "P VAT 36",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_36_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "P VAT 37",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_38",
+          "code": "TW_401_38",
+          "name": {
+            "en_US": "38 Other Tax Bearing Documents - Fixed Assets",
+            "zh_TW": "38 載有稅額之其他憑證(包括二聯式收銀機發票) - 固定資產"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_p",
+          "sequence": 290,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_38_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "P VAT 38",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_38_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "P VAT 39",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_78",
+          "code": "TW_401_78",
+          "name": {
+            "en_US": "78 Customs VAT Certificate - Purchase & Costs",
+            "zh_TW": "78 海關代徵營業稅繳納證扣抵聯 - 進貨及費用"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_p",
+          "sequence": 300,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_78_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "P VAT 78",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_78_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "P VAT 79",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_80",
+          "code": "TW_401_80",
+          "name": {
+            "en_US": "80 Customs VAT Certificate - Fixed Assets",
+            "zh_TW": "80 海關代徵營業稅繳納證扣抵聯 - 固定資產"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_p",
+          "sequence": 310,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_80_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "P VAT 80",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_80_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "P VAT 81",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_40",
+          "code": "TW_401_40",
+          "name": {
+            "en_US": "40 Less: Refunds, Discounts and Customs Refunds of Overpaid Taxes - Purchase & Costs",
+            "zh_TW": "40 減：退出、折讓及海關退還溢繳稅款 - 進貨及費用"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_p",
+          "sequence": 320,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_40_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-P VAT 40",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_40_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-P VAT 41",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_42",
+          "code": "TW_401_42",
+          "name": {
+            "en_US": "42 Less: Refunds, Discounts and Customs Refunds of Overpaid Taxes - Fixed Assets",
+            "zh_TW": "42 減：退出、折讓及海關退還溢繳稅款 - 固定資產"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_p",
+          "sequence": 330,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_42_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-P VAT 42",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_42_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-P VAT 43",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_44",
+          "code": "TW_401_44",
+          "name": {
+            "en_US": "44 Total - Purchase & Costs",
+            "zh_TW": "44 合計 - 進貨及費用"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_p",
+          "sequence": 340,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_44_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_401_28.balance + TW_401_32.balance + TW_401_36.balance + TW_401_38.balance + TW_401_78.balance - TW_401_40.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_45",
+          "code": "TW_401_45",
+          "name": {
+            "en_US": "45 Total - Tax on Purchase & Costs ⑨",
+            "zh_TW": "45 合計稅額 - 進貨及費用 ⑨"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_p",
+          "sequence": 350,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_45_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "TW_401_28.tax + TW_401_32.tax + TW_401_36.tax +TW_401_38.tax +TW_401_78.tax - TW_401_40.tax",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_46",
+          "code": "TW_401_46",
+          "name": {
+            "en_US": "46 Total - Fixed Assets",
+            "zh_TW": "46 合計 - 固定資產"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_p",
+          "sequence": 360,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_46_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_401_30.balance + TW_401_34.balance + TW_401_38.balance +TW_401_80.balance -TW_401_42.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_47",
+          "code": "TW_401_47",
+          "name": {
+            "en_US": "47 Total - Tax on Fixed Assets ⑩",
+            "zh_TW": "47 合計稅額 - 固定資產 ⑩"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_p",
+          "sequence": 370,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_47_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "TW_401_30.tax + TW_401_34.tax + TW_401_38.tax +TW_401_80.tax -TW_401_42.tax",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_48",
+          "code": "TW_401_48",
+          "name": {
+            "en_US": "48 Total Input Amount - Purchase & Costs",
+            "zh_TW": "48 進項總金額 (包括不得扣抵憑證及普通收據) - 進貨及費用"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_p",
+          "sequence": 380,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_48_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_401_44.balance + TW_401_48.sub_balance_b + TW_401_48.sub_balance_b + TW_401_48.sub_balance_c",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_48_sub_balance_a",
+              "label": "sub_balance_a",
+              "engine": "tax_tags",
+              "formula": "EX DOM PC",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_48_sub_balance_b",
+              "label": "sub_balance_b",
+              "engine": "tax_tags",
+              "formula": " P VAT EX 73",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_48_sub_balance_c",
+              "label": "sub_balance_c",
+              "engine": "tax_tags",
+              "formula": "ND VAT PC",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_49",
+          "code": "TW_401_49",
+          "name": {
+            "en_US": "49 Total Input Amount - Fixed Assets",
+            "zh_TW": "49 進項總金額 (包括不得扣抵憑證及普通收據) - 固定資產"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_p",
+          "sequence": 390,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_49_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_401_46.balance + TW_401_49.sub_balance_a + TW_401_49.sub_balance_b",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_49_sub_balance_a",
+              "label": "sub_balance_a",
+              "engine": "tax_tags",
+              "formula": "EX DOM FA",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_49_sub_balance_b",
+              "label": "sub_balance_b",
+              "engine": "tax_tags",
+              "formula": "ND VAT FA",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_73",
+          "code": "TW_401_73",
+          "name": {
+            "en_US": "73 Imported Tax Free Goods",
+            "zh_TW": "73 進口免稅貨物"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 400,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_73_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "P VAT EX 73",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_74",
+          "code": "TW_401_74",
+          "name": {
+            "en_US": "74 Amount Paid for Purchase of Foreign Services ⑬",
+            "zh_TW": "74 購買國外勞務給付額 ⑬"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 410,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_74_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "P VAT EX 74",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_tc",
+          "code": "TW_401_TC",
+          "name": {
+            "en_US": "Tax Calculation",
+            "zh_TW": "稅額計算"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 420,
+          "foldability": "foldable",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_101",
+          "code": "TW_401_101",
+          "name": {
+            "en_US": "101 Total Output Tax for the Current Period (Month) (2)",
+            "zh_TW": "101 稅額計算 ②"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_tc",
+          "sequence": 430,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_101_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "TW_401_1.tax + TW_401_5.tax + TW_401_9.tax + TW_401_13.tax - TW_401_17.tax",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_107",
+          "code": "TW_401_107",
+          "name": {
+            "en_US": "107 Total Deductible Input Tax (12)",
+            "zh_TW": "107 得扣抵進項稅額合計 ⑫"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_tc",
+          "sequence": 440,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_107_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_401_45.tax + TW_401_47.tax",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_108",
+          "code": "TW_401_108",
+          "name": {
+            "en_US": "108 Accumulated Unused Input Tax from Prior Period (Month)",
+            "zh_TW": "108 上期(月)累積留抵稅額"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_tc",
+          "sequence": 450,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_108_balance",
+              "label": "balance",
+              "engine": "account_codes",
+              "formula": "1486",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_110",
+          "code": "TW_401_110",
+          "name": {
+            "en_US": "110 Subtotal (Line 7+8)",
+            "zh_TW": "110 小計(7.+8.)"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_tc",
+          "sequence": 460,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_110_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_401_107.balance + TW_401_108.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_111",
+          "code": "TW_401_111",
+          "name": {
+            "en_US": "111 Tax Payable for the Current Period (Month) (Line 1 - 10)",
+            "zh_TW": "111 本期(月)應實繳稅額(1.－10.)"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_tc",
+          "sequence": 470,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_111_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_401_101.tax - TW_401_110.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_112",
+          "code": "TW_401_112",
+          "name": {
+            "en_US": "112 Input Tax Credit Carried Forward for the Current Period (Month) (Line 10 - 1)",
+            "zh_TW": "112 本期(月)申報留抵稅額(10.－1.)"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_tc",
+          "sequence": 480,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_112_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_401_110.balance - TW_401_101.tax",
+              "subformula": "if_above(TWD(0))"
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_113",
+          "code": "TW_401_113",
+          "name": {
+            "en_US": "113 Total Maximum Refundable Tax Limit (③×5%＋⑩)",
+            "zh_TW": "113 得退稅限額合計③×5%＋⑩"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_tc",
+          "sequence": 490,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_113_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "(TW_401_23.balance * 0.05) + TW_401_47.tax",
+              "subformula": "if_above(TWD(0))"
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_114",
+          "code": "TW_401_114",
+          "name": {
+            "en_US": "114 Tax refundable for this period (month) (If 12. > 13., then 13. / If 13. > 12., then 12.)",
+            "zh_TW": "114 本期(月)應退稅額(如 12.＞13. 則為 13. / 13.＞12. 則為 12.)"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_tc",
+          "sequence": 500,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_114_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_401_112.balance - TW_401_114.excess_credit",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_114_excess_credit",
+              "label": "excess_credit",
+              "engine": "aggregation",
+              "formula": "TW_401_112.balance - TW_401_113.balance",
+              "subformula": "if_above(TWD(0))"
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_115",
+          "code": "TW_401_115",
+          "name": {
+            "en_US": "115 Accumulated Unused Input Tax for the Current Period (Month) (Line 12 - 14)",
+            "zh_TW": "115 本期(月)累積留抵稅額(12.－14.)"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_401_tw_401_tc",
+          "sequence": 510,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_115_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_401_112.balance - TW_401_114.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_401_tw_401_82",
+          "code": "TW_401_82",
+          "name": {
+            "en_US": "82 Total Sales Revenue (Bonded Area)",
+            "zh_TW": "82 保稅區營業人按進口報關程序銷售貨物至固定資產我國境內課稅區之免開立統一發票銷售額"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 520,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_401_tw_401_82_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-VAT 82",
+              "subformula": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tw_tax_report_403",
+      "name": {
+        "en_US": "403 Tax Report",
+        "zh_TW": "403 稅務報表"
+      },
+      "sequence": 10,
+      "rootReportRef": "account.generic_tax_report",
+      "countryRef": "base.tw",
+      "filterMultiCompany": "tax_units",
+      "defaultOpeningDateFilter": "previous_return_period",
+      "onlyTaxExigible": true,
+      "columns": [
+        {
+          "xmlid": "l10n_tw_tax_report_403_balance",
+          "sequence": 20,
+          "name": {
+            "en_US": "Balance",
+            "zh_TW": "結餘"
+          },
+          "expressionLabel": "balance",
+          "figureType": null
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tax",
+          "sequence": 30,
+          "name": {
+            "en_US": "Tax",
+            "zh_TW": "稅項"
+          },
+          "expressionLabel": "tax",
+          "figureType": null
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_s",
+          "code": "TW_403_S",
+          "name": {
+            "en_US": "Sales",
+            "zh_TW": "銷項"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 40,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_ot",
+          "code": "TW_403_OT",
+          "name": {
+            "en_US": "Output - Sales & Tax",
+            "zh_TW": "產出 - 銷售和稅收"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_s",
+          "sequence": 50,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_5_vat",
+          "code": "TW_403_5_VAT",
+          "name": {
+            "en_US": "5% VAT Sales",
+            "zh_TW": "5% 增值稅銷售額"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_ot",
+          "sequence": 60,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_1",
+          "code": "TW_403_1",
+          "name": {
+            "en_US": "1 Triplicate Invoices / E-Invoices",
+            "zh_TW": "1 三聯式發票、電子計算機發票"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_5_vat",
+          "sequence": 70,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_1_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-T VAT 1",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_1_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-T VAT 2",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_5",
+          "code": "TW_403_5",
+          "name": {
+            "en_US": "5 Cash Register (Triplicate) / E-Invoices",
+            "zh_TW": "5 收銀機發票(三聯式)及電子發票"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_5_vat",
+          "sequence": 80,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_5_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-CR T VAT 5",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_5_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-T VAT 6",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_9",
+          "code": "TW_403_9",
+          "name": {
+            "en_US": "9 Duplicate Invoices / Cash Register (Duplicate)",
+            "zh_TW": "9 二聯式發票、收銀機發票(二聯式)"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_5_vat",
+          "sequence": 90,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_9_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-D VAT 9",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_9_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-D VAT 10",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_13",
+          "code": "TW_403_13",
+          "name": {
+            "en_US": "13 Non-invoice Sales",
+            "zh_TW": "13 免用發票"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_5_vat",
+          "sequence": 100,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_13_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-NI VAT 13",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_13_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-NI VAT 14",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_17",
+          "code": "TW_403_17",
+          "name": {
+            "en_US": "17 Less: Return & Allowances",
+            "zh_TW": "17 減：退回及折讓"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_5_vat",
+          "sequence": 110,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_17_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "T VAT 17",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_17_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "T VAT 18",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_21",
+          "code": "TW_403_21",
+          "name": {
+            "en_US": "21 Total Sales ①",
+            "zh_TW": "21 合計 ①"
+          },
+          "hierarchyLevel": 7,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_5_vat",
+          "sequence": 120,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_21_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_1.balance + TW_403_5.balance + TW_403_9.balance + TW_403_13.balance - TW_403_17.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_22",
+          "code": "TW_403_22",
+          "name": {
+            "en_US": "22 Total Output Tax ②",
+            "zh_TW": "22 合計稅額 ②"
+          },
+          "hierarchyLevel": 7,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_5_vat",
+          "sequence": 130,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_22_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "TW_403_1.tax + TW_403_5.tax + TW_403_9.tax + TW_403_13.tax - TW_403_17.tax",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_zs",
+          "code": "TW_403_ZS",
+          "name": {
+            "en_US": "Zero-rated Sales",
+            "zh_TW": "零稅率銷售額"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_ot",
+          "sequence": 140,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_3",
+          "code": "TW_403_3",
+          "name": {
+            "en_US": "3 Triplicate Invoices / E-Invoices",
+            "zh_TW": "3 三聯式發票、電子計算機發票"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_zs",
+          "sequence": 150,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_3_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-T VAT 3",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_7",
+          "code": "TW_403_7",
+          "name": {
+            "en_US": "7 Cash Register (Triplicate) / E-Invoices",
+            "zh_TW": "7 收銀機發票(三聯式)及電子發票"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_zs",
+          "sequence": 160,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_7_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-CR T VAT 7",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_11",
+          "code": "TW_403_11",
+          "name": {
+            "en_US": "11 Duplicate Invoices / Cash Register (Duplicate)",
+            "zh_TW": "11 二聯式發票、收銀機發票(二聯式)"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_zs",
+          "sequence": 170,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_11_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-D VAT 11",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_15",
+          "code": "TW_403_15",
+          "name": {
+            "en_US": "15 Non-invoice Sales",
+            "zh_TW": "15 免用發票"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_zs",
+          "sequence": 180,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_15_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-NI VAT 15",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_19",
+          "code": "TW_403_19",
+          "name": {
+            "en_US": "19 Less: Return & Allowances",
+            "zh_TW": "19 減：退回及折讓"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_zs",
+          "sequence": 190,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_19_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "Z VAT 19",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_23",
+          "code": "TW_403_23",
+          "name": {
+            "en_US": "23 Total Zero-rated Sales ③",
+            "zh_TW": "23 合計 ③"
+          },
+          "hierarchyLevel": 7,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_zs",
+          "sequence": 200,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_23_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_3.balance + TW_403_7.balance + TW_403_11.balance + TW_403_15.balance - TW_403_19.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_ve",
+          "code": "TW_403_VE",
+          "name": {
+            "en_US": "VAT-Exempt Sales",
+            "zh_TW": "免稅銷售額"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_ot",
+          "sequence": 210,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_4",
+          "code": "TW_403_4",
+          "name": {
+            "en_US": "4 Triplicate Invoices / E-Invoices",
+            "zh_TW": "4 三聯式發票、電子計算機發票"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_ve",
+          "sequence": 220,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_4_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-T VAT 4",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_8",
+          "code": "TW_403_8",
+          "name": {
+            "en_US": "8 Cash Register (Triplicate) / E-Invoices",
+            "zh_TW": "8 收銀機發票(三聯式)及電子發票"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_ve",
+          "sequence": 230,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_8_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-CR T VAT 8",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_12",
+          "code": "TW_403_12",
+          "name": {
+            "en_US": "12 Duplicate Invoices / Cash Register (Duplicate)",
+            "zh_TW": "12 二聯式發票、收銀機發票(二聯式)"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_ve",
+          "sequence": 240,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_12_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-D VAT 12",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_16",
+          "code": "TW_403_16",
+          "name": {
+            "en_US": "16 Non-invoice Sales",
+            "zh_TW": "16 免用發票"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_ve",
+          "sequence": 250,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_16_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-NI VAT 16",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_20",
+          "code": "TW_403_20",
+          "name": {
+            "en_US": "20 Less: Return & Allowances",
+            "zh_TW": "20 減：退回及折讓"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_ve",
+          "sequence": 260,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_20_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "VAT EX 20",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_24",
+          "code": "TW_403_24",
+          "name": {
+            "en_US": "24 Total VAT-Exempt Sales ④",
+            "zh_TW": "24 合計 ④"
+          },
+          "hierarchyLevel": 7,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_ve",
+          "sequence": 270,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_24_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_4.balance + TW_403_8.balance + TW_403_12.balance + TW_403_16.balance - TW_403_20.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403-gbrt",
+          "code": "TW_403-GBRT",
+          "name": {
+            "en_US": "Special Industry Tax Items (GBRT)",
+            "zh_TW": "特種稅額"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_ot",
+          "sequence": 280,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_52",
+          "code": "TW_403_52",
+          "name": {
+            "en_US": "52 25% Special Dining Industry",
+            "zh_TW": "52 25% 特種飲食業"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403-gbrt",
+          "sequence": 290,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_52_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-GBRT 52",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_52_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-GBRT 53",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_54",
+          "code": "TW_403_54",
+          "name": {
+            "en_US": "54 15% Special Dining Industry",
+            "zh_TW": "54 15% 特種飲食業"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403-gbrt",
+          "sequence": 300,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_54_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-GBRT 54",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_54_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-GBRT 55",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_84",
+          "code": "TW_403_84",
+          "name": {
+            "en_US": "84 5% Banking/Insurance Core Revenue",
+            "zh_TW": "84 5% 銀行業、保險業經營銀行、保險本業收入"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403-gbrt",
+          "sequence": 310,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_84_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-GBRT 84",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_84_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-GBRT 85",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_56",
+          "code": "TW_403_56",
+          "name": {
+            "en_US": "56 2% Other Financial Core Revenue",
+            "zh_TW": "56 2% 銀行業、保險業及信託投資業經營前項以外專屬金融本業入"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403-gbrt",
+          "sequence": 320,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_56_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-GBRT 56",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_56_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-GBRT 57",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_60",
+          "code": "TW_403_60",
+          "name": {
+            "en_US": "60 1% Small Business Entities, Reinsurance Revenue etc.",
+            "zh_TW": "60 1% 再保收入"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403-gbrt",
+          "sequence": 330,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_60_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-GBRT 60",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_60_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-GBRT 61",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_62",
+          "code": "TW_403_62",
+          "name": {
+            "en_US": "62 Tax-Exempt Revenue",
+            "zh_TW": "62 免稅收入"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403-gbrt",
+          "sequence": 340,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_62_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2"
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_63",
+          "code": "TW_403_63",
+          "name": {
+            "en_US": "63: Less Returns & Allowances",
+            "zh_TW": "63 減：退回及折讓"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403-gbrt",
+          "sequence": 350,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_63_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "GBRT 63",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_63_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "GBRT 64",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_65",
+          "code": "TW_403_65",
+          "name": {
+            "en_US": "65 GBRT - Subtotal ⑤",
+            "zh_TW": "65 合計 ⑤"
+          },
+          "hierarchyLevel": 7,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403-gbrt",
+          "sequence": 360,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_65_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_52.balance + TW_403_54.balance + TW_403_84.balance + TW_403_56.balance + TW_403_60.balance + TW_403_62.balance - TW_403_63.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_66",
+          "code": "TW_403_66",
+          "name": {
+            "en_US": "66 GBRT Tax - Subtotal",
+            "zh_TW": "66 合計稅額"
+          },
+          "hierarchyLevel": 7,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403-gbrt",
+          "sequence": 370,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_66_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_52.tax + TW_403_54.tax + TW_403_84.tax + TW_403_56.tax + TW_403_60.tax - TW_403_63.tax",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_25",
+          "code": "TW_403_25",
+          "name": {
+            "en_US": "25 Total Sales (①＋③＋④＋⑤) ⑦",
+            "zh_TW": "25 銷售額總計 (①＋③＋④＋⑤) ⑦"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_s",
+          "sequence": 380,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_25_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_21.balance + TW_403_23.balance + TW_403_24.balance + TW_403_65.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_26",
+          "code": "TW_403_26",
+          "name": {
+            "en_US": "26 Total Sales (Land and etc) ⑧",
+            "zh_TW": "26 元(內含銷售土地) ⑧"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_s",
+          "sequence": 390,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_26_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-T VAT LD 26",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_27",
+          "code": "TW_403_27",
+          "name": {
+            "en_US": "27 Total Sales (Other Fixed Assets)",
+            "zh_TW": "27 元(其他固定資產)"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_s",
+          "sequence": 400,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_27_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-T VAT FA 27",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_50",
+          "code": "TW_403_50",
+          "name": {
+            "en_US": "50 Non Deductible Ratio (④＋⑤－⑧)/(⑦－⑧) ⑪\n",
+            "zh_TW": "50 不得扣抵比例 (④＋⑤－⑧)/(⑦－⑧) ⑪"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_s",
+          "sequence": 410,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_50_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_50.sub_balance_a / TW_403_50.sub_balance_b",
+              "subformula": "ignore_zero_division"
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_50_sub_balance_a",
+              "label": "sub_balance_a",
+              "engine": "aggregation",
+              "formula": "TW_403_24.balance + TW_403_65.balance - TW_403_26.balance",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_50_sub_balance_b",
+              "label": "sub_balance_b",
+              "engine": "aggregation",
+              "formula": "TW_403_25.balance - TW_403_26.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_51",
+          "code": "TW_403_51",
+          "name": {
+            "en_US": "51 Deductible Input Tax Amount (12) ( ⑨ ＋ ⑩ ) × ( 1 － ⑪ )",
+            "zh_TW": "51 得扣抵之進項稅額 ( ⑨ ＋ ⑩ ) × ( 1 － ⑪ )"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_s",
+          "sequence": 420,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_51_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_51.deductible_subtotal_a * TW_403_51.deductible_subtotal_b",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_51_deductible_subtotal_a",
+              "label": "deductible_subtotal_a",
+              "engine": "aggregation",
+              "formula": "TW_403_45.balance + TW_403_47.balance",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_51_deductible_subtotal_b",
+              "label": "deductible_subtotal_b",
+              "engine": "aggregation",
+              "formula": "1 - TW_403_50.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_p",
+          "code": "TW_403_P",
+          "name": {
+            "en_US": "Purchase / Business Inputs",
+            "zh_TW": "進項"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 430,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_28",
+          "code": "TW_403_28",
+          "name": {
+            "en_US": "28 Unified Invoice Deduction / Standard Invoice Credit - Purchase & Costs",
+            "zh_TW": "28 統一發票扣抵聯 (包括一般稅額計算之電子計算機發票扣抵聯) - 進貨及費用"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_p",
+          "sequence": 440,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_28_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "P VAT 28",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_28_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "P VAT 29",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_30",
+          "code": "TW_403_30",
+          "name": {
+            "en_US": "30 Unified Invoice Deduction / Standard Invoice Credit - Fixed Assets",
+            "zh_TW": "30 統一發票扣抵聯 (包括一般稅額計算之電子計算機發票扣抵聯) - 固定資產"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_p",
+          "sequence": 450,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_30_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "P VAT 30",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_30_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "P VAT 31",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_32",
+          "code": "TW_403_32",
+          "name": {
+            "en_US": "32 Triplicate Cash Register Invoice Credit - Purchase & Costs",
+            "zh_TW": "32 三聯式收銀機發票扣抵聯及一般稅額計算之電子發票 - 進貨及費用"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_p",
+          "sequence": 460,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_32_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "P VAT 32",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_32_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "P VAT 33",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_34",
+          "code": "TW_403_34",
+          "name": {
+            "en_US": "34 Triplicate Cash Register Invoice Credit - Fixed Assets",
+            "zh_TW": "34 三聯式收銀機發票扣抵聯及一般稅額計算之電子發票 - 固定資產"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_p",
+          "sequence": 470,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_34_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "P VAT 34",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_34_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "P VAT 35",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_36",
+          "code": "TW_403_36",
+          "name": {
+            "en_US": "36 Other Tax Bearing Documents - Purchase & Costs",
+            "zh_TW": "36 載有稅額之其他憑證 (包括二聯式收銀機發票) - 進貨及費用"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_p",
+          "sequence": 480,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_36_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "P VAT 36",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_36_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "P VAT 37",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_38",
+          "code": "TW_403_38",
+          "name": {
+            "en_US": "38 Other Tax Bearing Documents - Fixed Assets",
+            "zh_TW": "38 載有稅額之其他憑證 (包括二聯式收銀機發票) - 固定資產"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_p",
+          "sequence": 490,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_38_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "P VAT 38",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_38_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "P VAT 39",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_78",
+          "code": "TW_403_78",
+          "name": {
+            "en_US": "78 Customs VAT Certificate - Purchase & Costs",
+            "zh_TW": "78 海關代徵營業稅繳納證扣抵聯 - 進貨及費用"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_p",
+          "sequence": 500,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_78_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "P VAT 78",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_78_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "P VAT 79",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_80",
+          "code": "TW_403_80",
+          "name": {
+            "en_US": "80 Customs VAT Certificate - Fixed Assets",
+            "zh_TW": "80 海關代徵營業稅繳納證扣抵聯 - 固定資產"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_p",
+          "sequence": 510,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_80_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "P VAT 80",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_80_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "P VAT 81",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_40",
+          "code": "TW_403_40",
+          "name": {
+            "en_US": "40 Less: Refunds, Discounts and Customs Refunds of Overpaid Taxes - Purchase & Costs",
+            "zh_TW": "40 減：退出、折讓及海關退還溢繳稅款 - 進貨及費用"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_p",
+          "sequence": 520,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_40_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-P VAT 40",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_40_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-P VAT 41",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_42",
+          "code": "TW_403_42",
+          "name": {
+            "en_US": "42 Less: Refunds, Discounts and Customs Refunds of Overpaid Taxes - Fixed Assets",
+            "zh_TW": "42 減：退出、折讓及海關退還溢繳稅款 - 固定資產"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_p",
+          "sequence": 530,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_42_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-P VAT 42",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_42_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-P VAT 43",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_44",
+          "code": "TW_403_44",
+          "name": {
+            "en_US": "44 Total - Purchase & Costs",
+            "zh_TW": "44 合計 - 進貨及費用"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_p",
+          "sequence": 540,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_44_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_28.balance + TW_403_32.balance + TW_403_36.balance +TW_403_38.balance +TW_403_78.balance - TW_403_40.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_45",
+          "code": "TW_403_45",
+          "name": {
+            "en_US": "45 Total - Tax on Purchase & Costs ⑨",
+            "zh_TW": "45 合計稅額 - 進貨及費用 ⑨"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_p",
+          "sequence": 550,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_45_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_28.tax + TW_403_32.tax + TW_403_36.tax +TW_403_38.tax +TW_403_78.tax - TW_403_40.tax",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_46",
+          "code": "TW_403_46",
+          "name": {
+            "en_US": "46 Total - Fixed Assets",
+            "zh_TW": "46 合計 - 固定資產"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_p",
+          "sequence": 560,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_46_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_30.balance + TW_403_34.balance + TW_403_38.balance +TW_403_80.balance -TW_403_42.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_47",
+          "code": "TW_403_47",
+          "name": {
+            "en_US": "47 Total - Tax on Fixed Assets ⑩",
+            "zh_TW": "47 合計稅額 - 固定資產 ⑩"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_p",
+          "sequence": 570,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_47_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_30.tax + TW_403_34.tax + TW_403_38.tax +TW_403_80.tax -TW_403_42.tax",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_48",
+          "code": "TW_403_48",
+          "name": {
+            "en_US": "48 Total Input Amount - Purchase & Costs",
+            "zh_TW": "48 進項總金額 (包括不得扣抵憑證及普通收據) - 進貨及費用"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_p",
+          "sequence": 580,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_48_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_44.balance + TW_403_48.sub_balance_b + TW_403_48.sub_balance_b + TW_403_48.sub_balance_c",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_48_sub_balance_a",
+              "label": "sub_balance_a",
+              "engine": "tax_tags",
+              "formula": "EX DOM PC",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_48_sub_balance_b",
+              "label": "sub_balance_b",
+              "engine": "tax_tags",
+              "formula": " P VAT EX 73",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_48_sub_balance_c",
+              "label": "sub_balance_c",
+              "engine": "tax_tags",
+              "formula": "ND VAT PC",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_49",
+          "code": "TW_403_49",
+          "name": {
+            "en_US": "49 Total Input Amount - Fixed Assets",
+            "zh_TW": "49 進項總金額 (包括不得扣抵憑證及普通收據) - 固定資產"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_p",
+          "sequence": 590,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_49_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_46.balance + TW_403_49.sub_balance_a + TW_403_49.sub_balance_b",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_49_sub_balance_a",
+              "label": "sub_balance_a",
+              "engine": "tax_tags",
+              "formula": "EX DOM FA",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_49_sub_balance_b",
+              "label": "sub_balance_b",
+              "engine": "tax_tags",
+              "formula": "ND VAT FA",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_73",
+          "code": "TW_403_73",
+          "name": {
+            "en_US": "73 Imported Tax Free Goods",
+            "zh_TW": "73 進口免稅貨物"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 600,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_73_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "P VAT EX 73",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_74",
+          "code": "TW_403_74",
+          "name": {
+            "en_US": "74 Amount Paid for Purchase of Foreign Services ⑬",
+            "zh_TW": "74 購買國外勞務給付額 ⑬"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 610,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_74_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "P VAT EX 74",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_75",
+          "code": "TW_403_75",
+          "name": {
+            "en_US": "75 Business Tax Amount ⑭ ＝ ⑬ x 5%",
+            "zh_TW": "75 營業稅額 ⑭ ＝ ⑬ × 稅率"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 620,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_75_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_74.balance * 0.05",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_76",
+          "code": "TW_403_76",
+          "name": {
+            "en_US": "76 Tax Payable ⑮ ＝ ⑭ × ⑪  ⑱",
+            "zh_TW": "76 應納稅額 ⑮ ＝ ⑭ × ⑪ ⑱"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 630,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_76_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_75.balance * TW_403_50.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_tc",
+          "code": "TW_403_TC",
+          "name": {
+            "en_US": "Tax Calculation",
+            "zh_TW": "稅額計算"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 640,
+          "foldability": "foldable",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_101",
+          "code": "TW_403_101",
+          "name": {
+            "en_US": "101 Total Output Tax for the Current Period (Month) ②",
+            "zh_TW": "101 稅額計算 ②"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_tc",
+          "sequence": 650,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_101_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_1.tax + TW_403_5.tax + TW_403_9.tax + TW_403_13.tax - TW_403_17.tax",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_103",
+          "code": "TW_403_103",
+          "name": {
+            "en_US": "103 Tax Payable on Purchase of Foreign Services ⑱",
+            "zh_TW": "103 購買國外勞務應納稅額 ⑱"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_tc",
+          "sequence": 660,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_103_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_75.balance * TW_403_50.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_104",
+          "code": "TW_403_104",
+          "name": {
+            "en_US": "104 Tax Payable from Special Tax Amount Calculation ⑥",
+            "zh_TW": "104 特種稅額計算之應納稅額 ⑥"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_tc",
+          "sequence": 670,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_104_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_52.tax + TW_403_54.tax + TW_403_84.tax + TW_403_56.tax + TW_403_63.tax + TW_403_60.tax",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_105",
+          "code": "TW_403_105",
+          "name": {
+            "en_US": "105 Supplementary Tax Payable... (See attached schedule)",
+            "zh_TW": "105 中途歇業年底調整補徵應繳稅額(詳附表)"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_tc",
+          "sequence": 680,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_105_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2"
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_106",
+          "code": "TW_403_106",
+          "name": {
+            "en_US": "106 Subtotal (Line 1+3+4+5) ",
+            "zh_TW": "106 小計(1.+3.+4.+5.)"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_tc",
+          "sequence": 690,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_106_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_101.balance+ TW_403_103.balance+ TW_403_104.balance + TW_403_105.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_107",
+          "code": "TW_403_107",
+          "name": {
+            "en_US": "107 Total Deductible Input Tax (12)",
+            "zh_TW": "107 得扣抵進項稅額合計 ⑫"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_tc",
+          "sequence": 700,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_107_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_107.deductible_subtotal_a * TW_403_107.deductible_subtotal_b",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_107_deductible_subtotal_a",
+              "label": "deductible_subtotal_a",
+              "engine": "aggregation",
+              "formula": "TW_403_45.balance + TW_403_47.balance",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_107_deductible_subtotal_b",
+              "label": "deductible_subtotal_b",
+              "engine": "aggregation",
+              "formula": "1 - TW_403_50.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_108",
+          "code": "TW_403_108",
+          "name": {
+            "en_US": "108 Accumulated Unused Input Tax from Prior Period (Month)",
+            "zh_TW": "108 上期(月)累積留抵稅額"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_tc",
+          "sequence": 710,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_108_balance",
+              "label": "balance",
+              "engine": "account_codes",
+              "formula": "1486",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_109",
+          "code": "TW_403_109",
+          "name": {
+            "en_US": "109 Suspension of business\nYear-end adjustment of tax refund (see attached table)",
+            "zh_TW": "109 中途歇業/年底調整應退稅額(詳附表)"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_tc",
+          "sequence": 720,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_109_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2"
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_110",
+          "code": "TW_403_110",
+          "name": {
+            "en_US": "110 Subtotal (Line 7+8+9)",
+            "zh_TW": "110 小計(7.+8.+9.)"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_tc",
+          "sequence": 730,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_110_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_107.balance + TW_403_108.balance + TW_403_109.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_111",
+          "code": "TW_403_111",
+          "name": {
+            "en_US": "111 Tax Payable for the Current Period (Month) (Line 6 - 10)",
+            "zh_TW": "111 本期(月)應實繳稅額(6.－10.)"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_tc",
+          "sequence": 740,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_111_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_106.balance - TW_403_110.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_112",
+          "code": "TW_403_112",
+          "name": {
+            "en_US": "112 Input Tax Credit Carried Forward for the Current Period (Month) (Line 10 - 6)",
+            "zh_TW": "112 本期(月)申報留抵稅額(10.－6.)"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_tc",
+          "sequence": 750,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_112_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_110.balance - TW_403_106.balance",
+              "subformula": "if_above(TWD(0))"
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_113",
+          "code": "TW_403_113",
+          "name": {
+            "en_US": "113 Total Tax Refundable Limit (Box #3 Sales x 5% + Box #10 Input Tax)",
+            "zh_TW": "113 得退稅限額合計③×5%＋⑩"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_tc",
+          "sequence": 760,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_113_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "(TW_403_23.balance * 0.05) + TW_403_47.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_114",
+          "code": "TW_403_114",
+          "name": {
+            "en_US": "114 Refundable Tax for the Current Period (Month)... ",
+            "zh_TW": "114 本期(月)應退稅額(如 12.＞13. 則為 13. / 13.＞12. 則為 12.)"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_tc",
+          "sequence": 770,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_114_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_112.balance - TW_403_114.excess_credit",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_114_excess_credit",
+              "label": "excess_credit",
+              "engine": "aggregation",
+              "formula": "TW_403_112.balance  - TW_403_113.balance",
+              "subformula": "if_above(TWD(0))"
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_115",
+          "code": "TW_403_115",
+          "name": {
+            "en_US": "115 Accumulated Unused Input Tax for the Current Period (Month) (Line 12 - 14)",
+            "zh_TW": "115 本期(月)累積留抵稅額(12.－14.)"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_403_tw_403_tc",
+          "sequence": 780,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_115_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_403_112.balance - TW_403_114.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_403_tw_403_82",
+          "code": "TW_403_82",
+          "name": {
+            "en_US": "82 Total Sales Revenue (Bonded Area)",
+            "zh_TW": "82 保稅區營業人按進口報關程序銷售貨物至 固 定 資 產 我國境內課稅區之免開立統一發票銷售額"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 790,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_403_tw_403_82_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-VAT 82",
+              "subformula": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tw_tax_report_404",
+      "name": {
+        "en_US": "404 Tax Report",
+        "zh_TW": "404 稅務報表"
+      },
+      "sequence": 10,
+      "rootReportRef": "account.generic_tax_report",
+      "countryRef": "base.tw",
+      "filterMultiCompany": "tax_units",
+      "defaultOpeningDateFilter": "previous_return_period",
+      "onlyTaxExigible": true,
+      "columns": [
+        {
+          "xmlid": "l10n_tw_tax_report_404_balance",
+          "sequence": 20,
+          "name": {
+            "en_US": "Balance",
+            "zh_TW": "結餘"
+          },
+          "expressionLabel": "balance",
+          "figureType": null
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_404_tax",
+          "sequence": 30,
+          "name": {
+            "en_US": "Tax",
+            "zh_TW": "稅項"
+          },
+          "expressionLabel": "tax",
+          "figureType": null
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "l10n_tw_tax_report_404_tw_404_s",
+          "code": "TW_404_S",
+          "name": {
+            "en_US": "Sales",
+            "zh_TW": "銷項"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 40,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_404_tw_404-gbrt",
+          "code": "TW_404-GBRT",
+          "name": {
+            "en_US": "Special Industry Tax Items (GBRT)",
+            "zh_TW": "特種稅額"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_404_tw_404_s",
+          "sequence": 50,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_404_tw_404_52",
+          "code": "TW_404_52",
+          "name": {
+            "en_US": "52 25% Special Dining Industry",
+            "zh_TW": "52 25% 特種飲食業"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_404_tw_404-gbrt",
+          "sequence": 60,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_52_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-GBRT 52",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_52_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-GBRT 53",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_404_tw_404_54",
+          "code": "TW_404_54",
+          "name": {
+            "en_US": "54 15% Special Dining Industry",
+            "zh_TW": "54 15% 特種飲食業"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_404_tw_404-gbrt",
+          "sequence": 70,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_54_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-GBRT 54",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_54_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-GBRT 55",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_404_tw_404_84",
+          "code": "TW_404_84",
+          "name": {
+            "en_US": "84 5% Banking & Insurance Industries'  Core Business Revenue",
+            "zh_TW": "84 5% 銀行業、保險業經營銀行、保險本業收入"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_404_tw_404-gbrt",
+          "sequence": 80,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_84_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-GBRT 84",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_84_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-GBRT 85",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_404_tw_404_56",
+          "code": "TW_404_56",
+          "name": {
+            "en_US": "56 2% Other Core Business Revenue (excluding core banking/insurance business income)",
+            "zh_TW": "56 2% 銀行業、保險業及信託投資業經營前項以外專屬金融本業入"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_404_tw_404-gbrt",
+          "sequence": 90,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_56_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-GBRT 56",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_56_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-GBRT 57",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_404_tw_404_58",
+          "code": "TW_404_58",
+          "name": {
+            "en_US": "58 5% Non-core Business Revenue",
+            "zh_TW": "58 5% 非專屬本業收入"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_404_tw_404-gbrt",
+          "sequence": 100,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_58_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-GBRT 58",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_58_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-GBRT 59",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_404_tw_404_60",
+          "code": "TW_404_60",
+          "name": {
+            "en_US": "60 1% Small Business Entities, Reinsurance Revenue etc.",
+            "zh_TW": "60 1% 再保收入"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_404_tw_404-gbrt",
+          "sequence": 110,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_60_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-GBRT 60",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_60_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-GBRT 61",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_404_tw_404_62",
+          "code": "TW_404_62",
+          "name": {
+            "en_US": "62 Tax-Exempt Revenue",
+            "zh_TW": "62 免稅收入"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_404_tw_404-gbrt",
+          "sequence": 120,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_62_balance",
+              "label": "balance",
+              "engine": "external",
+              "formula": "sum",
+              "subformula": "editable;rounding=2"
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_404_tw_404_63",
+          "code": "TW_404_63",
+          "name": {
+            "en_US": "63: Less Returns & Allowances",
+            "zh_TW": "63 減：退回及折讓"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_tw_tax_report_404_tw_404-gbrt",
+          "sequence": 130,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_63_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "GBRT 63",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_63_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "GBRT 64",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_404_tw_404_65",
+          "code": "TW_404_65",
+          "name": {
+            "en_US": "65 GBRT - Subtotal ⑤",
+            "zh_TW": "65 合計 ⑤"
+          },
+          "hierarchyLevel": 7,
+          "parentXmlid": "l10n_tw_tax_report_404_tw_404-gbrt",
+          "sequence": 140,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_65_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_404_52.balance + TW_404_54.balance + TW_404_84.balance + TW_404_56.balance + TW_404_58.balance + TW_404_60.balance - TW_404_63.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_404_tw_404_66",
+          "code": "TW_404_66",
+          "name": {
+            "en_US": "66 GBRT Tax - Subtotal ⑥",
+            "zh_TW": "66 合計稅額"
+          },
+          "hierarchyLevel": 7,
+          "parentXmlid": "l10n_tw_tax_report_404_tw_404-gbrt",
+          "sequence": 150,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_66_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_404_52.tax + TW_404_54.tax + TW_404_84.tax + TW_404_56.tax + TW_404_58.tax + TW_404_60.tax - TW_404_63.tax",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_404_tw_404_p",
+          "code": "TW_404_P",
+          "name": {
+            "en_US": "Purchase / Business Inputs",
+            "zh_TW": "進項"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 160,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_404_tw_404_67",
+          "code": "TW_404_67",
+          "name": {
+            "en_US": "67 1% Reinsurance Premium Income for Foreign Insurance Companies",
+            "zh_TW": "67 1% 外國保險業再保費收入"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_404_tw_404_p",
+          "sequence": 170,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_67_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "GBRT 67",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_67_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-GBRT 68",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_404_tw_404_69",
+          "code": "TW_404_69",
+          "name": {
+            "en_US": "69 2% Services related to the Core Business under Article 11 (excluding core banking/insurance business income)",
+            "zh_TW": "69 2% 第 11 條各業專屬本業勞務 (不含銀行業、保險業經營銀行、保險本業收入)"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_404_tw_404_p",
+          "sequence": 180,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_69_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "GBRT 69",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_69_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-GBRT 70",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_404_tw_404_71",
+          "code": "TW_404_71",
+          "name": {
+            "en_US": "71 5% Others (including core banking/insurance business income)",
+            "zh_TW": "71 5% 其他 (含銀行業、保險業經營銀行、保險本業收入)"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_404_tw_404_p",
+          "sequence": 190,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_71_balance",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "GBRT 71",
+              "subformula": null
+            },
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_71_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-GBRT 72",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_404_tw_404_74",
+          "code": "TW_404_74",
+          "name": {
+            "en_US": "74 Total ⑬",
+            "zh_TW": "74 合計 ⑬"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_404_tw_404_p",
+          "sequence": 200,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_74_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_404_67.balance + TW_404_69.balance + TW_404_71.balance",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_404_tw_404_76",
+          "code": "TW_404_76",
+          "name": {
+            "en_US": "76 Total - Tax on Purchase & Costs ⑱\n",
+            "zh_TW": "76 合計稅額 - 進貨及費用 ⑱"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_tw_tax_report_404_tw_404_p",
+          "sequence": 210,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_76_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "TW_404_67.tax + TW_404_69.tax + TW_404_71.tax",
+              "subformula": null
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_tw_tax_report_404_tw_404_111",
+          "code": "TW_404_111",
+          "name": {
+            "en_US": "111 Tax Payable for the Current Period (Month) ⑥＋⑱",
+            "zh_TW": "111 本期應實繳稅額 ⑥＋⑱"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": 220,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_tw_tax_report_404_tw_404_111_balance",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "TW_404_66.balance + TW_404_76.tax",
+              "subformula": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

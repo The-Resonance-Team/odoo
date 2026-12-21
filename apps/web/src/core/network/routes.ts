@@ -1,5 +1,16 @@
 import type { ApiRoute, ApiRequest, RpcCall } from './api-client';
 
+/** Odoo's binary controller path: /web/image/<model>/<id>/<field>[/<filename>]. */
+const IMAGE_PATH = '/web/image/:model/:id/:field/:filename?';
+
+/** The string query parameters of a call, forwarded to the API. */
+function queryOf(call: RpcCall): Record<string, string> | undefined {
+  const entries = Object.entries(call.params).filter(
+    (entry): entry is [string, string] => typeof entry[1] === 'string',
+  );
+  return entries.length === 0 ? undefined : Object.fromEntries(entries);
+}
+
 /**
  * The models the rewrite API's generic model surface serves
  * (apps/api/src/web/web.models.ts). A model outside this list has no route:
@@ -113,6 +124,18 @@ export const routes: readonly ApiRoute[] = [
     // Menu tree: the menu service fetches it with GET, entry.js preloads it with POST.
     match: { url: '/web/webclient/load_menus' },
     request: () => ({ path: '/web/webclient/load_menus', method: 'POST', body: {} }),
+  },
+  {
+    // Image fields (avatars, company logos, attachment previews) build this
+    // path for their <img> sources; a programmatic fetch of it goes to the API
+    // as raw bytes, not JSON.
+    match: { url: IMAGE_PATH },
+    http: true,
+    request: (call) => ({
+      path: call.url.split('?')[0],
+      query: queryOf(call),
+      raw: true,
+    }),
   },
   {
     // Action service: every menu click and deep link loads its action by id.

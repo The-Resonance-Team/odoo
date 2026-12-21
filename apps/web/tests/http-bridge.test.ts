@@ -59,6 +59,28 @@ describe('installHttpBridge', () => {
     }
   });
 
+  test('an image fetch keeps the binary response and its headers', async () => {
+    const bytes = new Uint8Array([137, 80, 78, 71]);
+    const urls: string[] = [];
+    const fetchImpl = (async (url: string) => {
+      urls.push(url);
+      return new Response(bytes, {
+        status: 200,
+        headers: { 'Content-Type': 'image/png', ETag: '"abc"' },
+      });
+    }) as unknown as FetchLike;
+    const { restore, target } = bridge(fetchImpl);
+    try {
+      const response = await target.fetch('/web/image/res.partner/5/avatar_128?unique=1');
+      expect(urls).toEqual(['http://api.test/web/image/res.partner/5/avatar_128?unique=1']);
+      expect(response.headers.get('Content-Type')).toBe('image/png');
+      expect(response.headers.get('ETag')).toBe('"abc"');
+      expect(new Uint8Array(await response.arrayBuffer())).toEqual(bytes);
+    } finally {
+      restore();
+    }
+  });
+
   test('an unregistered URL keeps the original fetch', async () => {
     const fetchImpl = (async () => new Response('{}')) as unknown as FetchLike;
     const { calls, restore, target } = bridge(fetchImpl);

@@ -114,7 +114,7 @@ route keeps using Odoo's JSON-RPC transport:
   `res.users.action_get`;
 - controller paths, such as `/web/action/run`,
   `/web/action/load_breadcrumbs`, `/web/dataset/call_button/...`,
-  `/web/breadcrumb/...`, `/web/static/...` and `/web/image/...`;
+  `/web/breadcrumb/...` and `/web/static/...`;
 - the identity-check flow (`/web/session/identity/check`,
   `/web/session/fingerprint/check`), which the rewrite does not enable.
 ## Boot compatibility with the rewrite API
@@ -135,8 +135,9 @@ documented where it lives:
   mapping carries a placeholder company and an empty user context
   (`src/core/session.ts`).
 
-Still served by nothing: `/web/service-worker.js` (offline mode) and
-`/web/image` (avatars), so the browser logs those 404s.
+Still served by nothing: `/web/service-worker.js` (offline mode), so the
+browser logs its 404. `/web/image` is served by the API (`apps/api`), and the
+dev server proxies it for the `<img>` sources the browser loads directly.
 
 The production build emits a single JS chunk: OWL derives plugin ids from
 class names, and per-chunk minification can give two unrelated plugin classes

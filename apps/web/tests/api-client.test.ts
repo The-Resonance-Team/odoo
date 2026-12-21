@@ -4,6 +4,7 @@ import {
   ApiClient,
   ApiError,
   type ApiRoute,
+  matchUrlPattern,
   parseRpcCall,
   UnmappedRpcError,
 } from '../src/core/network/api-client';
@@ -35,6 +36,45 @@ describe('parseRpcCall', () => {
     const call = parseRpcCall('/web/action/load', { action_id: 7 });
     expect(call.model).toBeUndefined();
     expect(call.params).toEqual({ action_id: 7 });
+  });
+});
+
+describe('matchUrlPattern', () => {
+  test('captures named segments', () => {
+    expect(
+      matchUrlPattern('/web/image/:model/:id/:field', '/web/image/res.partner/5/avatar_128'),
+    ).toEqual({
+      model: 'res.partner',
+      id: '5',
+      field: 'avatar_128',
+    });
+  });
+
+  test('an optional trailing segment may be absent or present', () => {
+    const pattern = '/web/image/:model/:id/:field/:filename?';
+    expect(matchUrlPattern(pattern, '/web/image/res.partner/5/avatar_128')).toEqual({
+      model: 'res.partner',
+      id: '5',
+      field: 'avatar_128',
+    });
+    expect(matchUrlPattern(pattern, '/web/image/res.partner/5/avatar_128/photo.png')).toEqual({
+      model: 'res.partner',
+      id: '5',
+      field: 'avatar_128',
+      filename: 'photo.png',
+    });
+  });
+
+  test('a path of another shape does not match', () => {
+    expect(matchUrlPattern('/web/image/:model/:id/:field', '/web/image/res.partner/5')).toBeNull();
+    expect(matchUrlPattern('/web/image/:model/:id/:field', '/web/action/load')).toBeNull();
+  });
+
+  test('literal segments match exactly and encoded segments are decoded', () => {
+    expect(matchUrlPattern('/web/image/:id', '/web/other/5')).toBeNull();
+    expect(matchUrlPattern('/web/image/:filename', '/web/image/my%20photo.png')).toEqual({
+      filename: 'my photo.png',
+    });
   });
 });
 

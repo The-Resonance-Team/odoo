@@ -1,6 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 
-import { ApiClient, parseRpcCall, type RpcCall } from '../src/core/network/api-client';
+import {
+  ApiClient,
+  parseRpcCall,
+  type ApiRoute,
+  type RpcCall,
+} from '../src/core/network/api-client';
 import { ROUTED_METHODS, ROUTED_MODELS, routes } from '../src/core/network/routes';
 
 function recordingClient() {
@@ -120,6 +125,27 @@ describe('routes', () => {
   test('a model outside the allow-list has no route', () => {
     const { client } = recordingClient();
     expect(client.routeFor(callKwCall('mail.message', 'read'))).toBeUndefined();
+  });
+
+  test('the parameterized image path is routed', () => {
+    const { client } = recordingClient();
+    expect(client.routeFor(parseRpcCall('/web/image/res.partner/5/avatar_128'))).toBeDefined();
+    expect(client.routeFor(parseRpcCall('/web/image/ir.attachment/3/raw/cover.png'))).toBeDefined();
+    expect(client.routeFor(parseRpcCall('/web/image/res.partner/5'))).toBeUndefined();
+  });
+
+  test('an exact url match wins over a parameterized pattern', () => {
+    const pattern: ApiRoute = {
+      match: { url: '/web/:controller/load' },
+      request: () => ({ path: '/pattern' }),
+    };
+    const exact: ApiRoute = {
+      match: { url: '/web/action/load' },
+      request: () => ({ path: '/exact' }),
+    };
+    const client = new ApiClient({ routes: [pattern, exact] });
+    expect(client.routeFor(parseRpcCall('/web/action/load'))).toBe(exact);
+    expect(client.routeFor(parseRpcCall('/web/other/load'))).toBe(pattern);
   });
 
   test('an unlisted controller path has no route', () => {

@@ -299,3 +299,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Myanmar localization](l10n-mm.md) | MMQR payload builder, merchant id/terminal id constraints, QR error messages, chart-template defaults and the MM chart/tax bundle |
 | [Niger localization](l10n-ne.md) | NE chart-template defaults, SYSCOHADA/SYSCEBNL tax, tax-group and fiscal-position data, and the VAT Report structure |
 | [Sri Lanka localization](l10n-lk.md) | Tax invoice sequence format and qualification, VAT registration detection, chart-template defaults and bundle, VAT-001/WHT-001 report structure and invoice-report display decisions |
+| [Israel localization](l10n-il.md) | Chart data (accounts, taxes, tax groups, fiscal positions, account tags), chart-template defaults and the VAT report (PCN874) structure |
+| [Malaysia localization](l10n-my.md) | Partner `IG` Tax ID classification, chart-template defaults and account-parent prefixes, SST-02 report structure, chart/tax/tag bundle data and the 1.1 migration filter |
+| [North Macedonia localization](l10n-mk.md) | Chart-template defaults and account code padding, the deployment bundle (accounts, tax groups, taxes, fiscal positions, tag names), the VAT-04 report structure, and the `account.move` taxable supply date / currency rate date decisions |
+| [Qatar localization](l10n-qa.md) | Chart template defaults, account template data, code normalization and the account hierarchy closure |

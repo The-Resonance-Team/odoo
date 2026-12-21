@@ -1,0 +1,467 @@
+{
+  "provenance": {
+    "odooCommit": "67611077d3ee",
+    "source": "addons/l10n_il/data/account_tax_report_data.xml"
+  },
+  "report": {
+    "xmlid": "vat_report",
+    "name": {
+      "en_US": "VAT Report (PCN874)"
+    },
+    "countryRef": "base.il",
+    "rootReportRef": "account.generic_tax_report",
+    "allowForeignVat": true,
+    "availabilityCondition": "country",
+    "sequence": 10,
+    "columns": [
+      {
+        "xmlid": "vat_report_balance",
+        "name": {
+          "en_US": "Balance"
+        },
+        "expressionLabel": "balance",
+        "figureType": "monetary",
+        "sequence": 20
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "account_tax_report_line_out_base_title",
+        "code": "",
+        "name": {
+          "en_US": "VAT SALES (BASE)",
+          "he_IL": "הכנסות חייבות במע\"מ"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 30,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "ILTAX_OUT_BASE.balance",
+            "origin": "aggregation_formula",
+            "references": {
+              "tags": [],
+              "lineCodes": ["ILTAX_OUT_BASE"]
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_out_base",
+        "code": "ILTAX_OUT_BASE",
+        "name": {
+          "en_US": "VAT SALES (BASE)",
+          "he_IL": "הכנסות חייבות במע\"מ"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_out_base_title",
+        "sequence": 40,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_out_base_tag",
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "ILTAX_OUT_BASE.sale + ILTAX_OUT_BASE.purchase",
+            "origin": "xml",
+            "references": {
+              "tags": [],
+              "lineCodes": ["ILTAX_OUT_BASE"]
+            }
+          },
+          {
+            "xmlid": "account_tax_report_line_out_base_tag_sale",
+            "label": "sale",
+            "engine": "tax_tags",
+            "formula": "-VAT SALES (BASE)",
+            "origin": "xml",
+            "references": {
+              "tags": ["VAT SALES (BASE)"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "account_tax_report_line_out_base_tag_purchase",
+            "label": "purchase",
+            "engine": "tax_tags",
+            "formula": "VAT SALES (BASE) RC",
+            "origin": "xml",
+            "references": {
+              "tags": ["VAT SALES (BASE) RC"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_vat_sales_tax",
+        "code": "ILTAX_OUT_BALANCE",
+        "name": {
+          "en_US": "VAT SALES (TAX)",
+          "he_IL": "מע\"מ עסקאות"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 50,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "ILTAX_OUT_BALANCE_00.balance+ILTAX_OUT_BALANCE_PA.balance",
+            "origin": "aggregation_formula",
+            "references": {
+              "tags": [],
+              "lineCodes": ["ILTAX_OUT_BALANCE_00", "ILTAX_OUT_BALANCE_PA"]
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_out_balance",
+        "code": "ILTAX_OUT_BALANCE_00",
+        "name": {
+          "en_US": "VAT Sales",
+          "he_IL": "מע\"מ עסקאות"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_vat_sales_tax",
+        "sequence": 60,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_out_balance_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-VAT Sales",
+            "origin": "xml",
+            "references": {
+              "tags": ["VAT Sales"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_out_balance_pa",
+        "code": "ILTAX_OUT_BALANCE_PA",
+        "name": {
+          "en_US": "VAT PA Sales",
+          "he_IL": "מע\"מ עסקאות- פלסטין"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_vat_sales_tax",
+        "sequence": 70,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_out_balance_pa_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-VAT PA Sales",
+            "origin": "xml",
+            "references": {
+              "tags": ["VAT PA Sales"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_out_base_exempt_title",
+        "code": "",
+        "name": {
+          "en_US": "VAT Exempt Sales (BASE)",
+          "he_IL": "הכנסות פטורות ממע\"מ"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 80,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "ILTAX_OUT_BASE_exempt.balance",
+            "origin": "aggregation_formula",
+            "references": {
+              "tags": [],
+              "lineCodes": ["ILTAX_OUT_BASE_exempt"]
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_out_base_exempt",
+        "code": "ILTAX_OUT_BASE_exempt",
+        "name": {
+          "en_US": "VAT Exempt Sales (BASE)",
+          "he_IL": "הכנסות פטורות ממע\"מ"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_out_base_exempt_title",
+        "sequence": 90,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_out_base_exempt_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-VAT Exempt Sales (BASE)",
+            "origin": "xml",
+            "references": {
+              "tags": ["VAT Exempt Sales (BASE)"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_in_balance",
+        "code": "ILTAX_IN_BALANCE",
+        "name": {
+          "en_US": "VAT INPUTS (TAX)",
+          "he_IL": "מע\"מ תשומות"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 100,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "ILTAX_IN_BALANCE_17.balance+ILTAX_IN_BALANCE_18.balance+ILTAX_IN_BALANCE_2_3.balance+ILTAX_IN_BALANCE_1_4.balance+ILTAX_IN_BALANCE_PA.balance",
+            "origin": "aggregation_formula",
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "ILTAX_IN_BALANCE_17",
+                "ILTAX_IN_BALANCE_18",
+                "ILTAX_IN_BALANCE_2_3",
+                "ILTAX_IN_BALANCE_1_4",
+                "ILTAX_IN_BALANCE_PA"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_in_balance_17",
+        "code": "ILTAX_IN_BALANCE_17",
+        "name": {
+          "en_US": "VAT Inputs 17%",
+          "he_IL": "מע\"מ תשומות 17%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_in_balance",
+        "sequence": 110,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_in_balance_17_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "VAT Inputs 17%",
+            "origin": "xml",
+            "references": {
+              "tags": ["VAT Inputs 17%"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_in_balance_18",
+        "code": "ILTAX_IN_BALANCE_18",
+        "name": {
+          "en_US": "VAT Inputs 18%",
+          "he_IL": "מע\"מ תשומות 18%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_in_balance",
+        "sequence": 120,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_in_balance_18_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "VAT Inputs 18%",
+            "origin": "xml",
+            "references": {
+              "tags": ["VAT Inputs 18%"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_in_balance_pa_16",
+        "code": "ILTAX_IN_BALANCE_PA",
+        "name": {
+          "en_US": "VAT Inputs PA 16%",
+          "he_IL": "מע\"מ תשומות 16%"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_in_balance",
+        "sequence": 130,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_in_balance_pa_16_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "VAT Inputs PA 16%",
+            "origin": "xml",
+            "references": {
+              "tags": ["VAT Inputs PA 16%"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_in_balance_2_3",
+        "code": "ILTAX_IN_BALANCE_2_3",
+        "name": {
+          "en_US": "VAT Inputs 2/3",
+          "he_IL": "מע\"מ תשומות 2/3"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_in_balance",
+        "sequence": 140,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_in_balance_2_3_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "VAT Inputs 2/3",
+            "origin": "xml",
+            "references": {
+              "tags": ["VAT Inputs 2/3"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_in_balance_1_4",
+        "code": "ILTAX_IN_BALANCE_1_4",
+        "name": {
+          "en_US": "VAT Inputs 1/4",
+          "he_IL": "מע\"מ תשומות 1/4"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_in_balance",
+        "sequence": 150,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_in_balance_1_4_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "VAT Inputs 1/4",
+            "origin": "xml",
+            "references": {
+              "tags": ["VAT Inputs 1/4"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_vat_in_fa_title",
+        "code": "",
+        "name": {
+          "en_US": "VAT INPUTS (fixed assets)",
+          "he_IL": "מע\"מ תשומות (רכוש קבוע)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 160,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "ILTAX_VAT_IN_FA.balance",
+            "origin": "aggregation_formula",
+            "references": {
+              "tags": [],
+              "lineCodes": ["ILTAX_VAT_IN_FA"]
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_vat_in_fa",
+        "code": "ILTAX_VAT_IN_FA",
+        "name": {
+          "en_US": "VAT INPUTS (fixed assets)",
+          "he_IL": "מע\"מ תשומות (רכוש קבוע)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_vat_in_fa_title",
+        "sequence": 170,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_vat_in_fa_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "VAT INPUTS (fixed assets)",
+            "origin": "xml",
+            "references": {
+              "tags": ["VAT INPUTS (fixed assets)"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_vat_due",
+        "code": "ILTAX_VAT_DUE",
+        "name": {
+          "en_US": "VAT DUE",
+          "he_IL": "מע\"מ לתשלום"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 180,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "(ILTAX_OUT_BALANCE_00.balance + ILTAX_OUT_BALANCE_PA.balance) - (ILTAX_IN_BALANCE_17.balance + ILTAX_IN_BALANCE_18.balance + ILTAX_IN_BALANCE_2_3.balance + ILTAX_IN_BALANCE_1_4.balance + ILTAX_IN_BALANCE_PA.balance) - ILTAX_VAT_IN_FA.balance",
+            "origin": "aggregation_formula",
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "ILTAX_OUT_BALANCE_00",
+                "ILTAX_OUT_BALANCE_PA",
+                "ILTAX_IN_BALANCE_17",
+                "ILTAX_IN_BALANCE_18",
+                "ILTAX_IN_BALANCE_2_3",
+                "ILTAX_IN_BALANCE_1_4",
+                "ILTAX_IN_BALANCE_PA",
+                "ILTAX_VAT_IN_FA"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

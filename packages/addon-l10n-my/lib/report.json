@@ -1,0 +1,1403 @@
+{
+  "provenance": {
+    "module": "l10n_my",
+    "odooCommit": "67611077d3ee",
+    "source": "data/account_tax_report_data.xml"
+  },
+  "counts": {
+    "reports": 2,
+    "columns": 6,
+    "lines": 43,
+    "expressions": 47,
+    "taxTagReferences": 35,
+    "aggregationLineReferences": 17
+  },
+  "reports": [
+    {
+      "xmlid": "tax_report_sst_02_b2",
+      "name": {
+        "en_US": "SST-02 (B2, C, D, E)"
+      },
+      "countryRef": "base.my",
+      "rootReportRef": null,
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "sequence": 10,
+      "columns": [
+        {
+          "xmlid": "l10n_my_tax_report_sst_02_b2_balance_a",
+          "sequence": 20,
+          "name": {
+            "en_US": "At Rate",
+            "ms_MY": "Berkadar"
+          },
+          "expressionLabel": "balance_a",
+          "figureType": "monetary"
+        },
+        {
+          "xmlid": "l10n_my_tax_report_sst_02_b2_balance_b",
+          "sequence": 30,
+          "name": {
+            "en_US": "Sold Quantity",
+            "ms_MY": "Kuantiti Jualan"
+          },
+          "expressionLabel": "balance_b",
+          "figureType": "monetary"
+        },
+        {
+          "xmlid": "l10n_my_tax_report_sst_02_b2_balance_c",
+          "sequence": 40,
+          "name": {
+            "en_US": "Taxable Sales",
+            "ms_MY": "Nilai Jualan Bercukai"
+          },
+          "expressionLabel": "balance_c",
+          "figureType": "monetary"
+        },
+        {
+          "xmlid": "l10n_my_tax_report_sst_02_b2_balance_d",
+          "sequence": 50,
+          "name": {
+            "en_US": "Tax Payable",
+            "ms_MY": "Nilai Cukai Kena Bayar"
+          },
+          "expressionLabel": "balance_d",
+          "figureType": "monetary"
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "l10n_my_sst_part_b2",
+          "code": "SST02_B2",
+          "name": {
+            "en_US": "Part B2: VALUE OF TAX PAYABLE FOR GOODS (SALES, DISPOSED, OWN USE) / SERVICES (SERVICES PERFORMED / OWN USE)",
+            "ms_MY": "BAHAGIAN B2: NILAI CUKAI YANG KENA DIBAYAR ATAS BARANGAN (JUALAN / PELUPUSAN / KEGUNAAN SENDIRI) / PERKHIDMATAN (PERKHIDMATAN DIBERIKAN / KEGUNAAN SENDIRI)"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 60,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_my_sst_taxable_per_rate",
+          "code": "SST02_TVTPR",
+          "name": {
+            "en_US": "11) Total Value of Tax Payable as Per Tax Rate",
+            "ms_MY": "11) Jumlah Nilai Jualan dan Cukai Yang Kena dibayar Mengikut Kadar Cukai"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_my_sst_part_b2",
+          "sequence": 70,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_my_sst_taxable_5",
+          "code": "SST02_5",
+          "name": {
+            "en_US": "a) Taxable Goods at 5% Rate",
+            "ms_MY": "a) Barang Bercukai Berkadar 5%"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_my_sst_taxable_per_rate",
+          "sequence": 80,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_taxable_5_tag_c",
+              "sequence": 90,
+              "label": "balance_c",
+              "engine": "tax_tags",
+              "formula": "-SST02_11A_C",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_11A_C"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_my_sst_taxable_5_tag_d",
+              "sequence": 100,
+              "label": "balance_d",
+              "engine": "tax_tags",
+              "formula": "-SST02_11A_D",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_11A_D"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_taxable_10",
+          "code": "SST02_10",
+          "name": {
+            "en_US": "b) Taxable Goods at 10% Rate",
+            "ms_MY": "b) Barang Bercukai Berkadar 10%"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_my_sst_taxable_per_rate",
+          "sequence": 110,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_taxable_10_tag_c",
+              "sequence": 120,
+              "label": "balance_c",
+              "engine": "tax_tags",
+              "formula": "-SST02_11B_C",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_11B_C"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_my_sst_taxable_10_tag_d",
+              "sequence": 130,
+              "label": "balance_d",
+              "engine": "tax_tags",
+              "formula": "-SST02_11B_D",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_11B_D"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_services_other_than_group_h",
+          "code": "SST02_6_8",
+          "name": {
+            "en_US": "c) Taxable Services other than from Group H",
+            "ms_MY": "c) Perkhidmatan Bercukai selain dari Kumpulan H"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_my_sst_taxable_per_rate",
+          "sequence": 140,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_my_sst_services_other_than_group_h_6",
+          "code": "SST02_6",
+          "name": {
+            "en_US": "6%"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_my_sst_services_other_than_group_h",
+          "sequence": 150,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_services_other_than_group_h_6_tag_c",
+              "sequence": 160,
+              "label": "balance_c",
+              "engine": "tax_tags",
+              "formula": "-SST02_11C_C6",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_11C_C6"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_my_sst_services_other_than_group_h_6_tag_d",
+              "sequence": 170,
+              "label": "balance_d",
+              "engine": "tax_tags",
+              "formula": "-SST02_11C_D6",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_11C_D6"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_services_other_than_group_h_8",
+          "code": "SST02_8",
+          "name": {
+            "en_US": "8%"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_my_sst_services_other_than_group_h",
+          "sequence": 180,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_services_other_than_group_h_8_tag_c",
+              "sequence": 190,
+              "label": "balance_c",
+              "engine": "tax_tags",
+              "formula": "-SST02_11C_C8",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_11C_C8"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_my_sst_services_other_than_group_h_8_tag_d",
+              "sequence": 200,
+              "label": "balance_d",
+              "engine": "tax_tags",
+              "formula": "-SST02_11C_D8",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_11C_D8"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_services_group_h",
+          "code": "SST02_H",
+          "name": {
+            "en_US": "d) Taxable Services from Group H",
+            "ms_MY": "d) Perkhidmatan Bercukai dari Kumpulan H"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_my_sst_taxable_per_rate",
+          "sequence": 210,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_my_sst_services_group_h_8",
+          "code": "SST02_H_8",
+          "name": {
+            "en_US": "8%"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_my_sst_services_group_h",
+          "sequence": 220,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_services_group_h_8_tag_c",
+              "sequence": 230,
+              "label": "balance_c",
+              "engine": "tax_tags",
+              "formula": "-SST02_11D_C8",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_11D_C8"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_my_sst_services_group_h_8_tag_d",
+              "sequence": 240,
+              "label": "balance_d",
+              "engine": "tax_tags",
+              "formula": "-SST02_11D_D8",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_11D_D8"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_services_group_h_25",
+          "code": "SST02_H_25",
+          "name": {
+            "en_US": "Units @ RM25"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_my_sst_services_group_h",
+          "sequence": 250,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_services_group_h_25_tag_c",
+              "sequence": 260,
+              "label": "balance_c",
+              "engine": "tax_tags",
+              "formula": "-SST02_11D_C25",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_11D_C25"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_my_sst_services_group_h_25_tag_d",
+              "sequence": 270,
+              "label": "balance_d",
+              "engine": "tax_tags",
+              "formula": "-SST02_11D_D25",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_11D_D25"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_tax_payable_total_value",
+          "code": "SST02_PTV",
+          "name": {
+            "en_US": "12) Total Value of Tax Payable",
+            "ms_MY": "12) Jumlah Nilai Cukai Yang Kena Dibayar"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_my_sst_part_b2",
+          "sequence": 280,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_tax_payable_total_value_agg_d",
+              "sequence": 290,
+              "label": "balance_d",
+              "engine": "aggregation",
+              "formula": "SST02_5.balance_d + SST02_10.balance_d + SST02_6.balance_d + SST02_8.balance_d + SST02_H_8.balance_d + SST02_H_25.balance_d",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": [
+                  "SST02_5",
+                  "SST02_10",
+                  "SST02_6",
+                  "SST02_8",
+                  "SST02_H_8",
+                  "SST02_H_25"
+                ],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_tax_deduction",
+          "code": "SST02_ATD",
+          "name": {
+            "en_US": "13) Amount of Tax Deduction",
+            "ms_MY": "13) Amaun Potongan Cukai"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_my_sst_part_b2",
+          "sequence": 300,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_my_sst_tax_deduction_from_cn",
+          "code": "SST02_CN",
+          "name": {
+            "en_US": "a) Tax Deduction from Credit Note",
+            "ms_MY": "a) Potongan Cukai Melalui Nota Kredit"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_my_sst_tax_deduction",
+          "sequence": 310,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_tax_deduction_cn_tag_d",
+              "sequence": 320,
+              "label": "balance_d",
+              "engine": "tax_tags",
+              "formula": "SST02_13A_D",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_13A_D"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_sale_tax_deduction",
+          "code": "SST02_SAD",
+          "name": {
+            "en_US": "b) Sales Tax Deduction",
+            "ms_MY": "b) Potongan Cukai Jualan"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_my_sst_tax_deduction",
+          "sequence": 330,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_sale_tax_deduction_agg_d",
+              "sequence": 340,
+              "label": "balance_d",
+              "engine": "aggregation",
+              "formula": "SST02_SAD.sub_balance_5 * 0.02 + SST02_SAD.sub_balance_10 * 0.04",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["SST02_SAD"],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_my_sst_sale_tax_deduction_tag_5",
+              "sequence": 350,
+              "label": "sub_balance_5",
+              "engine": "tax_tags",
+              "formula": "SST02_13_B5",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_13_B5"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_my_sst_sale_tax_deduction_tag_10",
+              "sequence": 360,
+              "label": "sub_balance_10",
+              "engine": "tax_tags",
+              "formula": "SST02_13_B10",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_13_B10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_service_tax_deduction",
+          "code": "SST02_SED",
+          "name": {
+            "en_US": "c) Service Tax Deduction",
+            "ms_MY": "c) Potongan Cukai Perkhidmatan"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_my_sst_tax_deduction",
+          "sequence": 370,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_service_tax_deduction_tag_d",
+              "sequence": 380,
+              "label": "balance_d",
+              "engine": "external",
+              "formula": "most_recent",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_tax_deduction_adjustment",
+          "code": "SST02_TDA",
+          "name": {
+            "en_US": "13A) Adjustment under Sales Tax Deduction",
+            "ms_MY": "13A) Pelarasan di bawah Potong Cukai Jualan"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_my_sst_part_b2",
+          "sequence": 390,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_tax_deduction_adjustment_tag_d",
+              "sequence": 400,
+              "label": "balance_d",
+              "engine": "external",
+              "formula": "most_recent",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_tax_payable_total_before_penalty",
+          "code": "SST02_PTBP",
+          "name": {
+            "en_US": "14) Total Tax Payable Before Penalty Imposed",
+            "ms_MY": "14) Jumlah Cukai Yang Kena Dibayar Seblum Penalti Dikenakan"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_my_sst_part_b2",
+          "sequence": 410,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_tax_payable_total_before_penalty_agg_d",
+              "sequence": 420,
+              "label": "balance_d",
+              "engine": "aggregation",
+              "formula": "SST02_PTV.balance_d - SST02_CN.balance_d - SST02_SAD.balance_d - SST02_SED.balance_d - SST02_TDA.balance_d",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["SST02_PTV", "SST02_CN", "SST02_SAD", "SST02_SED", "SST02_TDA"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_penalty_amount",
+          "code": "SST02_P",
+          "name": {
+            "en_US": "15) Penalty Rate / Penalty Amount",
+            "ms_MY": "15) Kadar Penalti"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_my_sst_part_b2",
+          "sequence": 430,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_penalty_amount_ext_d",
+              "sequence": 440,
+              "label": "balance_d",
+              "engine": "external",
+              "formula": "most_recent",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_total_including_penalty",
+          "code": "",
+          "name": {
+            "en_US": "16) Total of Tax Payable Inclusive Penalty",
+            "ms_MY": "16) Jumlah Cukai Kena Dibayar Termasuk Penalti"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_my_sst_part_b2",
+          "sequence": 450,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_total_including_penalty_agg_d",
+              "sequence": 460,
+              "label": "balance_d",
+              "engine": "aggregation",
+              "formula": "SST02_PTBP.balance_d + SST02_P.balance_d",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["SST02_PTBP", "SST02_P"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_part_c",
+          "code": "SST02_C",
+          "name": {
+            "en_US": "Part C: GOODS UNDER SCHEDULE 2, SALES TAX ORDER (TAX RATE) 2018",
+            "ms_MY": "BAHAGIAN C: BARANG-BARANG DI BAWAH JADUAL KEDUA, PERINTAH CUKAI JUALAN (KADAR CUKAI) 2018"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 470,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_my_sst_taxable_per_rate_of_tax",
+          "code": "SST02_TVTPRT",
+          "name": {
+            "en_US": "17) Total Value of Tax Payable as per rate of tax",
+            "ms_MY": "17) Jumlah Nilai Jualan dan Cukai Yang Kena dibayar mengikut kadar cukai"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_my_sst_part_c",
+          "sequence": 480,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_my_sst_taxable_per_rate_of_tax_per_litre",
+          "code": "SST02_ARPL",
+          "name": {
+            "en_US": "At Rate (Per Litre)",
+            "ms_MY": "Berkadar (Per Liter)"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_my_sst_taxable_per_rate_of_tax",
+          "sequence": 490,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_taxable_per_rate_of_tax_per_litre_ext_a",
+              "sequence": 500,
+              "label": "balance_a",
+              "engine": "external",
+              "formula": "most_recent",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_my_sst_taxable_per_rate_of_tax_per_litre_agg_b",
+              "sequence": 510,
+              "label": "balance_b",
+              "engine": "aggregation",
+              "formula": "SST02_ARPL.balance_d/SST02_ARPL.balance_a",
+              "subformula": "ignore_zero_division",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["SST02_ARPL"],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_my_sst_taxable_per_rate_of_tax_per_litre_tag_c",
+              "sequence": 520,
+              "label": "balance_c",
+              "engine": "tax_tags",
+              "formula": "-SST02_17A_C",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_17A_C"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_my_sst_taxable_per_rate_of_tax_per_litre_tag_d",
+              "sequence": 530,
+              "label": "balance_d",
+              "engine": "tax_tags",
+              "formula": "-SST02_17A_D",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_17A_D"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_taxable_per_rate_of_tax_per_kilogram",
+          "code": "SST02_ARPK",
+          "name": {
+            "en_US": "At Rate (Per Kilogram)",
+            "ms_MY": "Berkadar (Per Kilogram)"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_my_sst_taxable_per_rate_of_tax",
+          "sequence": 540,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_taxable_per_rate_of_tax_per_kilogram_ext_a",
+              "sequence": 550,
+              "label": "balance_a",
+              "engine": "external",
+              "formula": "most_recent",
+              "subformula": "editable;rounding=2",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_my_sst_taxable_per_rate_of_tax_per_kilogram_agg_b",
+              "sequence": 560,
+              "label": "balance_b",
+              "engine": "aggregation",
+              "formula": "SST02_ARPK.balance_d/SST02_ARPK.balance_a",
+              "subformula": "ignore_zero_division",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["SST02_ARPK"],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_my_sst_taxable_per_rate_of_tax_per_kilogram_tag_c",
+              "sequence": 570,
+              "label": "balance_c",
+              "engine": "tax_tags",
+              "formula": "-SST02_17B_C",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_17B_C"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_my_sst_taxable_per_rate_of_tax_per_kilogram_tag_d",
+              "sequence": 580,
+              "label": "balance_d",
+              "engine": "tax_tags",
+              "formula": "-SST02_17B_D",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_17B_D"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_taxable_per_rate_of_tax_ad_volerum",
+          "code": "SST02_ARAV",
+          "name": {
+            "en_US": "At Rate (ad-volerum)",
+            "ms_MY": "Berkadar (ad-volerum)"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_my_sst_taxable_per_rate_of_tax",
+          "sequence": 590,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_taxable_per_rate_of_tax_ad_volerum_agg_a",
+              "sequence": 600,
+              "label": "balance_a",
+              "engine": "aggregation",
+              "formula": "SST02_ARAV.balance_d/SST02_ARAV.balance_c",
+              "subformula": "ignore_zero_division",
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["SST02_ARAV"],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_my_sst_taxable_per_rate_of_tax_ad_volerum_tag_c",
+              "sequence": 610,
+              "label": "balance_c",
+              "engine": "tax_tags",
+              "formula": "-SST02_17C_C",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_17C_C"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_my_sst_taxable_per_rate_of_tax_ad_volerum_tag_d",
+              "sequence": 620,
+              "label": "balance_d",
+              "engine": "tax_tags",
+              "formula": "-SST02_17C_D",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_17C_D"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_part_d",
+          "code": "SST02_D",
+          "name": {
+            "en_US": "Part D: SALES / SERVICES EXEMPTED FROM TAX",
+            "ms_MY": "BAHAGIAN D: JUALAN / PERKHIDMATAN YANG DIKECUALIKAN CUKAI"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 630,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_my_sst_sales_of_taxable_services_and_goods",
+          "code": "SST02_STGS",
+          "name": {
+            "en_US": "18) Sales of Taxable Goods / Taxable Services",
+            "ms_MY": "18) Jualan Barang-Barang Bercukai / Perkhidmatan Bercukai"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_my_sst_part_d",
+          "sequence": 640,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_my_sst_export_special_area_designated_area",
+          "code": "SST02_ESADA",
+          "name": {
+            "en_US": "a) Export / Special Area / Designated Area",
+            "ms_MY": "a) Eksport / Kawasan Khas / Kawasan Ditetapkan"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_my_sst_sales_of_taxable_services_and_goods",
+          "sequence": 650,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_sales_of_taxable_services_and_goods_tag_c",
+              "sequence": 660,
+              "label": "balance_c",
+              "engine": "tax_tags",
+              "formula": "-SST02_18A_C",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_18A_C"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_local_sale_exempted_to_person_under_sales_tax",
+          "code": "SST02_LSE",
+          "name": {
+            "en_US": "b) Local sales exempted to person under the Sales Tax (Person Exempted From Payment of Sales Tax) Order 18:-",
+            "ms_MY": "b) Jualan Tempatan Kepada Orang di bawah Perintah Cukai Jualan (Orang Yang Dikecualikan Daripada Pembayaran Cukai Jualan) 2018:"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_my_sst_sales_of_taxable_services_and_goods",
+          "sequence": 670,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_my_sst_class_of_person",
+          "code": "SST02_ESA",
+          "name": {
+            "en_US": "1) Schedule A (Class of Person)",
+            "ms_MY": "1) Jadual A (Kumpulan Orang)"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_my_sst_local_sale_exempted_to_person_under_sales_tax",
+          "sequence": 680,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_class_of_person_tag_c",
+              "sequence": 690,
+              "label": "balance_c",
+              "engine": "tax_tags",
+              "formula": "-SST02_18B_1C",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_18B_1C"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_manufacturer_of_specific_non_taxable_goods",
+          "code": "SST02_ESB",
+          "name": {
+            "en_US": "2) Schedule B (Manufacturer of specific non taxable goods)",
+            "ms_MY": "2) Jadual B (Pengilang Spesifik Barang Tidak Bercukai)"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_my_sst_local_sale_exempted_to_person_under_sales_tax",
+          "sequence": 700,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_manufacturer_of_specific_non_taxable_goods_tag_c",
+              "sequence": 710,
+              "label": "balance_c",
+              "engine": "tax_tags",
+              "formula": "-SST02_18B_2C",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_18B_2C"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_registered_manufacturer",
+          "code": "SST02_ESC",
+          "name": {
+            "en_US": "3) Schedule C (Registered Manufacturer)",
+            "ms_MY": "3) Jadual C (Pengilang Berdaftar)"
+          },
+          "hierarchyLevel": 5,
+          "parentXmlid": "l10n_my_sst_local_sale_exempted_to_person_under_sales_tax",
+          "sequence": 720,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_my_sst_registered_manufacturer_item_1_and_2",
+          "code": "SST02_ESC12",
+          "name": {
+            "en_US": "i) Item 1 and 2 (Purchase / Importation of Raw Materials / Components / Packaging Materials Exempted From Sales Tax)",
+            "ms_MY": "i) Butiran 1 dan 2 (Pembelian / Pengimportan Bahan Mentah / Komponen / Bahan Pembungkusan Yang Dikecualikan Cukai Jualan)"
+          },
+          "hierarchyLevel": 7,
+          "parentXmlid": "l10n_my_sst_registered_manufacturer",
+          "sequence": 730,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_registered_manufacturer_item_1_and_2_tag_c",
+              "sequence": 740,
+              "label": "balance_c",
+              "engine": "tax_tags",
+              "formula": "-SST02_18B_3IC",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_18B_3IC"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_registered_manufacturer_item_3_and_4",
+          "code": "SST02_ESC34",
+          "name": {
+            "en_US": "ii) Item 3 and 4 (Purchase / Importation of Raw Materials / Components / Packaging Materials on behalf of Registered Manufactuer Exempted From Sales Tax).",
+            "ms_MY": "ii) Butiran 3 dan 4 (Pembelian / Pengimportan Bahan Mentah / Komponen / Bahan Pembungkusan Bagi Pihak Pengilang Berdaftar Yang Dikecualikan Cukai Jualan)"
+          },
+          "hierarchyLevel": 7,
+          "parentXmlid": "l10n_my_sst_registered_manufacturer",
+          "sequence": 750,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_registered_manufacturer_item_3_and_4_tag_c",
+              "sequence": 760,
+              "label": "balance_c",
+              "engine": "tax_tags",
+              "formula": "-SST02_18B_3IIC",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_18B_3IIC"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_registered_manufacturer_item_5",
+          "code": "SST02_ESC5",
+          "name": {
+            "en_US": "iii) Item 5 (Value of Work Performed Exmpted from Sales Tax).",
+            "ms_MY": "iii) Butiran 5 (Nilai Kerja Dilakukan Yang Dikecualikan Cukai Jualan)"
+          },
+          "hierarchyLevel": 7,
+          "parentXmlid": "l10n_my_sst_registered_manufacturer",
+          "sequence": 770,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_registered_manufacturer_item_5_tag_c",
+              "sequence": 780,
+              "label": "balance_c",
+              "engine": "tax_tags",
+              "formula": "-SST02_18B_3IIIC",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_18B_3IIIC"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_total_value_of_exempted_taxable_services",
+          "code": "SST02_TVETS",
+          "name": {
+            "en_US": "c) Total Value of Exempted Taxable Services",
+            "ms_MY": "c) Jumlah Nilai Perkhidmatan Bercukai Yang Dikecualikan"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_my_sst_part_d",
+          "sequence": 790,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_total_value_of_exempted_taxable_services_tag_c",
+              "sequence": 800,
+              "label": "balance_c",
+              "engine": "tax_tags",
+              "formula": "-SST02_18C_C",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_18C_C"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_part_e",
+          "code": "SST02_ESCP",
+          "name": {
+            "en_US": "Part E: PURCHASE UNDER THE SCHEDULE C, SALES TAX (PERSON EXEMPTED FROM PAYMENT OF SALES TAX)",
+            "ms_MY": "BAHAGIAN E: BELIAN DI BAWAH JADUAL C, PERINTAH CUKAI JUALAN (ORANG YANG DIKECUALIKAN DARIPADA PEMBAYARAN CUKAI JUALAN) 2018"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 810,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_my_sst_purchase_under_schedule_c_item_1_and_2",
+          "code": "SST02_ESCP_12",
+          "name": {
+            "en_US": "19) Item 1 and 2 (Purchase / Importation of Raw Materials / Components / Packaging Materials Exempted From Sales Tax)",
+            "ms_MY": "19) Butiran 1 dan 2 (Pembelian / Pengimportan Bahan Mentah / Komponen / Bahan Pembungkusan Yang Dikecualikan Cukai Jualan)"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_my_sst_part_e",
+          "sequence": 820,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_purchase_under_schedule_c_item_1_and_2_tag_c",
+              "sequence": 830,
+              "label": "balance_c",
+              "engine": "tax_tags",
+              "formula": "SST02_19C",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_19C"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_purchase_under_schedule_c_item_3_and_4",
+          "code": "SST02_ESCP_34",
+          "name": {
+            "en_US": "20) Item 3 and 4 (Purchase / Importation of Raw Materials / Components / Packaging Materials on behalf  Registered Manufacturer Exempted From Sales Tax)",
+            "ms_MY": "20) Butiran 3 dan 4 (Pembelian / Pengimportan Bahan Mentah / Komponen / Bahan Pembungkusan Bagi Pihak Pengilang Berdaftar Yang Dikecualikan Cukai Jualan)"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_my_sst_part_e",
+          "sequence": 840,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_purchase_under_schedule_c_item_3_and_4_tag_c",
+              "sequence": 850,
+              "label": "balance_c",
+              "engine": "tax_tags",
+              "formula": "SST02_20C",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_20C"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_purchase_under_schedule_c_item_5",
+          "code": "SST02_ESCP_5",
+          "name": {
+            "en_US": "21) Item 5 (Value of Work Performed Exempted from Sales Tax)",
+            "ms_MY": "21) Butiran 5 (Nilai Kerja Dilakukan Yang Dikecualikan Cukai Jualan)"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_my_sst_part_e",
+          "sequence": 860,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_purchase_under_schedule_c_item_5_tag_c",
+              "sequence": 870,
+              "label": "balance_c",
+              "engine": "tax_tags",
+              "formula": "SST02_21C",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02_21C"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_sst_02_a_b",
+      "name": {
+        "en_US": "SST-02A (B)"
+      },
+      "countryRef": "base.my",
+      "rootReportRef": "account.generic_tax_report",
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "sequence": 2,
+      "columns": [
+        {
+          "xmlid": "l10n_my_tax_report_sst_02_a_b_balance_a",
+          "sequence": 880,
+          "name": {
+            "en_US": "Taxable Service",
+            "ms_MY": "Perkhidmatan Bercukai"
+          },
+          "expressionLabel": "balance_a",
+          "figureType": "monetary"
+        },
+        {
+          "xmlid": "l10n_my_tax_report_sst_02_a_b_balance_b",
+          "sequence": 890,
+          "name": {
+            "en_US": "Tax Payable",
+            "ms_MY": "Nilai Cukai Kena Bayar"
+          },
+          "expressionLabel": "balance_b",
+          "figureType": "monetary"
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "l10n_my_sst_part_b",
+          "code": "SST02A_B",
+          "name": {
+            "en_US": "Part B: Service Details",
+            "ms_MY": "BAHAGIAN B: MAKLUMAT PERKHIDMATAN"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 900,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_my_sst_total_value_of_tax_payable",
+          "code": "SST02A_10",
+          "name": {
+            "en_US": "10) Total Value of Tax Payable as Per Tax Rate.",
+            "ms_MY": "10) Jumlah Nilai Jualan dan Cukai Yang Kena dibayar Mengikut Kadar Cukai"
+          },
+          "hierarchyLevel": 1,
+          "parentXmlid": "l10n_my_sst_part_b",
+          "sequence": 910,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "l10n_my_sst_value_of_imported_services",
+          "code": "SST02A_VOI",
+          "name": {
+            "en_US": "a) Value Of Imported Services",
+            "ms_MY": "a) Nilai Perkhidmatan Diimport"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_my_sst_total_value_of_tax_payable",
+          "sequence": 920,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_value_of_imported_services_tag_a",
+              "sequence": 930,
+              "label": "balance_a",
+              "engine": "tax_tags",
+              "formula": "SST02A_10A_A",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02A_10A_A"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_my_sst_value_of_imported_services_tag_b",
+              "sequence": 940,
+              "label": "balance_b",
+              "engine": "tax_tags",
+              "formula": "SST02A_10A_B",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02A_10A_B"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "l10n_my_sst_total_value_of_tax_payable_others",
+          "code": "SST02A_VOA",
+          "name": {
+            "en_US": "b) Others",
+            "ms_MY": "b) Lain-lain"
+          },
+          "hierarchyLevel": 3,
+          "parentXmlid": "l10n_my_sst_total_value_of_tax_payable",
+          "sequence": 950,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "l10n_my_sst_total_value_of_tax_payable_others_tag_a",
+              "sequence": 960,
+              "label": "balance_a",
+              "engine": "tax_tags",
+              "formula": "SST02A_10B_A",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02A_10B_A"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            },
+            {
+              "xmlid": "l10n_my_sst_total_value_of_tax_payable_others_tag_b",
+              "sequence": 970,
+              "label": "balance_b",
+              "engine": "tax_tags",
+              "formula": "SST02A_10B_B",
+              "subformula": null,
+              "dateScope": "strict_range",
+              "carryoverTarget": null,
+              "references": {
+                "tags": ["SST02A_10B_B"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

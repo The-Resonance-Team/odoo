@@ -5,6 +5,7 @@ import { hasGroup } from './web.groups';
 import { fieldsGet, projectFields, validateFields } from './web.fields';
 import { matchesDomain, toIdList, UnsupportedDomainError } from './web.mappers';
 import { allCurrencies, installedLanguages, lazySessionInfo } from './web.methods';
+import { formattedReadGroup, formattedReadGroupingSets } from './web.formatted.group';
 import { webReadGroup } from './web.read.group.open';
 import { domainOf, matchingRecords, webRead, webSearchRead } from './web.orm.reads';
 import { exposedModelNames, modelDescriptor } from './web.models';
@@ -27,6 +28,8 @@ const READ_METHODS: readonly string[] = [
   'web_read',
   'web_search_read',
   'web_read_group',
+  'formatted_read_group',
+  'formatted_read_grouping_sets',
 ];
 
 /** Odoo's orm_plugin UPDATE_METHODS plus the other model methods that write. */
@@ -188,6 +191,14 @@ export async function callModel(
     if (method === 'web_read_group') {
       // orm_plugin.webReadGroup: grouped data for list and kanban views.
       return await webReadGroup(prisma, descriptor, args, kwargs);
+    }
+    if (method === 'formatted_read_group') {
+      // orm_plugin.formattedReadGroup: graph and kanban progress bars.
+      return await formattedReadGroup(prisma, descriptor, args, kwargs);
+    }
+    if (method === 'formatted_read_grouping_sets') {
+      // orm_plugin.formattedReadGroupingSets: the pivot view.
+      return await formattedReadGroupingSets(prisma, descriptor, args, kwargs);
     }
     switch (method) {
       case 'fields_get':

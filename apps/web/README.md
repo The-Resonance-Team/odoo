@@ -85,6 +85,7 @@ Every call the client makes at boot and on the home menu goes to the API:
 | `/web/action/load` | `POST /web/action/load` |
 | `res.users.has_group` | `POST /web/dataset/call_kw` |
 | `web_read`, `web_search_read`, `web_read_group` | `POST /web/dataset/call_kw` |
+| `formatted_read_group`, `formatted_read_grouping_sets` | `POST /web/dataset/call_kw` |
 | `res.lang.get_installed` | `POST /web/dataset/call_kw` |
 | `res.currency.get_all_currencies` | `POST /web/dataset/call_kw` |
 | `ir.http.lazy_session_info` | `POST /web/dataset/call_kw` |
@@ -110,7 +111,7 @@ route keeps using Odoo's JSON-RPC transport:
   `ir.attachment.web_create_image_variants` (a model method) or
   `web_read` on `res.partner`;
 - model methods the dispatcher does not serve, such as
-  `res.users.action_get` and `formatted_read_group`;
+  `res.users.action_get`;
 - controller paths, such as `/web/action/run`,
   `/web/action/load_breadcrumbs`, `/web/dataset/call_button/...`,
   `/web/breadcrumb/...`, `/web/static/...` and `/web/image/...`;

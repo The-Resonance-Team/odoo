@@ -17,9 +17,9 @@ export interface AggregateSpec {
   readonly fn: string;
 }
 
-/** A first-level group before formatting: the raw groupby key and its records. */
+/** A group before formatting: one raw key per groupby level and its records. */
 export interface GroupRow {
-  readonly value: unknown;
+  readonly values: unknown[];
   readonly records: OrmRecord[];
 }
 
@@ -55,10 +55,13 @@ const AGGREGATES = new Set([
   'recordset',
 ]);
 
-/** web_read_group: groupby is a non-empty list of field specs. */
+/**
+ * A groupby list of field specs. web_read_group requires at least one item;
+ * formatted_read_group accepts an empty list (one row of aggregates).
+ */
 export function parseGroupby(value: unknown, fields: FieldMap): GroupbySpec[] {
-  if (!Array.isArray(value) || value.length === 0) {
-    throw new BadRequestException('Need at least one item to groupby');
+  if (!Array.isArray(value)) {
+    throw new BadRequestException('groupby must be a list');
   }
   return value.map((item) => {
     if (typeof item !== 'string')
@@ -239,19 +242,22 @@ export function groupKey(record: OrmRecord, spec: GroupbySpec, metadata: FieldMe
   return serializeDate(bucketBounds(date, spec.granularity).start, metadata.type);
 }
 
-/** Group records by one groupby spec, preserving Odoo's sorted-by-id aggregate order. */
+/**
+ * Group records by one or more groupby specs (Odoo's _read_group rows),
+ * preserving the loaded record order for the aggregates.
+ */
 export function groupRecords(
   records: readonly OrmRecord[],
-  spec: GroupbySpec,
-  metadata: FieldMetadata,
+  specs: readonly GroupbySpec[],
+  fields: FieldMap,
 ): GroupRow[] {
   const groups = new Map<string, GroupRow>();
   for (const record of records) {
-    const value = groupKey(record, spec, metadata);
-    const key = JSON.stringify(value);
+    const values = specs.map((spec) => groupKey(record, spec, fields[spec.field]));
+    const key = JSON.stringify(values);
     const existing = groups.get(key);
     if (existing) existing.records.push(record);
-    else groups.set(key, { value, records: [record] });
+    else groups.set(key, { values, records: [record] });
   }
   return [...groups.values()];
 }

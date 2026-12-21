@@ -44,6 +44,11 @@ the action load of `ir.actions.actions`, and `/web/dataset/call_kw`. The copied 
   `__offset`, and `auto_unfold` opens the first groups (max 10, or
   `max_number_opened_groups`). `groupby_read_specification` adds `__values` from the
   related allow-listed model (`addons/web/models/models.py:614, 851, 1397`).
+- `formatted_read_group(domain, groupby, aggregates, having, offset, limit, order)`
+  formats every groupby level in one pass (values per level, the combined
+  `__extra_domain`, the aggregates), filters with the `having` domain on aggregate
+  values, then pages; `formatted_read_grouping_sets` returns one such list per grouping
+  set (`addons/web/models/models.py:1069, 969`).
 
 ## Intentional differences (rewrite)
 - Translation terms: the catalog is empty (English source terms are the only ones the
@@ -71,7 +76,8 @@ the action load of `ir.actions.actions`, and `/web/dataset/call_kw`. The copied 
   UTC (Odoo buckets in the user timezone) and its label is assembled in English only;
   dotted groupby paths and aggregates on relational columns beyond `array_agg` ids are
   not served. `__values` is served only when the grouped relation is an allow-listed
-  model.
+  model. `formatted_read_group` has the same date, fold, expand and temporal limits;
+  its groups are computed in memory per grouping set, not in one SQL query.
 
 ## Unknown
 - Record rules and multi-company filtering of menus and ORM reads.

@@ -1,0 +1,498 @@
+{
+  "xmlid": "account_tax_report_gn",
+  "name": {
+    "en_US": "VAT Report",
+    "fr_FR": "Déclaration TVA"
+  },
+  "countryRef": "base.gn",
+  "rootReportRef": "account.generic_tax_report",
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "sequence": 0,
+  "columns": [
+    {
+      "xmlid": "account_tax_report_gn_balance",
+      "sequence": 0,
+      "name": {
+        "en_US": "Base",
+        "fr_FR": "Base"
+      },
+      "expressionLabel": "base",
+      "figureType": "monetary"
+    },
+    {
+      "xmlid": "account_tax_report_gn_tax",
+      "sequence": 0,
+      "name": {
+        "en_US": "Tax",
+        "fr_FR": "Taxe"
+      },
+      "expressionLabel": "tax",
+      "figureType": "monetary"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "account_tax_report_line_gn_sales",
+      "code": "GN_SALES",
+      "name": {
+        "en_US": "Outgoing",
+        "fr_FR": "Sortant"
+      },
+      "parentXmlid": null,
+      "sequence": 0,
+      "hierarchyLevel": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_gn_sales_base_tag",
+          "label": "base",
+          "engine": "aggregation",
+          "formula": "GN_TAXABLE.base + GN_EXPORT.base + GN_SALE_EXEMPT.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GN_TAXABLE", "GN_EXPORT", "GN_SALE_EXEMPT"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_gn_sales_tax_tag",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "GN_TAXABLE.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GN_TAXABLE"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_gn_sales_taxable",
+      "code": "GN_TAXABLE",
+      "name": {
+        "en_US": "Taxable operations",
+        "fr_FR": "Opérations taxables"
+      },
+      "parentXmlid": "account_tax_report_line_gn_sales",
+      "sequence": 0,
+      "hierarchyLevel": 3,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_gn_sales_taxable_base_tag",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-sale_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["sale_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_gn_sales_taxable_tax_tag",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-sale_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["sale_tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_gn_sales_sales_export",
+      "code": "GN_EXPORT",
+      "name": {
+        "en_US": "Export",
+        "fr_FR": "Exportations"
+      },
+      "parentXmlid": "account_tax_report_line_gn_sales",
+      "sequence": 0,
+      "hierarchyLevel": 3,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_gn_sales_export_base_tag",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-export",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["export"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_gn_sales_exempt",
+      "code": "GN_SALE_EXEMPT",
+      "name": {
+        "en_US": "Exempt",
+        "fr_FR": "Exonéré"
+      },
+      "parentXmlid": "account_tax_report_line_gn_sales",
+      "sequence": 0,
+      "hierarchyLevel": 3,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_gn_sales_exempt_base_tag",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-sale_exempt",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["sale_exempt"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_gn_purchase",
+      "code": "GN_VAT_DEDUCT",
+      "name": {
+        "en_US": "Incoming",
+        "fr_FR": "Entrant"
+      },
+      "parentXmlid": null,
+      "sequence": 0,
+      "hierarchyLevel": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_gn_purchase_base_tag",
+          "label": "base",
+          "engine": "aggregation",
+          "formula": "GN_PURC_TAXABLE.base + GN_IMPORT.base + GN_PURC_EXEMPT.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GN_PURC_TAXABLE", "GN_IMPORT", "GN_PURC_EXEMPT"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_gn_purchase_tax_tag",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "GN_PURC_TAXABLE.tax + GN_IMPORT.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GN_PURC_TAXABLE", "GN_IMPORT"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_gn_purchase_taxable",
+      "code": "GN_PURC_TAXABLE",
+      "name": {
+        "en_US": "Taxable",
+        "fr_FR": "Taxable"
+      },
+      "parentXmlid": "account_tax_report_line_gn_purchase",
+      "sequence": 0,
+      "hierarchyLevel": 3,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_gn_purchase_taxable_base_tag",
+          "label": "base",
+          "engine": "aggregation",
+          "formula": "GN_GOOD.base + GN_SERVICE.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GN_GOOD", "GN_SERVICE"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_gn_purchase_taxable_tax_tag",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "GN_GOOD.tax + GN_SERVICE.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GN_GOOD", "GN_SERVICE"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_gn_purchase_taxable_goods",
+      "code": "GN_GOOD",
+      "name": {
+        "en_US": "Goods",
+        "fr_FR": "Biens"
+      },
+      "parentXmlid": "account_tax_report_line_gn_purchase_taxable",
+      "sequence": 0,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_gn_purchase_taxable_goods_base_tag",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "goods_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["goods_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_gn_purchase_taxable_goods_tax_tag",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "goods_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["goods_tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_gn_purchase_taxable_service",
+      "code": "GN_SERVICE",
+      "name": {
+        "en_US": "Services",
+        "fr_FR": "Services"
+      },
+      "parentXmlid": "account_tax_report_line_gn_purchase_taxable",
+      "sequence": 0,
+      "hierarchyLevel": 5,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_gn_purchase_taxable_service_base_tag",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "services_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["services_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_gn_purchase_taxable_service_tax_tag",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "services_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["services_tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_gn_purchase_import",
+      "code": "GN_IMPORT",
+      "name": {
+        "en_US": "Import",
+        "fr_FR": "Importations"
+      },
+      "parentXmlid": "account_tax_report_line_gn_purchase",
+      "sequence": 0,
+      "hierarchyLevel": 3,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_gn_purchase_import_base_tag",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "import_base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["import_base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_gn_purchase_import_tax_tag",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "import_tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["import_tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_gn_purchase_exempt",
+      "code": "GN_PURC_EXEMPT",
+      "name": {
+        "en_US": "Exempt",
+        "fr_FR": "Exonéré"
+      },
+      "parentXmlid": "account_tax_report_line_gn_purchase",
+      "sequence": 0,
+      "hierarchyLevel": 3,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_gn_purchase_exempt_base_tag",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "purc_exempt",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["purc_exempt"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_gn_net",
+      "code": "GN_NET",
+      "name": {
+        "en_US": "Net VAT",
+        "fr_FR": "TVA nette"
+      },
+      "parentXmlid": null,
+      "sequence": 0,
+      "hierarchyLevel": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_gn_net_tag",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "GN_VAT_CREDIT.tax + GN_VAT_TO_PAY.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GN_VAT_CREDIT", "GN_VAT_TO_PAY"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_gn_credit",
+      "code": "GN_VAT_CREDIT",
+      "name": {
+        "en_US": "VAT Credit",
+        "fr_FR": "Crédit de TVA"
+      },
+      "parentXmlid": "account_tax_report_line_gn_net",
+      "sequence": 0,
+      "hierarchyLevel": 3,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_gn_credit_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "GN_VAT_DEDUCT.tax - GN_SALES.tax",
+          "subformula": "if_above(EUR(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GN_VAT_DEDUCT", "GN_SALES"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_gn_to_pay",
+      "code": "GN_VAT_TO_PAY",
+      "name": {
+        "en_US": "VAT to pay",
+        "fr_FR": "TVA à payer"
+      },
+      "parentXmlid": "account_tax_report_line_gn_net",
+      "sequence": 0,
+      "hierarchyLevel": 3,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_gn_to_pay_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "GN_SALES.tax - GN_VAT_DEDUCT.tax",
+          "subformula": "if_above(EUR(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["GN_SALES", "GN_VAT_DEDUCT"],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

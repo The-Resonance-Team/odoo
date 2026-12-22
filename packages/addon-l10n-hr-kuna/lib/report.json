@@ -1,0 +1,2376 @@
+{
+  "provenance": {
+    "module": "l10n_hr_kuna",
+    "odooCommit": "67611077d3ee",
+    "source": "data/account_tax_report_data.xml"
+  },
+  "counts": {
+    "reports": 1,
+    "columns": 1,
+    "lines": 81,
+    "expressions": 81,
+    "taxTagReferences": 32,
+    "aggregationLineReferences": 62,
+    "accountCodeReferences": 0
+  },
+  "report": {
+    "xmlid": "tax_report",
+    "name": {
+      "en_US": "Tax Report"
+    },
+    "rootReportRef": "account.generic_tax_report",
+    "countryRef": "base.hr",
+    "allowForeignVat": true,
+    "availabilityCondition": "country",
+    "sequence": 10,
+    "columns": [
+      {
+        "xmlid": "tax_report_balance",
+        "sequence": 20,
+        "name": {
+          "en_US": "Balance"
+        },
+        "expressionLabel": "balance",
+        "figureType": "monetary"
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "account_tax_report_line_ostali_porezi",
+        "code": "",
+        "name": {
+          "en_US": "Ostali porezi, carine, trošarine i sl."
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 30,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "POREZ_NA_POTROSNJU.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["POREZ_NA_POTROSNJU"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_porez",
+        "code": "POREZ_NA_POTROSNJU",
+        "name": {
+          "en_US": "Porez na potrošnju"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_ostali_porezi",
+        "sequence": 40,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_porez_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_pdv",
+        "code": "",
+        "name": {
+          "en_US": "PDV"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 50,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "(((koje.balance + (izvozne.balance + isporuke.balance + tuzemne.balance + ostale.balance) + isporuke_po.balance) + (izdani_10.balance + izdani_25.balance)) + (pretporez_10.balance + (0.7 * pretporez_25_70.balance + 0.3 * pretporez_25_30.balance) + placeni_uvozu.balance + placeni_usluge_10.balance + placeni_usluge_25.balance + pretporez_0.balance)) + (((izdani_racuni.balance + izdani_racuni_25.balance) + (pretporez_10_tax.balance + pretporez_25_tax.balance + placeni_uvozu_tax.balance + placeni_usluge_10_tax.balance + placeni_usluge_25_ta.balance))) + ((nepriznati_pretporez_25_other.balance + (0.3 * nepriznati_pretporez_25_30.balance) + (0.7 * nepriznati_pretporez_25_70.balance)) + pretporez_koji.balance + (nepriznati_pretporez_25_tax.balance) + (pretporez_koji_neplaceni.balance + pretporez_koji_neplaceni_25.balance + pretporez_koji_neplaceni_usluge_25.balance))",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "koje",
+                "izvozne",
+                "isporuke",
+                "tuzemne",
+                "ostale",
+                "isporuke_po",
+                "izdani_10",
+                "izdani_25",
+                "pretporez_10",
+                "pretporez_25_70",
+                "pretporez_25_30",
+                "placeni_uvozu",
+                "placeni_usluge_10",
+                "placeni_usluge_25",
+                "pretporez_0",
+                "izdani_racuni",
+                "izdani_racuni_25",
+                "pretporez_10_tax",
+                "pretporez_25_tax",
+                "placeni_uvozu_tax",
+                "placeni_usluge_10_tax",
+                "placeni_usluge_25_ta",
+                "nepriznati_pretporez_25_other",
+                "nepriznati_pretporez_25_30",
+                "nepriznati_pretporez_25_70",
+                "pretporez_koji",
+                "nepriznati_pretporez_25_tax",
+                "pretporez_koji_neplaceni",
+                "pretporez_koji_neplaceni_25",
+                "pretporez_koji_neplaceni_usluge_25"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_obrazac_pdv",
+        "code": "",
+        "name": {
+          "en_US": "OBRAZAC PDV"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_pdv",
+        "sequence": 60,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "(((koje.balance + (izvozne.balance + isporuke.balance + tuzemne.balance + ostale.balance) + isporuke_po.balance) + (izdani_10.balance + izdani_25.balance)) + (pretporez_10.balance + (0.7 * pretporez_25_70.balance + 0.3 * pretporez_25_30.balance) + placeni_uvozu.balance + placeni_usluge_10.balance + placeni_usluge_25.balance + pretporez_0.balance)) + (((izdani_racuni.balance + izdani_racuni_25.balance) + (pretporez_10_tax.balance + pretporez_25_tax.balance + placeni_uvozu_tax.balance + placeni_usluge_10_tax.balance + placeni_usluge_25_ta.balance)))",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "koje",
+                "izvozne",
+                "isporuke",
+                "tuzemne",
+                "ostale",
+                "isporuke_po",
+                "izdani_10",
+                "izdani_25",
+                "pretporez_10",
+                "pretporez_25_70",
+                "pretporez_25_30",
+                "placeni_uvozu",
+                "placeni_usluge_10",
+                "placeni_usluge_25",
+                "pretporez_0",
+                "izdani_racuni",
+                "izdani_racuni_25",
+                "pretporez_10_tax",
+                "pretporez_25_tax",
+                "placeni_uvozu_tax",
+                "placeni_usluge_10_tax",
+                "placeni_usluge_25_ta"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_osnovica",
+        "code": "",
+        "name": {
+          "en_US": "O S N O V I C A"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "account_tax_report_line_obrazac_pdv",
+        "sequence": 70,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "((koje.balance + (izvozne.balance + isporuke.balance + tuzemne.balance + ostale.balance) + isporuke_po.balance) + (izdani_10.balance + izdani_25.balance)) + (pretporez_10.balance + (0.7 * pretporez_25_70.balance + 0.3 * pretporez_25_30.balance) + placeni_uvozu.balance + placeni_usluge_10.balance + placeni_usluge_25.balance + pretporez_0.balance)",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "koje",
+                "izvozne",
+                "isporuke",
+                "tuzemne",
+                "ostale",
+                "isporuke_po",
+                "izdani_10",
+                "izdani_25",
+                "pretporez_10",
+                "pretporez_25_70",
+                "pretporez_25_30",
+                "placeni_uvozu",
+                "placeni_usluge_10",
+                "placeni_usluge_25",
+                "pretporez_0"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_obracun",
+        "code": "",
+        "name": {
+          "en_US": "Obračun isporuka (I+II)"
+        },
+        "hierarchyLevel": 7,
+        "parentXmlid": "account_tax_report_line_osnovica",
+        "sequence": 80,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "OBRACUN_I_ISPORUKE_NE_PODLIJEZU__OSLOBODENE.balance + OBRACUN_II_OPOREZIVE_ISPORUKE.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "OBRACUN_I_ISPORUKE_NE_PODLIJEZU__OSLOBODENE",
+                "OBRACUN_II_OPOREZIVE_ISPORUKE"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_obracun_isporuke",
+        "code": "OBRACUN_I_ISPORUKE_NE_PODLIJEZU__OSLOBODENE",
+        "name": {
+          "en_US": "I. Isporuke ne podliježu / oslobođene"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_obracun",
+        "sequence": 90,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "koje.balance + I2_OSLOBODENE_UKUPNO.balance + isporuke_po.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["koje", "I2_OSLOBODENE_UKUPNO", "isporuke_po"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_koje",
+        "code": "koje",
+        "name": {
+          "en_US": "I.1. Koje ne podliježu oporezivanju"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_obracun_isporuke",
+        "sequence": 100,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_koje_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-I.1. Koje ne podliježu oporezivanju",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["I.1. Koje ne podliježu oporezivanju"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_oslobodene",
+        "code": "I2_OSLOBODENE_UKUPNO",
+        "name": {
+          "en_US": "I.2. Oslobođene ukupno"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_obracun_isporuke",
+        "sequence": 110,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "izvozne.balance + isporuke.balance + tuzemne.balance + ostale.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["izvozne", "isporuke", "tuzemne", "ostale"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_izvozne",
+        "code": "izvozne",
+        "name": {
+          "en_US": "I.2.1. Izvozne"
+        },
+        "hierarchyLevel": 13,
+        "parentXmlid": "account_tax_report_line_oslobodene",
+        "sequence": 120,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_izvozne_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-I.2.1. Izvozne",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["I.2.1. Izvozne"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_isporuke",
+        "code": "isporuke",
+        "name": {
+          "en_US": "I.2.2. Isporuke dobara"
+        },
+        "hierarchyLevel": 13,
+        "parentXmlid": "account_tax_report_line_oslobodene",
+        "sequence": 130,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_isporuke_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-I.2.2. Isporuke dobara",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["I.2.2. Isporuke dobara"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_tuzemne",
+        "code": "tuzemne",
+        "name": {
+          "en_US": "I.2.3. Tuzemne - bez prava odbitka"
+        },
+        "hierarchyLevel": 13,
+        "parentXmlid": "account_tax_report_line_oslobodene",
+        "sequence": 140,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_tuzemne_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-I.2.3. Tuzemne  - bez prava odbitka",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["I.2.3. Tuzemne  - bez prava odbitka"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_ostale",
+        "code": "ostale",
+        "name": {
+          "en_US": "I.2.4. Ostale – s pravom odbitka"
+        },
+        "hierarchyLevel": 13,
+        "parentXmlid": "account_tax_report_line_oslobodene",
+        "sequence": 150,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_ostale_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-I.2.4. Ostale – s pravom odbitka",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["I.2.4. Ostale – s pravom odbitka"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_isporuke_po",
+        "code": "isporuke_po",
+        "name": {
+          "en_US": "I.3. Isporuke po stopi od 0%"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_obracun_isporuke",
+        "sequence": 160,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_isporuke_po_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-I.3. Isporuke po stopi od 0%",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["I.3. Isporuke po stopi od 0%"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_oporezive",
+        "code": "OBRACUN_II_OPOREZIVE_ISPORUKE",
+        "name": {
+          "en_US": "II. Oporezive isporuke"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_obracun",
+        "sequence": 170,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "izdani_10.balance + OBRACUN_II2_IZDANI_RACUNI_PO_STOPI_22_I_23.balance + izdani_25.balance + II4_NENAPLACENI_IZVOZ.balance + II5_OSLOBODENJE_IZVOZA__PUTNICKI_PROMET.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "izdani_10",
+                "OBRACUN_II2_IZDANI_RACUNI_PO_STOPI_22_I_23",
+                "izdani_25",
+                "II4_NENAPLACENI_IZVOZ",
+                "II5_OSLOBODENJE_IZVOZA__PUTNICKI_PROMET"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_izdani_10",
+        "code": "izdani_10",
+        "name": {
+          "en_US": "II.1 Izdani računi po stopi 10%"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_oporezive",
+        "sequence": 180,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_izdani_10_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-II.1 Izdani računi po stopi 10% (osnovica)",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.1 Izdani računi po stopi 10% (osnovica)"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_izdani_22_i_23",
+        "code": "OBRACUN_II2_IZDANI_RACUNI_PO_STOPI_22_I_23",
+        "name": {
+          "en_US": "II.2 Izdani računi po stopi 22% i 23%"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_oporezive",
+        "sequence": 190,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_izdani_22_i_23_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_izdani_25",
+        "code": "izdani_25",
+        "name": {
+          "en_US": "II.3 Izdani računi po stopi 25%"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_oporezive",
+        "sequence": 200,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_izdani_25_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-II.3 Izdani računi po stopi 25% (osnovica)",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.3 Izdani računi po stopi 25% (osnovica)"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_nenaplaceni",
+        "code": "II4_NENAPLACENI_IZVOZ",
+        "name": {
+          "en_US": "II.4 Nenaplaćeni izvoz"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_oporezive",
+        "sequence": 210,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_nenaplaceni_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_oslobodenje",
+        "code": "II5_OSLOBODENJE_IZVOZA__PUTNICKI_PROMET",
+        "name": {
+          "en_US": "II.5 Oslobođenje izvoza – putnički promet"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_oporezive",
+        "sequence": 220,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_oslobodenje_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_obracunani",
+        "code": "",
+        "name": {
+          "en_US": "III. OBRAČUNANI PRETPOREZ"
+        },
+        "hierarchyLevel": 7,
+        "parentXmlid": "account_tax_report_line_osnovica",
+        "sequence": 230,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "pretporez_10.balance + (0.7 * pretporez_25_70.balance + 0.3 * pretporez_25_30.balance) + placeni_uvozu.balance + placeni_usluge_10.balance + placeni_usluge_25.balance + pretporez_0.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "pretporez_10",
+                "pretporez_25_70",
+                "pretporez_25_30",
+                "placeni_uvozu",
+                "placeni_usluge_10",
+                "placeni_usluge_25",
+                "pretporez_0"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_pretporez_10",
+        "code": "pretporez_10",
+        "name": {
+          "en_US": "III.1. Pretporez 10%"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_obracunani",
+        "sequence": 240,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_pretporez_10_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "III.1. Pretporez 10% (osnovica)",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.1. Pretporez 10% (osnovica)"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_pretporez_22_i_23",
+        "code": "",
+        "name": {
+          "en_US": "III.2. Pretporez 22% i23%"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_obracunani",
+        "sequence": 250,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_pretporez_22_i_23_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "III.2. Pretporez 22% i23%",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.2. Pretporez 22% i23%"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_pretporez_25",
+        "code": "",
+        "name": {
+          "en_US": "III.3. Pretporez 25%"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_obracunani",
+        "sequence": 260,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "0.3 * pretporez_25_30.balance + 0.7 * pretporez_25_70.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["pretporez_25_30", "pretporez_25_70"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_pretporez_25_30",
+        "code": "pretporez_25_30",
+        "name": {
+          "en_US": "III.3. Pretporez 25% (30%)"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_pretporez_25",
+        "sequence": 270,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_pretporez_25_30_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "III.3. Pretporez 25% (30%)",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.3. Pretporez 25% (30%)"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_pretporez_25_70",
+        "code": "pretporez_25_70",
+        "name": {
+          "en_US": "III.3. Pretporez 25% (70%)"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_pretporez_25",
+        "sequence": 280,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_pretporez_25_70_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "III.3. Pretporez 25% (70%)",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.3. Pretporez 25% (70%)"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_placeni_uvozu",
+        "code": "placeni_uvozu",
+        "name": {
+          "en_US": "III.4. Plaćeni PP pri uvozu"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_obracunani",
+        "sequence": 290,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_placeni_uvozu_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "III.4. Plaćeni PP pri uvozu (osnovica)",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.4. Plaćeni PP pri uvozu (osnovica)"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_placeni_usluge_10",
+        "code": "placeni_usluge_10",
+        "name": {
+          "en_US": "III.5. Plaćeni PP na ino usluge 10%"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_obracunani",
+        "sequence": 300,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_placeni_usluge_10_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "III.5. Plaćeni PP na ino usluge 10% (osnovica)",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.5. Plaćeni PP na ino usluge 10% (osnovica)"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_placeni_usluge_22_i_23",
+        "code": "",
+        "name": {
+          "en_US": "III.6. Plaćeni PP na ino usluge 22% i 23%"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_obracunani",
+        "sequence": 310,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_placeni_usluge_22_i_23_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "III.6. Plaćeni PP na ino usluge 22% i 23%",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.6. Plaćeni PP na ino usluge 22% i 23%"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_placeni_usluge_25",
+        "code": "placeni_usluge_25",
+        "name": {
+          "en_US": "III.7. Plaćeni PP na ino usluge 25%"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_obracunani",
+        "sequence": 320,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_placeni_usluge_25_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "III.7. Plaćeni PP na ino usluge 25% (osnovica)",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.7. Plaćeni PP na ino usluge 25% (osnovica)"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_pretporez_0",
+        "code": "pretporez_0",
+        "name": {
+          "en_US": "III.0. Pretporez 0%"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_obracunani",
+        "sequence": 330,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_pretporez_0_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "III.0. Pretporez 0%",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.0. Pretporez 0%"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_pdv_porez",
+        "code": "",
+        "name": {
+          "en_US": "PDV – POREZ – razlika za uplatu/preplata"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "account_tax_report_line_obrazac_pdv",
+        "sequence": 340,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "VI_POREZNA_OBVEZA_U_RAZDOBLJU.balance + UPLACENO_U_RAZDOBLJU.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["VI_POREZNA_OBVEZA_U_RAZDOBLJU", "UPLACENO_U_RAZDOBLJU"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_porezna",
+        "code": "VI_POREZNA_OBVEZA_U_RAZDOBLJU",
+        "name": {
+          "en_US": "VI. POREZNA OBVEZA U RAZDOBLJU"
+        },
+        "hierarchyLevel": 7,
+        "parentXmlid": "account_tax_report_line_pdv_porez",
+        "sequence": 350,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "POREZNA_I_ISPORUKE_NE_PODLIJEZU__OSLOBODENE.balance + POREZNA_II_OPOREZIVE_ISPORUKE.balance + III_OBRACUNANI_PRETPOREZ.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "POREZNA_I_ISPORUKE_NE_PODLIJEZU__OSLOBODENE",
+                "POREZNA_II_OPOREZIVE_ISPORUKE",
+                "III_OBRACUNANI_PRETPOREZ"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_isporuke_ne",
+        "code": "POREZNA_I_ISPORUKE_NE_PODLIJEZU__OSLOBODENE",
+        "name": {
+          "en_US": "I. Isporuke ne podliježu / oslobođene"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_porezna",
+        "sequence": 360,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_isporuke_ne_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_oporezive_isporuke",
+        "code": "POREZNA_II_OPOREZIVE_ISPORUKE",
+        "name": {
+          "en_US": "II. Oporezive isporuke"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_porezna",
+        "sequence": 370,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "izdani_racuni.balance + POREZNA_II2_IZDANI_RACUNI_PO_STOPI_22_I_23.balance + izdani_racuni_25.balance + II4_OSLOBODENJE_IZVOZA__PUTNICKI_PROMET.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "izdani_racuni",
+                "POREZNA_II2_IZDANI_RACUNI_PO_STOPI_22_I_23",
+                "izdani_racuni_25",
+                "II4_OSLOBODENJE_IZVOZA__PUTNICKI_PROMET"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_izdani_racuni",
+        "code": "izdani_racuni",
+        "name": {
+          "en_US": "II.1 Izdani računi po stopi 10%"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_oporezive_isporuke",
+        "sequence": 380,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_izdani_racuni_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-II.1 Izdani računi po stopi 10% (porez)",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.1 Izdani računi po stopi 10% (porez)"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_izdani_racuni_22_i_23",
+        "code": "POREZNA_II2_IZDANI_RACUNI_PO_STOPI_22_I_23",
+        "name": {
+          "en_US": "II.2 Izdani računi po stopi 22% i 23%"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_oporezive_isporuke",
+        "sequence": 390,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_izdani_racuni_22_i_23_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_izdani_racuni_25",
+        "code": "izdani_racuni_25",
+        "name": {
+          "en_US": "II.3 Izdani računi po stopi 25%"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_oporezive_isporuke",
+        "sequence": 400,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_izdani_racuni_25_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-II.3 Izdani računi po stopi 25% (porez)",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["II.3 Izdani računi po stopi 25% (porez)"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_oslobodenje_izvoza",
+        "code": "II4_OSLOBODENJE_IZVOZA__PUTNICKI_PROMET",
+        "name": {
+          "en_US": "II.4 Oslobođenje izvoza – putnički promet"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_oporezive_isporuke",
+        "sequence": 410,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_oslobodenje_izvoza_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_obracunani_pretporez",
+        "code": "III_OBRACUNANI_PRETPOREZ",
+        "name": {
+          "en_US": "III. OBRAČUNANI PRETPOREZ"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_porezna",
+        "sequence": 420,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "pretporez_10_tax.balance + III2_PRETPOREZ_22_I_23.balance + pretporez_25_tax.balance + placeni_uvozu_tax.balance + placeni_usluge_10_tax.balance + III6_PLACENI_PP_NA_INO_USLUGE_22_I_23.balance + placeni_usluge_25_ta.balance + III8_ISPRAVCI_PRETPOREZA.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "pretporez_10_tax",
+                "III2_PRETPOREZ_22_I_23",
+                "pretporez_25_tax",
+                "placeni_uvozu_tax",
+                "placeni_usluge_10_tax",
+                "III6_PLACENI_PP_NA_INO_USLUGE_22_I_23",
+                "placeni_usluge_25_ta",
+                "III8_ISPRAVCI_PRETPOREZA"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_pretporez_10_tax",
+        "code": "pretporez_10_tax",
+        "name": {
+          "en_US": "III.1. Pretporez 10%"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_obracunani_pretporez",
+        "sequence": 430,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_pretporez_10_tax_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "III.1. Pretporez 10% (porez)",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.1. Pretporez 10% (porez)"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_pretporez_22_i_23_tax",
+        "code": "III2_PRETPOREZ_22_I_23",
+        "name": {
+          "en_US": "III.2. Pretporez 22% i 23%"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_obracunani_pretporez",
+        "sequence": 440,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_pretporez_22_i_23_tax_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_pretporez_25_tax",
+        "code": "pretporez_25_tax",
+        "name": {
+          "en_US": "III.3. Pretporez 25%"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_obracunani_pretporez",
+        "sequence": 450,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_pretporez_25_tax_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "III.3. Pretporez 25%",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.3. Pretporez 25%"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_placeni_uvozu_tax",
+        "code": "placeni_uvozu_tax",
+        "name": {
+          "en_US": "III.4. Plaćeni PP pri uvozu"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_obracunani_pretporez",
+        "sequence": 460,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_placeni_uvozu_tax_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "III.4. Plaćeni PP pri uvozu (porez)",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.4. Plaćeni PP pri uvozu (porez)"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_placeni_usluge_10_tax",
+        "code": "placeni_usluge_10_tax",
+        "name": {
+          "en_US": "III.5. Plaćeni PP na ino usluge 10%"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_obracunani_pretporez",
+        "sequence": 470,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_placeni_usluge_10_tax_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "III.5. Plaćeni PP na ino usluge 10% (porez)",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.5. Plaćeni PP na ino usluge 10% (porez)"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_placeni_usluge_22_i_23_tax",
+        "code": "III6_PLACENI_PP_NA_INO_USLUGE_22_I_23",
+        "name": {
+          "en_US": "III.6. Plaćeni PP na ino usluge 22% i 23%"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_obracunani_pretporez",
+        "sequence": 480,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_placeni_usluge_22_i_23_tax_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_placeni_usluge_25_tax",
+        "code": "placeni_usluge_25_ta",
+        "name": {
+          "en_US": "III.7. Plaćeni PP na ino usluge 25%"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_obracunani_pretporez",
+        "sequence": 490,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_placeni_usluge_25_tax_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "III.7. Plaćeni PP na ino usluge 25% (porez)",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["III.7. Plaćeni PP na ino usluge 25% (porez)"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_ispravci",
+        "code": "III8_ISPRAVCI_PRETPOREZA",
+        "name": {
+          "en_US": "III.8. Ispravci pretporeza"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_obracunani_pretporez",
+        "sequence": 500,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_ispravci_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_uplaceno",
+        "code": "UPLACENO_U_RAZDOBLJU",
+        "name": {
+          "en_US": "Uplaćeno u razdoblju"
+        },
+        "hierarchyLevel": 7,
+        "parentXmlid": "account_tax_report_line_pdv_porez",
+        "sequence": 510,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_uplaceno_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_pdv_ostalo",
+        "code": "",
+        "name": {
+          "en_US": "PDV - OSTALO"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_pdv",
+        "sequence": 520,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "(nepriznati_pretporez_25_other.balance + (0.3 * nepriznati_pretporez_25_30.balance) + (0.7 * nepriznati_pretporez_25_70.balance)) + pretporez_koji.balance + (nepriznati_pretporez_25_tax.balance) + (pretporez_koji_neplaceni.balance + pretporez_koji_neplaceni_25.balance + pretporez_koji_neplaceni_usluge_25.balance)",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "nepriznati_pretporez_25_other",
+                "nepriznati_pretporez_25_30",
+                "nepriznati_pretporez_25_70",
+                "pretporez_koji",
+                "nepriznati_pretporez_25_tax",
+                "pretporez_koji_neplaceni",
+                "pretporez_koji_neplaceni_25",
+                "pretporez_koji_neplaceni_usluge_25"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_ostali_podaci",
+        "code": "",
+        "name": {
+          "en_US": "Ostali podaci"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "account_tax_report_line_pdv_ostalo",
+        "sequence": 530,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "1_ZA_ISPRAVAK_PRETPOREZA.balance + 2_OTUDENJESTJECANJE_GOSPODARSKE_CJELINE_ILI_POGONA.balance + 3_NABAVA_DOBARA_I_USLUGA_ZA_REPREZENTACIJU.balance + 4_NABAVA_OSOBNIH_VOZILA_I_DRUGIH_SREDSTAVA_ZA_OSOBNI_PRIJEVOZ.balance + 5_OSNOVICA_ZA_OBRACUN_VLASTITE_POTROSNJE_ZA_OSOBNA_VOZILA_NABAV.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "1_ZA_ISPRAVAK_PRETPOREZA",
+                "2_OTUDENJESTJECANJE_GOSPODARSKE_CJELINE_ILI_POGONA",
+                "3_NABAVA_DOBARA_I_USLUGA_ZA_REPREZENTACIJU",
+                "4_NABAVA_OSOBNIH_VOZILA_I_DRUGIH_SREDSTAVA_ZA_OSOBNI_PRIJEVOZ",
+                "5_OSNOVICA_ZA_OBRACUN_VLASTITE_POTROSNJE_ZA_OSOBNA_VOZILA_NABAV"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_ispravak",
+        "code": "1_ZA_ISPRAVAK_PRETPOREZA",
+        "name": {
+          "en_US": "1. ZA ISPRAVAK PRETPOREZA"
+        },
+        "hierarchyLevel": 7,
+        "parentXmlid": "account_tax_report_line_ostali_podaci",
+        "sequence": 540,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "11_NABAVA_NEKRETNINA.balance + 12_PRODAJA_NEKRETNINA.balance + 13_NABAVA_OSOBNIH_VOZILA.balance + 14_PRODAJA_OSOBNIH_VOZILA.balance + 15_NABAVA_DUGOTRAJNE_IMOVINE.balance + 16_PRODAJA_DUGOTRAJNE_IMOVINE.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "11_NABAVA_NEKRETNINA",
+                "12_PRODAJA_NEKRETNINA",
+                "13_NABAVA_OSOBNIH_VOZILA",
+                "14_PRODAJA_OSOBNIH_VOZILA",
+                "15_NABAVA_DUGOTRAJNE_IMOVINE",
+                "16_PRODAJA_DUGOTRAJNE_IMOVINE"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_nabava",
+        "code": "11_NABAVA_NEKRETNINA",
+        "name": {
+          "en_US": "1.1. NABAVA NEKRETNINA"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_ispravak",
+        "sequence": 550,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_nabava_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_prodaja",
+        "code": "12_PRODAJA_NEKRETNINA",
+        "name": {
+          "en_US": "1.2. PRODAJA NEKRETNINA"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_ispravak",
+        "sequence": 560,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_prodaja_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_nabava_osobnih",
+        "code": "13_NABAVA_OSOBNIH_VOZILA",
+        "name": {
+          "en_US": "1.3. NABAVA OSOBNIH VOZILA"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_ispravak",
+        "sequence": 570,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_nabava_osobnih_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_prodaja_osobnih",
+        "code": "14_PRODAJA_OSOBNIH_VOZILA",
+        "name": {
+          "en_US": "1.4. PRODAJA OSOBNIH VOZILA"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_ispravak",
+        "sequence": 580,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_prodaja_osobnih_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_nabava_dugotrajne",
+        "code": "15_NABAVA_DUGOTRAJNE_IMOVINE",
+        "name": {
+          "en_US": "1.5. NABAVA DUGOTRAJNE IMOVINE"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_ispravak",
+        "sequence": 590,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_nabava_dugotrajne_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_prodaja_dugotrajne",
+        "code": "16_PRODAJA_DUGOTRAJNE_IMOVINE",
+        "name": {
+          "en_US": "1.6. PRODAJA DUGOTRAJNE IMOVINE"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_ispravak",
+        "sequence": 600,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_prodaja_dugotrajne_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_otudenje",
+        "code": "2_OTUDENJESTJECANJE_GOSPODARSKE_CJELINE_ILI_POGONA",
+        "name": {
+          "en_US": "2. OTUĐENJE/STJECANJE GOSPODARSKE CJELINE ILI POGONA"
+        },
+        "hierarchyLevel": 7,
+        "parentXmlid": "account_tax_report_line_ostali_podaci",
+        "sequence": 610,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_otudenje_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_nabava_dobara",
+        "code": "3_NABAVA_DOBARA_I_USLUGA_ZA_REPREZENTACIJU",
+        "name": {
+          "en_US": "3. NABAVA DOBARA I USLUGA ZA REPREZENTACIJU"
+        },
+        "hierarchyLevel": 7,
+        "parentXmlid": "account_tax_report_line_ostali_podaci",
+        "sequence": 620,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_nabava_dobara_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_nabava_osobnih_vozila",
+        "code": "4_NABAVA_OSOBNIH_VOZILA_I_DRUGIH_SREDSTAVA_ZA_OSOBNI_PRIJEVOZ",
+        "name": {
+          "en_US": "4. NABAVA OSOBNIH VOZILA I DRUGIH SREDSTAVA ZA OSOBNI PRIJEVOZ"
+        },
+        "hierarchyLevel": 7,
+        "parentXmlid": "account_tax_report_line_ostali_podaci",
+        "sequence": 630,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_nabava_osobnih_vozila_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_osnovica_za_obracun",
+        "code": "5_OSNOVICA_ZA_OBRACUN_VLASTITE_POTROSNJE_ZA_OSOBNA_VOZILA_NABAV",
+        "name": {
+          "en_US": "5. OSNOVICA ZA OBRAČUN VLASTITE POTROŠNJE ZA OSOBNA VOZILA NABAV"
+        },
+        "hierarchyLevel": 7,
+        "parentXmlid": "account_tax_report_line_ostali_podaci",
+        "sequence": 640,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_osnovica_za_obracun_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_nepriznati_pretporez",
+        "code": "",
+        "name": {
+          "en_US": "NEPRIZNATI PRETPOREZ"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "account_tax_report_line_pdv_ostalo",
+        "sequence": 650,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "0.3 * nepriznati_pretporez_25_30.balance + 0.7 * nepriznati_pretporez_25_70.balance + nepriznati_pretporez_25_other.balance + pretporez_koji.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "nepriznati_pretporez_25_30",
+                "nepriznati_pretporez_25_70",
+                "nepriznati_pretporez_25_other",
+                "pretporez_koji"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_nepriznati_pretporez_osnovica_3070",
+        "code": "",
+        "name": {
+          "en_US": "NEPRIZNATI PRETPOREZ (osnovica 30 ili 70%)"
+        },
+        "hierarchyLevel": 7,
+        "parentXmlid": "account_tax_report_line_nepriznati_pretporez",
+        "sequence": 660,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "0.3 * nepriznati_pretporez_25_30.balance + 0.7 * nepriznati_pretporez_25_70.balance + nepriznati_pretporez_25_other.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "nepriznati_pretporez_25_30",
+                "nepriznati_pretporez_25_70",
+                "nepriznati_pretporez_25_other"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_nepriznati_pretporez_10",
+        "code": "",
+        "name": {
+          "en_US": "Nepriznati pretporez 10% (o)"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_nepriznati_pretporez_osnovica_3070",
+        "sequence": 670,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_nepriznati_pretporez_10_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_nepriznati_pretporez_22_i_23",
+        "code": "",
+        "name": {
+          "en_US": "Nepriznati pretporez 22% i 23% (o)"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_nepriznati_pretporez_osnovica_3070",
+        "sequence": 680,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_nepriznati_pretporez_22_i_23_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_nepriznati_pretporez_25",
+        "code": "",
+        "name": {
+          "en_US": "Nepriznati pretporez 25% (o)"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_nepriznati_pretporez_osnovica_3070",
+        "sequence": 690,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "0.3 * nepriznati_pretporez_25_30.balance + 0.7 * nepriznati_pretporez_25_70.balance + nepriznati_pretporez_25_other.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "nepriznati_pretporez_25_30",
+                "nepriznati_pretporez_25_70",
+                "nepriznati_pretporez_25_other"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_nepriznati_pretporez_25_30",
+        "code": "nepriznati_pretporez_25_30",
+        "name": {
+          "en_US": "Nepriznati pretporez 25% (o) (30%)"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_nepriznati_pretporez_25",
+        "sequence": 700,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_nepriznati_pretporez_25_30_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Nepriznati pretporez 25% (o) (30%)",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["Nepriznati pretporez 25% (o) (30%)"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_nepriznati_pretporez_25_70",
+        "code": "nepriznati_pretporez_25_70",
+        "name": {
+          "en_US": "Nepriznati pretporez 25% (o) (70%)"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_nepriznati_pretporez_25",
+        "sequence": 710,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_nepriznati_pretporez_25_70_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Nepriznati pretporez 25% (o) (70%)",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["Nepriznati pretporez 25% (o) (70%)"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_nepriznati_pretporez_25_other",
+        "code": "nepriznati_pretporez_25_other",
+        "name": {
+          "en_US": "Nepriznati pretporez 25% (o)"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_nepriznati_pretporez_25",
+        "sequence": 720,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_nepriznati_pretporez_25_other_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Nepriznati pretporez 25% (o)",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["Nepriznati pretporez 25% (o)"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_pretporez_koji",
+        "code": "pretporez_koji",
+        "name": {
+          "en_US": "Pretporez koji još nije priznan (uključivo i neplaćeni R-2)"
+        },
+        "hierarchyLevel": 7,
+        "parentXmlid": "account_tax_report_line_nepriznati_pretporez",
+        "sequence": 730,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_pretporez_koji_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Pretporez koji još nije priznan (uključivo i neplaćeni R-2)",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["Pretporez koji još nije priznan (uključivo i neplaćeni R-2)"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_nepriznati_pretporez_porez",
+        "code": "",
+        "name": {
+          "en_US": "NEPRIZNATI PRETPOREZ (porez)"
+        },
+        "hierarchyLevel": 7,
+        "parentXmlid": "account_tax_report_line_nepriznati_pretporez",
+        "sequence": 740,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "NEPRIZNATI_PRETPOREZ_30_ILI_70.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["NEPRIZNATI_PRETPOREZ_30_ILI_70"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_nepriznati_pretporez_3070",
+        "code": "NEPRIZNATI_PRETPOREZ_30_ILI_70",
+        "name": {
+          "en_US": "NEPRIZNATI PRETPOREZ (30 ili 70%)"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_nepriznati_pretporez_porez",
+        "sequence": 750,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "NEPRIZNATI_PRETPOREZ_10_P.balance + NEPRIZNATI_PRETPOREZ_22_I_23_P.balance + nepriznati_pretporez_25_tax.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "NEPRIZNATI_PRETPOREZ_10_P",
+                "NEPRIZNATI_PRETPOREZ_22_I_23_P",
+                "nepriznati_pretporez_25_tax"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_nepriznati_pretporez_10_tax",
+        "code": "NEPRIZNATI_PRETPOREZ_10_P",
+        "name": {
+          "en_US": "Nepriznati pretporez 10% (p)"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_nepriznati_pretporez_3070",
+        "sequence": 760,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_nepriznati_pretporez_10_tax_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_nepriznati_pretporez_22_i_23_tax",
+        "code": "NEPRIZNATI_PRETPOREZ_22_I_23_P",
+        "name": {
+          "en_US": "Nepriznati pretporez 22% i 23% (p)"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_nepriznati_pretporez_3070",
+        "sequence": 770,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_nepriznati_pretporez_22_i_23_tax_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_nepriznati_pretporez_25_tax",
+        "code": "nepriznati_pretporez_25_tax",
+        "name": {
+          "en_US": "Nepriznati pretporez 25% (p)"
+        },
+        "hierarchyLevel": 11,
+        "parentXmlid": "account_tax_report_line_nepriznati_pretporez_3070",
+        "sequence": 780,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_nepriznati_pretporez_25_tax_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Nepriznati pretporez 25% (p)",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["Nepriznati pretporez 25% (p)"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_pretporez_koji_ukupno",
+        "code": "",
+        "name": {
+          "en_US": "Pretporez koji još nije priznan (ukupno)"
+        },
+        "hierarchyLevel": 7,
+        "parentXmlid": "account_tax_report_line_nepriznati_pretporez",
+        "sequence": 790,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": null,
+            "label": "balance",
+            "engine": "aggregation",
+            "formula": "pretporez_koji_neplaceni.balance + pretporez_koji_neplaceni_25.balance + pretporez_koji_neplaceni_usluge_25.balance + PRETPOREZ_KOJI_JOS_NIJE_PRIZNAN_NEPLACENE_INO_USLUGE_10.balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "pretporez_koji_neplaceni",
+                "pretporez_koji_neplaceni_25",
+                "pretporez_koji_neplaceni_usluge_25",
+                "PRETPOREZ_KOJI_JOS_NIJE_PRIZNAN_NEPLACENE_INO_USLUGE_10"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_pretporez_koji_neplaceni",
+        "code": "pretporez_koji_neplaceni",
+        "name": {
+          "en_US": "Pretporez koji još nije priznan (neplaćeni R2)"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_pretporez_koji_ukupno",
+        "sequence": 800,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_pretporez_koji_neplaceni_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Pretporez koji još nije priznan (neplaćeni R2)",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["Pretporez koji još nije priznan (neplaćeni R2)"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_pretporez_koji_neplaceni_25",
+        "code": "pretporez_koji_neplaceni_25",
+        "name": {
+          "en_US": "Pretporez koji još nije priznan (neplaćeni UVOZ dobara 25%)"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_pretporez_koji_ukupno",
+        "sequence": 810,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_pretporez_koji_neplaceni_25_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Pretporez koji još nije priznan (neplaćeni UVOZ dobara 25%)",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["Pretporez koji još nije priznan (neplaćeni UVOZ dobara 25%)"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_pretporez_koji_neplaceni_usluge_25",
+        "code": "pretporez_koji_neplaceni_usluge_25",
+        "name": {
+          "en_US": "Pretporez koji još nije priznan (neplaćene INO usluge 25%)"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_pretporez_koji_ukupno",
+        "sequence": 820,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_pretporez_koji_neplaceni_usluge_25_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Pretporez koji još nije priznan (neplaćene INO usluge 25%)",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["Pretporez koji još nije priznan (neplaćene INO usluge 25%)"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_pretporez_koji_neplaceni_usluge_10",
+        "code": "PRETPOREZ_KOJI_JOS_NIJE_PRIZNAN_NEPLACENE_INO_USLUGE_10",
+        "name": {
+          "en_US": "Pretporez koji još nije priznan (neplaćene INO usluge 10%)"
+        },
+        "hierarchyLevel": 9,
+        "parentXmlid": "account_tax_report_line_pretporez_koji_ukupno",
+        "sequence": 830,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_pretporez_koji_neplaceni_usluge_10_formula",
+            "label": "balance",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

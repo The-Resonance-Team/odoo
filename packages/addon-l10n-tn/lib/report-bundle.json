@@ -1,0 +1,1043 @@
+{
+  "xmlid": "tax_report",
+  "name": {
+    "en_US": "Tax Report"
+  },
+  "countryRef": "base.tn",
+  "rootReportRef": "account.generic_tax_report",
+  "sequence": 0,
+  "searchBar": false,
+  "loadMoreLimit": 500,
+  "defaultOpeningDateFilter": "previous_return_period",
+  "filterDateRange": true,
+  "filterUnfoldAll": false,
+  "filterGrowthComparison": true,
+  "filterPeriodComparison": true,
+  "filterJournals": false,
+  "filterPartner": false,
+  "filterShowDraft": true,
+  "filterUnreconciled": false,
+  "filterMultiCompany": "tax_units",
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "onlyTaxExigible": true,
+  "useFiscalPeriods": false,
+  "columns": [
+    {
+      "xmlid": "l10n_tn_tr_column_base_amount",
+      "sequence": 0,
+      "name": {
+        "en_US": "Amount",
+        "fr_FR": "Montant"
+      },
+      "expressionLabel": "base_amount",
+      "figureType": "monetary"
+    },
+    {
+      "xmlid": "l10n_tn_tr_column_vat_due",
+      "sequence": 0,
+      "name": {
+        "en_US": "VAT due (I)",
+        "fr_FR": "TVA due (I)"
+      },
+      "expressionLabel": "vat_due",
+      "figureType": "monetary"
+    },
+    {
+      "xmlid": "l10n_tn_tr_column_deductible_vat",
+      "sequence": 0,
+      "name": {
+        "en_US": "Deductible VAT (II)",
+        "fr_FR": "TVA déductible (II)"
+      },
+      "expressionLabel": "deductible_vat",
+      "figureType": "monetary"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "l10n_tn_tr_VAT",
+      "code": null,
+      "name": {
+        "en_US": "Value Added Tax",
+        "fr_FR": "Taxe sur la valeur ajoutée"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_sale",
+      "code": null,
+      "name": {
+        "en_US": "1-Turnover taxable for VAT, net of VAT",
+        "fr_FR": "1-Chiffre d'affaires imposable à la TVA, net de TVA"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": "l10n_tn_tr_VAT",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_sale_7",
+      "code": "l10n_tn_sale_7",
+      "name": {
+        "en_US": "VAT 7%",
+        "fr_FR": "TVA 7%"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tn_tr_VAT_sale",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tn_tr_VAT_sale_7_base_amount_tag",
+          "label": "base_amount",
+          "engine": "tax_tags",
+          "formula": "-sale_7_base_amount_tag",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["sale_7_base_amount_tag"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tn_tr_VAT_sale_7_vat_due_tag",
+          "label": "vat_due",
+          "engine": "tax_tags",
+          "formula": "-sale_7_vat_due_tag",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["sale_7_vat_due_tag"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_sale_13",
+      "code": "l10n_tn_sale_13",
+      "name": {
+        "en_US": "VAT 13%",
+        "fr_FR": "TVA 13%"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tn_tr_VAT_sale",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tn_tr_VAT_sale_13_base_amount_tag",
+          "label": "base_amount",
+          "engine": "tax_tags",
+          "formula": "-sale_13_base_amount_tag",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["sale_13_base_amount_tag"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tn_tr_VAT_sale_13_vat_due_tag",
+          "label": "vat_due",
+          "engine": "tax_tags",
+          "formula": "-sale_13_vat_due_tag",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["sale_13_vat_due_tag"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_sale_19",
+      "code": "l10n_tn_sale_19",
+      "name": {
+        "en_US": "VAT 19%",
+        "fr_FR": "TVA 19%"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tn_tr_VAT_sale",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tn_tr_VAT_sale_19_base_amount_tag",
+          "label": "base_amount",
+          "engine": "tax_tags",
+          "formula": "-sale_19_base_amount_tag",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["sale_19_base_amount_tag"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tn_tr_VAT_sale_19_vat_due_tag",
+          "label": "vat_due",
+          "engine": "tax_tags",
+          "formula": "-sale_19_vat_due_tag",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["sale_19_vat_due_tag"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_sale_6",
+      "code": "l10n_tn_sale_6",
+      "name": {
+        "en_US": "VAT 6%",
+        "fr_FR": "TVA 6%"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tn_tr_VAT_sale",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tn_tr_VAT_sale_6_base_amount_tag",
+          "label": "base_amount",
+          "engine": "tax_tags",
+          "formula": "-sale_6_base_amount_tag",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["sale_6_base_amount_tag"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tn_tr_VAT_sale_6_vat_due_tag",
+          "label": "vat_due",
+          "engine": "tax_tags",
+          "formula": "-sale_6_vat_due_tag",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["sale_6_vat_due_tag"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_sale_12",
+      "code": "l10n_tn_sale_12",
+      "name": {
+        "en_US": "VAT 12%",
+        "fr_FR": "TVA 12%"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tn_tr_VAT_sale",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tn_tr_VAT_sale_12_base_amount_tag",
+          "label": "base_amount",
+          "engine": "tax_tags",
+          "formula": "-sale_12_base_amount_tag",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["sale_12_base_amount_tag"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tn_tr_VAT_sale_12_vat_due_tag",
+          "label": "vat_due",
+          "engine": "tax_tags",
+          "formula": "-sale_12_vat_due_tag",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["sale_12_vat_due_tag"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_sale_18",
+      "code": "l10n_tn_sale_18",
+      "name": {
+        "en_US": "VAT 18%",
+        "fr_FR": "TVA 18%"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tn_tr_VAT_sale",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tn_tr_VAT_sale_18_base_amount_tag",
+          "label": "base_amount",
+          "engine": "tax_tags",
+          "formula": "-sale_18_base_amount_tag",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["sale_18_base_amount_tag"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tn_tr_VAT_sale_18_vat_due_tag",
+          "label": "vat_due",
+          "engine": "tax_tags",
+          "formula": "-sale_18_vat_due_tag",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["sale_18_vat_due_tag"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_purchase",
+      "code": null,
+      "name": {
+        "en_US": "2- Purchases taxable for VAT, net of VAT and giving right to deduction",
+        "fr_FR": "2- Achats imposables à la TVA, nets de TVA et qui donnent droit à déduction"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": "l10n_tn_tr_VAT",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_purchase_fixed_assets",
+      "code": "l10n_tn_purchase_vat_fixed_assets",
+      "name": {
+        "en_US": "Purchase of fixed assets",
+        "fr_FR": "Achat d'immobilisations"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tn_tr_VAT_purchase",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tn_tr_VAT_purchase_fixed_assets_base_amount_tag",
+          "label": "base_amount",
+          "engine": "tax_tags",
+          "formula": "purchase_fixed_assets_base_amount_tag",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["purchase_fixed_assets_base_amount_tag"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tn_tr_VAT_purchase_fixed_assets_deductible_vat_tag",
+          "label": "deductible_vat",
+          "engine": "tax_tags",
+          "formula": "purchase_fixed_assets_deductible_vat_tag",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["purchase_fixed_assets_deductible_vat_tag"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_purchase_equipment",
+      "code": null,
+      "name": {
+        "en_US": "Purchase of equipment",
+        "fr_FR": "Achat d'équipement"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tn_tr_VAT_purchase",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_purchase_local_equipment",
+      "code": "l10n_tn_purchase_vat_local_equipment",
+      "name": {
+        "en_US": "Local",
+        "fr_FR": "Locaux"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_tn_tr_VAT_purchase_equipment",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tn_tr_VAT_purchase_local_equipment_base_amount_tag",
+          "label": "base_amount",
+          "engine": "tax_tags",
+          "formula": "purchase_local_equipment_base_amount_tag",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["purchase_local_equipment_base_amount_tag"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tn_tr_VAT_purchase_local_equipment_deductible_vat_tag",
+          "label": "deductible_vat",
+          "engine": "tax_tags",
+          "formula": "purchase_local_equipment_deductible_vat_tag",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["purchase_local_equipment_deductible_vat_tag"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_purchase_imported_equipment",
+      "code": "l10n_tn_purchase_vat_imported_equipment",
+      "name": {
+        "en_US": "Imported",
+        "fr_FR": "Importés"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_tn_tr_VAT_purchase_equipment",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tn_tr_VAT_purchase_imported_equipment_base_amount_tag",
+          "label": "base_amount",
+          "engine": "tax_tags",
+          "formula": "purchase_imported_equipment_base_amount_tag",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["purchase_imported_equipment_base_amount_tag"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tn_tr_VAT_purchase_imported_equipment_deductible_vat_tag",
+          "label": "deductible_vat",
+          "engine": "tax_tags",
+          "formula": "purchase_imported_equipment_deductible_vat_tag",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["purchase_imported_equipment_deductible_vat_tag"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_purchase_other",
+      "code": null,
+      "name": {
+        "en_US": "Other purchases",
+        "fr_FR": "Autres achats"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tn_tr_VAT_purchase",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_purchase_other_local",
+      "code": "l10n_tn_purchase_vat_other_local",
+      "name": {
+        "en_US": "Local",
+        "fr_FR": "Locaux"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_tn_tr_VAT_purchase_other",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tn_tr_VAT_purchase_other_local_base_amount_tag",
+          "label": "base_amount",
+          "engine": "tax_tags",
+          "formula": "purchase_other_local_base_amount_tag",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["purchase_other_local_base_amount_tag"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tn_tr_VAT_purchase_other_local_deductible_vat_tag",
+          "label": "deductible_vat",
+          "engine": "tax_tags",
+          "formula": "purchase_other_local_deductible_vat_tag",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["purchase_other_local_deductible_vat_tag"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_purchase_other_imported",
+      "code": "l10n_tn_purchase_vat_other_imported",
+      "name": {
+        "en_US": "Imported",
+        "fr_FR": "Importés"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_tn_tr_VAT_purchase_other",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tn_tr_VAT_purchase_other_imported_base_amount_tag",
+          "label": "base_amount",
+          "engine": "tax_tags",
+          "formula": "purchase_other_imported_base_amount_tag",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["purchase_other_imported_base_amount_tag"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tn_tr_VAT_purchase_other_imported_deductible_vat_tag",
+          "label": "deductible_vat",
+          "engine": "tax_tags",
+          "formula": "purchase_other_imported_deductible_vat_tag",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["purchase_other_imported_deductible_vat_tag"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_other_deductions",
+      "code": null,
+      "name": {
+        "en_US": "3- Other deductions",
+        "fr_FR": "3- Autres déductions"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": "l10n_tn_tr_VAT",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_thousand",
+      "code": "l10n_tn_purchase_vat_thousand",
+      "name": {
+        "en_US": "VAT due on amounts that are ≥ 1000 D including VAT and the amount of withholding tax (25%)",
+        "fr_FR": "TVA due sur les sommes qui sont ≥ 1000 D y compris la TVA et le montant de la retenue à la source (25%)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tn_tr_VAT_other_deductions",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tn_tr_VAT_purchase_thousand_base_amount_tag",
+          "label": "base_amount",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tn_tr_VAT_purchase_thousand_deductible_vat_tag",
+          "label": "deductible_vat",
+          "engine": "aggregation",
+          "formula": "0.25 * l10n_tn_purchase_vat_thousand.base_amount",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["l10n_tn_purchase_vat_thousand"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_foreign_institution",
+      "code": "l10n_tn_purchase_vat_foreign_institution",
+      "name": {
+        "en_US": "VAT due on transactions with persons not having an establishment in Tunisia (100%)",
+        "fr_FR": "TVA due sur les opérations réalisées avec les personnes n’ayant pas d’établissements en Tunisie (100%)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tn_tr_VAT_other_deductions",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tn_tr_VAT_purchase_foreign_institution_base_amount_tag",
+          "label": "base_amount",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tn_tr_VAT_purchase_foreign_institution_deductible_vat_tag",
+          "label": "deductible_vat",
+          "engine": "aggregation",
+          "formula": "l10n_tn_purchase_vat_foreign_institution.base_amount",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["l10n_tn_purchase_vat_foreign_institution"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_transport",
+      "code": "l10n_tn_purchase_vat_transport",
+      "name": {
+        "en_US": "Flat-rate VAT on means of transport",
+        "fr_FR": "TVA forfaitaire sur les moyens de transport"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tn_tr_VAT_other_deductions",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tn_tr_VAT_purchase_transport_base_amount_tag",
+          "label": "base_amount",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tn_tr_VAT_purchase_transport_deductible_vat_tag",
+          "label": "deductible_vat",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_regularization",
+      "code": null,
+      "name": {
+        "en_US": "4- Regularisation",
+        "fr_FR": "4- Regularisation"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": "l10n_tn_tr_VAT",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_additional_deduction",
+      "code": null,
+      "name": {
+        "en_US": "Additional deduction",
+        "fr_FR": "Déduction additionnelle"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tn_tr_VAT_regularization",
+      "sequence": 0,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_additional_deduction_cancel",
+      "code": "l10n_tn_purchase_vat_additional_deduction_cancel",
+      "name": {
+        "en_US": "for termination and cancellation transactions",
+        "fr_FR": "au titre d'opérations de résiliation et d'annulation"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_tn_tr_VAT_additional_deduction",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tn_tr_VAT_purchase_additional_deduction_cancel_deductible_vat_tag",
+          "label": "deductible_vat",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_additional_deduction_other",
+      "code": "l10n_tn_purchase_vat_additional_deduction_other",
+      "name": {
+        "en_US": "for other operations",
+        "fr_FR": "au titre d'autres opérations"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "l10n_tn_tr_VAT_additional_deduction",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tn_tr_VAT_purchase_additional_deduction_other_deductible_vat_tag",
+          "label": "deductible_vat",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_repayment",
+      "code": "l10n_tn_vat_repayment",
+      "name": {
+        "en_US": "Reversal",
+        "fr_FR": "Reversement"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tn_tr_VAT_regularization",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tn_tr_VAT_repayment_vat_due_tag",
+          "label": "vat_due",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_total",
+      "code": "l10n_tn_vat_total",
+      "name": {
+        "en_US": "TOTAL"
+      },
+      "hierarchyLevel": 1,
+      "parentXmlid": "l10n_tn_tr_VAT",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tn_tr_VAT_total_vat_due_tag",
+          "label": "vat_due",
+          "engine": "aggregation",
+          "formula": "l10n_tn_sale_7.vat_due +\n                                                      l10n_tn_sale_13.vat_due +\n                                                      l10n_tn_sale_19.vat_due +\n                                                      l10n_tn_sale_6.vat_due +\n                                                      l10n_tn_sale_12.vat_due +\n                                                      l10n_tn_sale_18.vat_due +\n                                                      l10n_tn_vat_repayment.vat_due",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "l10n_tn_sale_7",
+              "l10n_tn_sale_13",
+              "l10n_tn_sale_19",
+              "l10n_tn_sale_6",
+              "l10n_tn_sale_12",
+              "l10n_tn_sale_18",
+              "l10n_tn_vat_repayment"
+            ],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tn_tr_VAT_total_deductible_vat_tag",
+          "label": "deductible_vat",
+          "engine": "aggregation",
+          "formula": "l10n_tn_purchase_vat_fixed_assets.deductible_vat +\n                                                      l10n_tn_purchase_vat_local_equipment.deductible_vat +\n                                                      l10n_tn_purchase_vat_imported_equipment.deductible_vat +\n                                                      l10n_tn_purchase_vat_other_local.deductible_vat +\n                                                      l10n_tn_purchase_vat_other_imported.deductible_vat +\n                                                      l10n_tn_purchase_vat_thousand.deductible_vat +\n                                                      l10n_tn_purchase_vat_foreign_institution.deductible_vat +\n                                                      l10n_tn_purchase_vat_transport.deductible_vat +\n                                                      l10n_tn_purchase_vat_additional_deduction_cancel.deductible_vat +\n                                                      l10n_tn_purchase_vat_additional_deduction_other.deductible_vat",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "l10n_tn_purchase_vat_fixed_assets",
+              "l10n_tn_purchase_vat_local_equipment",
+              "l10n_tn_purchase_vat_imported_equipment",
+              "l10n_tn_purchase_vat_other_local",
+              "l10n_tn_purchase_vat_other_imported",
+              "l10n_tn_purchase_vat_thousand",
+              "l10n_tn_purchase_vat_foreign_institution",
+              "l10n_tn_purchase_vat_transport",
+              "l10n_tn_purchase_vat_additional_deduction_cancel",
+              "l10n_tn_purchase_vat_additional_deduction_other"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_conclusion_difference",
+      "code": "l10n_tn_vat_remaining",
+      "name": {
+        "en_US": "Outstanding or to be carried forward (I-II)",
+        "fr_FR": "Restant dû ou à reporter"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tn_tr_VAT",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tn_tr_VAT_conclusion_vat_due_tag",
+          "label": "vat_due",
+          "engine": "aggregation",
+          "formula": "l10n_tn_vat_total.vat_due - l10n_tn_vat_total.deductible_vat",
+          "subformula": "if_above(TND(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["l10n_tn_vat_total"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tn_tr_VAT_conclusion_deductible_vat_tag",
+          "label": "deductible_vat",
+          "engine": "aggregation",
+          "formula": "-l10n_tn_vat_total.vat_due + l10n_tn_vat_total.deductible_vat",
+          "subformula": "if_above(TND(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["l10n_tn_vat_total"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_conclusion_carryover",
+      "code": "l10n_tn_vat_carryover",
+      "name": {
+        "en_US": "Carry-over from previous month",
+        "fr_FR": "Report du mois précédent"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tn_tr_VAT",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tn_tr_VAT_conclusion_carryover_deductible_vat_tag",
+          "label": "deductible_vat",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_conclusion_returned_amount",
+      "code": "l10n_tn_vat_returned_amount",
+      "name": {
+        "en_US": "Amount returned",
+        "fr_FR": "Montant restitué"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tn_tr_VAT",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tn_tr_VAT_conclusion_returned_amount_deductible_vat_tag",
+          "label": "deductible_vat",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tn_tr_VAT_conclusion_difference_after_carryover",
+      "code": "l10n_tn_vat_remaining_total",
+      "name": {
+        "en_US": "Outstanding or to be carried forward",
+        "fr_FR": "Restant dû ou à reporter (I-II)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tn_tr_VAT",
+      "sequence": 0,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tn_tr_VAT_conclusion_after_carryover_vat_due_tag",
+          "label": "vat_due",
+          "engine": "aggregation",
+          "formula": "l10n_tn_vat_remaining.vat_due - l10n_tn_vat_remaining.deductible_vat -\n                                            l10n_tn_vat_carryover.deductible_vat + l10n_tn_vat_returned_amount.deductible_vat",
+          "subformula": "if_above(TND(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "l10n_tn_vat_remaining",
+              "l10n_tn_vat_carryover",
+              "l10n_tn_vat_returned_amount"
+            ],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tn_tr_VAT_conclusion_after_carryover_deductible_vat_tag",
+          "label": "deductible_vat",
+          "engine": "aggregation",
+          "formula": "-l10n_tn_vat_remaining.vat_due + l10n_tn_vat_remaining.deductible_vat +\n                                                    l10n_tn_vat_carryover.deductible_vat - l10n_tn_vat_returned_amount.deductible_vat",
+          "subformula": "if_above(TND(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "l10n_tn_vat_remaining",
+              "l10n_tn_vat_carryover",
+              "l10n_tn_vat_returned_amount"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

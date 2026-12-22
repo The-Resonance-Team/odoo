@@ -1,0 +1,1329 @@
+{
+  "provenance": {
+    "module": "l10n_zm_account",
+    "odooCommit": "67611077d3ee",
+    "source": "data/account_tax_report_data.xml"
+  },
+  "counts": {
+    "columns": 2,
+    "lines": 42,
+    "expressions": 49
+  },
+  "report": {
+    "xmlid": "zm_tax_report",
+    "name": {
+      "en_US": "VAT Return"
+    },
+    "rootReportRef": "account.generic_tax_report",
+    "countryRef": "base.zm",
+    "allowForeignVat": true,
+    "availabilityCondition": "country",
+    "sequence": 10,
+    "columns": [
+      {
+        "xmlid": "zm_tax_report_no_vat",
+        "sequence": 20,
+        "name": {
+          "en_US": "a. VAT Exclusive Value"
+        },
+        "expressionLabel": "no_vat",
+        "figureType": null
+      },
+      {
+        "xmlid": "zm_tax_report_vat",
+        "sequence": 30,
+        "name": {
+          "en_US": "b. VAT"
+        },
+        "expressionLabel": "vat",
+        "figureType": null
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "zm_tax_report_title_sales",
+        "code": null,
+        "name": {
+          "en_US": "Sales"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 40,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "zm_tax_report_line_08",
+        "code": "zm_vat_08",
+        "name": {
+          "en_US": "8 - Standard rated local sales"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_sales",
+        "sequence": 50,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_08_no_vat",
+            "label": "no_vat",
+            "engine": "tax_tags",
+            "formula": "-zm_vat_08_no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_08_no_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "zm_tax_report_line_08_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "-zm_vat_08_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_08_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_09",
+        "code": "zm_vat_09",
+        "name": {
+          "en_US": "9 - Local sales taxed at minimum taxable value (MTV)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_sales",
+        "sequence": 60,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_09_no_vat",
+            "label": "no_vat",
+            "engine": "tax_tags",
+            "formula": "-zm_vat_09_no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_09_no_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "zm_tax_report_line_09_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "-zm_vat_09_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_09_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_10",
+        "code": "zm_vat_10",
+        "name": {
+          "en_US": "10 - Disposal of capital assets"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_sales",
+        "sequence": 70,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_10_no_vat",
+            "label": "no_vat",
+            "engine": "tax_tags",
+            "formula": "-zm_vat_10_no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_10_no_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "zm_tax_report_line_10_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "-zm_vat_10_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_10_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_11",
+        "code": "zm_vat_11",
+        "name": {
+          "en_US": "11 - Total standard Rated Outputs"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_sales",
+        "sequence": 80,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_11_no_vat",
+            "label": "no_vat",
+            "engine": "aggregation",
+            "formula": "zm_vat_08.no_vat + zm_vat_09.no_vat + zm_vat_10.no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["zm_vat_08", "zm_vat_09", "zm_vat_10"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "zm_tax_report_line_11_vat",
+            "label": "vat",
+            "engine": "aggregation",
+            "formula": "zm_vat_08.vat + zm_vat_09.vat + zm_vat_10.vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["zm_vat_08", "zm_vat_09", "zm_vat_10"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_12",
+        "code": "zm_vat_12",
+        "name": {
+          "en_US": "12 - Export of standard rated goods and services"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_sales",
+        "sequence": 90,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_12_no_vat",
+            "label": "no_vat",
+            "engine": "tax_tags",
+            "formula": "-zm_vat_12_no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_12_no_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_13",
+        "code": "zm_vat_13",
+        "name": {
+          "en_US": "13 - Export of zero-rated goods and services"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_sales",
+        "sequence": 100,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_13_no_vat",
+            "label": "no_vat",
+            "engine": "tax_tags",
+            "formula": "-zm_vat_13_no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_13_no_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_14",
+        "code": "zm_vat_14",
+        "name": {
+          "en_US": "14 - Other zero-rated outputs (e.g. supplies to donor funded projects or supplies to diplomatic missions etc.)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_sales",
+        "sequence": 110,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_14_no_vat",
+            "label": "no_vat",
+            "engine": "tax_tags",
+            "formula": "-zm_vat_14_no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_14_no_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_15",
+        "code": "zm_vat_15",
+        "name": {
+          "en_US": "15 - Total zero-Rated Outputs"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_sales",
+        "sequence": 120,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_15_no_vat",
+            "label": "no_vat",
+            "engine": "aggregation",
+            "formula": "zm_vat_12.no_vat + zm_vat_13.no_vat + zm_vat_14.no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["zm_vat_12", "zm_vat_13", "zm_vat_14"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_16",
+        "code": "zm_vat_16",
+        "name": {
+          "en_US": "16 - Total taxable sales"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_sales",
+        "sequence": 130,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_16_no_vat",
+            "label": "no_vat",
+            "engine": "aggregation",
+            "formula": "zm_vat_11.no_vat + zm_vat_15.no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["zm_vat_11", "zm_vat_15"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_17",
+        "code": "zm_vat_17",
+        "name": {
+          "en_US": "17 - Imported services (Reverse VAT)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_sales",
+        "sequence": 140,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_17_no_vat",
+            "label": "no_vat",
+            "engine": "tax_tags",
+            "formula": "zm_vat_17_no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_17_no_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "zm_tax_report_line_17_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "zm_vat_17_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_17_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_18",
+        "code": "zm_vat_18",
+        "name": {
+          "en_US": "18 - Total tax due on outputs"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_sales",
+        "sequence": 150,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_18_vat",
+            "label": "vat",
+            "engine": "aggregation",
+            "formula": "zm_vat_11.vat + zm_vat_17.vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["zm_vat_11", "zm_vat_17"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_19",
+        "code": "zm_vat_19",
+        "name": {
+          "en_US": "19 - Local exempt sales"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_sales",
+        "sequence": 160,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_19_novat",
+            "label": "no_vat",
+            "engine": "tax_tags",
+            "formula": "-zm_vat_19_no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_19_no_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_20",
+        "code": "zm_vat_20",
+        "name": {
+          "en_US": "20 - Export of exempt goods and services"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_sales",
+        "sequence": 170,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_20_no_vat",
+            "label": "no_vat",
+            "engine": "tax_tags",
+            "formula": "-zm_vat_20_no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_20_no_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_21",
+        "code": "zm_vat_21",
+        "name": {
+          "en_US": "21 - Total exempt sales"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_sales",
+        "sequence": 180,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_21_no_vat",
+            "label": "no_vat",
+            "engine": "aggregation",
+            "formula": "zm_vat_19.no_vat + zm_vat_20.no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["zm_vat_19", "zm_vat_20"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_22",
+        "code": "zm_vat_22",
+        "name": {
+          "en_US": "22 - Total sales"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_sales",
+        "sequence": 190,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_22_no_vat",
+            "label": "no_vat",
+            "engine": "aggregation",
+            "formula": "zm_vat_16.no_vat + zm_vat_21.no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["zm_vat_16", "zm_vat_21"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_title_purchases",
+        "code": null,
+        "name": {
+          "en_US": "Purchases"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 200,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "zm_tax_report_line_24",
+        "code": "zm_vat_24",
+        "name": {
+          "en_US": "24 - Standard rated local purchases and allowable administrative expenses taxed at normal taxable value"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_purchases",
+        "sequence": 210,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_24_no_vat",
+            "label": "no_vat",
+            "engine": "tax_tags",
+            "formula": "zm_vat_24_no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_24_no_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "zm_tax_report_line_24_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "zm_vat_24_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_24_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_25",
+        "code": "zm_vat_25",
+        "name": {
+          "en_US": "25 - Local purchases taxed at minimum taxable value (MTV)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_purchases",
+        "sequence": 220,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_25_no_vat",
+            "label": "no_vat",
+            "engine": "tax_tags",
+            "formula": "zm_vat_25_no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_25_no_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "zm_tax_report_line_25_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "zm_vat_25_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_25_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_26",
+        "code": "zm_vat_26",
+        "name": {
+          "en_US": "26 - Zero rated local purchases"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_purchases",
+        "sequence": 230,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_26_no_vat",
+            "label": "no_vat",
+            "engine": "tax_tags",
+            "formula": "zm_vat_26_no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_26_no_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_27",
+        "code": "zm_vat_27",
+        "name": {
+          "en_US": "27 - Standard rated imports"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_purchases",
+        "sequence": 240,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_27_no_vat",
+            "label": "no_vat",
+            "engine": "tax_tags",
+            "formula": "zm_vat_27_no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_27_no_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "zm_tax_report_line_27_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "zm_vat_27_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_27_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_28",
+        "code": "zm_vat_28",
+        "name": {
+          "en_US": "28 - Zero-rated imports"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_purchases",
+        "sequence": 250,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_28_no_vat",
+            "label": "no_vat",
+            "engine": "tax_tags",
+            "formula": "zm_vat_28_no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_28_no_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_29",
+        "code": "zm_vat_29",
+        "name": {
+          "en_US": "29 - Standard rated capital expenditure"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_purchases",
+        "sequence": 260,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_29_no_vat",
+            "label": "no_vat",
+            "engine": "tax_tags",
+            "formula": "zm_vat_29_no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_29_no_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "zm_tax_report_line_29_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "zm_vat_29_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_29_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_30",
+        "code": "zm_vat_30",
+        "name": {
+          "en_US": "30 - Total taxable inputs"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_purchases",
+        "sequence": 270,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_30_no_vat",
+            "label": "no_vat",
+            "engine": "aggregation",
+            "formula": "zm_vat_24.no_vat + zm_vat_25.no_vat + zm_vat_26.no_vat + zm_vat_27.no_vat + zm_vat_28.no_vat + zm_vat_29.no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "zm_vat_24",
+                "zm_vat_25",
+                "zm_vat_26",
+                "zm_vat_27",
+                "zm_vat_28",
+                "zm_vat_29"
+              ],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "zm_tax_report_line_30_vat",
+            "label": "vat",
+            "engine": "aggregation",
+            "formula": "zm_vat_24.vat + zm_vat_25.vat + zm_vat_27.vat + zm_vat_29.vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["zm_vat_24", "zm_vat_25", "zm_vat_27", "zm_vat_29"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_31",
+        "code": "zm_vat_31",
+        "name": {
+          "en_US": "31 - Exempt local purchases"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_purchases",
+        "sequence": 280,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_31_no_vat",
+            "label": "no_vat",
+            "engine": "tax_tags",
+            "formula": "zm_vat_31_no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_31_no_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_32",
+        "code": "zm_vat_32",
+        "name": {
+          "en_US": "32 - Exempt imports"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_purchases",
+        "sequence": 290,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_32_no_vat",
+            "label": "no_vat",
+            "engine": "tax_tags",
+            "formula": "zm_vat_32_no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_32_no_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_33",
+        "code": "zm_vat_33",
+        "name": {
+          "en_US": "33 - Non-deductible purchases"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_purchases",
+        "sequence": 300,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_33_no_vat",
+            "label": "no_vat",
+            "engine": "tax_tags",
+            "formula": "zm_vat_33_no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_33_no_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_34",
+        "code": "zm_vat_34",
+        "name": {
+          "en_US": "34 - Purchases from unregistered suppliers"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_purchases",
+        "sequence": 310,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_34_no_vat",
+            "label": "no_vat",
+            "engine": "tax_tags",
+            "formula": "zm_vat_34_no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_34_no_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_35",
+        "code": "zm_vat_35",
+        "name": {
+          "en_US": "35 - Total purchases"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_purchases",
+        "sequence": 320,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_35_no_vat",
+            "label": "no_vat",
+            "engine": "aggregation",
+            "formula": "zm_vat_30.no_vat + zm_vat_31.no_vat + zm_vat_32.no_vat + zm_vat_33.no_vat + zm_vat_34.no_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["zm_vat_30", "zm_vat_31", "zm_vat_32", "zm_vat_33", "zm_vat_34"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_title_input_tax",
+        "code": null,
+        "name": {
+          "en_US": "Calculation of Input Tax Allowed"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 330,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "zm_tax_report_line_37",
+        "code": "zm_vat_37",
+        "name": {
+          "en_US": "37 - Input Tax directly attributable to Taxable Sales"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_input_tax",
+        "sequence": 340,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_37_vat",
+            "label": "vat",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable",
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_38",
+        "code": "zm_vat_38",
+        "name": {
+          "en_US": "38 - Input Tax directly attributable to Exempt Sales"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_input_tax",
+        "sequence": 350,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_38_no_vat",
+            "label": "no_vat",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable",
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line39selection",
+        "code": "zm_vat_39",
+        "name": {
+          "en_US": "39 - Apportionment of input tax (Please indicate whether or not to use Apportionment of input tax.)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_input_tax",
+        "sequence": 360,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line39selection_vat",
+            "label": "vat",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": "editable",
+            "figureType": "boolean",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_39a",
+        "code": "zm_vat_39a",
+        "name": {
+          "en_US": "39a - First Method of apportionment (Please select which method of apportionment to use. Yes is 39a, No is 39b.)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_input_tax",
+        "sequence": 370,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_39a_no_vat",
+            "label": "no_vat",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": "editable",
+            "figureType": "boolean",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "zm_tax_report_line_39a_vat",
+            "label": "vat",
+            "engine": "aggregation",
+            "formula": "( zm_vat_16.no_vat / zm_vat_22.no_vat ) * zm_vat_30.vat",
+            "subformula": "ignore_zero_division",
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["zm_vat_16", "zm_vat_22", "zm_vat_30"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_39b",
+        "code": "zm_vat_39b",
+        "name": {
+          "en_US": "39b - Second Method of apportionment"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_input_tax",
+        "sequence": 380,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_39b_vat",
+            "label": "vat",
+            "engine": "aggregation",
+            "formula": "( zm_vat_37.vat + ( zm_vat_30.vat - zm_vat_37.vat - zm_vat_38.no_vat ) * ( zm_vat_16.no_vat / zm_vat_22.no_vat ))",
+            "subformula": "ignore_zero_division",
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["zm_vat_37", "zm_vat_30", "zm_vat_38", "zm_vat_16", "zm_vat_22"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_40",
+        "code": "zm_vat_40",
+        "name": {
+          "en_US": "40 - Input Tax Credit Allowed"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_input_tax",
+        "sequence": 390,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_40_vat",
+            "label": "vat",
+            "engine": "aggregation",
+            "formula": "(1 - zm_vat_39.vat) * zm_vat_37.vat + zm_vat_39.vat * ((zm_vat_39a.no_vat * zm_vat_39a.vat) + ((1 - zm_vat_39a.no_vat) * zm_vat_39b.vat))",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["zm_vat_39", "zm_vat_37", "zm_vat_39a", "zm_vat_39b"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_title_tax_due",
+        "code": null,
+        "name": {
+          "en_US": "Calculation of Tax Due"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 400,
+        "foldability": "always_unfolded",
+        "expressions": []
+      },
+      {
+        "xmlid": "zm_tax_report_line_41",
+        "code": "zm_vat_41",
+        "name": {
+          "en_US": "41 - Total Output Tax"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_tax_due",
+        "sequence": 410,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_41_vat",
+            "label": "vat",
+            "engine": "aggregation",
+            "formula": "zm_vat_18.vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["zm_vat_18"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_42",
+        "code": "zm_vat_42",
+        "name": {
+          "en_US": "42 - Input Tax Allowed"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_tax_due",
+        "sequence": 420,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_42_vat",
+            "label": "vat",
+            "engine": "aggregation",
+            "formula": "zm_vat_27.vat + zm_vat_40.vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["zm_vat_27", "zm_vat_40"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_43",
+        "code": "zm_vat_43",
+        "name": {
+          "en_US": "43 - Net VAT Payable/Claimable"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_tax_due",
+        "sequence": 430,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_43_vat",
+            "label": "vat",
+            "engine": "aggregation",
+            "formula": "zm_vat_41.vat - zm_vat_42.vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["zm_vat_41", "zm_vat_42"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_44",
+        "code": "zm_vat_44",
+        "name": {
+          "en_US": "44 - Withholding VAT Credit (From Sch.-XIII)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_tax_due",
+        "sequence": 440,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_44_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "-zm_vat_44_vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["zm_vat_44_vat"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "zm_tax_report_line_45",
+        "code": "zm_vat_45",
+        "name": {
+          "en_US": "45 - Net VAT Payable/Claimable"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "zm_tax_report_title_tax_due",
+        "sequence": 450,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "zm_tax_report_line_45_vat",
+            "label": "vat",
+            "engine": "aggregation",
+            "formula": "zm_vat_43.vat + zm_vat_44.vat",
+            "subformula": null,
+            "figureType": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["zm_vat_43", "zm_vat_44"],
+              "accountCodes": []
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,672 @@
+{
+  "xmlid": "l10n_tz_account.tax_report",
+  "name": "Tax Report",
+  "countryRef": "base.tz",
+  "rootReportRef": "account.generic_tax_report",
+  "sequence": 10,
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "columns": [
+    {
+      "xmlid": "l10n_tz_account.tax_report_value",
+      "sequence": 20,
+      "name": "Value (Excluding VAT)",
+      "expressionLabel": "value",
+      "figureType": "monetary"
+    },
+    {
+      "xmlid": "l10n_tz_account.tax_report_rate",
+      "sequence": 30,
+      "name": "VAT Rate",
+      "expressionLabel": "rate",
+      "figureType": "monetary"
+    },
+    {
+      "xmlid": "l10n_tz_account.tax_report_amount",
+      "sequence": 40,
+      "name": "VAT Amount",
+      "expressionLabel": "amount",
+      "figureType": "monetary"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "l10n_tz_account.tax_report_goods_or_services",
+      "code": "tz_goods_or_services",
+      "name": "Supplies of goods & or Services",
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 50,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_tz_account.tax_report_taxable_supplies",
+      "code": "taxable_supplies",
+      "name": "Taxable supplies",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tz_account.tax_report_goods_or_services",
+      "sequence": 60,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tz_account.tax_report_taxable_supplies_expr_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "-02.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["02.base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tz_account.tax_report_taxable_supplies_expr_rate",
+          "label": "rate",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tz_account.tax_report_taxable_supplies_expr_amount",
+          "label": "amount",
+          "engine": "tax_tags",
+          "formula": "03.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["03.tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tz_account.tax_report_capital_good_deferred_vat",
+      "code": "capital_good_deferred_vat",
+      "name": "Value of capital Goods for which VAT is deferred",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tz_account.tax_report_goods_or_services",
+      "sequence": 70,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tz_account.tax_report_capital_good_deferred_vat_expr_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "05.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["05.base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tz_account.tax_report_zero_rated_supplies",
+      "code": "zero_rated_supplies",
+      "name": "Zero rated supplies",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tz_account.tax_report_goods_or_services",
+      "sequence": 80,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tz_account.tax_report_zero_rated_supplies_expr_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "-06.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["06.base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tz_account.tax_report_exempt_supplies",
+      "code": "exempt_supplies",
+      "name": "Exempt supplies",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tz_account.tax_report_goods_or_services",
+      "sequence": 90,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tz_account.tax_report_exempt_supplies_expr_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "-07.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["07.base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tz_account.tax_report_special_relief",
+      "code": "special_relief",
+      "name": "Special relief / deferred supplies",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tz_account.tax_report_goods_or_services",
+      "sequence": 100,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tz_account.tax_report_special_relief_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "-08.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["08.base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tz_account.tax_report_imported_services",
+      "code": "imported_services",
+      "name": "Value of imported services",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tz_account.tax_report_goods_or_services",
+      "sequence": 110,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tz_account.tax_report_imported_services_expr_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "-09.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["09.base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tz_account.tax_report_imported_services_expr_rate",
+          "label": "rate",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tz_account.tax_report_imported_services_expr_amount",
+          "label": "amount",
+          "engine": "tax_tags",
+          "formula": "-10.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["10.tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tz_account.tax_report_tz_total_output_tax",
+      "code": "tz_total_output_tax",
+      "name": "Total output (sales) and Tax",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tz_account.tax_report_goods_or_services",
+      "sequence": 120,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tz_account.tax_report_tz_total_output_tax_expr_value",
+          "label": "value",
+          "engine": "aggregation",
+          "formula": "\n                                    taxable_supplies.value\n                                    + capital_good_deferred_vat.value\n                                    + zero_rated_supplies.value\n                                    + exempt_supplies.value\n                                    + special_relief.value\n                                    + imported_services.value\n                                ",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "taxable_supplies",
+              "capital_good_deferred_vat",
+              "zero_rated_supplies",
+              "exempt_supplies",
+              "special_relief",
+              "imported_services"
+            ],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tz_account.tax_report_tz_total_output_tax_expr_amount",
+          "label": "amount",
+          "engine": "aggregation",
+          "formula": "\n                                    taxable_supplies.amount\n                                    + imported_services.amount\n                                ",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["taxable_supplies", "imported_services"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tz_account.tax_report_purchase",
+      "code": "tz_purchase",
+      "name": "Purchase (Inputs)",
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 130,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_tz_account.tax_report_exempt_purchases",
+      "code": "exempt_purchases",
+      "name": "Exempt (local & imports) purchases",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tz_account.tax_report_purchase",
+      "sequence": 140,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tz_account.tax_report_exempt_purchases_expr_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "14.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["14.base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tz_account.tax_report_non_creditable_purchases",
+      "code": "non_creditable_purchases",
+      "name": "Non-Creditable purchases",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tz_account.tax_report_purchase",
+      "sequence": 150,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tz_account.tax_report_non_creditable_purchases_expr_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "15.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["15.base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tz_account.tax_report_capital_goods_deferred_vat_purchases",
+      "code": "capital_goods_deferred_vat_purchases",
+      "name": "Value of capital Goods for which VAT is deferred",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tz_account.tax_report_purchase",
+      "sequence": 160,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tz_account.tax_report_capital_goods_deferred_vat_purchases_expr_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "16.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["16.base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tz_account.tax_report_imported_services_purchases",
+      "code": "imported_services_purchases",
+      "name": "Value of imported services",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tz_account.tax_report_purchase",
+      "sequence": 170,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tz_account.tax_report_imported_services_purchases_expr_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "17.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["17.base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tz_account.tax_report_imported_services_purchases_expr_rate",
+          "label": "rate",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tz_account.tax_report_imported_services_purchases_expr_amount",
+          "label": "amount",
+          "engine": "tax_tags",
+          "formula": "18.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["18.tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tz_account.tax_report_taxable_supplies_purchases",
+      "code": "taxable_supplies_purchases",
+      "name": "Taxable supplies",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tz_account.tax_report_purchase",
+      "sequence": 180,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tz_account.tax_report_taxable_supplies_purchases_expr_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "20.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["20.base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tz_account.tax_report_taxable_supplies_purchases_expr_rate",
+          "label": "rate",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tz_account.tax_report_taxable_supplies_purchases_expr_amount",
+          "label": "amount",
+          "engine": "tax_tags",
+          "formula": "21.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["21.tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tz_account.tax_report_imports_taxable_supplies_purchases",
+      "code": "imports_taxable_supplies_purchases",
+      "name": "Imports of taxable supplies",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tz_account.tax_report_purchase",
+      "sequence": 190,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tz_account.tax_report_imports_taxable_supplies_purchases_expr_value",
+          "label": "value",
+          "engine": "tax_tags",
+          "formula": "23.base",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["23.base"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tz_account.tax_report_imports_taxable_supplies_purchases_expr_rate",
+          "label": "rate",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tz_account.tax_report_imports_taxable_supplies_purchases_expr_amount",
+          "label": "amount",
+          "engine": "tax_tags",
+          "formula": "24.tax",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["24.tax"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tz_account.tax_report_tz_total_input_tax",
+      "code": "tz_total_input_tax",
+      "name": "Total input tax",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tz_account.tax_report_purchase",
+      "sequence": 200,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tz_account.tax_report_tz_total_input_tax_expr_amount",
+          "label": "amount",
+          "engine": "aggregation",
+          "formula": "\n                                    imported_services_purchases.amount\n                                    + taxable_supplies_purchases.amount\n                                    + imports_taxable_supplies_purchases.amount\n                                ",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "imported_services_purchases",
+              "taxable_supplies_purchases",
+              "imports_taxable_supplies_purchases"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tz_account.tax_report_total_vat_payable",
+      "code": "total_vat_payable",
+      "name": "Total VAT Payable/Refundable",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_tz_account.tax_report_purchase",
+      "sequence": 210,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tz_account.tax_report_total_vat_payable_expr_amount",
+          "label": "amount",
+          "engine": "aggregation",
+          "formula": "\n                                    tz_total_output_tax.amount -\n                                    tz_total_input_tax.amount\n                                ",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["tz_total_output_tax", "tz_total_input_tax"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tz_account.tax_report_credit_bought_forward",
+      "code": "tz_credit_bought_forward",
+      "name": "VAT credit brought forward",
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 220,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tz_account.tax_report_credit_bought_forward_applied_carryover",
+          "label": "_applied_carryover_amount",
+          "engine": "external",
+          "formula": "most_recent",
+          "subformula": null,
+          "dateScope": "previous_return_period",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tz_account.tax_report_credit_bought_forward_expr_amount",
+          "label": "amount",
+          "engine": "aggregation",
+          "formula": "tz_credit_bought_forward._applied_carryover_amount",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["tz_credit_bought_forward"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_tz_account.tax_report_total_vat_due",
+      "code": "tz_total_vat_due",
+      "name": "Total VAT due or carried forward",
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 230,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "l10n_tz_account.tax_report_total_vat_due_expr_amount",
+          "label": "amount",
+          "engine": "aggregation",
+          "formula": "total_vat_payable.amount + tz_credit_bought_forward.amount",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["total_vat_payable", "tz_credit_bought_forward"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "l10n_tz_account.tz_total_vat_due_carryover",
+          "label": "_carryover_amount",
+          "engine": "aggregation",
+          "formula": "tz_total_vat_due.amount",
+          "subformula": "if_below(TSH(0))",
+          "dateScope": "strict_range",
+          "carryoverTarget": "tz_credit_bought_forward._applied_carryover_amount",
+          "references": {
+            "tags": [],
+            "lineCodes": ["tz_total_vat_due"],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

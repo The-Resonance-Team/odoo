@@ -1,0 +1,505 @@
+{
+  "provenance": {
+    "addon": "l10n_cf",
+    "odooCommit": "67611077d3eee3553491e6e6a8afe5d538dbeb7b",
+    "source": "data/account_tax_report_data.xml"
+  },
+  "report": {
+    "xmlid": "account_tax_report_cf",
+    "name": {
+      "en_US": "VAT Report",
+      "fr": "Déclaration TVA"
+    },
+    "countryRef": "base.cf",
+    "rootReportRef": "account.generic_tax_report",
+    "sequence": 10,
+    "allowForeignVat": true,
+    "availabilityCondition": "country",
+    "columns": [
+      {
+        "xmlid": "account_tax_report_cf_balance",
+        "sequence": 20,
+        "name": {
+          "en_US": "Base",
+          "fr": "Base"
+        },
+        "expressionLabel": "base",
+        "figureType": "monetary"
+      },
+      {
+        "xmlid": "account_tax_report_cf_tax",
+        "sequence": 30,
+        "name": {
+          "en_US": "Tax",
+          "fr": "Taxe"
+        },
+        "expressionLabel": "tax",
+        "figureType": "monetary"
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "account_tax_report_line_cf_sales",
+        "code": "CF_SALES",
+        "name": {
+          "en_US": "Outgoing",
+          "fr": "Sortant"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 40,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cf_sales_base_tag",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "CF_TAXABLE.base + CF_EXPORT.base + CF_SALE_EXEMPT.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["CF_TAXABLE", "CF_EXPORT", "CF_SALE_EXEMPT"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "account_tax_report_line_cf_sales_tax_tag",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "CF_TAXABLE.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["CF_TAXABLE"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cf_sales_taxable",
+        "code": "CF_TAXABLE",
+        "name": {
+          "en_US": "Taxable operations",
+          "fr": "Opérations taxables"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cf_sales",
+        "sequence": 50,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cf_sales_taxable_base",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "CF_TAXABLE_19.base + CF_TAXABLE_5.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["CF_TAXABLE_19", "CF_TAXABLE_5"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "account_tax_report_line_cf_sales_taxable_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "CF_TAXABLE_19.tax + CF_TAXABLE_5.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["CF_TAXABLE_19", "CF_TAXABLE_5"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cf_sales_taxable_19",
+        "code": "CF_TAXABLE_19",
+        "name": {
+          "en_US": "Taxable - normal rate",
+          "fr": "Taxable - taux normal"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "account_tax_report_line_cf_sales_taxable",
+        "sequence": 60,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cf_sales_taxable_19_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-base_sale_19",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["base_sale_19"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "account_tax_report_line_cf_sales_taxable_19_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-tax_sale_19",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["tax_sale_19"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cf_sales_taxable_5",
+        "code": "CF_TAXABLE_5",
+        "name": {
+          "en_US": "Taxable - reduced rate",
+          "fr": "Taxable - taux réduit"
+        },
+        "hierarchyLevel": 5,
+        "parentXmlid": "account_tax_report_line_cf_sales_taxable",
+        "sequence": 70,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cf_sales_taxable_5_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-base_sale_5",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["base_sale_5"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "account_tax_report_line_cf_sales_taxable_5_tax",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-tax_sale_5",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["tax_sale_5"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_sales_export",
+        "code": "CF_EXPORT",
+        "name": {
+          "en_US": "Export",
+          "fr": "Exportations"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cf_sales",
+        "sequence": 80,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_sales_export_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-export",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["export"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_sales_exempt",
+        "code": "CF_SALE_EXEMPT",
+        "name": {
+          "en_US": "Exempt",
+          "fr": "Exonéré"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cf_sales",
+        "sequence": 90,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_sales_exempt_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-sale_exempt",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["sale_exempt"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cf_purchases",
+        "code": "CF_VAT_DEDUCT",
+        "name": {
+          "en_US": "Incoming",
+          "fr": "Entrant"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 100,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cf_purchases_base_tag",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "CF_PURC_TAXABLE.base + CF_IMPORT.base + CF_PURC_EXEMPT.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["CF_PURC_TAXABLE", "CF_IMPORT", "CF_PURC_EXEMPT"],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "account_tax_report_line_cf_purchase_tax_tag",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "CF_PURC_TAXABLE.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["CF_PURC_TAXABLE"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cf_purchases_taxable",
+        "code": "CF_PURC_TAXABLE",
+        "name": {
+          "en_US": "Taxable",
+          "fr": "Taxable"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cf_purchases",
+        "sequence": 110,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cf_purchases_taxable_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "purc_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["purc_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "account_tax_report_line_cf_purchases_taxable_tax_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "purc_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["purc_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cf_purchases_import",
+        "code": "CF_IMPORT",
+        "name": {
+          "en_US": "Import",
+          "fr": "Importations"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cf_purchases",
+        "sequence": 120,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cf_purchases_import_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "import_base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["import_base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "account_tax_report_line_cf_purchases_import_tax_tag",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "import_tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["import_tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cf_purchases_exempt",
+        "code": "CF_PURC_EXEMPT",
+        "name": {
+          "en_US": "Exempt",
+          "fr": "Exonéré"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cf_purchases",
+        "sequence": 130,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cf_purchases_exempt_base_tag",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "purc_exempt",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["purc_exempt"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cf_net",
+        "code": "CF_NET",
+        "name": {
+          "en_US": "Net VAT",
+          "fr": "TVA nette"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 140,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cf_net_tag",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "CF_VAT_CREDIT.tax + CF_VAT_TO_PAY.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["CF_VAT_CREDIT", "CF_VAT_TO_PAY"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cf_credit",
+        "code": "CF_VAT_CREDIT",
+        "name": {
+          "en_US": "VAT Credit",
+          "fr": "Crédit de TVA"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cf_net",
+        "sequence": 150,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cf_credit_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "CF_VAT_DEDUCT.tax - CF_SALES.tax",
+            "subformula": "if_above(EUR(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["CF_VAT_DEDUCT", "CF_SALES"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "account_tax_report_line_cf_to_pay",
+        "code": "CF_VAT_TO_PAY",
+        "name": {
+          "en_US": "VAT to pay",
+          "fr": "TVA à payer"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "account_tax_report_line_cf_net",
+        "sequence": 160,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "account_tax_report_line_cf_to_pay_tax",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "CF_SALES.tax - CF_VAT_DEDUCT.tax",
+            "subformula": "if_above(EUR(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["CF_SALES", "CF_VAT_DEDUCT"],
+              "accountCodes": []
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

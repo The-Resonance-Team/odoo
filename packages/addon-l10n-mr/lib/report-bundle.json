@@ -1,0 +1,767 @@
+{
+  "xmlid": "tax_report",
+  "name": {
+    "en_US": "Tax Report",
+    "fr_FR": "Déclaration de TVA"
+  },
+  "rootReportRef": "account.generic_tax_report",
+  "countryRef": "base.mr",
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "sequence": 10,
+  "columns": [
+    {
+      "xmlid": "tax_report_non_taxables",
+      "sequence": 20,
+      "name": {
+        "en_US": "Non-Taxables",
+        "fr_FR": "Non taxables"
+      },
+      "expressionLabel": "non_taxables"
+    },
+    {
+      "xmlid": "tax_report_tax_0",
+      "sequence": 30,
+      "name": {
+        "en_US": "0%"
+      },
+      "expressionLabel": "tax_0"
+    },
+    {
+      "xmlid": "tax_report_tax_16",
+      "sequence": 40,
+      "name": {
+        "en_US": "16%"
+      },
+      "expressionLabel": "tax_16"
+    },
+    {
+      "xmlid": "tax_report_tax_18",
+      "sequence": 50,
+      "name": {
+        "en_US": "18%"
+      },
+      "expressionLabel": "tax_18"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "tax_report_vat_base",
+      "code": "mr_vat_base",
+      "name": {
+        "en_US": "Calculation of VAT base",
+        "fr_FR": "Calcul de la base de la TVA"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 60,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_base_completed_operations",
+      "code": null,
+      "name": {
+        "en_US": "Completed Operations",
+        "fr_FR": "Opérations Réalisées"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_vat_base",
+      "sequence": 70,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_base_sales",
+      "code": "mr_vat_base_sale",
+      "name": {
+        "en_US": "Sales",
+        "fr_FR": "Ventes"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "tax_report_base_completed_operations",
+      "sequence": 80,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_base_sales_non_taxable",
+          "label": "non_taxables",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_base_sales_16",
+          "label": "tax_16",
+          "engine": "tax_tags",
+          "formula": "-S_16 (base)",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["S_16 (base)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_base_services",
+      "code": "mr_vat_base_services",
+      "name": {
+        "en_US": "Services",
+        "fr_FR": "Prestations de service"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "tax_report_base_completed_operations",
+      "sequence": 90,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_base_services_non_taxable",
+          "label": "non_taxables",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_base_services_16",
+          "label": "tax_16",
+          "engine": "tax_tags",
+          "formula": "-S_S_16 (base)",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["S_S_16 (base)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_base_telephony",
+      "code": "mr_vat_base_telephony",
+      "name": {
+        "en_US": "Telephony",
+        "fr_FR": "Téléphonie"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "tax_report_base_completed_operations",
+      "sequence": 100,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_base_telephony_non_taxable",
+          "label": "non_taxables",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_base_telephony_18",
+          "label": "tax_18",
+          "engine": "tax_tags",
+          "formula": "-S_18 (base)",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["S_18 (base)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_base_exports",
+      "code": "mr_vat_base_exports",
+      "name": {
+        "en_US": "Exports",
+        "fr_FR": "Exportations"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "tax_report_base_completed_operations",
+      "sequence": 110,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_base_exports_non_taxable",
+          "label": "non_taxables",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_base_exports_0",
+          "label": "tax_0",
+          "engine": "tax_tags",
+          "formula": "-EXP_0",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["EXP_0"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_base_totals",
+      "code": "mr_vat_base_totals",
+      "name": {
+        "en_US": "Totals",
+        "fr_FR": "Totaux"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "tax_report_base_completed_operations",
+      "sequence": 120,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_base_totals_non_taxable",
+          "label": "non_taxables",
+          "engine": "aggregation",
+          "formula": "mr_vat_base_sale.non_taxables + mr_vat_base_services.non_taxables + mr_vat_base_telephony.non_taxables + mr_vat_base_exports.non_taxables",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "mr_vat_base_sale",
+              "mr_vat_base_services",
+              "mr_vat_base_telephony",
+              "mr_vat_base_exports"
+            ],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_base_totals_0",
+          "label": "tax_0",
+          "engine": "aggregation",
+          "formula": "mr_vat_base_exports.tax_0",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["mr_vat_base_exports"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_base_totals_16",
+          "label": "tax_16",
+          "engine": "aggregation",
+          "formula": "mr_vat_base_sale.tax_16 + mr_vat_base_services.tax_16",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["mr_vat_base_sale", "mr_vat_base_services"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_base_totals_18",
+          "label": "tax_18",
+          "engine": "aggregation",
+          "formula": "mr_vat_base_telephony.tax_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["mr_vat_base_telephony"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_base_total_no_vat",
+      "code": null,
+      "name": {
+        "en_US": "Total turnover excluding VAT",
+        "fr_FR": "CA total hors TVA"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_vat_base",
+      "sequence": 130,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_base_total_no_vat_expr",
+          "label": "tax_18",
+          "engine": "aggregation",
+          "formula": "mr_vat_base_totals.non_taxables + mr_vat_base_totals.tax_0 + mr_vat_base_totals.tax_16 + mr_vat_base_totals.tax_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["mr_vat_base_totals"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_vat",
+      "code": "mr_vat",
+      "name": {
+        "en_US": "Gross VAT calculation",
+        "fr_FR": "Calcul de la TVA brute"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 140,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_vat_gross",
+      "code": "mr_vat_gross",
+      "name": {
+        "en_US": "Gross VAT",
+        "fr_FR": "TVA brute"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_vat",
+      "sequence": 150,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_vat_gross_16",
+          "label": "tax_16",
+          "engine": "tax_tags",
+          "formula": "-S_16 (tax)",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["S_16 (tax)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_vat_gross_18",
+          "label": "tax_18",
+          "engine": "tax_tags",
+          "formula": "-S_18 (tax)",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["S_18 (tax)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_vat_deducted",
+      "code": "mr_vat_deducted",
+      "name": {
+        "en_US": "VAT previously deducted (to be justified)",
+        "fr_FR": "TVA antérieurement déduite (à justifier)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_vat",
+      "sequence": 160,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_vat_deducted_16",
+          "label": "tax_16",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_vat_deducted_18",
+          "label": "tax_18",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_vat_total_gross",
+      "code": "mr_vat_total",
+      "name": {
+        "en_US": "Total gross VAT (line 7 + 8)",
+        "fr_FR": "Total TVA brute (lignes 7+8)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_vat",
+      "sequence": 170,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_vat_total_gross_18",
+          "label": "tax_18",
+          "engine": "aggregation",
+          "formula": "mr_vat_gross.tax_18 + mr_vat_gross.tax_16 + mr_vat_deducted.tax_18 + mr_vat_deducted.tax_16",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["mr_vat_gross", "mr_vat_deducted"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_deductions",
+      "code": "mr_deductions",
+      "name": {
+        "en_US": "Deductions",
+        "fr_FR": "Déductions"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 180,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_deductions_prev_month",
+      "code": "mr_deductions_prev_month",
+      "name": {
+        "en_US": "Credit carried forward from previous month",
+        "fr_FR": "Crédit reporté du mois précédent"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_deductions",
+      "sequence": 190,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_deductions_prev_month_carryover",
+          "label": "_applied_carryover_balance",
+          "engine": "external",
+          "formula": "most_recent",
+          "subformula": null,
+          "dateScope": "previous_return_period",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "tax_report_deductions_prev_month_expr",
+          "label": "tax_18",
+          "engine": "aggregation",
+          "formula": "mr_deductions_prev_month._applied_carryover_balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["mr_deductions_prev_month"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_deductions_vat_goods",
+      "code": "mr_deductions_vat_goods",
+      "name": {
+        "en_US": "VAT on goods (other than fixed assets) and services",
+        "fr_FR": "TVA sur biens (autres qu'immobilisations) et services"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_deductions",
+      "sequence": 200,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_deductions_vat_goods_expr",
+          "label": "tax_18",
+          "engine": "tax_tags",
+          "formula": "P_DET (tax)",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["P_DET (tax)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_deductions_vat_assets",
+      "code": "mr_deductions_vat_assets",
+      "name": {
+        "en_US": "VAT on fixed assets",
+        "fr_FR": "TVA sur Immobilisations"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_deductions",
+      "sequence": 210,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_deductions_vat_assets_expr",
+          "label": "tax_18",
+          "engine": "tax_tags",
+          "formula": "P_ASSET_DET (tax)",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["P_ASSET_DET (tax)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_deductions_vat_other",
+      "code": "mr_deductions_vat_other",
+      "name": {
+        "en_US": "Other deductions to be justified",
+        "fr_FR": "Autres déductions à justifier"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_deductions",
+      "sequence": 220,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_deductions_vat_other_expr",
+          "label": "tax_18",
+          "engine": "tax_tags",
+          "formula": "P_OTHER_DET (tax)",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["P_OTHER_DET (tax)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_deductions_total",
+      "code": "mr_deductions_total",
+      "name": {
+        "en_US": "Deductible VAT (lines 10 to 13)",
+        "fr_FR": "TVA déductible (lignes 10 à 13)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_deductions",
+      "sequence": 230,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_deductions_total_expr",
+          "label": "tax_18",
+          "engine": "aggregation",
+          "formula": "mr_deductions_vat_goods.tax_18 + mr_deductions_vat_assets.tax_18 + mr_deductions_vat_other.tax_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": [
+              "mr_deductions_vat_goods",
+              "mr_deductions_vat_assets",
+              "mr_deductions_vat_other"
+            ],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_vat_net",
+      "code": "mr_vat_net",
+      "name": {
+        "en_US": "Calculation of net VAT",
+        "fr_FR": "Calcul de la TVA nette"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 240,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_vat_net_gross",
+      "code": "mr_vat_net_gross",
+      "name": {
+        "en_US": "Total gross VAT (line 9)",
+        "fr_FR": "Total TVA brute (ligne 9)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_vat_net",
+      "sequence": 250,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_vat_net_gross_expr",
+          "label": "tax_18",
+          "engine": "aggregation",
+          "formula": "mr_vat_total.tax_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["mr_vat_total"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_vat_net_detuctable",
+      "code": "mr_vat_net_deductable",
+      "name": {
+        "en_US": "Deductible VAT (line 14)",
+        "fr_FR": "TVA déductible (ligne 14)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_vat_net",
+      "sequence": 260,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_vat_net_deductable_expr",
+          "label": "tax_18",
+          "engine": "aggregation",
+          "formula": "mr_deductions_total.tax_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["mr_deductions_total"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_vat_net_total",
+      "code": "mr_vat_net_total",
+      "name": {
+        "en_US": "Net VAT payable (line 15 - line 16)",
+        "fr_FR": "TVA nette à payer (ligne 15 - ligne 16)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_vat_net",
+      "sequence": 270,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_vat_net_total_expr",
+          "label": "tax_18",
+          "engine": "aggregation",
+          "formula": "mr_vat_net_gross.tax_18 - mr_vat_net_deductable.tax_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["mr_vat_net_gross", "mr_vat_net_deductable"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_vat_net_carry_forward",
+      "code": "mr_vat_net_carry_forward",
+      "name": {
+        "en_US": "Credit to be carried forward (line 16 - line 15)",
+        "fr_FR": "Crédit à reporter (ligne 16 - ligne 15)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_vat_net",
+      "sequence": 280,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_vat_net_carry_forward_expr",
+          "label": "tax_18",
+          "engine": "aggregation",
+          "formula": "mr_vat_net_deductable.tax_18 - mr_vat_net_gross.tax_18",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["mr_vat_net_deductable", "mr_vat_net_gross"],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

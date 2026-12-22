@@ -1,0 +1,591 @@
+{
+  "provenance": {
+    "module": "l10n_rw",
+    "odooCommit": "67611077d3ee",
+    "source": "data/account_tax_report_data.xml"
+  },
+  "counts": {
+    "reports": 1,
+    "columns": 2,
+    "lines": 19,
+    "expressions": 21
+  },
+  "report": {
+    "xmlid": "tax_report",
+    "name": {
+      "en_US": "Tax Report"
+    },
+    "countryRef": "base.rw",
+    "rootReportRef": "account.generic_tax_report",
+    "allowForeignVat": true,
+    "availabilityCondition": "country",
+    "sequence": 10,
+    "columns": [
+      {
+        "xmlid": "tax_report_base",
+        "sequence": 20,
+        "name": {
+          "en_US": "base"
+        },
+        "expressionLabel": "base",
+        "figureType": "monetary"
+      },
+      {
+        "xmlid": "tax_report_tax",
+        "sequence": 30,
+        "name": {
+          "en_US": "tax"
+        },
+        "expressionLabel": "tax",
+        "figureType": "monetary"
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "tax_report_value_supplies_during_month",
+        "code": "rw_value_supplies",
+        "name": {
+          "en_US": "5- Value of Supplies During the month (VAT Exclusive)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 40,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_value_supplies_during_month_expr",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-5.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["5.base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_exempted_sales",
+        "code": "rw_exempted_sales",
+        "name": {
+          "en_US": "10- Exempted Sales"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 50,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_exempted_sales_expr",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-10.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["10.base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_zero_rated_sales",
+        "code": "rw_zero_rated_sales",
+        "name": {
+          "en_US": "15- Zero Rated Sales"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 60,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_zero_rated_sales_expr",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-15.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["15.base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_export",
+        "code": "rw_export",
+        "name": {
+          "en_US": "20- Exports"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 70,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_export_expr",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-20.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["20.base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_total_not_taxable",
+        "code": "rw_not_taxable",
+        "name": {
+          "en_US": "25- Total Not Taxable (Line 10 + 15 + 20)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 80,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_total_not_taxable_expr",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "rw_exempted_sales.base + rw_zero_rated_sales.base + rw_export.base ",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["rw_exempted_sales", "rw_zero_rated_sales", "rw_export"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_taxable_sales_subject_vat",
+        "code": "rw_taxable_sales_subject_vat",
+        "name": {
+          "en_US": "30- Taxable Sales Subject to VAT ( Line 5 - Line 25)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 90,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_taxable_sales_subject_vat_expr",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "rw_value_supplies.base - rw_not_taxable.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["rw_value_supplies", "rw_not_taxable"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_taxable_sales",
+        "code": "rw_vat_taxable_sales",
+        "name": {
+          "en_US": "35- VAT on Taxable Sales (18% of Line 30)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 100,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_taxable_sales_expr",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-35.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["35.tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_reverse_charge",
+        "code": "rw_reverse_charge",
+        "name": {
+          "en_US": "40- VAT Reverse Charge"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 110,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_reverse_charge_expr",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "-40.base",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["40.base"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_payable",
+        "code": "rw_vat_payable",
+        "name": {
+          "en_US": "45- VAT Payable (Line 35 + Line 40)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 120,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_payable_expr",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "rw_vat_taxable_sales.tax + rw_reverse_charge.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["rw_vat_taxable_sales", "rw_reverse_charge"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_paid_on_imports",
+        "code": "rw_vat_paid_import",
+        "name": {
+          "en_US": "50- VAT paid on imports"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 130,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_paid_on_imports_expr",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "50.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["50.tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_paid_on_local_purchase",
+        "code": "rw_vat_paid_purchase",
+        "name": {
+          "en_US": "55- VAT paid on Local Purchase"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 140,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_paid_on_local_purchase_expr",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "55.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["55.tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_paid_on_input",
+        "code": "rw_vat_paid_on_input",
+        "name": {
+          "en_US": "60- VAT paid on Input (Line 50 + Line 55)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 150,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_paid_on_input_expr",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "rw_vat_paid_import.tax + rw_vat_paid_purchase.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["rw_vat_paid_import", "rw_vat_paid_purchase"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_reverse_charge_deductible",
+        "code": "rw_vat_reverse_charge_deductible",
+        "name": {
+          "en_US": "65- VAT Reverse Charge deductible"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 160,
+        "foldability": "always_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_reverse_charge_deductible_expr",
+            "label": "tax",
+            "engine": "tax_tags",
+            "formula": "65.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["65.tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_refund",
+        "code": "rw_vat_refund",
+        "name": {
+          "en_US": "70- VAT Payable/Credit Refundable [(Line 45 - (Line 60 + Line 65)]"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 170,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_refund_expr",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "rw_vat_payable.tax - (rw_vat_paid_on_input.tax + rw_vat_reverse_charge_deductible.tax)",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "rw_vat_payable",
+                "rw_vat_paid_on_input",
+                "rw_vat_reverse_charge_deductible"
+              ],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_carry_over",
+        "code": "rw_carry_over",
+        "name": {
+          "en_US": "75- Credit carried over from previous month(s) (Not already claimed)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 180,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_carry_over_tag_expr",
+            "label": "tag",
+            "engine": "tax_tags",
+            "formula": "75.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": ["75.tax"],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_carry_over_applied_carryover",
+            "label": "_applied_carryover_balance",
+            "engine": "external",
+            "formula": "most_recent",
+            "subformula": null,
+            "dateScope": "previous_return_period",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          },
+          {
+            "xmlid": "tax_report_22_balance",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "rw_carry_over.tag + rw_carry_over._applied_carryover_balance",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["rw_carry_over"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_withholding_retained",
+        "code": "rw_withholding_retained",
+        "name": {
+          "en_US": "80- VAT Withholding retained by MINECOFIN (not refunded)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 190,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_withholding_retained_expr",
+            "label": "tax",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_due_credit",
+        "code": "rw_vat_due_credit",
+        "name": {
+          "en_US": "85- VAT Due / Credit Refundable (Line 70 - Line 75)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": null,
+        "sequence": 200,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_due_credit_expr",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "rw_vat_refund.tax - rw_carry_over.tax",
+            "subformula": null,
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["rw_vat_refund", "rw_carry_over"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_refund_claim",
+        "code": "",
+        "name": {
+          "en_US": "90- VAT Refund Claim"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 210,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_refund_claim_expr",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "rw_vat_refund.tax - rw_carry_over.tax",
+            "subformula": "if_below(RWF(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["rw_vat_refund", "rw_carry_over"],
+              "accountCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_vat_due",
+        "code": "",
+        "name": {
+          "en_US": "95- VAT Due"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "sequence": 220,
+        "foldability": "never_unfolded",
+        "expressions": [
+          {
+            "xmlid": "tax_report_vat_due_expr",
+            "label": "tax",
+            "engine": "aggregation",
+            "formula": "rw_vat_refund.tax - rw_carry_over.tax",
+            "subformula": "if_above(RWF(0))",
+            "dateScope": "strict_range",
+            "carryoverTarget": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["rw_vat_refund", "rw_carry_over"],
+              "accountCodes": []
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

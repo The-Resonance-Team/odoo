@@ -1,0 +1,2653 @@
+{
+  "provenance": {
+    "module": "l10n_si",
+    "odooCommit": "67611077d3ee",
+    "sources": [
+      "data/account_tax_report_data.xml",
+      "data/account_tax_report_ir_data.xml",
+      "data/account_tax_report_pd_data.xml",
+      "data/account_tax_report_pr_data.xml"
+    ]
+  },
+  "counts": {
+    "reports": 4,
+    "columns": 4,
+    "lines": 95,
+    "expressions": 95,
+    "taxTagReferences": 78,
+    "aggregationReferences": 120,
+    "accountCodeReferences": 0
+  },
+  "reports": [
+    {
+      "xmlid": "tax_report",
+      "name": {
+        "en_US": "VAT Return (DDV-O)",
+        "sl": "Davčno Poročilo"
+      },
+      "countryRef": "base.si",
+      "rootReportRef": "account.generic_tax_report",
+      "sequence": 0,
+      "columns": [
+        {
+          "xmlid": "tax_report_balance",
+          "name": {
+            "en_US": "Balance",
+            "sl": "Bilanca"
+          },
+          "expressionLabel": "balance",
+          "sequence": 10
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "tax_report_I",
+          "code": null,
+          "name": {
+            "en_US": "I. Supplies of goods and services (values excluding VAT)",
+            "sl": "I. Dobave blaga in storitev (vrednosti brez DDV)"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 20,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_I_formula",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "\n                            c11.balance +\n                            c11a.balance +\n                            c12.balance +\n                            c13.balance +\n                            c14.balance +\n                            c15.balance\n                        ",
+              "subformula": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["c11", "c11a", "c12", "c13", "c14", "c15"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_11",
+          "code": "c11",
+          "name": {
+            "en_US": "11. Supplies of goods and services",
+            "sl": "11. Dobave blaga in storitev"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_I",
+          "sequence": 30,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_11_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-11",
+              "subformula": null,
+              "references": {
+                "tags": ["11"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_11a",
+          "code": "c11a",
+          "name": {
+            "en_US": "11a. Supplies of goods and services in Slovenia, of which VAT is charged by the recipient",
+            "sl": "11a. Dobave blaga in storitev v Sloveniji, od katerih obračunava DDV do prejemnik"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_I",
+          "sequence": 40,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_11a_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-11a",
+              "subformula": null,
+              "references": {
+                "tags": ["11a"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_12",
+          "code": "c12",
+          "name": {
+            "en_US": "12. Deliveries of goods and services to other EU Member States",
+            "sl": "12. Dobave blaga in storitev v druge države članice EU"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_I",
+          "sequence": 50,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_12_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-12",
+              "subformula": null,
+              "references": {
+                "tags": ["12"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_13",
+          "code": "c13",
+          "name": {
+            "en_US": "13. Sale of goods at a distance",
+            "sl": "13. Prodaja blaga na daljavo"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_I",
+          "sequence": 60,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_13_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-13",
+              "subformula": null,
+              "references": {
+                "tags": ["13"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_14",
+          "code": "c14",
+          "name": {
+            "en_US": "14. Assembly and installation of goods in another Member State",
+            "sl": "14. Montaža in montaža blaga v drugi državi članici"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_I",
+          "sequence": 70,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_14_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-14",
+              "subformula": null,
+              "references": {
+                "tags": ["14"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_15",
+          "code": "c15",
+          "name": {
+            "en_US": "15. Exempt supplies without the right to deduct VAT",
+            "sl": "15. Oproščene dobave brez pravice do odbitka DDV"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_I",
+          "sequence": 80,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_15_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-15",
+              "subformula": null,
+              "references": {
+                "tags": ["15"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_II",
+          "code": null,
+          "name": {
+            "en_US": "II. VAT charged",
+            "sl": "II. Obračunan DDV"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 90,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_II_formula",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "\n                            c21.balance +\n                            c22.balance +\n                            c22a.balance +\n                            c23.balance +\n                            c23a.balance +\n                            c24.balance +\n                            c24a.balance +\n                            c24b.balance +\n                            c24c.balance +\n                            c25.balance +\n                            c25a.balance +\n                            c25b.balance +\n                            c26.balance\n                        ",
+              "subformula": null,
+              "references": {
+                "tags": [],
+                "lineCodes": [
+                  "c21",
+                  "c22",
+                  "c22a",
+                  "c23",
+                  "c23a",
+                  "c24",
+                  "c24a",
+                  "c24b",
+                  "c24c",
+                  "c25",
+                  "c25a",
+                  "c25b",
+                  "c26"
+                ],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_21",
+          "code": "c21",
+          "name": {
+            "en_US": "21. At a rate of 22%",
+            "sl": "21. Po stopnji 22 %"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_II",
+          "sequence": 100,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_21_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-21",
+              "subformula": null,
+              "references": {
+                "tags": ["21"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_22",
+          "code": "c22",
+          "name": {
+            "en_US": "22. At a rate of 9,5%",
+            "sl": "22. Po stopnji 9,5 %"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_II",
+          "sequence": 110,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_22_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-22",
+              "subformula": null,
+              "references": {
+                "tags": ["22"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_22a",
+          "code": "c22a",
+          "name": {
+            "en_US": "22a. At a rate of 5%",
+            "sl": "22a. Po stopnji 5 %"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_II",
+          "sequence": 120,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_22a_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-22a",
+              "subformula": null,
+              "references": {
+                "tags": ["22a"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_23",
+          "code": "c23",
+          "name": {
+            "en_US": "23. 22% of acquisitions of goods from other EU Member States",
+            "sl": "23. 22 % nabav blaga iz drugih držav članic EU"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_II",
+          "sequence": 130,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_23_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-23",
+              "subformula": null,
+              "references": {
+                "tags": ["23"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_23a",
+          "code": "c23a",
+          "name": {
+            "en_US": "23a. Of the services received from other EU Member States at a rate of 22%",
+            "sl": "23a. Prejetih storitev iz drugih držav članic EU po stopnji 22 %."
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_II",
+          "sequence": 140,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_23a_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-23a",
+              "subformula": null,
+              "references": {
+                "tags": ["23a"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_24",
+          "code": "c24",
+          "name": {
+            "en_US": "24. 9,5% of acquisitions of goods from other EU Member States",
+            "sl": "24. 9,5 % nabav blaga iz drugih držav članic EU"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_II",
+          "sequence": 150,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_24_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-24",
+              "subformula": null,
+              "references": {
+                "tags": ["24"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_24a",
+          "code": "c24a",
+          "name": {
+            "en_US": "24a. Of the services received from other EU Member States at the rate of 9,5%",
+            "sl": "24a. Prejetih storitev iz drugih držav članic EU po stopnji 9,5 %."
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_II",
+          "sequence": 160,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_24a_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-24a",
+              "subformula": null,
+              "references": {
+                "tags": ["24a"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_24b",
+          "code": "c24b",
+          "name": {
+            "en_US": "24b. Acquisitions of goods from other EU Member States at the rate of 5%",
+            "sl": "24b. Pridobitve blaga iz drugih držav članic EU po stopnji 5 %"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_II",
+          "sequence": 170,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_24b_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-24b",
+              "subformula": null,
+              "references": {
+                "tags": ["24b"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_24c",
+          "code": "c24c",
+          "name": {
+            "en_US": "24c. Of the services received from other EU Member States at the rate of 5%",
+            "sl": "24c. Prejetih storitev iz drugih držav članic EU po stopnji 5 %."
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_II",
+          "sequence": 180,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_24c_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "24c",
+              "subformula": null,
+              "references": {
+                "tags": ["24c"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_25",
+          "code": "c25",
+          "name": {
+            "en_US": "25. On the basis of self-assessment as a recipient of goods and services at a rate of 22%",
+            "sl": "25. Na podlagi samoocenitve kot prejemnik blaga in storitev po stopnji 22 %."
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_II",
+          "sequence": 190,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_25_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-25",
+              "subformula": null,
+              "references": {
+                "tags": ["25"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_25a",
+          "code": "c25a",
+          "name": {
+            "en_US": "25a. On the basis of self-assessment as a recipient of goods and services at a rate of 9,5%",
+            "sl": "25a. Na podlagi samoocenitve kot prejemnik blaga in storitev po stopnji 9,5 %."
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_II",
+          "sequence": 200,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_25a_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-25a",
+              "subformula": null,
+              "references": {
+                "tags": ["25a"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_25b",
+          "code": "c25b",
+          "name": {
+            "en_US": "25b. On the basis of self-assessment as a recipient of goods and services at a rate of 5%",
+            "sl": "25b. Na podlagi samoobdavčitve kot prejemnik blaga in storitev po stopnji 5 %."
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_II",
+          "sequence": 210,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_25b_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-25b",
+              "subformula": null,
+              "references": {
+                "tags": ["25b"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_26",
+          "code": "c26",
+          "name": {
+            "en_US": "26. On the basis of self-assessment of imports",
+            "sl": "26. Na podlagi samoocenitve uvoza"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_II",
+          "sequence": 220,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_26_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-26",
+              "subformula": null,
+              "references": {
+                "tags": ["26"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_III",
+          "code": null,
+          "name": {
+            "en_US": "III. Purchases of goods and services (values excluding VAT)",
+            "sl": "III. Nakupi blaga in storitev (vrednosti brez DDV)"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 230,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_III_formula",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "\n                            c31.balance +\n                            c31a.balance +\n                            c32.balance +\n                            c32a.balance +\n                            c33.balance +\n                            c34.balance +\n                            c35.balance\n                        ",
+              "subformula": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["c31", "c31a", "c32", "c32a", "c33", "c34", "c35"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_31",
+          "code": "c31",
+          "name": {
+            "en_US": "31. Purchases of goods and services",
+            "sl": "31. Nakupi blaga in storitev"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_III",
+          "sequence": 240,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_31_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "31",
+              "subformula": null,
+              "references": {
+                "tags": ["31"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_31a",
+          "code": "c31a",
+          "name": {
+            "en_US": "31a. Purchases of goods and services in Slovenia, of which the recipient charges VAT",
+            "sl": "31a. Nakupi blaga in storitev v Sloveniji, od katerih prejemnik obračuna DDV"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_III",
+          "sequence": 250,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_31a_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "31a",
+              "subformula": null,
+              "references": {
+                "tags": ["31a"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_32",
+          "code": "c32",
+          "name": {
+            "en_US": "32. Acquisitions of goods from other EU Member States",
+            "sl": "32. Pridobitve blaga iz drugih držav članic EU"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_III",
+          "sequence": 260,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_32_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "32",
+              "subformula": null,
+              "references": {
+                "tags": ["32"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_32a",
+          "code": "c32a",
+          "name": {
+            "en_US": "32a. Services received from other EU Member States",
+            "sl": "32a. Storitve, prejete iz drugih držav članic EU"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_III",
+          "sequence": 270,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_32a_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "32a",
+              "subformula": null,
+              "references": {
+                "tags": ["32a"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_33",
+          "code": "c33",
+          "name": {
+            "en_US": "33. Exempt purchases of goods and services and exempt acquisitions of goods",
+            "sl": "33. Oproščeni nakupi blaga in storitev ter oproščene pridobitve blaga"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_III",
+          "sequence": 280,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_33_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "33",
+              "subformula": null,
+              "references": {
+                "tags": ["33"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_34",
+          "code": "c34",
+          "name": {
+            "en_US": "34. Purchase value of real estate",
+            "sl": "34. Nabavna vrednost nepremičnine"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_III",
+          "sequence": 290,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_34_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "34",
+              "subformula": null,
+              "references": {
+                "tags": ["34"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_35",
+          "code": "c35",
+          "name": {
+            "en_US": "35. Cost of other fixed assets",
+            "sl": "35. Nabavna vrednost drugih osnovnih sredstev"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_III",
+          "sequence": 300,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_35_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "35",
+              "subformula": null,
+              "references": {
+                "tags": ["35"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_IV",
+          "code": null,
+          "name": {
+            "en_US": "IV. VAT deduction",
+            "sl": "IV. Odbitek DDV"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 310,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_IV_formula",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "c41.balance + c42.balance + c42a.balance + c43.balance",
+              "subformula": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["c41", "c42", "c42a", "c43"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_41",
+          "code": "c41",
+          "name": {
+            "en_US": "41. From purchases of goods and services, acquisition of goods and services received from other EU Member States and from imports at a rate of 22%",
+            "sl": "41. Od nabave blaga in storitev, pridobitve blaga in storitev, prejetih iz drugih držav članic EU in od uvoza po stopnji 22 %."
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_IV",
+          "sequence": 320,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_41_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "41",
+              "subformula": null,
+              "references": {
+                "tags": ["41"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_42",
+          "code": "c42",
+          "name": {
+            "en_US": "42. From purchases of goods and services, acquisition of goods and services received from other EU Member States and from imports at a rate of 9,5%",
+            "sl": "42. Od nabave blaga in storitev, pridobitve blaga in storitev, prejetih iz drugih držav članic EU ter od uvoza po stopnji 9,5 %."
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_IV",
+          "sequence": 330,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_42_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "42",
+              "subformula": null,
+              "references": {
+                "tags": ["42"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_42a",
+          "code": "c42a",
+          "name": {
+            "en_US": "42a. From purchases of goods and services, acquisition of goods and services received from other EU Member States and from imports at a rate of 5%",
+            "sl": "42a. Od nabave blaga in storitev, pridobitve blaga in storitev, prejetih iz drugih držav članic EU ter od uvoza po stopnji 5 %."
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_IV",
+          "sequence": 340,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_42a_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "42a",
+              "subformula": null,
+              "references": {
+                "tags": ["42a"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_43",
+          "code": "c43",
+          "name": {
+            "en_US": "43. Of the flat-rate compensation at the rate of 8%",
+            "sl": "43. Od pavšalnega nadomestila po stopnji 8 %."
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_IV",
+          "sequence": 350,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_43_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "43",
+              "subformula": null,
+              "references": {
+                "tags": ["43"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_51",
+          "code": null,
+          "name": {
+            "en_US": "51. VAT liability",
+            "sl": "51. Obveznost za DDV"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 360,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_51_formula",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "\n                            c21.balance +\n                            c22.balance +\n                            c22a.balance +\n                            c23.balance +\n                            c23a.balance +\n                            c24.balance +\n                            c24a.balance +\n                            c24b.balance +\n                            c25.balance +\n                            c25a.balance +\n                            c25b.balance +\n                            c26.balance -\n                            c41.balance -\n                            c42.balance -\n                            c42a.balance -\n                            c43.balance\n                        ",
+              "subformula": "if_above(EUR(0))",
+              "references": {
+                "tags": [],
+                "lineCodes": [
+                  "c21",
+                  "c22",
+                  "c22a",
+                  "c23",
+                  "c23a",
+                  "c24",
+                  "c24a",
+                  "c24b",
+                  "c25",
+                  "c25a",
+                  "c25b",
+                  "c26",
+                  "c41",
+                  "c42",
+                  "c42a",
+                  "c43"
+                ],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_52",
+          "code": null,
+          "name": {
+            "en_US": "52. VAT surplus",
+            "sl": "52. Presežek DDV"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 370,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_52_formula",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "\n                            c41.balance +\n                            c42.balance +\n                            c42a.balance +\n                            c43.balance -\n                            c21.balance -\n                            c22.balance -\n                            c22a.balance -\n                            c23.balance -\n                            c23a.balance -\n                            c24.balance -\n                            c24a.balance -\n                            c24b.balance -\n                            c25.balance -\n                            c25a.balance -\n                            c25b.balance -\n                            c26.balance\n                        ",
+              "subformula": "if_above(EUR(0))",
+              "references": {
+                "tags": [],
+                "lineCodes": [
+                  "c41",
+                  "c42",
+                  "c42a",
+                  "c43",
+                  "c21",
+                  "c22",
+                  "c22a",
+                  "c23",
+                  "c23a",
+                  "c24",
+                  "c24a",
+                  "c24b",
+                  "c25",
+                  "c25a",
+                  "c25b",
+                  "c26"
+                ],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_ir",
+      "name": {
+        "en_US": "Payable VAT (IR)",
+        "sl": "Poročilo IR"
+      },
+      "countryRef": "base.si",
+      "rootReportRef": "account.generic_tax_report",
+      "sequence": 0,
+      "columns": [
+        {
+          "xmlid": "tax_report_ir_balance",
+          "name": {
+            "en_US": "Balance",
+            "sl": "Bilanca"
+          },
+          "expressionLabel": "balance",
+          "sequence": 10
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "tax_report_ir_7",
+          "code": "ir_7",
+          "name": {
+            "en_US": "7. SLO Value excluding VAT",
+            "sl": "7. SLO Vrednost brez DDV"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 20,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_7_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ir_7",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_7"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_8",
+          "code": "ir_8",
+          "name": {
+            "en_US": "8. Self-taxation of supplies Article 76a",
+            "sl": "8. Dobave samo-obdavčitev 76.a člen"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 30,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_8_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ir_8",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_8"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_exempt_turnover_eu",
+          "code": null,
+          "name": {
+            "en_US": "EXEMPTED TURNOVER - EU",
+            "sl": "OBROČENI PROMET - EU"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 40,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_exempt_turnover_eu_formula",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "\n                            ir_9.balance +\n                            ir_10a.balance +\n                            ir_10b.balance +\n                            ir_10c.balance +\n                            ir_10d.balance +\n                            ir_11.balance +\n                            ir_12.balance +\n                            ir_13.balance\n                        ",
+              "subformula": null,
+              "references": {
+                "tags": [],
+                "lineCodes": [
+                  "ir_9",
+                  "ir_10a",
+                  "ir_10b",
+                  "ir_10c",
+                  "ir_10d",
+                  "ir_11",
+                  "ir_12",
+                  "ir_13"
+                ],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_9",
+          "code": "ir_9",
+          "name": {
+            "en_US": "9. No right to deduct VAT",
+            "sl": "9. Brez pravice do odbitka DDV"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_exempt_turnover_eu",
+          "sequence": 50,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_9_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ir_9",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_9"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_10a",
+          "code": "ir_10a",
+          "name": {
+            "en_US": "10a. Supplies of goods",
+            "sl": "10a. Dobave blaga"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_exempt_turnover_eu",
+          "sequence": 3200,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_10a_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ir_10a",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_10a"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_10b",
+          "code": "ir_10b",
+          "name": {
+            "en_US": "10b. Custom posts 42 and 43",
+            "sl": "10b. Carinski post. 42 in 43"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_exempt_turnover_eu",
+          "sequence": 3300,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_10b_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ir_10b",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_10b"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_10c",
+          "code": "ir_10c",
+          "name": {
+            "en_US": "10c. Deliveries of bl. after storage on recall",
+            "sl": "10c. Dobave bl. po skladiščenju na odpoklic"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_exempt_turnover_eu",
+          "sequence": 60,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_10c_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "ir_10c",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_10c"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_10d",
+          "code": "ir_10d",
+          "name": {
+            "en_US": "10d. Passed st.",
+            "sl": "10d. Opravljena st."
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_exempt_turnover_eu",
+          "sequence": 70,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_10d_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ir_10d",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_10d"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_11",
+          "code": "ir_11",
+          "name": {
+            "en_US": "11. Three-way delivery",
+            "sl": "11. Tristranska dobava"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_exempt_turnover_eu",
+          "sequence": 80,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_11_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ir_11",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_11"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_12",
+          "code": "ir_12",
+          "name": {
+            "en_US": "12. Distance selling",
+            "sl": "12. Prodaja na daljavo"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_exempt_turnover_eu",
+          "sequence": 90,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_12_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ir_12",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_12"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_13",
+          "code": "ir_13",
+          "name": {
+            "en_US": "13. Assembly",
+            "sl": "13. Montaža"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_exempt_turnover_eu",
+          "sequence": 100,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_13_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ir_13",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_13"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_taxed_turnover",
+          "code": null,
+          "name": {
+            "en_US": "TAXED TURNOVER",
+            "sl": "OBREČENI PROMET"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 110,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_taxed_turnover_formula",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "\n                            ir_14.balance +\n                            ir_15a.balance +\n                            ir_15b.balance +\n                            ir_16.balance +\n                            ir_17.balance +\n                            ir_18a.balance +\n                            ir_19a.balance +\n                            ir_18b.balance +\n                            ir_19b.balance +\n                            ir_20.balance +\n                            ir_21a.balance +\n                            ir_21b.balance +\n                            ir_22.balance +\n                            ir_22a.balance +\n                            ir_22b.balance\n                        ",
+              "subformula": null,
+              "references": {
+                "tags": [],
+                "lineCodes": [
+                  "ir_14",
+                  "ir_15a",
+                  "ir_15b",
+                  "ir_16",
+                  "ir_17",
+                  "ir_18a",
+                  "ir_19a",
+                  "ir_18b",
+                  "ir_19b",
+                  "ir_20",
+                  "ir_21a",
+                  "ir_21b",
+                  "ir_22",
+                  "ir_22a",
+                  "ir_22b"
+                ],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_transport_slovenia",
+          "code": null,
+          "name": {
+            "en_US": "Transport in Slovenia",
+            "sl": "Prevoz v Sloveniji"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_taxed_turnover",
+          "sequence": 120,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_transport_slovenia_formula",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "\n                                    ir_14.balance +\n                                    ir_15a.balance +\n                                    ir_15b.balance\n                                ",
+              "subformula": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["ir_14", "ir_15a", "ir_15b"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_14",
+          "code": "ir_14",
+          "name": {
+            "en_US": "14. VAT 22%",
+            "sl": "14. DDV 22%"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_transport_slovenia",
+          "sequence": 130,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_14_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ir_14",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_14"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_15a",
+          "code": "ir_15a",
+          "name": {
+            "en_US": "15a. VAT 9,5%",
+            "sl": "15a. DDV 9,5%"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_transport_slovenia",
+          "sequence": 140,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_15a_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ir_15a",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_15a"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_15b",
+          "code": "ir_15b",
+          "name": {
+            "en_US": "15b. VAT 5%",
+            "sl": "15b. DDV 5%"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_transport_slovenia",
+          "sequence": 150,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_15b_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ir_15b",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_15b"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_self_taxation_eu",
+          "code": null,
+          "name": {
+            "en_US": "Self-taxation - EU",
+            "sl": "Samopreobremenitev - EU"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_taxed_turnover",
+          "sequence": 160,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_self_taxation_eu_formula",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "\n                                    ir_16.balance +\n                                    ir_17.balance +\n                                    ir_18a.balance +\n                                    ir_18b.balance +\n                                    ir_19a.balance +\n                                    ir_19b.balance\n                                ",
+              "subformula": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["ir_16", "ir_17", "ir_18a", "ir_18b", "ir_19a", "ir_19b"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_16",
+          "code": "ir_16",
+          "name": {
+            "en_US": "16. VAT BL 22%",
+            "sl": "16. DDV BL 22%"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_self_taxation_eu",
+          "sequence": 170,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_16_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ir_16",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_16"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_17",
+          "code": "ir_17",
+          "name": {
+            "en_US": "17. VAT ST 22%",
+            "sl": "17. DDV ST 22%"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_self_taxation_eu",
+          "sequence": 180,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_17_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ir_17",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_17"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_18a",
+          "code": "ir_18a",
+          "name": {
+            "en_US": "18a. VAT BL 9.5%",
+            "sl": "18a. DDV BL 9,5%"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_self_taxation_eu",
+          "sequence": 190,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_18a_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ir_18a",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_18a"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_19a",
+          "code": "ir_19a",
+          "name": {
+            "en_US": "19a. VAT ST 9.5%",
+            "sl": "19a. DDV ST 9,5%"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_self_taxation_eu",
+          "sequence": 200,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_19a_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ir_19a",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_19a"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_18b",
+          "code": "ir_18b",
+          "name": {
+            "en_US": "18b. VAT BL 5%",
+            "sl": "18b. DDV BL 5%"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_self_taxation_eu",
+          "sequence": 210,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_18b_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ir_18b",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_18b"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_19b",
+          "code": "ir_19b",
+          "name": {
+            "en_US": "19b. VAT ST 5%",
+            "sl": "19b. DDV ST 5%"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_self_taxation_eu",
+          "sequence": 220,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_19b_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "ir_19b",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_19b"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_self_taxation_slo_under_article_761",
+          "code": null,
+          "name": {
+            "en_US": "Self-taxation - SLO under Article 76a",
+            "sl": "Samopreobremenitev - SLO pod členom 76a"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_taxed_turnover",
+          "sequence": 230,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_self_taxation_slo_under_article_761_formula",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "ir_20.balance + ir_21a.balance + ir_21b.balance",
+              "subformula": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["ir_20", "ir_21a", "ir_21b"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_20",
+          "code": "ir_20",
+          "name": {
+            "en_US": "20. VAT 22%",
+            "sl": "20. DDV 22%"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_self_taxation_slo_under_article_761",
+          "sequence": 4310,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_20_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ir_20",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_20"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_21a",
+          "code": "ir_21a",
+          "name": {
+            "en_US": "21a. VAT 9,5%",
+            "sl": "21a. DDV 9,5%"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_self_taxation_slo_under_article_761",
+          "sequence": 240,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_21a_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ir_21a",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_21a"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_21b",
+          "code": "ir_21b",
+          "name": {
+            "en_US": "21b. VAT 5%",
+            "sl": "21b. DDV 5%"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_self_taxation_slo_under_article_761",
+          "sequence": 250,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_21b_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ir_21b",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_21b"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_self_taxation_3rd_world_imports",
+          "code": null,
+          "name": {
+            "en_US": "Self-taxation - 3rd world imports",
+            "sl": "Samopreobremenitev - uvozi iz tretjega sveta"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_taxed_turnover",
+          "sequence": 260,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_self_taxation_3rd_world_imports_formula",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "ir_22.balance + ir_22a.balance + ir_22b.balance",
+              "subformula": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["ir_22", "ir_22a", "ir_22b"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_22",
+          "code": "ir_22",
+          "name": {
+            "en_US": "22. VAT 22%",
+            "sl": "22. DDV 22%"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_self_taxation_3rd_world_imports",
+          "sequence": 4410,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_22_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ir_22",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_22"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_22a",
+          "code": "ir_22a",
+          "name": {
+            "en_US": "22a. VAT 9,5%",
+            "sl": "22a. DDV 9,5%"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_self_taxation_3rd_world_imports",
+          "sequence": 4420,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_22a_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ir_22a",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_22a"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_22b",
+          "code": "ir_22b",
+          "name": {
+            "en_US": "22b. VAT 5%",
+            "sl": "22b. DDV 5%"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_self_taxation_3rd_world_imports",
+          "sequence": 4430,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_22b_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ir_22b",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_22b"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_3rd_world_deliveries_with_right_withdrawal",
+          "code": null,
+          "name": {
+            "en_US": "3rd world deliveries with right of withdrawal VAT",
+            "sl": "Dobave v tretji svet z DDV pravico do umika"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 270,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_23_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-ir_23",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_23"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_reverse_charge_base",
+          "code": null,
+          "name": {
+            "en_US": "REVERSE CHARGE - BASE",
+            "sl": "REVERZNI OBREMENITEV - OSNOVA"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 280,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_reverse_charge_base_base",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "ir_25a.balance + ir_25b.balance + ir_25c.balance + ir_25d.balance",
+              "subformula": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["ir_25a", "ir_25b", "ir_25c", "ir_25d"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_25a",
+          "code": "ir_25a",
+          "name": {
+            "en_US": "25a. Acquisition of EU goods",
+            "sl": "25a. Pridobitev blaga iz EU"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_reverse_charge_base",
+          "sequence": 290,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_25a_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "ir_25a",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_25a"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_25b",
+          "code": "ir_25b",
+          "name": {
+            "en_US": "25b. EU services received",
+            "sl": "25b. Prejete storitve EU"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_reverse_charge_base",
+          "sequence": 300,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_25b_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "ir_25b",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_25b"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_25c",
+          "code": "ir_25c",
+          "name": {
+            "en_US": "25c. Acquisition SLO Article 76a",
+            "sl": "25c. Nabava SLO 76.a člen"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_reverse_charge_base",
+          "sequence": 310,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_25c_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "ir_25c",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_25c"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_ir_25d",
+          "code": "ir_25d",
+          "name": {
+            "en_US": "25d. Purchases other for self-taxation",
+            "sl": "25d. Drugi nakupi za samoobdavčitev"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_ir_reverse_charge_base",
+          "sequence": 320,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_ir_25d_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "ir_25d",
+              "subformula": null,
+              "references": {
+                "tags": ["ir_25d"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_pd",
+      "name": {
+        "en_US": "VAT RC (PD-O)",
+        "sl": "Poročilo PD-O"
+      },
+      "countryRef": "base.si",
+      "rootReportRef": "account.generic_tax_report",
+      "sequence": 0,
+      "columns": [
+        {
+          "xmlid": "tax_report_pd_balance",
+          "name": {
+            "en_US": "Balance",
+            "sl": "Bilanca"
+          },
+          "expressionLabel": "balance",
+          "sequence": 10
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "tax_report_pd_a3",
+          "code": "pd_a3",
+          "name": {
+            "en_US": "a3. Value of supplies of goods and services",
+            "sl": "a3. Vrednost dobav blaga in storitev"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 20,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pd_a3_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "-pd_a3",
+              "subformula": null,
+              "references": {
+                "tags": ["pd_a3"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_pr",
+      "name": {
+        "en_US": "Receivable VAT (PR) ",
+        "sl": "Poročilo PR"
+      },
+      "countryRef": "base.si",
+      "rootReportRef": "account.generic_tax_report",
+      "sequence": 0,
+      "columns": [
+        {
+          "xmlid": "tax_report_pr_balance",
+          "name": {
+            "en_US": "Balance",
+            "sl": "Bilanca"
+          },
+          "expressionLabel": "balance",
+          "sequence": 10
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "tax_report_pr_value_taxes_purchases_base",
+          "code": null,
+          "name": {
+            "en_US": "Value of taxed purchases - base",
+            "sl": "Vrednost obdavčenih nakupov - osnova"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 20,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pr_value_taxes_purchases_base_formula",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "\n                            pr_8a.balance +\n                            pr_8b.balance +\n                            pr_9.balance +\n                            pr_10.balance +\n                            pr_11.balance +\n                            pr_12.balance +\n                            pr_13.balance\n                        ",
+              "subformula": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["pr_8a", "pr_8b", "pr_9", "pr_10", "pr_11", "pr_12", "pr_13"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_pr_8a",
+          "code": "pr_8a",
+          "name": {
+            "en_US": "8a. Goods and services SLO (except for self employed)",
+            "sl": "8a. Blago in storitve SLO (razen za samoobd.)"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_pr_value_taxes_purchases_base",
+          "sequence": 30,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pr_8a_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "pr_8a",
+              "subformula": null,
+              "references": {
+                "tags": ["pr_8a"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_pr_8b",
+          "code": "pr_8b",
+          "name": {
+            "en_US": "8b. Goods and services 3rd world",
+            "sl": "8b. Blago in storitve 3. svet"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_pr_value_taxes_purchases_base",
+          "sequence": 40,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pr_8b_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "pr_8b",
+              "subformula": null,
+              "references": {
+                "tags": ["pr_8b"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_pr_9",
+          "code": "pr_9",
+          "name": {
+            "en_US": "9. SLO acquisitions (Art. 76a only)",
+            "sl": "9. Nabave SLO (samoobd. 76.a člen)"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_pr_value_taxes_purchases_base",
+          "sequence": 50,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pr_9_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "pr_9",
+              "subformula": null,
+              "references": {
+                "tags": ["pr_9"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_pr_10",
+          "code": "pr_10",
+          "name": {
+            "en_US": "10. Acquisitions of goods from the EU",
+            "sl": "10. Pridobitve blaga iz EU"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_pr_value_taxes_purchases_base",
+          "sequence": 60,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pr_10_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "pr_10",
+              "subformula": null,
+              "references": {
+                "tags": ["pr_10"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_pr_11",
+          "code": "pr_11",
+          "name": {
+            "en_US": "11. Services received from the EU",
+            "sl": "11. Prejete storitve iz EU"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_pr_value_taxes_purchases_base",
+          "sequence": 70,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pr_11_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "pr_11",
+              "subformula": null,
+              "references": {
+                "tags": ["pr_11"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_pr_12",
+          "code": "pr_12",
+          "name": {
+            "en_US": "12. Real estate (Part 8 or 9)",
+            "sl": "12. Nepremičnine (del 8 ali 9)"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_pr_value_taxes_purchases_base",
+          "sequence": 80,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pr_12_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "pr_12",
+              "subformula": null,
+              "references": {
+                "tags": ["pr_12"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_pr_13",
+          "code": "pr_13",
+          "name": {
+            "en_US": "13. Other OS (Part 8 or 10)",
+            "sl": "13. Druga OS (del 8 ali 10)"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_pr_value_taxes_purchases_base",
+          "sequence": 90,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pr_13_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "pr_13",
+              "subformula": null,
+              "references": {
+                "tags": ["pr_13"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_pr_value_exempt_purchases_base",
+          "code": null,
+          "name": {
+            "en_US": "Value of exempt purchases - base",
+            "sl": "Vrednost oproščenih nakupov - osnova"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 100,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pr_value_exempt_purchases_base_formula",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "pr_14.balance + pr_15.balance + pr_16.balance",
+              "subformula": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["pr_14", "pr_15", "pr_16"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_pr_14",
+          "code": "pr_14",
+          "name": {
+            "en_US": "14. Purchases and acquisitions",
+            "sl": "14. Nabave in pridobitve"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_pr_value_exempt_purchases_base",
+          "sequence": 110,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pr_14_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "pr_14",
+              "subformula": null,
+              "references": {
+                "tags": ["pr_14"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_pr_15",
+          "code": "pr_15",
+          "name": {
+            "en_US": "15. Real estate (Part 14)",
+            "sl": "15. Nepremičnine (del 14)"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_pr_value_exempt_purchases_base",
+          "sequence": 120,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pr_15_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "pr_15",
+              "subformula": null,
+              "references": {
+                "tags": ["pr_15"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_pr_16",
+          "code": "pr_16",
+          "name": {
+            "en_US": "16. Other OS (Part 14)",
+            "sl": "16. Druga OS (del 14)"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_pr_value_exempt_purchases_base",
+          "sequence": 130,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pr_16_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "pr_16",
+              "subformula": null,
+              "references": {
+                "tags": ["pr_16"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_pr_non_deductible_vat",
+          "code": null,
+          "name": {
+            "en_US": "Non-deductible VAT",
+            "sl": "DDV, ki ga ni mogoče odbiti"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 140,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pr_non_deductible_vat_formula",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "pr_17a.balance + pr_17b.balance + pr_17c.balance",
+              "subformula": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["pr_17a", "pr_17b", "pr_17c"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_pr_17a",
+          "code": "pr_17a",
+          "name": {
+            "en_US": "17a. 22%"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_pr_non_deductible_vat",
+          "sequence": 150,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pr_17a_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "pr_17a",
+              "subformula": null,
+              "references": {
+                "tags": ["pr_17a"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_pr_17b",
+          "code": "pr_17b",
+          "name": {
+            "en_US": "17b. 9,5%"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_pr_non_deductible_vat",
+          "sequence": 160,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pr_17b_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "pr_17b",
+              "subformula": null,
+              "references": {
+                "tags": ["pr_17b"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_pr_17c",
+          "code": "pr_17c",
+          "name": {
+            "en_US": "17c. 8% and 5%",
+            "sl": "17c. 8% in 5%"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_pr_non_deductible_vat",
+          "sequence": 170,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pr_17c_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "pr_17c",
+              "subformula": null,
+              "references": {
+                "tags": ["pr_17c"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_pr_deductible_vat",
+          "code": null,
+          "name": {
+            "en_US": "Deductible VAT",
+            "sl": "DDV, ki ga je mogoče odbiti"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 180,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pr_deductible_vat_formula",
+              "label": "balance",
+              "engine": "aggregation",
+              "formula": "pr_18.balance + pr_19.balance + pr_19a.balance",
+              "subformula": null,
+              "references": {
+                "tags": [],
+                "lineCodes": ["pr_18", "pr_19", "pr_19a"],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_pr_18",
+          "code": "pr_18",
+          "name": {
+            "en_US": "18. 22%"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_pr_deductible_vat",
+          "sequence": 190,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pr_18_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "pr_18",
+              "subformula": null,
+              "references": {
+                "tags": ["pr_18"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_pr_19",
+          "code": "pr_19",
+          "name": {
+            "en_US": "19. 9,5%"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_pr_deductible_vat",
+          "sequence": 200,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pr_19_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "pr_19",
+              "subformula": null,
+              "references": {
+                "tags": ["pr_19"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_pr_19a",
+          "code": "pr_19a",
+          "name": {
+            "en_US": "19a. 5%"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_pr_deductible_vat",
+          "sequence": 210,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pr_19a_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "pr_19a",
+              "subformula": null,
+              "references": {
+                "tags": ["pr_19a"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_pr_20",
+          "code": null,
+          "name": {
+            "en_US": "20. Flat-rate compensation 8%",
+            "sl": "20. Pavšalno nadomestilo 8%"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 220,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_pr_20_tag",
+              "label": "balance",
+              "engine": "tax_tags",
+              "formula": "pr_20",
+              "subformula": null,
+              "references": {
+                "tags": ["pr_20"],
+                "lineCodes": [],
+                "accountCodes": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

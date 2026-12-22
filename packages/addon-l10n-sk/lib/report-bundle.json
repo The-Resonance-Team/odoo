@@ -1,0 +1,1885 @@
+{
+  "provenance": {
+    "source": "odoo-old",
+    "commit": "67611077d3ee",
+    "module": "l10n_sk",
+    "files": ["addons/l10n_sk/data/tax_report.xml"]
+  },
+  "counts": {
+    "columns": 2,
+    "lines": 72,
+    "expressions": 75,
+    "taxTagExpressions": 58,
+    "aggregationExpressions": 12,
+    "externalExpressions": 5
+  },
+  "report": {
+    "xmlid": "l10n_sk_vat_report",
+    "name": {
+      "en_US": "Slovakia VAT Return (DPHv25)"
+    },
+    "countryRef": "base.sk",
+    "rootReportRef": "account.generic_tax_report",
+    "availabilityCondition": "country",
+    "columns": [
+      {
+        "xmlid": "l10n_sk_base_report_column",
+        "name": {
+          "en_US": "Base",
+          "sk": "Základ dane"
+        },
+        "expressionLabel": "base"
+      },
+      {
+        "xmlid": "l10n_sk_vat_report_column",
+        "name": {
+          "en_US": "VAT",
+          "sk": "Daň"
+        },
+        "expressionLabel": "vat"
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "sk_ops_out",
+        "code": null,
+        "name": {
+          "en_US": "I. Outgoing Operations (Sales)",
+          "sk": "I. Odchádzajúce operácie (Predaj)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "sk_ops_out_dom_sale",
+        "code": null,
+        "name": {
+          "en_US": "1. Domestic Sales",
+          "sk": "1. Domáci predaj"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "sk_ops_out",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "sk_ops_out_dom_sale_01_02",
+        "code": "sk_01",
+        "name": {
+          "en_US": "01 - Supply of goods and services, reduced VAT (§ 27 para. 2)",
+          "sk": "01 - Dodanie tovarov a služieb, znížená DPH (§ 27 ods. 2)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_ops_out_dom_sale",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_ops_out_dom_sale_01_02_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-01",
+            "subformula": null,
+            "references": {
+              "tags": ["01"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "sk_ops_out_dom_sale_01_02_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "-02",
+            "subformula": null,
+            "references": {
+              "tags": ["02"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_ops_out_dom_sale_01a_02a",
+        "code": "sk_01a",
+        "name": {
+          "en_US": "01a - Supply of goods and services, reduced VAT (§ 27 para. 3)",
+          "sk": "01a - Dodanie tovarov a služieb, znížená DPH (§ 27 ods. 3)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_ops_out_dom_sale",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_ops_out_dom_sale_01a_02a_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-01a",
+            "subformula": null,
+            "references": {
+              "tags": ["01a"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "sk_ops_out_dom_sale_01a_02a_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "-02a",
+            "subformula": null,
+            "references": {
+              "tags": ["02a"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_ops_out_dom_sale_03_04",
+        "code": "sk_03",
+        "name": {
+          "en_US": "03 - Supply of goods and services, basic VAT",
+          "sk": "03 - Dodanie tovarov a služieb, základná DPH"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_ops_out_dom_sale",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_ops_out_dom_sale_03_04_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-03",
+            "subformula": null,
+            "references": {
+              "tags": ["03"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "sk_ops_out_dom_sale_03_04_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "-04",
+            "subformula": null,
+            "references": {
+              "tags": ["04"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_ops_in",
+        "code": null,
+        "name": {
+          "en_US": "II. Incoming Operations (Domestic Acquisitions)",
+          "sk": "II. Prichádzajúce operácie (domáce akvizície)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "sk_ops_in_purchase",
+        "code": null,
+        "name": {
+          "en_US": "1. Purchases in Slovakia (VAT due by recipient)",
+          "sk": "1. Nákupy na Slovensku (DPH dlžná od príjemcu)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "sk_ops_in",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "sk_ops_in_purchase_05_06",
+        "code": "sk_05",
+        "name": {
+          "en_US": "05 - Acquisition of goods within the country, reduced VAT (§27 para. 2)",
+          "sk": "05 - Nadobudnutie tovaru v tuzemsku, znížená DPH (§27 ods. 2)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_ops_in_purchase",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_ops_in_purchase_05_06_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "05",
+            "subformula": null,
+            "references": {
+              "tags": ["05"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "sk_ops_in_purchase_05_06_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "-06",
+            "subformula": null,
+            "references": {
+              "tags": ["06"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_ops_in_purchase_05a_06a",
+        "code": "sk_05a",
+        "name": {
+          "en_US": "05a - Acquisition of goods within the country, reduced VAT (§27 para. 3)",
+          "sk": "05a - Nadobudnutie tovaru v tuzemsku, znížená DPH (§27 ods. 3)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_ops_in_purchase",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_ops_in_purchase_05a_06a_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "05a",
+            "subformula": null,
+            "references": {
+              "tags": ["05a"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "sk_ops_in_purchase_05a_06a_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "-06a",
+            "subformula": null,
+            "references": {
+              "tags": ["06a"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_ops_in_purchase_07_08",
+        "code": "sk_07",
+        "name": {
+          "en_US": "07 - Acquisition of goods within the country, basic VAT",
+          "sk": "07 - Nadobudnutie tovaru v tuzemsku, základná DPH"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_ops_in_purchase",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_ops_in_purchase_07_08_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "07",
+            "subformula": null,
+            "references": {
+              "tags": ["07"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "sk_ops_in_purchase_07_08_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "-08",
+            "subformula": null,
+            "references": {
+              "tags": ["08"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_rev_charge",
+        "code": null,
+        "name": {
+          "en_US": "III. Reverse Charge Operations",
+          "sk": "III. Operácie prenesenia daňovej povinnosti"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "sk_rev_charge_supplier",
+        "code": null,
+        "name": {
+          "en_US": "1. Reverse charge from supplier (non-EU or under §69)",
+          "sk": "1. Prenesenie daňovej povinnosti od dodávateľa (mimo EÚ alebo podľa §69)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "sk_rev_charge",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "sk_rev_charge_supplier_09_10",
+        "code": "sk_09",
+        "name": {
+          "en_US": "09 - Goods or services with VAT paid by recipient, reduced VAT (§ 27 para. 2)",
+          "sk": "09 - Tovar alebo služby s DPH zaplatenou príjemcom, znížená DPH (§ 27 ods. 2)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_rev_charge_supplier",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_rev_charge_supplier_09_10_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "09",
+            "subformula": null,
+            "references": {
+              "tags": ["09"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "sk_rev_charge_supplier_09_10_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "-10",
+            "subformula": null,
+            "references": {
+              "tags": ["10"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_rev_charge_supplier_09a_10a",
+        "code": "sk_09a",
+        "name": {
+          "en_US": "09a - Goods or services with VAT paid by recipient, reduced VAT (§ 27 para. 3)",
+          "sk": "09a - Tovar alebo služby s DPH zaplatenou príjemcom, znížená DPH (§ 27 ods. 3)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_rev_charge_supplier",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_rev_charge_supplier_09a_10a_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "09a",
+            "subformula": null,
+            "references": {
+              "tags": ["09a"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "sk_rev_charge_supplier_09a_10a_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "-10a",
+            "subformula": null,
+            "references": {
+              "tags": ["10a"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_rev_charge_supplier_09b_10b",
+        "code": "sk_09b",
+        "name": {
+          "en_US": "09b - Goods or services with VAT paid by recipient, basic VAT",
+          "sk": "09b - Tovar alebo služby s DPH zaplatenou príjemcom, základná DPH"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_rev_charge_supplier",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_rev_charge_supplier_09b_10b_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "09b",
+            "subformula": null,
+            "references": {
+              "tags": ["09b"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "sk_rev_charge_supplier_09b_10b_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "-10b",
+            "subformula": null,
+            "references": {
+              "tags": ["10b"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_imp",
+        "code": null,
+        "name": {
+          "en_US": "IV. Import of Goods",
+          "sk": "IV. Dovoz tovaru"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "sk_imp_standard",
+        "code": null,
+        "name": {
+          "en_US": "1. Goods where second customer pays VAT",
+          "sk": "1. Tovar pri ktorom DPH platí druhý zákazník"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "sk_imp",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "sk_imp_standard_11_12",
+        "code": "sk_11",
+        "name": {
+          "en_US": "11 - Goods with VAT paid by the second customer, reduced VAT (§ 27 para. 2)",
+          "sk": "11 - Tovar s DPH zaplatenou druhým odberateľom, znížená DPH (§ 27 ods. 2)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_imp_standard",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_imp_standard_11_12_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "11",
+            "subformula": null,
+            "references": {
+              "tags": ["11"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "sk_imp_standard_11_12_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "-12",
+            "subformula": null,
+            "references": {
+              "tags": ["12"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_imp_standard_11a_12a",
+        "code": "sk_11a",
+        "name": {
+          "en_US": "11a - Goods with VAT paid by the second customer, reduced VAT (§ 27 para. 3)",
+          "sk": "11a - Tovar s DPH zaplatenou druhým odberateľom, znížená DPH (§ 27 ods. 3)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_imp_standard",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_imp_standard_11a_12a_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "11a",
+            "subformula": null,
+            "references": {
+              "tags": ["11a"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "sk_imp_standard_11a_12a_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "-12a",
+            "subformula": null,
+            "references": {
+              "tags": ["12a"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_imp_standard_11b_12b",
+        "code": "sk_11b",
+        "name": {
+          "en_US": "11b - Goods with VAT paid by the second customer, basic VAT",
+          "sk": "11b - Tovar s DPH zaplatenou druhým zákazníkom, základná DPH"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_imp_standard",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_imp_standard_11b_12b_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "11b",
+            "subformula": null,
+            "references": {
+              "tags": ["11b"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "sk_imp_standard_11b_12b_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "-12b",
+            "subformula": null,
+            "references": {
+              "tags": ["12b"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_imp_postponed",
+        "code": null,
+        "name": {
+          "en_US": "2. Postponed Accounting (§84a) - VAT self-declared",
+          "sk": "2. Odložené účtovníctvo (§84a) - DPH priznané osobne"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "sk_imp",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "sk_imp_postponed_11c_12c",
+        "code": "sk_11c",
+        "name": {
+          "en_US": "11c - Import of goods to the country, reduced VAT (§ 27 para. 2)",
+          "sk": "11c - Dovoz tovaru do tuzemska, znížená DPH (§ 27 ods. 2)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_imp_postponed",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_imp_postponed_11c_12c_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "11c",
+            "subformula": null,
+            "references": {
+              "tags": ["11c"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "sk_imp_postponed_11c_12c_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "-12c",
+            "subformula": null,
+            "references": {
+              "tags": ["12c"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_imp_postponed_11d_12d",
+        "code": "sk_11d",
+        "name": {
+          "en_US": "11d - Import of goods to the country, reduced VAT (§ 27 para. 3)",
+          "sk": "11d - Dovoz tovaru do tuzemska, znížená DPH (§ 27 ods. 3)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_imp_postponed",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_imp_postponed_11d_12d_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "11d",
+            "subformula": null,
+            "references": {
+              "tags": ["11d"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "sk_imp_postponed_11d_12d_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "-12d",
+            "subformula": null,
+            "references": {
+              "tags": ["12d"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_imp_postponed_11e_12e",
+        "code": "sk_11e",
+        "name": {
+          "en_US": "11e - Import of goods to the country, basic VAT",
+          "sk": "11e - Dovoz tovaru do krajiny, základná DPH"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_imp_postponed",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_imp_postponed_11e_12e_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "11e",
+            "subformula": null,
+            "references": {
+              "tags": ["11e"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "sk_imp_postponed_11e_12e_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "-12e",
+            "subformula": null,
+            "references": {
+              "tags": ["12e"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_vat_exempt",
+        "code": null,
+        "name": {
+          "en_US": "V. VAT Exempt Operations",
+          "sk": "V. Operácie oslobodené od DPH"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "sk_vat_exempt_total_13",
+        "code": "sk_total_13",
+        "name": {
+          "en_US": "Total - Supply of goods and services, acquisition of goods (Lines 13, 14, 15)",
+          "sk": "Celkom - Dodávky tovaru a služieb, nákup tovaru (riadky 13, 14, 15)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_vat_exempt",
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_vat_exempt_total_13_base",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "sk_13.base + sk_14.base + sk_15.base",
+            "subformula": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["sk_13", "sk_14", "sk_15"]
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_vat_exempt_13",
+        "code": "sk_13",
+        "name": {
+          "en_US": "13 - Supply of goods and services, acquisition of goods (§ 84a para. 3)",
+          "sk": "13 - Dodanie tovarov a služieb, nadobudnutie tovaru (§ 84a ods. 3)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_vat_exempt",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_vat_exempt_13_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-13",
+            "subformula": null,
+            "references": {
+              "tags": ["13"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_vat_exempt_14",
+        "code": "sk_14",
+        "name": {
+          "en_US": "14 - Supply of goods and services, acquisition of goods (§ 43 para. 1, 4)",
+          "sk": "14 - Dodanie tovarov a služieb, nadobudnutie tovarov (§ 43 ods. 1, 4)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_vat_exempt",
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_vat_exempt_14_base",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "sk_14._14_goods_base + sk_14._14_services_base + sk_14._14_triangular_base",
+            "subformula": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["sk_14"]
+            }
+          },
+          {
+            "xmlid": "sk_vat_exempt_14_goods_base",
+            "label": "_14_goods_base",
+            "engine": "tax_tags",
+            "formula": "-14_G",
+            "subformula": null,
+            "references": {
+              "tags": ["14_G"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "sk_vat_exempt_14_services_base",
+            "label": "_14_services_base",
+            "engine": "tax_tags",
+            "formula": "-14_S",
+            "subformula": null,
+            "references": {
+              "tags": ["14_S"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "sk_vat_exempt_14_triangular_base",
+            "label": "_14_triangular_base",
+            "engine": "tax_tags",
+            "formula": "-14_T",
+            "subformula": null,
+            "references": {
+              "tags": ["14_T"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_vat_exempt_15",
+        "code": "sk_15",
+        "name": {
+          "en_US": "15 - Supply of goods and services, acquisition of goods (§ 46,47,48 para. 8)",
+          "sk": "15 - Dodanie tovarov a služieb, nadobudnutie tovaru (§ 46, 47, 48 ods. 8)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_vat_exempt",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_vat_exempt_15_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-15",
+            "subformula": null,
+            "references": {
+              "tags": ["15"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_vat_exempt_16",
+        "code": "sk_16",
+        "name": {
+          "en_US": "16 - VAT according to special regulations (§ 48ca para. 2, 48d para. 15, 48e para. 3, 6, 8)",
+          "sk": "16 - DPH podľa osobitných predpisov (§ 48ca ods. 2, 48d ods. 15, 48e ods. 3, 6, 8)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_vat_exempt",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_vat_exempt_16_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "-16",
+            "subformula": null,
+            "references": {
+              "tags": ["16"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_total",
+        "code": null,
+        "name": {
+          "en_US": "VI. Total VAT",
+          "sk": "VI. Celková DPH"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "sk_total_17",
+        "code": "sk_17",
+        "name": {
+          "en_US": "17 - Total VAT",
+          "sk": "17 - Daň celkom"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_total",
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_total_17_vat",
+            "label": "vat",
+            "engine": "aggregation",
+            "formula": "sk_01.vat + sk_01a.vat + sk_03.vat + sk_05.vat\n                                    + sk_05a.vat + sk_07.vat + sk_09.vat + sk_09a.vat + sk_09b.vat +\n                                    sk_11.vat + sk_11a.vat + sk_11b.vat + sk_11c.vat + sk_11d.vat +\n                                    sk_11e.vat + sk_16.vat",
+            "subformula": "round(2)",
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "sk_01",
+                "sk_01a",
+                "sk_03",
+                "sk_05",
+                "sk_05a",
+                "sk_07",
+                "sk_09",
+                "sk_09a",
+                "sk_09b",
+                "sk_11",
+                "sk_11a",
+                "sk_11b",
+                "sk_11c",
+                "sk_11d",
+                "sk_11e",
+                "sk_16"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_deductible",
+        "code": null,
+        "name": {
+          "en_US": "VII. Deductible VAT (Input Tax)",
+          "sk": "VII. Odpočítateľná DPH (daň na vstupe)"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "sk_deductible_total",
+        "code": null,
+        "name": {
+          "en_US": "Total - Deductions (general, specific, custom, postponed)",
+          "sk": "Celkom - Odpočty (všeobecné, konkrétne, colné, odložené)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "sk_deductible",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "sk_deductible_total_18",
+        "code": "sk_18_total",
+        "name": {
+          "en_US": "Total VAT deduction, reduced VAT (§ 27 para. 2) (Lines 18, 20, 22, 23a)",
+          "sk": "Celkový odpočet DPH, znížená DPH (§ 27 ods. 2) (riadky 18, 20, 22, 23a)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_deductible_total",
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_deductible_total_18_vat",
+            "label": "vat",
+            "engine": "aggregation",
+            "formula": "sk_18.vat + sk_20.vat + sk_20_simpl.vat + sk_22.vat + sk_23a.vat",
+            "subformula": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["sk_18", "sk_20", "sk_20_simpl", "sk_22", "sk_23a"]
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_deductible_total_18a",
+        "code": "sk_18a_total",
+        "name": {
+          "en_US": "Total VAT deduction, reduced VAT reduced VAT (§ 27 para. 3) (Lines 18a, 20a, 22a, 23b)",
+          "sk": "Celkový odpočet DPH, znížená DPH (§ 27 ods. 3) (riadky 18a, 20a, 22a, 23b)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_deductible_total",
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_deductible_total_18a_vat",
+            "label": "vat",
+            "engine": "aggregation",
+            "formula": "sk_18a.vat + sk_20a.vat + sk_20a_simpl.vat + sk_22a.vat + sk_23b.vat",
+            "subformula": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["sk_18a", "sk_20a", "sk_20a_simpl", "sk_22a", "sk_23b"]
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_deductible_total_19",
+        "code": "sk_19_total",
+        "name": {
+          "en_US": "Total VAT deduction, basic VAT (Lines 19, 21, 23, 23c)",
+          "sk": "Celkový odpočet DPH, základná DPH (riadky 19, 21, 23, 23c)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_deductible_total",
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_deductible_total_19_vat",
+            "label": "vat",
+            "engine": "aggregation",
+            "formula": "sk_19.vat + sk_21.vat + sk_21_simpl.vat + sk_23.vat + sk_23c.vat",
+            "subformula": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["sk_19", "sk_21", "sk_21_simpl", "sk_23", "sk_23c"]
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_deductible_general",
+        "code": null,
+        "name": {
+          "en_US": "1. General Deductions (§49 to 52 and §54 to 54d)",
+          "sk": "1. Všeobecné zrážky (§49 až 52 a §54 až 54d)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "sk_deductible",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "sk_deductible_general_18",
+        "code": "sk_18",
+        "name": {
+          "en_US": "18 - Total VAT deduction, reduced VAT (§ 27 para. 2)",
+          "sk": "18 - Celkový odpočet DPH, znížená DPH (§ 27 ods. 2)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_deductible_general",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_deductible_general_18_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "18",
+            "subformula": null,
+            "references": {
+              "tags": ["18"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_deductible_general_18a",
+        "code": "sk_18a",
+        "name": {
+          "en_US": "18a - Total VAT deduction, reduced VAT (§ 27 para. 3)",
+          "sk": "18a - Celkový odpočet DPH, znížená DPH (§ 27 ods. 3)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_deductible_general",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_deductible_general_18a_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "18a",
+            "subformula": null,
+            "references": {
+              "tags": ["18a"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_deductible_general_19",
+        "code": "sk_19",
+        "name": {
+          "en_US": "19 - Total VAT deduction, basic VAT",
+          "sk": "19 - Celkový odpočet DPH, základná DPH"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_deductible_general",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_deductible_general_19_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "19",
+            "subformula": null,
+            "references": {
+              "tags": ["19"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_deductible_specific",
+        "code": null,
+        "name": {
+          "en_US": "2. Specific Deductions (§51 para. 1 letter a)",
+          "sk": "2. Konkrétne zrážky (§51 ods. 1 písm. a)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "sk_deductible",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "sk_deductible_specific_20",
+        "code": "sk_20",
+        "name": {
+          "en_US": "20 - Total VAT deduction, reduced VAT (§ 27 para. 2)",
+          "sk": "20 - Celkový odpočet DPH, znížená DPH (§ 27 ods. 2)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_deductible_specific",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_deductible_specific_20_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "20",
+            "subformula": null,
+            "references": {
+              "tags": ["20"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_deductible_specific_20a",
+        "code": "sk_20a",
+        "name": {
+          "en_US": "20a - Total VAT deduction, reduced VAT (§ 27 para. 3)",
+          "sk": "20a - Celkový odpočet DPH, znížená DPH (§ 27 ods. 3)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_deductible_specific",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_deductible_specific_20a_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "20a",
+            "subformula": null,
+            "references": {
+              "tags": ["20a"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_deductible_specific_21",
+        "code": "sk_21",
+        "name": {
+          "en_US": "21 - Total VAT deduction, basic VAT",
+          "sk": "21 - Celkový odpočet DPH, základná DPH"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_deductible_specific",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_deductible_specific_21_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "21",
+            "subformula": null,
+            "references": {
+              "tags": ["21"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_deductible_specific_20_simpl",
+        "code": "sk_20_simpl",
+        "name": {
+          "en_US": "20 (Simplified) - VAT deduction, simplified receipts, reduced VAT (§ 27 para. 2)",
+          "sk": "20 (ZJF) - Odpočet DPH, zjednodušené faktúry, znížená DPH (§ 27 ods. 2)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_deductible_specific",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_deductible_specific_20_simpl_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "20_simpl",
+            "subformula": null,
+            "references": {
+              "tags": ["20_simpl"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_deductible_specific_20a_simpl",
+        "code": "sk_20a_simpl",
+        "name": {
+          "en_US": "20a (Simplified) - VAT deduction, simplified receipts, reduced VAT (§ 27 para. 3)",
+          "sk": "20a (ZJF) - Odpočet DPH, zjednodušené faktúry, znížená DPH (§ 27 ods. 3)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_deductible_specific",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_deductible_specific_20a_simpl_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "20a_simpl",
+            "subformula": null,
+            "references": {
+              "tags": ["20a_simpl"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_deductible_specific_21_simpl",
+        "code": "sk_21_simpl",
+        "name": {
+          "en_US": "21 (Simplified) - VAT deduction, simplified receipts, basic VAT",
+          "sk": "21 (ZJF) - Odpočet DPH, zjednodušené faktúry, základná DPH"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_deductible_specific",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_deductible_specific_21_simpl_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "21_simpl",
+            "subformula": null,
+            "references": {
+              "tags": ["21_simpl"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_deductible_customs",
+        "code": null,
+        "name": {
+          "en_US": "3. Customs VAT (Paid to customs office) (§51 para. 1 letter d)",
+          "sk": "3. Colná DPH (zaplatená colnému úradu) (§51 ods. 1 písm. d)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "sk_deductible",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "sk_deductible_customs_22",
+        "code": "sk_22",
+        "name": {
+          "en_US": "22 - VAT paid to customs authority on imported, reduced VAT (§ 27 para. 2)",
+          "sk": "22 - DPH zaplatená colnému orgánu z dovezeného tovaru, znížená DPH (§ 27 ods. 2)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_deductible_customs",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_deductible_customs_22_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "22",
+            "subformula": null,
+            "references": {
+              "tags": ["22"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_deductible_customs_22a",
+        "code": "sk_22a",
+        "name": {
+          "en_US": "22a - VAT paid to customs authority on imported, reduced VAT (§ 27 para. 3)",
+          "sk": "22a - DPH zaplatená colnému orgánu z dovezeného tovaru, znížená DPH (§ 27 ods. 3)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_deductible_customs",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_deductible_customs_22a_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "22a",
+            "subformula": null,
+            "references": {
+              "tags": ["22a"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_deductible_customs_23",
+        "code": "sk_23",
+        "name": {
+          "en_US": "23 - VAT paid to customs authority on imported, basic VAT",
+          "sk": "23 - DPH zaplatená colnému orgánu z dovozu, základná DPH"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_deductible_customs",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_deductible_customs_23_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "23",
+            "subformula": null,
+            "references": {
+              "tags": ["23"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_deductible_postponed",
+        "code": null,
+        "name": {
+          "en_US": "4. Postponed VAT accounting (§84a para. 3) (§51 para. 1 letter d)",
+          "sk": "4. Odložené zúčtovanie DPH (§84a ods. 3) (§51 ods. 1 písm. d)"
+        },
+        "hierarchyLevel": 1,
+        "parentXmlid": "sk_deductible",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "sk_deductible_postponed_23a",
+        "code": "sk_23a",
+        "name": {
+          "en_US": "23a - VAT applied by payer, reduced VAT (§ 27 para. 2)",
+          "sk": "23a - DPH uplatnená platiteľom, znížená DPH (§ 27 ods. 2)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_deductible_postponed",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_deductible_postponed_23a_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "23a",
+            "subformula": null,
+            "references": {
+              "tags": ["23a"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_deductible_postponed_23b",
+        "code": "sk_23b",
+        "name": {
+          "en_US": "23b - VAT applied by payer, reduced VAT (§ 27 para. 3)",
+          "sk": "23b - DPH uplatnená platiteľom, znížená DPH (§ 27 ods. 3)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_deductible_postponed",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_deductible_postponed_23b_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "23b",
+            "subformula": null,
+            "references": {
+              "tags": ["23b"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_deductible_postponed_23c",
+        "code": "sk_23c",
+        "name": {
+          "en_US": "23c - VAT applied by payer, basic VAT",
+          "sk": "23c - DPH uplatnená platiteľom, základná DPH"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_deductible_postponed",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_deductible_postponed_23c_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "23c",
+            "subformula": null,
+            "references": {
+              "tags": ["23c"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_adjustments",
+        "code": null,
+        "name": {
+          "en_US": "VIII. Adjustments and Corrections",
+          "sk": "VIII. Úpravy a opravy"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "sk_adjustments_24_25",
+        "code": "sk_24",
+        "name": {
+          "en_US": "24 - Difference in VAT base and VAT (§25 para. 1-3, §65)",
+          "sk": "24 - Rozdiel medzi základom DPH a DPH (§25 ods. 1-3, §65)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_adjustments",
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_adjustments_24_25_tags_refund",
+            "label": "tags_refund",
+            "engine": "tax_tags",
+            "formula": "24_PR",
+            "subformula": null,
+            "references": {
+              "tags": ["24_PR"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "sk_adjustments_24_25_tags_base",
+            "label": "tags_base",
+            "engine": "tax_tags",
+            "formula": "-24",
+            "subformula": null,
+            "references": {
+              "tags": ["24"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "sk_adjustments_24_25_base",
+            "label": "base",
+            "engine": "aggregation",
+            "formula": "sk_24.tags_refund + sk_24.tags_base",
+            "subformula": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["sk_24"]
+            }
+          },
+          {
+            "xmlid": "sk_adjustments_24_25_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "-25",
+            "subformula": null,
+            "references": {
+              "tags": ["25"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_adjustments_26_27",
+        "code": "sk_26",
+        "name": {
+          "en_US": "26 - Difference in VAT base and VAT (§25a)",
+          "sk": "26 - Rozdiel medzi základom DPH a DPH (§25a)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_adjustments",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_adjustments_26_27_base",
+            "label": "base",
+            "engine": "tax_tags",
+            "formula": "-26",
+            "subformula": null,
+            "references": {
+              "tags": ["26"],
+              "lineCodes": []
+            }
+          },
+          {
+            "xmlid": "sk_adjustments_26_27_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "-27",
+            "subformula": null,
+            "references": {
+              "tags": ["27"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_adjustments_28",
+        "code": "sk_28",
+        "name": {
+          "en_US": "28 - Correction of deducted VAT (§53 and §53a)",
+          "sk": "28 - Oprava odpočítanej DPH (§53 a §53a)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_adjustments",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_adjustments_28_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "28",
+            "subformula": null,
+            "references": {
+              "tags": ["28"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_adjustments_29",
+        "code": "sk_29",
+        "name": {
+          "en_US": "29 - Correction of deducted VAT (§53b)",
+          "sk": "29 - Oprava odpočítanej DPH (§53b)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_adjustments",
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_adjustments_29_vat",
+            "label": "vat",
+            "engine": "tax_tags",
+            "formula": "29",
+            "subformula": null,
+            "references": {
+              "tags": ["29"],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_additional_ops",
+        "code": null,
+        "name": {
+          "en_US": "IX. Additional Operations",
+          "sk": "IX. Doplnkové operácie"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "sk_additional_ops_30",
+        "code": "sk_30",
+        "name": {
+          "en_US": "30 - VAT deduction upon taxpayer registration (§55)",
+          "sk": "30 - Odpočet DPH pri registrácii daňovníka (§55)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_additional_ops",
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_additional_ops_30_vat",
+            "label": "vat",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "references": {
+              "tags": [],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_additional_ops_31",
+        "code": "sk_31",
+        "name": {
+          "en_US": "31 - Refund of VAT to travellers (§60)",
+          "sk": "31 - Vrátenie DPH cestujúcim (§60)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_additional_ops",
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_additional_ops_31_vat",
+            "label": "vat",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "references": {
+              "tags": [],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_final",
+        "code": null,
+        "name": {
+          "en_US": "X. Final VAT Calculation",
+          "sk": "X. Konečný výpočet DPH"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "sk_final_32",
+        "code": "sk_32",
+        "name": {
+          "en_US": "32 - Own VAT liability",
+          "sk": "32 - Vlastná povinnosť z DPH"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_final",
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_final_32_calcul",
+            "label": "calcul",
+            "engine": "aggregation",
+            "formula": "sk_17.vat - sk_18_total.vat - sk_18a_total.vat - sk_19_total.vat\n                                    + sk_24.vat + sk_26.vat + sk_28.vat + sk_29.vat - sk_30.vat - sk_31.vat",
+            "subformula": null,
+            "references": {
+              "tags": [],
+              "lineCodes": [
+                "sk_17",
+                "sk_18_total",
+                "sk_18a_total",
+                "sk_19_total",
+                "sk_24",
+                "sk_26",
+                "sk_28",
+                "sk_29",
+                "sk_30",
+                "sk_31"
+              ]
+            }
+          },
+          {
+            "xmlid": "sk_final_32_vat",
+            "label": "vat",
+            "engine": "aggregation",
+            "formula": "sk_32.calcul",
+            "subformula": "if_above(EUR(0))",
+            "references": {
+              "tags": [],
+              "lineCodes": ["sk_32"]
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_final_33",
+        "code": "sk_33",
+        "name": {
+          "en_US": "33 - Excess deduction (§ 79 para. 2)",
+          "sk": "33 - Nadmerný odpočet (§ 79 ods. 2)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_final",
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_final_33_calcul",
+            "label": "calcul",
+            "engine": "aggregation",
+            "formula": "sk_32.calcul",
+            "subformula": "if_below(EUR(0))",
+            "references": {
+              "tags": [],
+              "lineCodes": ["sk_32"]
+            }
+          },
+          {
+            "xmlid": "sk_final_33_vat",
+            "label": "vat",
+            "engine": "aggregation",
+            "formula": "-sk_33.calcul",
+            "subformula": null,
+            "references": {
+              "tags": [],
+              "lineCodes": ["sk_33"]
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_final_34",
+        "code": "sk_34",
+        "name": {
+          "en_US": "34 - Excess deduction offset against own tax liability (§ 79)",
+          "sk": "34 - Nadmerný odpočet započítaný oproti vlastnej daňovej povinnosti (§ 79)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_final",
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_final_34_vat",
+            "label": "vat",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "references": {
+              "tags": [],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_final_35",
+        "code": "sk_35",
+        "name": {
+          "en_US": "35 - Own tax liability to be paid",
+          "sk": "35 - Vlastná daňová povinnosť na úhradu"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_final",
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_final_35_vat",
+            "label": "vat",
+            "engine": "aggregation",
+            "formula": "sk_32.vat - sk_34.vat",
+            "subformula": "if_above(EUR(0))",
+            "references": {
+              "tags": [],
+              "lineCodes": ["sk_32", "sk_34"]
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_additional_data",
+        "code": null,
+        "name": {
+          "en_US": "XI. Additional Data",
+          "sk": "XI. Doplňujúce údaje"
+        },
+        "hierarchyLevel": 0,
+        "parentXmlid": null,
+        "foldability": "always_unfolded",
+        "aggregationFormula": null,
+        "expressions": []
+      },
+      {
+        "xmlid": "sk_additional_data_36",
+        "code": "sk_36",
+        "name": {
+          "en_US": "36 - Difference from the last known tax liability or excess deduction (+/-)",
+          "sk": "36 - Rozdiel oproti poslednej známej vlastnej daňovej povinnosti alebo nadmernému odpočtu (+/-)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_additional_data",
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_additional_data_36_vat",
+            "label": "vat",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "references": {
+              "tags": [],
+              "lineCodes": []
+            }
+          }
+        ]
+      },
+      {
+        "xmlid": "sk_additional_data_37",
+        "code": "sk_37",
+        "name": {
+          "en_US": "37 - Tax to be paid (+/-)",
+          "sk": "37 - Daň na úhradu (+/-)"
+        },
+        "hierarchyLevel": 3,
+        "parentXmlid": "sk_additional_data",
+        "foldability": "never_unfolded",
+        "aggregationFormula": null,
+        "expressions": [
+          {
+            "xmlid": "sk_additional_data_37_vat",
+            "label": "vat",
+            "engine": "external",
+            "formula": "sum",
+            "subformula": "editable;rounding=2",
+            "references": {
+              "tags": [],
+              "lineCodes": []
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

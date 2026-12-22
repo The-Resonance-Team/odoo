@@ -1,0 +1,576 @@
+{
+  "xmlid": "l10n_om_tax_report",
+  "name": {
+    "en_US": "VAT Return",
+    "ar": "الاقرار الضريبي"
+  },
+  "rootReportRef": "account.generic_tax_report",
+  "countryRef": "base.om",
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "sequence": 10,
+  "columns": [
+    {
+      "xmlid": "l10n_om_tax_report_base",
+      "name": {
+        "en_US": "Base",
+        "ar": "القاعدة الضريبية"
+      },
+      "expressionLabel": "base",
+      "figureType": "monetary",
+      "sequence": 20
+    },
+    {
+      "xmlid": "l10n_om_tax_report_tax",
+      "name": {
+        "en_US": "Tax",
+        "ar": "الضريبة"
+      },
+      "expressionLabel": "tax",
+      "figureType": "monetary",
+      "sequence": 30
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "l10n_om_tax_report_vat_sale",
+      "name": {
+        "en_US": "1. Supplies in the Sultanate of Oman",
+        "ar": "1. التوريدات الخاضعة للضريبة والمعفاة منها"
+      },
+      "code": null,
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 40,
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_om_tax_report_supplies_taxed_5_percent",
+      "name": {
+        "en_US": "1(a) Supplies of goods / services taxed at 5%",
+        "ar": "1(أ) مبيعات السلع / الخدمات الخاضعة للضريبة بنسبة %5"
+      },
+      "code": "om_1a",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_om_tax_report_vat_sale",
+      "sequence": 50,
+      "expressions": [
+        {
+          "xmlid": "l10n_om_tax_report_supplies_taxed_5_percent_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-1a_B",
+          "subformula": null
+        },
+        {
+          "xmlid": "l10n_om_tax_report_supplies_taxed_5_percent_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-1a_T",
+          "subformula": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_om_tax_report_supplies_taxed_0_percent",
+      "name": {
+        "en_US": "1(b) Supplies of goods / services taxed at 0%",
+        "ar": "1(ب) مبيعات السلع / الخدمات الخاضعة للضريبة بنسبة %0"
+      },
+      "code": "om_1b",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_om_tax_report_vat_sale",
+      "sequence": 60,
+      "expressions": [
+        {
+          "xmlid": "l10n_om_tax_report_supplies_taxed_0_percent_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-1b_B",
+          "subformula": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_om_tax_report_supplies_tax_exempt",
+      "name": {
+        "en_US": "1(c) Supplies of goods / services tax exempt",
+        "ar": "1(ج) مبيعات السلع / الخدمات المعفاة من الضريبة"
+      },
+      "code": "om_1c",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_om_tax_report_vat_sale",
+      "sequence": 70,
+      "expressions": [
+        {
+          "xmlid": "l10n_om_tax_report_supplies_tax_exempt_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-1c_B",
+          "subformula": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_om_tax_report_4",
+      "name": {
+        "en_US": "1(d) Supplies of goods, tax levy shifted to recipient inside GCC (supplies made by you that are subject to Reverse Charge Mechanism)",
+        "ar": "1(د) توريدات السلع الخاضعة لالية الحتساب العكسي المقدمة الى دول المجلس"
+      },
+      "code": "om_1d",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_om_tax_report_vat_sale",
+      "sequence": 80,
+      "expressions": [
+        {
+          "xmlid": "l10n_om_tax_report_4_base",
+          "label": "base",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_om_tax_report_services_gcc_rcm",
+      "name": {
+        "en_US": "1(e) Supplies of services, tax levy shifted to recipient inside GCC (supplies made by you that are subject to Reverse Charge Mechanism)",
+        "ar": "1(ه) توريدات الخدمات الخاضعة لالية الحتساب العكسي المقدمة الى دول المجلس"
+      },
+      "code": "om_1e",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_om_tax_report_vat_sale",
+      "sequence": 90,
+      "expressions": [
+        {
+          "xmlid": "l10n_om_tax_report_services_gcc_rcm_base",
+          "label": "base",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_om_tax_report_margin_scheme",
+      "name": {
+        "en_US": "1(f) Supply of goods as per profit margin scheme",
+        "ar": "1(و) التوريدات للسلع وفقا ﻵلية هامش الربح"
+      },
+      "code": "om_1f",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_om_tax_report_vat_sale",
+      "sequence": 100,
+      "expressions": [
+        {
+          "xmlid": "l10n_om_tax_report_margin_scheme_base",
+          "label": "base",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2"
+        },
+        {
+          "xmlid": "l10n_om_tax_report_margin_scheme_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "om_1f.base * 0.05",
+          "subformula": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_om_tax_report_purchases_rcm",
+      "name": {
+        "en_US": "2. Purchases subject to Reverse Charge Mechanism",
+        "ar": "2. المشتريات الخاضعة لالية الحتساب العكسي"
+      },
+      "code": null,
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 110,
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_om_tax_report_gcc_purchases_rcm",
+      "name": {
+        "en_US": "2(a) Purchases from the GCC subject to Reverse Charge Mechanism",
+        "ar": "2(أ) المشتريات الخاضعة لالية الحتساب العكسي المقدمة من دول المجلس"
+      },
+      "code": "om_2a",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_om_tax_report_purchases_rcm",
+      "sequence": 120,
+      "expressions": [
+        {
+          "xmlid": "l10n_om_tax_report_gcc_purchases_rcm_base",
+          "label": "base",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2"
+        },
+        {
+          "xmlid": "l10n_om_tax_report_gcc_purchases_rcm_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_om_tax_report_non_gcc_rcm",
+      "name": {
+        "en_US": "2(b) Purchases from outside of GCC subject to Reverse Charge Mechanism",
+        "ar": "2(ب) المشتريات الخاضعة لالية الحتساب العكسي المقدمة من دول خارج دول المجلس"
+      },
+      "code": "om_2b",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_om_tax_report_purchases_rcm",
+      "sequence": 130,
+      "expressions": [
+        {
+          "xmlid": "l10n_om_tax_report_non_gcc_rcm_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "2b_B",
+          "subformula": null
+        },
+        {
+          "xmlid": "l10n_om_tax_report_non_gcc_rcm_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-2b_T",
+          "subformula": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_om_tax_report_foreign_supplies",
+      "name": {
+        "en_US": "3. Supplies to countries outside of Oman",
+        "ar": "3. التوريدات الى خارج السلطنة"
+      },
+      "code": null,
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 140,
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_om_tax_report_exports",
+      "name": {
+        "en_US": "3(a) Exports",
+        "ar": "3(أ) الصادرات"
+      },
+      "code": "om_3a",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_om_tax_report_foreign_supplies",
+      "sequence": 150,
+      "expressions": [
+        {
+          "xmlid": "l10n_om_tax_report_exports_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "-3a_B",
+          "subformula": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_om_tax_report_import_goods",
+      "name": {
+        "en_US": "4. Import of Goods",
+        "ar": "4. قيمة السلع المستوردة"
+      },
+      "code": null,
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 160,
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_om_tax_report_import_goods_postponed",
+      "name": {
+        "en_US": "4(a) Import of Goods (Postponed payment)",
+        "ar": "4(أ) االسلع المستوردة (المؤجل سدادها)"
+      },
+      "code": "om_4a",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_om_tax_report_import_goods",
+      "sequence": 170,
+      "expressions": [
+        {
+          "xmlid": "l10n_om_tax_report_import_goods_postponed_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "4a_B",
+          "subformula": null
+        },
+        {
+          "xmlid": "l10n_om_tax_report_import_goods_postponed_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "-4a_T",
+          "subformula": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_om_tax_report_import_goods_exempt",
+      "name": {
+        "en_US": "4(b) Total Goods Imported",
+        "ar": "4(ب) اجمالي السلع المستوردة"
+      },
+      "code": "om_4b",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_om_tax_report_import_goods",
+      "sequence": 180,
+      "expressions": [
+        {
+          "xmlid": "l10n_om_tax_report_import_goods_exempt_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "4b_B",
+          "subformula": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_om_tax_report_total_vat_section",
+      "name": {
+        "en_US": "5. Total VAT due",
+        "ar": "5. اجمالي ضريبة القيمة المضافة المستحقة"
+      },
+      "code": null,
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 190,
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_om_tax_report_total_vat_calculated",
+      "name": {
+        "en_US": "5(a) Total VAT due",
+        "ar": "5(أ) اجمالي ضريبة القيمة المضافة المستحقة بموجب (1(أ) + 1(و) + 2(أ) + 2(ب) + 4(أ))"
+      },
+      "code": "om_5a",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_om_tax_report_total_vat_section",
+      "sequence": 200,
+      "expressions": [
+        {
+          "xmlid": "l10n_om_tax_report_total_vat_calculated_expr",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "om_1a.tax + om_1f.tax + om_2a.tax + om_2b.tax + om_4a.tax",
+          "subformula": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_om_tax_report_total_vat_manual",
+      "name": {
+        "en_US": "5(b) Adjustment of VAT due",
+        "ar": "5(ب) التعديالت على الضريبة المستحقة"
+      },
+      "code": "om_5b",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_om_tax_report_total_vat_section",
+      "sequence": 210,
+      "expressions": [
+        {
+          "xmlid": "l10n_om_tax_report_total_vat_manual_expr",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_om_tax_report_input_vat_section",
+      "name": {
+        "en_US": "6. Input VAT credit",
+        "ar": "6. قيمة ضريبة المدخلات"
+      },
+      "code": null,
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 220,
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_om_tax_report_input_vat_purchases",
+      "name": {
+        "en_US": "6(a) Purchases (except import of goods)",
+        "ar": "6(أ) المشتريات (باستثناء السلع المستوردة)"
+      },
+      "code": "om_6a",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_om_tax_report_input_vat_section",
+      "sequence": 230,
+      "expressions": [
+        {
+          "xmlid": "l10n_om_tax_report_input_vat_purchases_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "6a_B",
+          "subformula": null
+        },
+        {
+          "xmlid": "l10n_om_tax_report_input_vat_purchases_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "6a_T",
+          "subformula": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_om_tax_report_input_vat_imports",
+      "name": {
+        "en_US": "6(b) Import of goods",
+        "ar": "6(ب) السلع المستوردة"
+      },
+      "code": "om_6b",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_om_tax_report_input_vat_section",
+      "sequence": 240,
+      "expressions": [
+        {
+          "xmlid": "l10n_om_tax_report_input_vat_imports_base",
+          "label": "base",
+          "engine": "tax_tags",
+          "formula": "6b_B",
+          "subformula": null
+        },
+        {
+          "xmlid": "l10n_om_tax_report_input_vat_imports_tax",
+          "label": "tax",
+          "engine": "tax_tags",
+          "formula": "6b_T",
+          "subformula": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_om_tax_report_input_vat_fixed_assets",
+      "name": {
+        "en_US": "6(c) VAT on acquisition of fixed assets",
+        "ar": "6(ج) ضريبة المستحقة على مشتريات األصول الرأس مالية"
+      },
+      "code": "om_6c",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_om_tax_report_input_vat_section",
+      "sequence": 250,
+      "expressions": [
+        {
+          "xmlid": "l10n_om_tax_report_input_vat_fixed_assets_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_om_tax_report_input_vat_adjustments",
+      "name": {
+        "en_US": "6(d) Adjustment of input VAT credit",
+        "ar": "6(د) التعديالت على ضريبة المدخلات القابلة للخصم"
+      },
+      "code": "om_6d",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_om_tax_report_input_vat_section",
+      "sequence": 260,
+      "expressions": [
+        {
+          "xmlid": "l10n_om_tax_report_input_vat_adjustments_base",
+          "label": "base",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2"
+        },
+        {
+          "xmlid": "l10n_om_tax_report_input_vat_adjustments_tax",
+          "label": "tax",
+          "engine": "external",
+          "formula": "sum",
+          "subformula": "editable;rounding=2"
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_om_tax_report_liability_section",
+      "name": {
+        "en_US": "7. Tax liability calculation",
+        "ar": "7. قيمة الضريبة المستحقة"
+      },
+      "code": null,
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 270,
+      "expressions": []
+    },
+    {
+      "xmlid": "l10n_om_tax_report_liability_total_vat_due",
+      "name": {
+        "en_US": "7(a) Total VAT due",
+        "ar": "7(أ) اجمالي الضريبة المستحقة (5(أ) + 5(ب))"
+      },
+      "code": "om_7a",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_om_tax_report_liability_section",
+      "sequence": 280,
+      "expressions": [
+        {
+          "xmlid": "l10n_om_tax_report_liability_total_vat_due_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "om_5a.tax + om_5b.tax",
+          "subformula": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_om_tax_report_liability_total_input_credit",
+      "name": {
+        "en_US": "7(b) Total input VAT Credit",
+        "ar": "7(ب) اجمالي قيمة ضريبة المدخالت (6(أ) + 6(ب) + 6(ج) + 6(د))"
+      },
+      "code": "om_7b",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_om_tax_report_liability_section",
+      "sequence": 290,
+      "expressions": [
+        {
+          "xmlid": "l10n_om_tax_report_liability_total_input_credit_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "om_6a.tax + om_6b.tax + om_6c.tax + om_6d.tax",
+          "subformula": null
+        }
+      ]
+    },
+    {
+      "xmlid": "l10n_om_tax_report_liability_total_net",
+      "name": {
+        "en_US": "7(c) Total",
+        "ar": "7(ج) اجمالي (7(أ) - 7(ب))"
+      },
+      "code": "om_7c",
+      "hierarchyLevel": 3,
+      "parentXmlid": "l10n_om_tax_report_liability_section",
+      "sequence": 300,
+      "expressions": [
+        {
+          "xmlid": "l10n_om_tax_report_liability_total_net_tax",
+          "label": "tax",
+          "engine": "aggregation",
+          "formula": "om_7a.tax - om_7b.tax",
+          "subformula": null
+        }
+      ]
+    }
+  ]
+}

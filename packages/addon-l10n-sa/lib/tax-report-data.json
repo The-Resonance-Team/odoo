@@ -1,0 +1,1182 @@
+{
+  "provenance": {
+    "source": "odoo-old (Odoo 20) commit 67611077d3ee",
+    "files": [
+      "addons/l10n_sa/data/account_tax_report_data.xml",
+      "addons/l10n_sa/data/account_tax_report_withholding_data.xml"
+    ]
+  },
+  "reports": [
+    {
+      "xmlid": "tax_report_vat_filing",
+      "name": "VAT Return",
+      "countryXmlid": "base.sa",
+      "countryCode": "SA",
+      "rootReportXmlid": "account.generic_tax_report",
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "sequence": 10,
+      "columns": [
+        {
+          "xmlid": "tax_report_vat_filing_amount",
+          "name": "Amount",
+          "expressionLabel": "base",
+          "sequence": 20
+        },
+        {
+          "xmlid": "tax_report_vat_filing_vat_amount",
+          "name": "VAT Amount",
+          "expressionLabel": "tax",
+          "sequence": 30
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "tax_report_line_vat_on_sale",
+          "code": null,
+          "name": "VAT on Sales:",
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 40,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "tax_report_line_standard_rated_sale",
+          "code": "sa_1",
+          "name": "1. Standard rated sales",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": 50,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_standard_rated_sale_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "-1(B)",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_line_standard_rated_sale_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-1(T)",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_ph_pe_fh",
+          "code": "sa_2",
+          "name": "2. Private Healthcare / Private Education / First house sales to citizens",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": 60,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_ph_pe_fh_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "2(B)",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_zero_rated_domestic_sale",
+          "code": "sa_3",
+          "name": "3. Zero rated domestic sales",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": 70,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_zero_rated_domestic_sale_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "-3(B)",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_exports",
+          "code": "sa_4",
+          "name": "4. Exports",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": 80,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_exports_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "-4(B)",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_exempt_sale",
+          "code": "sa_5",
+          "name": "5. Exempt sales",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": 90,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_exempt_sale_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "-5(B)",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_total_sale",
+          "code": "sa_6",
+          "name": "6. Total Sales",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": 100,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_total_sale_base",
+              "label": "base",
+              "engine": "aggregation",
+              "formula": "sa_1.base + sa_2.base + sa_3.base + sa_4.base + sa_5.base",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_line_total_sale_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "sa_1.tax",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_vat_on_purchase",
+          "code": null,
+          "name": "VAT on Purchases:",
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 110,
+          "foldability": "always_unfolded",
+          "expressions": []
+        },
+        {
+          "xmlid": "tax_report_line_standard_rated_domestic_purchase",
+          "code": "sa_7",
+          "name": "7. Standard rated domestic purchases",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": 120,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_standard_rated_domestic_purchase_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "7(B)",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_line_standard_rated_domestic_purchase_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "7(T)",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_imports_subject_to_vat_paid_at_customs",
+          "code": "sa_8",
+          "name": "8. Imports subject to VAT paid at customs",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": 130,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_imports_subject_to_vat_paid_at_customs_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "8(B)",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_line_imports_subject_to_vat_paid_at_customs_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "8(T)",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_imports_subject_to_vat_reverse_charge",
+          "code": "sa_9",
+          "name": "9. Imports subject to VAT accounted for through reverse charge mechanism",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": 140,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_imports_subject_to_vat_reverse_charge_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "9(B)",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_line_imports_subject_to_vat_reverse_charge_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "9(T)",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_zero_rated_purchase",
+          "code": "sa_10",
+          "name": "10. Zero rated purchases",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": 150,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_zero_rated_purchase_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "10(B)",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_exempt_purchase",
+          "code": "sa_11",
+          "name": "11. Exempt purchases",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": 160,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_exempt_purchase_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "11(B)",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_total_purchase",
+          "code": "sa_12",
+          "name": "12. Total Purchases",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": 170,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_total_purchase_base",
+              "label": "base",
+              "engine": "aggregation",
+              "formula": "sa_7.base + sa_8.base + sa_9.base + sa_10.base + sa_11.base",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_line_total_purchase_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "sa_7.tax + sa_8.tax + sa_9.tax",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_total_vat_due_for_current_period",
+          "code": "sa_13",
+          "name": "13. Total VAT due for current period",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": 180,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_total_vat_due_for_current_period_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "sa_6.tax - sa_12.tax",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_corrections_from_previous_period",
+          "code": "sa_14",
+          "name": "14. Corrections from previous period (between +- SAR 5000)",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": 190,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_corrections_from_previous_period_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "14(T)",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_vat_credit_carried_forward_from_previous_period",
+          "code": "sa_15",
+          "name": "15. VAT credit carried forward from previous period",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": 200,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_vat_credit_carried_forward_from_previous_period_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "15(T)",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_line_net_vat_due",
+          "code": "sa_16",
+          "name": "16. Net VAT due (or claim)",
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 210,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_line_net_vat_due_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "sa_13.tax + sa_14.tax + sa_15.tax",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_withholding_tax",
+      "name": "Withholding Return",
+      "countryXmlid": "base.sa",
+      "countryCode": "SA",
+      "rootReportXmlid": "account.generic_tax_report",
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "sequence": null,
+      "columns": [
+        {
+          "xmlid": "tax_report_withholding_tax_base",
+          "name": "Base",
+          "expressionLabel": "base",
+          "sequence": null
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_tax",
+          "name": "Tax",
+          "expressionLabel": "tax",
+          "sequence": null
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "tax_report_withholding_tax_line_rent",
+          "code": "sa_1w",
+          "name": " 1. Rent (5%)",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": null,
+          "foldability": "foldable",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_line_rent_base",
+              "label": "base",
+              "engine": "aggregation",
+              "formula": "sa_1w_g.base + sa_1w_d.base",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_line_rent_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "sa_1w_g.tax + sa_1w_d.tax",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_line_rent_g",
+          "code": "sa_1w_g",
+          "name": "a. Gross",
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_withholding_tax_line_rent",
+          "sequence": null,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_line_rent_g_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "1(B)_W_G",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_line_rent_g_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-1(T)_W_G",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_line_rent_d",
+          "code": "sa_1w_d",
+          "name": "b. Deducted",
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_withholding_tax_line_rent",
+          "sequence": null,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_line_rent_d_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "1(B)_W_D",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_line_rent_d_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-1(T)_W_D",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_line_at_af_mf",
+          "code": "sa_2w",
+          "name": " 2. Air tickets, Air freight and Maritime freight (5%)",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": null,
+          "foldability": "foldable",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_line_at_af_mf_base",
+              "label": "base",
+              "engine": "aggregation",
+              "formula": "sa_2w_g.base + sa_2w_d.base",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_line_at_af_mf_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "sa_2w_g.tax + sa_2w_d.tax",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_line_at_af_mf_g",
+          "code": "sa_2w_g",
+          "name": "a. Gross",
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_withholding_tax_line_at_af_mf",
+          "sequence": null,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_line_at_af_mf_g_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "2(B)_W_G",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_line_at_af_mf_g_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-2(T)_W_G",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_line_at_af_mf_d",
+          "code": "sa_2w_d",
+          "name": "b. Deducted",
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_withholding_tax_line_at_af_mf",
+          "sequence": null,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_line_at_af_mf_d_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "2(B)_W_D",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_line_at_af_mf_d_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-2(T)_W_D",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_line_technical_and_consulting_services",
+          "code": "sa_3w",
+          "name": "3. Technical and consulting services and international telecommunication services (5%)",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": null,
+          "foldability": "foldable",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_line_technical_and_consulting_services_base",
+              "label": "base",
+              "engine": "aggregation",
+              "formula": "sa_3w_g.base + sa_3w_d.base",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_line_technical_and_consulting_services_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "sa_3w_g.tax + sa_3w_d.tax",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_line_technical_and_consulting_services_g",
+          "code": "sa_3w_g",
+          "name": "a. Gross",
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_withholding_tax_line_technical_and_consulting_services",
+          "sequence": null,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_line_technical_and_consulting_services_g_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "3(B)_W_G",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_line_technical_and_consulting_services_g_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-3(T)_W_G",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_line_technical_and_consulting_services_d",
+          "code": "sa_3w_d",
+          "name": "b. Deducted",
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_withholding_tax_line_technical_and_consulting_services",
+          "sequence": null,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_line_technical_and_consulting_services_d_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "3(B)_W_D",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_line_technical_and_consulting_services_d_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-3(T)_W_D",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_line_dividends",
+          "code": "sa_4w",
+          "name": "4. Dividends (5%)",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": null,
+          "foldability": "foldable",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_line_dividends_base",
+              "label": "base",
+              "engine": "aggregation",
+              "formula": "sa_4w_g.base + sa_4w_d.base",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_line_dividends_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "sa_4w_g.tax + sa_4w_d.tax",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_line_dividends_g",
+          "code": "sa_4w_g",
+          "name": "a. Gross",
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_withholding_tax_line_dividends",
+          "sequence": null,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_line_dividends_g_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "4(B)_W_G",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_line_dividends_g_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-4(T)_W_G",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_line_dividends_d",
+          "code": "sa_4w_d",
+          "name": "b. Deducted",
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_withholding_tax_line_dividends",
+          "sequence": null,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_line_dividends_d_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "4(B)_W_D",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_line_dividends_d_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-4(T)_W_D",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_line_interest",
+          "code": "sa_5w",
+          "name": "5. Interest on loan, insurance and reinsurance premium (5%)",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": null,
+          "foldability": "foldable",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_line_interest_base",
+              "label": "base",
+              "engine": "aggregation",
+              "formula": "sa_5w_g.base + sa_5w_d.base",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_line_interest_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "sa_5w_g.tax + sa_5w_d.tax",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_line_interest_g",
+          "code": "sa_5w_g",
+          "name": "a. Gross",
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_withholding_tax_line_interest",
+          "sequence": null,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_line_interest_g_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "5(B)_W_G",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_line_interest_g_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-5(T)_W_G",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_line_interest_d",
+          "code": "sa_5w_d",
+          "name": "b. Deducted",
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_withholding_tax_line_interest",
+          "sequence": null,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_line_interest_d_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "5(B)_W_D",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_line_interest_d_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-5(T)_W_D",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_line_royalties",
+          "code": "sa_6w",
+          "name": "6. Royalty (15%)",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": null,
+          "foldability": "foldable",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_line_royalties_base",
+              "label": "base",
+              "engine": "aggregation",
+              "formula": "sa_6w_g.base + sa_6w_d.base",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_line_royalties_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "sa_6w_g.tax + sa_6w_d.tax",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_line_royalties_g",
+          "code": "sa_6w_g",
+          "name": "a. Gross",
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_withholding_tax_line_royalties",
+          "sequence": null,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_line_royalties_g_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "6(B)_W_G",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_line_royalties_g_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-6(T)_W_G",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_line_royalties_d",
+          "code": "sa_6w_d",
+          "name": "b. Deducted",
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_withholding_tax_line_royalties",
+          "sequence": null,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_line_royalties_d_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "6(B)_W_D",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_line_royalties_d_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-6(T)_W_D",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_line_other_payments",
+          "code": "sa_7w",
+          "name": "7. Any other payments (15%)",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": null,
+          "foldability": "foldable",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_line_other_payments_base",
+              "label": "base",
+              "engine": "aggregation",
+              "formula": "sa_7w_g.base + sa_7w_d.base",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_line_other_payments_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "sa_7w_g.tax + sa_7w_d.tax",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_line_other_payments_g",
+          "code": "sa_7w_g",
+          "name": "a. Gross",
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_withholding_tax_line_other_payments",
+          "sequence": null,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_line_other_payments_g_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "7(B)_W_G",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_line_other_payments_g_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-7(T)_W_G",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_line_other_payments_d",
+          "code": "sa_7w_d",
+          "name": "b. Deducted",
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_withholding_tax_line_other_payments",
+          "sequence": null,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_line_other_payments_d_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "7(B)_W_D",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_line_other_payments_d_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-7(T)_W_D",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_line_management_fees",
+          "code": "sa_8w",
+          "name": "8. Management fees (20%)",
+          "hierarchyLevel": 1,
+          "parentXmlid": null,
+          "sequence": null,
+          "foldability": "foldable",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_line_management_fees_base",
+              "label": "base",
+              "engine": "aggregation",
+              "formula": "sa_8w_g.base + sa_8w_d.base",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_line_management_fees_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "sa_8w_g.tax + sa_8w_d.tax",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_line_management_fees_g",
+          "code": "sa_8w_g",
+          "name": "a. Gross",
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_withholding_tax_line_management_fees",
+          "sequence": null,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_line_management_fees_g_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "8(B)_W_G",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_line_management_fees_g_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-8(T)_W_G",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_line_management_fees_d",
+          "code": "sa_8w_d",
+          "name": "b. Deducted",
+          "hierarchyLevel": 0,
+          "parentXmlid": "tax_report_withholding_tax_line_management_fees",
+          "sequence": null,
+          "foldability": "always_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_line_management_fees_d_base",
+              "label": "base",
+              "engine": "tax_tags",
+              "formula": "8(B)_W_D",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_line_management_fees_d_tax",
+              "label": "tax",
+              "engine": "tax_tags",
+              "formula": "-8(T)_W_D",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        },
+        {
+          "xmlid": "tax_report_withholding_tax_line_total",
+          "code": "sa_9w",
+          "name": "9. Total",
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": null,
+          "foldability": "never_unfolded",
+          "expressions": [
+            {
+              "xmlid": "tax_report_withholding_tax_line_total_base",
+              "label": "base",
+              "engine": "aggregation",
+              "formula": "sa_1w.base + sa_2w.base + sa_3w.base + sa_4w.base + sa_5w.base + sa_6w.base + sa_7w.base + sa_8w.base",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            },
+            {
+              "xmlid": "tax_report_withholding_tax_line_total_tax",
+              "label": "tax",
+              "engine": "aggregation",
+              "formula": "sa_1w.tax + sa_2w.tax + sa_3w.tax + sa_4w.tax + sa_5w.tax + sa_6w.tax + sa_7w.tax + sa_8w.tax",
+              "subformula": null,
+              "dateScope": null,
+              "carryoverTarget": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

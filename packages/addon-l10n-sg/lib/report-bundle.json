@@ -1,0 +1,754 @@
+{
+  "xmlid": "tax_report",
+  "name": {
+    "en_US": "Tax Report"
+  },
+  "countryRef": "base.sg",
+  "rootReportRef": "account.generic_tax_report",
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "sequence": 10,
+  "columns": [
+    {
+      "xmlid": "tax_report_balance",
+      "sequence": 20,
+      "name": {
+        "en_US": "Balance"
+      },
+      "expressionLabel": "balance",
+      "figureType": null
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "account_tax_report_line_supplies",
+      "code": null,
+      "name": {
+        "en_US": "Supplies"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 30,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_std_rated_supplies",
+      "code": "BOX1",
+      "name": {
+        "en_US": "Box 1 - Total value of standard-rated supplies"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_supplies",
+      "sequence": 40,
+      "foldability": "never_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_std_rated_supplies_tag",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "BOX1.sub_balance_a + BOX1.sub_balance_b",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "generatedByLineShortcut": false,
+          "references": {
+            "tags": [],
+            "lineCodes": ["BOX1"],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_std_rated_supplies_sub_balance_a",
+          "label": "sub_balance_a",
+          "engine": "tax_tags",
+          "formula": "-Box 1",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "generatedByLineShortcut": false,
+          "references": {
+            "tags": ["Box 1"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        },
+        {
+          "xmlid": "account_tax_report_line_std_rated_supplies_sub_balance_b",
+          "label": "sub_balance_b",
+          "engine": "tax_tags",
+          "formula": "Box 1_P",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "generatedByLineShortcut": false,
+          "references": {
+            "tags": ["Box 1_P"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_zero_rated_supplies",
+      "code": "BOX2",
+      "name": {
+        "en_US": "Box 2 - Total value of zero-rated supplies"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_supplies",
+      "sequence": 50,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_zero_rated_supplies_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-Box 2",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "generatedByLineShortcut": false,
+          "references": {
+            "tags": ["Box 2"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_exempt_supplies",
+      "code": "BOX3",
+      "name": {
+        "en_US": "Box 3 - Total value of exempt supplies"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_supplies",
+      "sequence": 60,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_exempt_supplies_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-Box 3",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "generatedByLineShortcut": false,
+          "references": {
+            "tags": ["Box 3"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_total_supplies",
+      "code": null,
+      "name": {
+        "en_US": "Box 4 - Total value of (1) + (2) + (3)"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_supplies",
+      "sequence": 70,
+      "foldability": "never_unfolded",
+      "aggregationFormula": "BOX1.balance + BOX2.balance + BOX3.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "BOX1.balance + BOX2.balance + BOX3.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "generatedByLineShortcut": true,
+          "references": {
+            "tags": [],
+            "lineCodes": ["BOX1", "BOX2", "BOX3"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_purchases",
+      "code": null,
+      "name": {
+        "en_US": "Taxable Purchases and Imports"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 80,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_total_taxable_purchases",
+      "code": "BOX_5",
+      "name": {
+        "en_US": "Box 5 - Total value of taxable purchases"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_purchases",
+      "sequence": 90,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_total_taxable_purchases_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Box 5",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "generatedByLineShortcut": false,
+          "references": {
+            "tags": ["Box 5"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_taxes",
+      "code": null,
+      "name": {
+        "en_US": "Taxes"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 100,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_output_tax_due",
+      "code": "BOX6",
+      "name": {
+        "en_US": "Box 6 - Output tax due"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_taxes",
+      "sequence": 110,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_output_tax_due_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-Box 6",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "generatedByLineShortcut": false,
+          "references": {
+            "tags": ["Box 6"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_inp_tax_refund_claim",
+      "code": "BOX7",
+      "name": {
+        "en_US": "Box 7 - Less : Input tax and refunds claimed"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_taxes",
+      "sequence": 120,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_inp_tax_refund_claim_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Box 7",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "generatedByLineShortcut": false,
+          "references": {
+            "tags": ["Box 7"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_total_gst_paid_iras",
+      "code": "BOX_8",
+      "name": {
+        "en_US": "Box 8 - Equals : Net GST to be paid to IRAS"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_taxes",
+      "sequence": 130,
+      "foldability": "never_unfolded",
+      "aggregationFormula": "BOX6.balance - BOX7.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "BOX6.balance - BOX7.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "generatedByLineShortcut": true,
+          "references": {
+            "tags": [],
+            "lineCodes": ["BOX6", "BOX7"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_applicable",
+      "code": null,
+      "name": {
+        "en_US": "Applicable to Taxable Persons under Major Exported Scheme / Approved 3rd Party Logistics Company / Other Approved Schemes Only"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 140,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_applicable_goods_imported_value",
+      "code": "BOX_9",
+      "name": {
+        "en_US": "Box 9 - Total value of goods imported under this scheme"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_applicable",
+      "sequence": 150,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_applicable_goods_imported_value_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Box 9",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "generatedByLineShortcut": false,
+          "references": {
+            "tags": ["Box 9"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_claims",
+      "code": null,
+      "name": {
+        "en_US": "Did you make the following claims in Box 7?"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 160,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_claim_refunded_to_tourist",
+      "code": "BOX_10",
+      "name": {
+        "en_US": "Box 10 - Did you claim for GST you had refunded to tourist?"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_claims",
+      "sequence": 170,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_claim_refunded_to_tourist_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Box 10",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "generatedByLineShortcut": false,
+          "references": {
+            "tags": ["Box 10"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_claim_reverse_charge",
+      "code": "BOX_11",
+      "name": {
+        "en_US": "Box 11 - Did you make any bad debt relief claims and/or refund claims for reverse charge transactions?"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_claims",
+      "sequence": 180,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_claim_reverse_charge_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Box 11",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "generatedByLineShortcut": false,
+          "references": {
+            "tags": ["Box 11"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_claim_pre_registration",
+      "code": "BOX_12",
+      "name": {
+        "en_US": "Box 12 - Did you make any pre-registration input tax claims?"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_claims",
+      "sequence": 190,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_claim_pre_registration_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Box 12",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "generatedByLineShortcut": false,
+          "references": {
+            "tags": ["Box 12"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_revenues",
+      "code": null,
+      "name": {
+        "en_US": "Revenue"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 200,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_revenues_accounting_period",
+      "code": "BOX_13",
+      "name": {
+        "en_US": "Box 13 - Revenue for the accounting period"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_revenues",
+      "sequence": 210,
+      "foldability": "never_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_revenues_accounting_period_formula",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "REV.balance",
+          "subformula": "cross_report(account_reports.profit_and_loss)",
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "generatedByLineShortcut": false,
+          "references": {
+            "tags": [],
+            "lineCodes": ["REV"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_revenues_reverse_charge",
+      "code": "BOX_14",
+      "name": {
+        "en_US": "Box 14 - Did you import services and/or low-value goods subject to GST under Reverse Charge?"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_revenues",
+      "sequence": 220,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_revenues_reverse_charge_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Box 14",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "generatedByLineShortcut": false,
+          "references": {
+            "tags": ["Box 14"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_revenues_electronic_marketplace",
+      "code": "BOX_15",
+      "name": {
+        "en_US": "Box 15 - Did you operate an electronic marketplace to supply remote services subject to GST on behalf on third-party suppliers?"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_revenues",
+      "sequence": 230,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_revenues_electronic_marketplace_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-Box 15",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "generatedByLineShortcut": false,
+          "references": {
+            "tags": ["Box 15"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_revenues_electronic_marketplace_redeliver",
+      "code": "BOX_16",
+      "name": {
+        "en_US": "Box 16 - Did you operate as a redeliverer, or an electronic marketplace to supply imported low-value goods subject to GST on behalf of third-party suppliers?"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_revenues",
+      "sequence": 240,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_revenues_electronic_marketplace_redeliver_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-Box 16",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "generatedByLineShortcut": false,
+          "references": {
+            "tags": ["Box 16"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_revenues_low_value_good_supply",
+      "code": "BOX_17",
+      "name": {
+        "en_US": "Box 17 - Did you make your own supply of imported low-value goods that is subject to GST?"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_revenues",
+      "sequence": 250,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_revenues_low_value_good_supply_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-Box 17",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "generatedByLineShortcut": false,
+          "references": {
+            "tags": ["Box 17"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_deferment",
+      "code": null,
+      "name": {
+        "en_US": "Import GST Deferment Scheme"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 260,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": []
+    },
+    {
+      "xmlid": "account_tax_report_line_deferment_net_gst",
+      "code": "BOX_18",
+      "name": {
+        "en_US": "Box 18 - Net GST per box 8 above"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_deferment",
+      "sequence": 270,
+      "foldability": "never_unfolded",
+      "aggregationFormula": "BOX_8.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "BOX_8.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "generatedByLineShortcut": true,
+          "references": {
+            "tags": [],
+            "lineCodes": ["BOX_8"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_deferment_import_gst",
+      "code": "BOX_19",
+      "name": {
+        "en_US": "Box 19 - Add: Deferred Import GST payable"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_deferment",
+      "sequence": 280,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_deferment_import_gst_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Box 19",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "generatedByLineShortcut": false,
+          "references": {
+            "tags": ["Box 19"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_deferment_total_18_19",
+      "code": "BOX_20",
+      "name": {
+        "en_US": "Box 20 - Total Value of (18) + (19)"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_deferment",
+      "sequence": 290,
+      "foldability": "never_unfolded",
+      "aggregationFormula": "BOX_18.balance + BOX_19.balance",
+      "expressions": [
+        {
+          "xmlid": null,
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "BOX_18.balance + BOX_19.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "generatedByLineShortcut": true,
+          "references": {
+            "tags": [],
+            "lineCodes": ["BOX_18", "BOX_19"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "account_tax_report_line_deferment_total_good_imported",
+      "code": "BOX_21",
+      "name": {
+        "en_US": "Box 21 - Total value of goods imported under this scheme"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": "account_tax_report_line_deferment",
+      "sequence": 300,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "expressions": [
+        {
+          "xmlid": "account_tax_report_line_deferment_total_good_imported_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "Box 21",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "generatedByLineShortcut": false,
+          "references": {
+            "tags": ["Box 21"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

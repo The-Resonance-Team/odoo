@@ -1,0 +1,593 @@
+{
+  "xmlid": "tax_report_vat",
+  "name": {
+    "en_US": "VAT Report",
+    "sr_Latn": "Izveštaj o PDV-u"
+  },
+  "countryRef": "base.rs",
+  "rootReportRef": "account.generic_tax_report",
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "sequence": 10,
+  "columns": [
+    {
+      "xmlid": "tax_report_vat_balance",
+      "sequence": 20,
+      "name": {
+        "en_US": "Balance",
+        "sr_Latn": "Balans"
+      },
+      "expressionLabel": "balance",
+      "figureType": "monetary"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "tax_report_title_operations",
+      "code": null,
+      "name": {
+        "en_US": "Amount of fee without VAT",
+        "sr_Latn": "Iznos naknade bez PDV-a"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 30,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_title_operations_turnover",
+      "code": null,
+      "name": {
+        "en_US": "I. Trade of goods and services",
+        "sr_Latn": "I. Trgovina robom i uslugama"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_operations",
+      "sequence": 40,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_001",
+      "code": "c001",
+      "name": {
+        "en_US": "001 - Turnover of goods and services exempt from VAT with the right to deduct previous tax",
+        "sr_Latn": "001 - Promet dobara i usluga koji je oslobođen PDV sa pravom na odbitak prethodnog poreza"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "tax_report_title_operations_turnover",
+      "sequence": 50,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_001_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-001",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["001"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_002",
+      "code": "c002",
+      "name": {
+        "en_US": "002 - Turnover of goods and services exempt from VAT without the right to deduct previous tax",
+        "sr_Latn": "002 - Promet dobara i usluga koji je oslobođen PDV bez prava na odbitak prethodnog poreza"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "tax_report_title_operations_turnover",
+      "sequence": 60,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_002_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-002",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["002"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_003",
+      "code": "c003",
+      "name": {
+        "en_US": "003 - Turnover of goods and services at the general rate",
+        "sr_Latn": "003 - Promet dobara i usluga po opštoj stopi"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "tax_report_title_operations_turnover",
+      "sequence": 70,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_003_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-003",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["003"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_004",
+      "code": "c004",
+      "name": {
+        "en_US": "004 - Turnover of goods and services at the special rate",
+        "sr_Latn": "004 - Promet dobara i usluga po posebnoj stopi"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "tax_report_title_operations_turnover",
+      "sequence": 80,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_004_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-004",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["004"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_005",
+      "code": "c005",
+      "name": {
+        "en_US": "005 - Total (001 + 002 + 003 + 004)",
+        "sr_Latn": "005 - ZBIR (001 + 002 + 003 + 004)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "tax_report_title_operations_turnover",
+      "sequence": 90,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_005_formula",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "c001.balance + c002.balance + c003.balance + c004.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["c001", "c002", "c003", "c004"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_title_operations_previous_tax",
+      "code": null,
+      "name": {
+        "en_US": "II. Previous Tax",
+        "sr_Latn": "II. Prethodni porez"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_operations",
+      "sequence": 100,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_006",
+      "code": "c006",
+      "name": {
+        "en_US": "006 - Previous tax paid upon import",
+        "sr_Latn": "006 - Prethodni porez plaćen prilikom uvoza"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "tax_report_title_operations_previous_tax",
+      "sequence": 110,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_006_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "006",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["006"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_007",
+      "code": "c007",
+      "name": {
+        "en_US": "007 - VAT Compensation paid to the farmer",
+        "sr_Latn": "007 - PDV Nadoknada plaćena poljoprivredniku"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "tax_report_title_operations_previous_tax",
+      "sequence": 120,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_007_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "007",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["007"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_008",
+      "code": "c008",
+      "name": {
+        "en_US": "008 - Previous tax, except for the previous tax with item no. 6. and 7",
+        "sr_Latn": "008 - Prethodni porez, osim prethodnog poreza sa red. br. 6. i 7"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "tax_report_title_operations_previous_tax",
+      "sequence": 130,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_008_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "008",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["008"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_009",
+      "code": "c009",
+      "name": {
+        "en_US": "009 - Total (006 + 007 + 008)",
+        "sr_Latn": "009 - ZBIR (006 + 007 + 008)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "tax_report_title_operations_previous_tax",
+      "sequence": 140,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_009_formula",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "c006.balance + c007.balance + c008.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["c006", "c007", "c008"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_title_VAT",
+      "code": null,
+      "name": {
+        "en_US": "VAT",
+        "sr_Latn": "PDV"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 150,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_title_VAT_turnover",
+      "code": null,
+      "name": {
+        "en_US": "I. Trade of goods and services",
+        "sr_Latn": "I. Trgovina robom i uslugama"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_VAT",
+      "sequence": 160,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_103",
+      "code": "c103",
+      "name": {
+        "en_US": "103 - Turnover of goods and services at the general rate",
+        "sr_Latn": "103 - Promet roba i usluga po opštem kursu"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "tax_report_title_VAT_turnover",
+      "sequence": 170,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_103_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-103",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["103"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_104",
+      "code": "c104",
+      "name": {
+        "en_US": "104 - Turnover of goods and services at the special rate",
+        "sr_Latn": "104 - Promet roba i usluga po posebnoj stopi"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "tax_report_title_VAT_turnover",
+      "sequence": 180,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_104_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-104",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["104"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_105",
+      "code": "c105",
+      "name": {
+        "en_US": "105 - Total (103 + 104)",
+        "sr_Latn": "105 - Ukupno (103 + 104)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "tax_report_title_VAT_turnover",
+      "sequence": 190,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_105_formula",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "c103.balance + c104.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["c103", "c104"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_title_VAT_previous_tax",
+      "code": null,
+      "name": {
+        "en_US": "II. Previous Tax",
+        "sr_Latn": "II. Prethodni porez"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_VAT",
+      "sequence": 200,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_106",
+      "code": "c106",
+      "name": {
+        "en_US": "106 - Previous tax paid upon import",
+        "sr_Latn": "106 - Prethodni porez plaćen pri uvozu"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "tax_report_title_VAT_previous_tax",
+      "sequence": 210,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_106_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "106",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["106"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_107",
+      "code": "c107",
+      "name": {
+        "en_US": "107 - VAT Compensation paid to the farmer",
+        "sr_Latn": "107 - PDV Naknada plaćena poljoprivredniku"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "tax_report_title_VAT_previous_tax",
+      "sequence": 220,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_107_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "107",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["107"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_108",
+      "code": "c108",
+      "name": {
+        "en_US": "108 - Previous tax, except for the previous tax with item no. 6. and 7",
+        "sr_Latn": "108 - Prethodni porez, osim prethodnog poreza sa br. 6. i 7"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "tax_report_title_VAT_previous_tax",
+      "sequence": 230,
+      "foldability": "always_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_108_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "108",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["108"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_line_109",
+      "code": "c109",
+      "name": {
+        "en_US": "109 - Total (106 + 107 + 108)",
+        "sr_Latn": "109 - Ukupno (106 + 107 + 108)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "tax_report_title_VAT_previous_tax",
+      "sequence": 240,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_109_formula",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "c106.balance + c107.balance + c108.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["c106", "c107", "c108"],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_title_VAT_liability",
+      "code": null,
+      "name": {
+        "en_US": "III. Tax liability",
+        "sr_Latn": "III. Poreska obaveza"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "tax_report_title_VAT",
+      "sequence": 250,
+      "foldability": "always_unfolded",
+      "expressions": []
+    },
+    {
+      "xmlid": "tax_report_line_110",
+      "code": "c110",
+      "name": {
+        "en_US": "110 - Amount of VAT in tax period (105 - 109)",
+        "sr_Latn": "110 - Iznos PDV-a u poreskom periodu (105 - 109)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "tax_report_title_VAT_liability",
+      "sequence": 260,
+      "foldability": "never_unfolded",
+      "expressions": [
+        {
+          "xmlid": "tax_report_line_110_formula",
+          "label": "balance",
+          "engine": "aggregation",
+          "formula": "c105.balance - c109.balance",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [],
+            "lineCodes": ["c105", "c109"],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

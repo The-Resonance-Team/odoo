@@ -1,0 +1,1776 @@
+{
+  "provenance": {
+    "module": "l10n_ug",
+    "odooCommit": "67611077d3ee",
+    "source": "data/account_tax_report_data.xml",
+    "note": "Plain <odoo>: no auto_sequence, so all sequence fields are 0."
+  },
+  "counts": {
+    "reports": 3,
+    "columns": 4,
+    "lines": 42,
+    "expressions": 62,
+    "tax_tags": 33,
+    "aggregation": 19,
+    "external": 10
+  },
+  "reports": [
+    {
+      "xmlid": "section_CD",
+      "name": {
+        "en_US": "Sections C and D"
+      },
+      "countryRef": "base.ug",
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "rootReportRef": null,
+      "useSections": false,
+      "sectionReportRefs": [],
+      "sequence": 0,
+      "documentOrder": 1,
+      "columns": [
+        {
+          "xmlid": "section_CD_base",
+          "name": {
+            "en_US": "Amounts"
+          },
+          "expressionLabel": "base",
+          "figureType": "monetary",
+          "sequence": 0,
+          "documentOrder": 2
+        },
+        {
+          "xmlid": "section_CD_tax",
+          "name": {
+            "en_US": "VAT Charged"
+          },
+          "expressionLabel": "tax",
+          "figureType": "monetary",
+          "sequence": 0,
+          "documentOrder": 3
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "C",
+          "code": null,
+          "name": {
+            "en_US": "Section C - Sales (Goods and Services)"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 0,
+          "foldability": "always_unfolded",
+          "documentOrder": 4,
+          "expressions": [],
+          "children": [
+            {
+              "xmlid": "C1",
+              "code": "UG_TAX_C1",
+              "name": {
+                "en_US": "1. Zero Rated Sales Local"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "C",
+              "sequence": 0,
+              "foldability": "always_unfolded",
+              "documentOrder": 5,
+              "expressions": [
+                {
+                  "xmlid": "C1_base",
+                  "label": "base",
+                  "engine": "tax_tags",
+                  "formula": "-C1_base",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 6,
+                  "references": {
+                    "tags": ["C1_base"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "C2",
+              "code": "UG_TAX_C2",
+              "name": {
+                "en_US": "2. Zero Rated Sales Export"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "C",
+              "sequence": 0,
+              "foldability": "always_unfolded",
+              "documentOrder": 7,
+              "expressions": [
+                {
+                  "xmlid": "C2_base",
+                  "label": "base",
+                  "engine": "tax_tags",
+                  "formula": "-C2_base",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 8,
+                  "references": {
+                    "tags": ["C2_base"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "C3",
+              "code": "UG_TAX_C3",
+              "name": {
+                "en_US": "3. Exempt Local Sales"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "C",
+              "sequence": 0,
+              "foldability": "always_unfolded",
+              "documentOrder": 9,
+              "expressions": [
+                {
+                  "xmlid": "C3_base",
+                  "label": "base",
+                  "engine": "tax_tags",
+                  "formula": "-C3_base",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 10,
+                  "references": {
+                    "tags": ["C3_base"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "C4",
+              "code": "UG_TAX_C4",
+              "name": {
+                "en_US": "4. Standard Rated Sales Charged"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "C",
+              "sequence": 0,
+              "foldability": "always_unfolded",
+              "documentOrder": 11,
+              "expressions": [
+                {
+                  "xmlid": "C4_base",
+                  "label": "base",
+                  "engine": "tax_tags",
+                  "formula": "-C4_base",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 12,
+                  "references": {
+                    "tags": ["C4_base"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                },
+                {
+                  "xmlid": "C4_tax",
+                  "label": "tax",
+                  "engine": "tax_tags",
+                  "formula": "-C4_tax",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 13,
+                  "references": {
+                    "tags": ["C4_tax"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "C5",
+              "code": "UG_TAX_C5",
+              "name": {
+                "en_US": "5. Standard Rated Sales Deemed"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "C",
+              "sequence": 0,
+              "foldability": "always_unfolded",
+              "documentOrder": 14,
+              "expressions": [
+                {
+                  "xmlid": "C5_base",
+                  "label": "base",
+                  "engine": "tax_tags",
+                  "formula": "-C5_base",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 15,
+                  "references": {
+                    "tags": ["C5_base"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                },
+                {
+                  "xmlid": "C5_tax",
+                  "label": "tax",
+                  "engine": "tax_tags",
+                  "formula": "-C5_tax",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 16,
+                  "references": {
+                    "tags": ["C5_tax"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "C6",
+              "code": "UG_TAX_C6",
+              "name": {
+                "en_US": "6. Capital goods sold (Business Assets) Charged"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "C",
+              "sequence": 0,
+              "foldability": "always_unfolded",
+              "documentOrder": 17,
+              "expressions": [
+                {
+                  "xmlid": "C6_base",
+                  "label": "base",
+                  "engine": "tax_tags",
+                  "formula": "-C6_base",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 18,
+                  "references": {
+                    "tags": ["C6_base"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                },
+                {
+                  "xmlid": "C6_tax",
+                  "label": "tax",
+                  "engine": "tax_tags",
+                  "formula": "-C6_tax",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 19,
+                  "references": {
+                    "tags": ["C6_tax"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "C7",
+              "code": "UG_TAX_C7",
+              "name": {
+                "en_US": "7. Capital goods sold (Business Assets) Deemed"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "C",
+              "sequence": 0,
+              "foldability": "always_unfolded",
+              "documentOrder": 20,
+              "expressions": [
+                {
+                  "xmlid": "C7_base",
+                  "label": "base",
+                  "engine": "tax_tags",
+                  "formula": "-C7_base",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 21,
+                  "references": {
+                    "tags": ["C7_base"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                },
+                {
+                  "xmlid": "C7_tax",
+                  "label": "tax",
+                  "engine": "tax_tags",
+                  "formula": "-C7_tax",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 22,
+                  "references": {
+                    "tags": ["C7_tax"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "C8",
+              "code": "UG_TAX_C8",
+              "name": {
+                "en_US": "8. Total Output tax"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "C",
+              "sequence": 0,
+              "foldability": "never_unfolded",
+              "documentOrder": 23,
+              "expressions": [
+                {
+                  "xmlid": "C8_tax",
+                  "label": "tax",
+                  "engine": "aggregation",
+                  "formula": "UG_TAX_C4.tax + UG_TAX_C6.tax",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 24,
+                  "references": {
+                    "tags": [],
+                    "lineCodes": ["UG_TAX_C4", "UG_TAX_C6"],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "C9",
+              "code": null,
+              "name": {
+                "en_US": "9. Adjustments to Output tax"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "C",
+              "sequence": 0,
+              "foldability": "always_unfolded",
+              "documentOrder": 25,
+              "expressions": [],
+              "children": [
+                {
+                  "xmlid": "C9_i",
+                  "code": "UG_TAX_C9_i",
+                  "name": {
+                    "en_US": "i. Imported Services"
+                  },
+                  "hierarchyLevel": 5,
+                  "parentXmlid": "C9",
+                  "sequence": 0,
+                  "foldability": "always_unfolded",
+                  "documentOrder": 26,
+                  "expressions": [
+                    {
+                      "xmlid": "C9_i_base",
+                      "label": "base",
+                      "engine": "tax_tags",
+                      "formula": "-C9_i_base",
+                      "subformula": null,
+                      "figureType": null,
+                      "dateScope": "strict_range",
+                      "carryoverTarget": null,
+                      "documentOrder": 27,
+                      "references": {
+                        "tags": ["C9_i_base"],
+                        "lineCodes": [],
+                        "accountCodes": []
+                      }
+                    },
+                    {
+                      "xmlid": "C9_i_tax",
+                      "label": "tax",
+                      "engine": "tax_tags",
+                      "formula": "-C9_i_tax",
+                      "subformula": null,
+                      "figureType": null,
+                      "dateScope": "strict_range",
+                      "carryoverTarget": null,
+                      "documentOrder": 28,
+                      "references": {
+                        "tags": ["C9_i_tax"],
+                        "lineCodes": [],
+                        "accountCodes": []
+                      }
+                    }
+                  ],
+                  "children": []
+                },
+                {
+                  "xmlid": "C9_ii",
+                  "code": "UG_TAX_C9_ii",
+                  "name": {
+                    "en_US": "ii. VAT deferred at Importation"
+                  },
+                  "hierarchyLevel": 5,
+                  "parentXmlid": "C9",
+                  "sequence": 0,
+                  "foldability": "always_unfolded",
+                  "documentOrder": 29,
+                  "expressions": [
+                    {
+                      "xmlid": "C9_ii_base",
+                      "label": "base",
+                      "engine": "tax_tags",
+                      "formula": "-C9_ii_base",
+                      "subformula": null,
+                      "figureType": null,
+                      "dateScope": "strict_range",
+                      "carryoverTarget": null,
+                      "documentOrder": 30,
+                      "references": {
+                        "tags": ["C9_ii_base"],
+                        "lineCodes": [],
+                        "accountCodes": []
+                      }
+                    },
+                    {
+                      "xmlid": "C9_ii_tax",
+                      "label": "tax",
+                      "engine": "tax_tags",
+                      "formula": "-C9_ii_tax",
+                      "subformula": null,
+                      "figureType": null,
+                      "dateScope": "strict_range",
+                      "carryoverTarget": null,
+                      "documentOrder": 31,
+                      "references": {
+                        "tags": ["C9_ii_tax"],
+                        "lineCodes": [],
+                        "accountCodes": []
+                      }
+                    }
+                  ],
+                  "children": []
+                },
+                {
+                  "xmlid": "C9_iii",
+                  "code": "UG_TAX_C9_iii",
+                  "name": {
+                    "en_US": "iii. Tax Charge due to bad debts recovered"
+                  },
+                  "hierarchyLevel": 5,
+                  "parentXmlid": "C9",
+                  "sequence": 0,
+                  "foldability": "never_unfolded",
+                  "documentOrder": 32,
+                  "expressions": [
+                    {
+                      "xmlid": "C9_iii_tax",
+                      "label": "tax",
+                      "engine": "external",
+                      "formula": "most_recent",
+                      "subformula": "editable;rounding=2",
+                      "figureType": null,
+                      "dateScope": "strict_range",
+                      "carryoverTarget": null,
+                      "documentOrder": 33,
+                      "references": {
+                        "tags": [],
+                        "lineCodes": [],
+                        "accountCodes": []
+                      }
+                    }
+                  ],
+                  "children": []
+                },
+                {
+                  "xmlid": "C9_iv",
+                  "code": "UG_TAX_C9_iv",
+                  "name": {
+                    "en_US": "iv. Tax Charge due to change of Accounting method"
+                  },
+                  "hierarchyLevel": 5,
+                  "parentXmlid": "C9",
+                  "sequence": 0,
+                  "foldability": "never_unfolded",
+                  "documentOrder": 34,
+                  "expressions": [
+                    {
+                      "xmlid": "C9_iv_tax",
+                      "label": "tax",
+                      "engine": "external",
+                      "formula": "most_recent",
+                      "subformula": "editable;rounding=2",
+                      "figureType": null,
+                      "dateScope": "strict_range",
+                      "carryoverTarget": null,
+                      "documentOrder": 35,
+                      "references": {
+                        "tags": [],
+                        "lineCodes": [],
+                        "accountCodes": []
+                      }
+                    }
+                  ],
+                  "children": []
+                },
+                {
+                  "xmlid": "C9_v",
+                  "code": "UG_TAX_C9_v",
+                  "name": {
+                    "en_US": "v. Tax Charge due to end of year apportionment of input tax"
+                  },
+                  "hierarchyLevel": 5,
+                  "parentXmlid": "C9",
+                  "sequence": 0,
+                  "foldability": "never_unfolded",
+                  "documentOrder": 36,
+                  "expressions": [
+                    {
+                      "xmlid": "C9_v_tax",
+                      "label": "tax",
+                      "engine": "external",
+                      "formula": "most_recent",
+                      "subformula": "editable;rounding=2",
+                      "figureType": null,
+                      "dateScope": "strict_range",
+                      "carryoverTarget": null,
+                      "documentOrder": 37,
+                      "references": {
+                        "tags": [],
+                        "lineCodes": [],
+                        "accountCodes": []
+                      }
+                    }
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "xmlid": "C10",
+              "code": "UG_TAX_C10",
+              "name": {
+                "en_US": "10. Total Tax Charged for the Period"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "C",
+              "sequence": 0,
+              "foldability": "never_unfolded",
+              "documentOrder": 38,
+              "expressions": [
+                {
+                  "xmlid": "C10_tax",
+                  "label": "tax",
+                  "engine": "aggregation",
+                  "formula": "UG_TAX_C8.tax + UG_TAX_C9_i.tax + UG_TAX_C9_ii.tax + UG_TAX_C9_iii.tax + UG_TAX_C9_iv.tax + UG_TAX_C9_v.tax",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 39,
+                  "references": {
+                    "tags": [],
+                    "lineCodes": [
+                      "UG_TAX_C8",
+                      "UG_TAX_C9_i",
+                      "UG_TAX_C9_ii",
+                      "UG_TAX_C9_iii",
+                      "UG_TAX_C9_iv",
+                      "UG_TAX_C9_v"
+                    ],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            }
+          ]
+        },
+        {
+          "xmlid": "D",
+          "code": null,
+          "name": {
+            "en_US": "Section D - Purchases (Goods and Services)"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 0,
+          "foldability": "always_unfolded",
+          "documentOrder": 40,
+          "expressions": [],
+          "children": [
+            {
+              "xmlid": "D11",
+              "code": "UG_TAX_D11",
+              "name": {
+                "en_US": "11. Zero Rated Purchases Local"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "D",
+              "sequence": 0,
+              "foldability": "always_unfolded",
+              "documentOrder": 41,
+              "expressions": [
+                {
+                  "xmlid": "D11_base",
+                  "label": "base",
+                  "engine": "tax_tags",
+                  "formula": "D11_base",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 42,
+                  "references": {
+                    "tags": ["D11_base"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "D12",
+              "code": "UG_TAX_D12",
+              "name": {
+                "en_US": "12. Zero Rated Purchases Export"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "D",
+              "sequence": 0,
+              "foldability": "always_unfolded",
+              "documentOrder": 43,
+              "expressions": [
+                {
+                  "xmlid": "D12_base",
+                  "label": "base",
+                  "engine": "tax_tags",
+                  "formula": "D12_base",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 44,
+                  "references": {
+                    "tags": ["D12_base"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "D13",
+              "code": "UG_TAX_D13",
+              "name": {
+                "en_US": "13. Standard Rated Purchases Local VAT Incurred"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "D",
+              "sequence": 0,
+              "foldability": "always_unfolded",
+              "documentOrder": 45,
+              "expressions": [
+                {
+                  "xmlid": "D13_base",
+                  "label": "base",
+                  "engine": "tax_tags",
+                  "formula": "D13_base",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 46,
+                  "references": {
+                    "tags": ["D13_base"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                },
+                {
+                  "xmlid": "D13_tax",
+                  "label": "tax",
+                  "engine": "tax_tags",
+                  "formula": "D13_tax",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 47,
+                  "references": {
+                    "tags": ["D13_tax"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "D14",
+              "code": "UG_TAX_D14",
+              "name": {
+                "en_US": "14. Standard Rated Purchases Local VAT Deemed"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "D",
+              "sequence": 0,
+              "foldability": "always_unfolded",
+              "documentOrder": 48,
+              "expressions": [
+                {
+                  "xmlid": "D14_base",
+                  "label": "base",
+                  "engine": "tax_tags",
+                  "formula": "D14_base",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 49,
+                  "references": {
+                    "tags": ["D14_base"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                },
+                {
+                  "xmlid": "D14_tax",
+                  "label": "tax",
+                  "engine": "tax_tags",
+                  "formula": "D14_tax",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 50,
+                  "references": {
+                    "tags": ["D14_tax"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "D15",
+              "code": "UG_TAX_D15",
+              "name": {
+                "en_US": "15. Standard Rated Imports (Goods) VAT Incurred"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "D",
+              "sequence": 0,
+              "foldability": "always_unfolded",
+              "documentOrder": 51,
+              "expressions": [
+                {
+                  "xmlid": "D15_base",
+                  "label": "base",
+                  "engine": "tax_tags",
+                  "formula": "D15_base",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 52,
+                  "references": {
+                    "tags": ["D15_base"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                },
+                {
+                  "xmlid": "D15_tax",
+                  "label": "tax",
+                  "engine": "tax_tags",
+                  "formula": "D15_tax",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 53,
+                  "references": {
+                    "tags": ["D15_tax"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "D16",
+              "code": "UG_TAX_D16",
+              "name": {
+                "en_US": "16. Standard Rated Imports (Goods) VAT Deferred"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "D",
+              "sequence": 0,
+              "foldability": "always_unfolded",
+              "documentOrder": 54,
+              "expressions": [
+                {
+                  "xmlid": "D16_base",
+                  "label": "base",
+                  "engine": "tax_tags",
+                  "formula": "D16_base",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 55,
+                  "references": {
+                    "tags": ["D16_base"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                },
+                {
+                  "xmlid": "D16_tax",
+                  "label": "tax",
+                  "engine": "tax_tags",
+                  "formula": "D16_tax",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 56,
+                  "references": {
+                    "tags": ["D16_tax"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "D17",
+              "code": "UG_TAX_D17",
+              "name": {
+                "en_US": "17. Administrative Expenses VAT Incurred"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "D",
+              "sequence": 0,
+              "foldability": "always_unfolded",
+              "documentOrder": 57,
+              "expressions": [
+                {
+                  "xmlid": "D17_base",
+                  "label": "base",
+                  "engine": "tax_tags",
+                  "formula": "D17_base",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 58,
+                  "references": {
+                    "tags": ["D17_base"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                },
+                {
+                  "xmlid": "D17_tax",
+                  "label": "tax",
+                  "engine": "tax_tags",
+                  "formula": "D17_tax",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 59,
+                  "references": {
+                    "tags": ["D17_tax"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "D18",
+              "code": "UG_TAX_D18",
+              "name": {
+                "en_US": "18. Capital goods bought (Business Assets) VAT Incurred"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "D",
+              "sequence": 0,
+              "foldability": "always_unfolded",
+              "documentOrder": 60,
+              "expressions": [
+                {
+                  "xmlid": "D18_base",
+                  "label": "base",
+                  "engine": "tax_tags",
+                  "formula": "D18_base",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 61,
+                  "references": {
+                    "tags": ["D18_base"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                },
+                {
+                  "xmlid": "D18_tax",
+                  "label": "tax",
+                  "engine": "tax_tags",
+                  "formula": "D18_tax",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 62,
+                  "references": {
+                    "tags": ["D18_tax"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "D19",
+              "code": "UG_TAX_D19",
+              "name": {
+                "en_US": "19. Capital goods bought (Business Assets) VAT Deemed"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "D",
+              "sequence": 0,
+              "foldability": "always_unfolded",
+              "documentOrder": 63,
+              "expressions": [
+                {
+                  "xmlid": "D19_base",
+                  "label": "base",
+                  "engine": "tax_tags",
+                  "formula": "D19_base",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 64,
+                  "references": {
+                    "tags": ["D19_base"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                },
+                {
+                  "xmlid": "D19_tax",
+                  "label": "tax",
+                  "engine": "tax_tags",
+                  "formula": "D19_tax",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 65,
+                  "references": {
+                    "tags": ["D19_tax"],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "D20",
+              "code": "UG_TAX_D20",
+              "name": {
+                "en_US": "20. Total Input tax"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "D",
+              "sequence": 0,
+              "foldability": "never_unfolded",
+              "documentOrder": 66,
+              "expressions": [
+                {
+                  "xmlid": "D20_tax",
+                  "label": "tax",
+                  "engine": "aggregation",
+                  "formula": "UG_TAX_D13.tax + UG_TAX_D15.tax + UG_TAX_D17.tax + UG_TAX_D18.tax",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 67,
+                  "references": {
+                    "tags": [],
+                    "lineCodes": ["UG_TAX_D13", "UG_TAX_D15", "UG_TAX_D17", "UG_TAX_D18"],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "D21",
+              "code": null,
+              "name": {
+                "en_US": "21. Adjustment of input tax"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "D",
+              "sequence": 0,
+              "foldability": "always_unfolded",
+              "documentOrder": 68,
+              "expressions": [],
+              "children": [
+                {
+                  "xmlid": "D21_i",
+                  "code": "UG_TAX_D21_i",
+                  "name": {
+                    "en_US": "i. Imported Services"
+                  },
+                  "hierarchyLevel": 5,
+                  "parentXmlid": "D21",
+                  "sequence": 0,
+                  "foldability": "always_unfolded",
+                  "documentOrder": 69,
+                  "expressions": [
+                    {
+                      "xmlid": "D21_i_base",
+                      "label": "base",
+                      "engine": "tax_tags",
+                      "formula": "D21_i_base",
+                      "subformula": null,
+                      "figureType": null,
+                      "dateScope": "strict_range",
+                      "carryoverTarget": null,
+                      "documentOrder": 70,
+                      "references": {
+                        "tags": ["D21_i_base"],
+                        "lineCodes": [],
+                        "accountCodes": []
+                      }
+                    },
+                    {
+                      "xmlid": "D21_i_tax",
+                      "label": "tax",
+                      "engine": "tax_tags",
+                      "formula": "D21_i_tax",
+                      "subformula": null,
+                      "figureType": null,
+                      "dateScope": "strict_range",
+                      "carryoverTarget": null,
+                      "documentOrder": 71,
+                      "references": {
+                        "tags": ["D21_i_tax"],
+                        "lineCodes": [],
+                        "accountCodes": []
+                      }
+                    }
+                  ],
+                  "children": []
+                },
+                {
+                  "xmlid": "D21_ii",
+                  "code": "UG_TAX_D21_ii",
+                  "name": {
+                    "en_US": "ii. Deferred VAT discharged (permitted by Commissioner General)"
+                  },
+                  "hierarchyLevel": 5,
+                  "parentXmlid": "D21",
+                  "sequence": 0,
+                  "foldability": "never_unfolded",
+                  "documentOrder": 72,
+                  "expressions": [
+                    {
+                      "xmlid": "D21_ii_base",
+                      "label": "base",
+                      "engine": "external",
+                      "formula": "most_recent",
+                      "subformula": "editable;rounding=2",
+                      "figureType": null,
+                      "dateScope": "strict_range",
+                      "carryoverTarget": null,
+                      "documentOrder": 73,
+                      "references": {
+                        "tags": [],
+                        "lineCodes": [],
+                        "accountCodes": []
+                      }
+                    },
+                    {
+                      "xmlid": "D21_ii_tax",
+                      "label": "tax",
+                      "engine": "aggregation",
+                      "formula": "UG_TAX_D21_ii.base * 0.18",
+                      "subformula": null,
+                      "figureType": null,
+                      "dateScope": "strict_range",
+                      "carryoverTarget": null,
+                      "documentOrder": 74,
+                      "references": {
+                        "tags": [],
+                        "lineCodes": ["UG_TAX_D21_ii"],
+                        "accountCodes": []
+                      }
+                    }
+                  ],
+                  "children": []
+                },
+                {
+                  "xmlid": "D21_iii",
+                  "code": "UG_TAX_D21_iii",
+                  "name": {
+                    "en_US": "iii. Tax Claim due to bad debts written off"
+                  },
+                  "hierarchyLevel": 5,
+                  "parentXmlid": "D21",
+                  "sequence": 0,
+                  "foldability": "never_unfolded",
+                  "documentOrder": 75,
+                  "expressions": [
+                    {
+                      "xmlid": "D21_iii_tax",
+                      "label": "tax",
+                      "engine": "external",
+                      "formula": "most_recent",
+                      "subformula": "editable;rounding=2",
+                      "figureType": null,
+                      "dateScope": "strict_range",
+                      "carryoverTarget": null,
+                      "documentOrder": 76,
+                      "references": {
+                        "tags": [],
+                        "lineCodes": [],
+                        "accountCodes": []
+                      }
+                    }
+                  ],
+                  "children": []
+                },
+                {
+                  "xmlid": "D21_iv",
+                  "code": "UG_TAX_D21_iv",
+                  "name": {
+                    "en_US": "iv. Tax Credit due to change of Accounting method"
+                  },
+                  "hierarchyLevel": 5,
+                  "parentXmlid": "D21",
+                  "sequence": 0,
+                  "foldability": "never_unfolded",
+                  "documentOrder": 77,
+                  "expressions": [
+                    {
+                      "xmlid": "D21_iv_tax",
+                      "label": "tax",
+                      "engine": "external",
+                      "formula": "most_recent",
+                      "subformula": "editable;rounding=2",
+                      "figureType": null,
+                      "dateScope": "strict_range",
+                      "carryoverTarget": null,
+                      "documentOrder": 78,
+                      "references": {
+                        "tags": [],
+                        "lineCodes": [],
+                        "accountCodes": []
+                      }
+                    }
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "xmlid": "D22",
+              "code": "UG_TAX_D22",
+              "name": {
+                "en_US": "22. Total Input Tax for the Period"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "D",
+              "sequence": 0,
+              "foldability": "never_unfolded",
+              "documentOrder": 79,
+              "expressions": [
+                {
+                  "xmlid": "D22_tax",
+                  "label": "tax",
+                  "engine": "aggregation",
+                  "formula": "UG_TAX_D20.tax + UG_TAX_D21_i.tax - UG_TAX_D21_ii.tax + UG_TAX_D21_iii.tax + UG_TAX_D21_iv.tax",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 80,
+                  "references": {
+                    "tags": [],
+                    "lineCodes": [
+                      "UG_TAX_D20",
+                      "UG_TAX_D21_i",
+                      "UG_TAX_D21_ii",
+                      "UG_TAX_D21_iii",
+                      "UG_TAX_D21_iv"
+                    ],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "section_F",
+      "name": {
+        "en_US": "Section F"
+      },
+      "countryRef": "base.ug",
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "rootReportRef": null,
+      "useSections": false,
+      "sectionReportRefs": [],
+      "sequence": 0,
+      "documentOrder": 81,
+      "columns": [
+        {
+          "xmlid": "section_F_base",
+          "name": {
+            "en_US": "Input tax disallowed"
+          },
+          "expressionLabel": "disallowed",
+          "figureType": "monetary",
+          "sequence": 0,
+          "documentOrder": 82
+        },
+        {
+          "xmlid": "section_F_tax",
+          "name": {
+            "en_US": "Input tax credit Allowed"
+          },
+          "expressionLabel": "allowed",
+          "figureType": "monetary",
+          "sequence": 0,
+          "documentOrder": 83
+        }
+      ],
+      "lines": [
+        {
+          "xmlid": "F",
+          "code": null,
+          "name": {
+            "en_US": "Section F - Calculation Input tax Credit Allowed"
+          },
+          "hierarchyLevel": 0,
+          "parentXmlid": null,
+          "sequence": 0,
+          "foldability": "always_unfolded",
+          "documentOrder": 84,
+          "expressions": [],
+          "children": [
+            {
+              "xmlid": "FM",
+              "code": "UG_TAX_FM",
+              "name": {
+                "en_US": "Use Standard Alternative Method of Apportionment (Default is Normal method)?"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "F",
+              "sequence": 0,
+              "foldability": "never_unfolded",
+              "documentOrder": 85,
+              "expressions": [
+                {
+                  "xmlid": "FM_tax",
+                  "label": "allowed",
+                  "engine": "external",
+                  "formula": "most_recent",
+                  "subformula": "editable",
+                  "figureType": "boolean",
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 86,
+                  "references": {
+                    "tags": [],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "F29",
+              "code": "UG_TAX_F29",
+              "name": {
+                "en_US": "29. Input tax directly attributable to Taxable Sales"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "F",
+              "sequence": 0,
+              "foldability": "never_unfolded",
+              "documentOrder": 87,
+              "expressions": [
+                {
+                  "xmlid": "F29_tax",
+                  "label": "allowed",
+                  "engine": "external",
+                  "formula": "most_recent",
+                  "subformula": "editable;rounding=2",
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 88,
+                  "references": {
+                    "tags": [],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "F30",
+              "code": "UG_TAX_F30",
+              "name": {
+                "en_US": "30. Input tax directly attributable to Exempt Sales (Disallowed) and non-creditable input tax"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "F",
+              "sequence": 0,
+              "foldability": "never_unfolded",
+              "documentOrder": 89,
+              "expressions": [
+                {
+                  "xmlid": "F30_base",
+                  "label": "disallowed",
+                  "engine": "external",
+                  "formula": "most_recent",
+                  "subformula": "editable;rounding=2",
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 90,
+                  "references": {
+                    "tags": [],
+                    "lineCodes": [],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "F31",
+              "code": "UG_TAX_F31",
+              "name": {
+                "en_US": "31.Input tax apportioned to Taxable Sales using selected formula"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "F",
+              "sequence": 0,
+              "foldability": "never_unfolded",
+              "documentOrder": 91,
+              "expressions": [
+                {
+                  "xmlid": "F31_tax",
+                  "label": "allowed",
+                  "engine": "aggregation",
+                  "formula": "(1 - UG_TAX_FM.allowed) * UG_TAX_F31.hidden_computation_of_F31_using_normal_formula\n                                    + UG_TAX_FM.allowed * UG_TAX_F31.hidden_computation_of_F31_using_sam_formula",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 92,
+                  "references": {
+                    "tags": [],
+                    "lineCodes": ["UG_TAX_FM", "UG_TAX_F31"],
+                    "accountCodes": []
+                  }
+                },
+                {
+                  "xmlid": "F31_normal_tax",
+                  "label": "hidden_computation_of_F31_using_normal_formula",
+                  "engine": "aggregation",
+                  "formula": "UG_TAX_F31.normal_formula_part1 * UG_TAX_F31.normal_formula_part2 / UG_TAX_F31.normal_formula_part3",
+                  "subformula": "ignore_zero_division",
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 93,
+                  "references": {
+                    "tags": [],
+                    "lineCodes": ["UG_TAX_F31"],
+                    "accountCodes": []
+                  }
+                },
+                {
+                  "xmlid": "F31_normal_tax_part1",
+                  "label": "normal_formula_part1",
+                  "engine": "aggregation",
+                  "formula": "UG_TAX_F31.result_cross_normal_formula_part1 - UG_TAX_F30.disallowed",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 94,
+                  "references": {
+                    "tags": [],
+                    "lineCodes": ["UG_TAX_F31", "UG_TAX_F30"],
+                    "accountCodes": []
+                  }
+                },
+                {
+                  "xmlid": "F31_normal_tax_result_cross_part1",
+                  "label": "result_cross_normal_formula_part1",
+                  "engine": "aggregation",
+                  "formula": "UG_TAX_D20.tax - UG_TAX_F30.disallowed",
+                  "subformula": "cross_report(l10n_ug.section_CD)",
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 95,
+                  "references": {
+                    "tags": [],
+                    "lineCodes": ["UG_TAX_D20", "UG_TAX_F30"],
+                    "accountCodes": []
+                  }
+                },
+                {
+                  "xmlid": "F31_normal_tax_part2",
+                  "label": "normal_formula_part2",
+                  "engine": "aggregation",
+                  "formula": "UG_TAX_C1.base + UG_TAX_C2.base + UG_TAX_C4.base + UG_TAX_C5.base + UG_TAX_C6.base + UG_TAX_C7.base",
+                  "subformula": "cross_report(l10n_ug.section_CD)",
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 96,
+                  "references": {
+                    "tags": [],
+                    "lineCodes": [
+                      "UG_TAX_C1",
+                      "UG_TAX_C2",
+                      "UG_TAX_C4",
+                      "UG_TAX_C5",
+                      "UG_TAX_C6",
+                      "UG_TAX_C7"
+                    ],
+                    "accountCodes": []
+                  }
+                },
+                {
+                  "xmlid": "F31_normal_tax_part3",
+                  "label": "normal_formula_part3",
+                  "engine": "aggregation",
+                  "formula": "UG_TAX_C1.base + UG_TAX_C2.base + UG_TAX_C3.base + UG_TAX_C4.base + UG_TAX_C5.base + UG_TAX_C6.base + UG_TAX_C7.base",
+                  "subformula": "cross_report(l10n_ug.section_CD)",
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 97,
+                  "references": {
+                    "tags": [],
+                    "lineCodes": [
+                      "UG_TAX_C1",
+                      "UG_TAX_C2",
+                      "UG_TAX_C3",
+                      "UG_TAX_C4",
+                      "UG_TAX_C5",
+                      "UG_TAX_C6",
+                      "UG_TAX_C7"
+                    ],
+                    "accountCodes": []
+                  }
+                },
+                {
+                  "xmlid": "F31_sam_tax",
+                  "label": "hidden_computation_of_F31_using_sam_formula",
+                  "engine": "aggregation",
+                  "formula": "UG_TAX_F31.sam_formula_part1 * UG_TAX_F31.sam_formula_part2 / UG_TAX_F31.sam_formula_part3",
+                  "subformula": "ignore_zero_division",
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 98,
+                  "references": {
+                    "tags": [],
+                    "lineCodes": ["UG_TAX_F31"],
+                    "accountCodes": []
+                  }
+                },
+                {
+                  "xmlid": "F31_sam_tax_part1",
+                  "label": "sam_formula_part1",
+                  "engine": "aggregation",
+                  "formula": "UG_TAX_F31.result_cross_sam_formula_part1 - UG_TAX_F29.allowed - UG_TAX_F30.disallowed",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 99,
+                  "references": {
+                    "tags": [],
+                    "lineCodes": ["UG_TAX_F31", "UG_TAX_F29", "UG_TAX_F30"],
+                    "accountCodes": []
+                  }
+                },
+                {
+                  "xmlid": "F31_sam_tax_result_cross_part1",
+                  "label": "result_cross_sam_formula_part1",
+                  "engine": "aggregation",
+                  "formula": "UG_TAX_D20.tax",
+                  "subformula": "cross_report(l10n_ug.section_CD)",
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 100,
+                  "references": {
+                    "tags": [],
+                    "lineCodes": ["UG_TAX_D20"],
+                    "accountCodes": []
+                  }
+                },
+                {
+                  "xmlid": "F31_sam_tax_part2",
+                  "label": "sam_formula_part2",
+                  "engine": "aggregation",
+                  "formula": "UG_TAX_C1.base + UG_TAX_C2.base + UG_TAX_C4.base + UG_TAX_C5.base + UG_TAX_C6.base + UG_TAX_C7.base",
+                  "subformula": "cross_report(l10n_ug.section_CD)",
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 101,
+                  "references": {
+                    "tags": [],
+                    "lineCodes": [
+                      "UG_TAX_C1",
+                      "UG_TAX_C2",
+                      "UG_TAX_C4",
+                      "UG_TAX_C5",
+                      "UG_TAX_C6",
+                      "UG_TAX_C7"
+                    ],
+                    "accountCodes": []
+                  }
+                },
+                {
+                  "xmlid": "F31_sam_tax_part3",
+                  "label": "sam_formula_part3",
+                  "engine": "aggregation",
+                  "formula": "UG_TAX_C1.base + UG_TAX_C2.base + UG_TAX_C3.base + UG_TAX_C4.base + UG_TAX_C5.base + UG_TAX_C6.base + UG_TAX_C7.base",
+                  "subformula": "cross_report(l10n_ug.section_CD)",
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 102,
+                  "references": {
+                    "tags": [],
+                    "lineCodes": [
+                      "UG_TAX_C1",
+                      "UG_TAX_C2",
+                      "UG_TAX_C3",
+                      "UG_TAX_C4",
+                      "UG_TAX_C5",
+                      "UG_TAX_C6",
+                      "UG_TAX_C7"
+                    ],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "F32",
+              "code": "UG_TAX_F32",
+              "name": {
+                "en_US": "32. Input tax credit for the period"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "F",
+              "sequence": 0,
+              "foldability": "never_unfolded",
+              "documentOrder": 103,
+              "expressions": [
+                {
+                  "xmlid": "F32_tax",
+                  "label": "allowed",
+                  "engine": "aggregation",
+                  "formula": "UG_TAX_F29.allowed + UG_TAX_F31.allowed",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 104,
+                  "references": {
+                    "tags": [],
+                    "lineCodes": ["UG_TAX_F29", "UG_TAX_F31"],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            },
+            {
+              "xmlid": "F33",
+              "code": "UG_TAX_F33",
+              "name": {
+                "en_US": "33. Adjustments to Input tax credit"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "F",
+              "sequence": 0,
+              "foldability": "always_unfolded",
+              "documentOrder": 105,
+              "expressions": [],
+              "children": [
+                {
+                  "xmlid": "F33_a",
+                  "code": "UG_TAX_F33_a",
+                  "name": {
+                    "en_US": "a. Adjustments to Input tax credit"
+                  },
+                  "hierarchyLevel": 5,
+                  "parentXmlid": "F33",
+                  "sequence": 0,
+                  "foldability": "never_unfolded",
+                  "documentOrder": 106,
+                  "expressions": [
+                    {
+                      "xmlid": "F33_a_tax",
+                      "label": "allowed",
+                      "engine": "external",
+                      "formula": "most_recent",
+                      "subformula": "editable;rounding=2",
+                      "figureType": null,
+                      "dateScope": "strict_range",
+                      "carryoverTarget": null,
+                      "documentOrder": 107,
+                      "references": {
+                        "tags": [],
+                        "lineCodes": [],
+                        "accountCodes": []
+                      }
+                    }
+                  ],
+                  "children": []
+                }
+              ]
+            },
+            {
+              "xmlid": "F34",
+              "code": "UG_TAX_F34",
+              "name": {
+                "en_US": "Total Input tax credit Allowed for the period"
+              },
+              "hierarchyLevel": 3,
+              "parentXmlid": "F",
+              "sequence": 0,
+              "foldability": "never_unfolded",
+              "documentOrder": 108,
+              "expressions": [
+                {
+                  "xmlid": "F34_tax",
+                  "label": "allowed",
+                  "engine": "aggregation",
+                  "formula": "UG_TAX_F32.allowed + UG_TAX_F33_a.allowed + UG_TAX_F34.result_cross",
+                  "subformula": null,
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 109,
+                  "references": {
+                    "tags": [],
+                    "lineCodes": ["UG_TAX_F32", "UG_TAX_F33_a", "UG_TAX_F34"],
+                    "accountCodes": []
+                  }
+                },
+                {
+                  "xmlid": "F34_tax_result_cross",
+                  "label": "result_cross",
+                  "engine": "aggregation",
+                  "formula": "UG_TAX_D21_i.tax + UG_TAX_D21_iii.tax + UG_TAX_D21_iv.tax",
+                  "subformula": "cross_report(l10n_ug.section_CD)",
+                  "figureType": null,
+                  "dateScope": "strict_range",
+                  "carryoverTarget": null,
+                  "documentOrder": 110,
+                  "references": {
+                    "tags": [],
+                    "lineCodes": ["UG_TAX_D21_i", "UG_TAX_D21_iii", "UG_TAX_D21_iv"],
+                    "accountCodes": []
+                  }
+                }
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "xmlid": "tax_report_ug",
+      "name": {
+        "en_US": "Tax Report"
+      },
+      "countryRef": "base.ug",
+      "allowForeignVat": true,
+      "availabilityCondition": "country",
+      "rootReportRef": "account.generic_tax_report",
+      "useSections": true,
+      "sectionReportRefs": ["section_CD", "section_F"],
+      "sequence": 0,
+      "documentOrder": 111,
+      "columns": [],
+      "lines": []
+    }
+  ]
+}

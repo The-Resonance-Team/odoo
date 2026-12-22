@@ -1,0 +1,845 @@
+{
+  "xmlid": "tax_report",
+  "name": {
+    "en_US": "Tax Report"
+  },
+  "countryRef": "base.za",
+  "rootReportRef": "account.generic_tax_report",
+  "allowForeignVat": true,
+  "availabilityCondition": "country",
+  "sequence": 10,
+  "columns": [
+    {
+      "xmlid": "tax_report_balance",
+      "sequence": 20,
+      "name": {
+        "en_US": "Balance"
+      },
+      "expressionLabel": "balance",
+      "figureType": "monetary"
+    }
+  ],
+  "lines": [
+    {
+      "xmlid": "total_vat_payable",
+      "code": null,
+      "name": {
+        "en_US": "[20] VAT PAYABLE/REFUNDABLE (Total A - Total B)"
+      },
+      "hierarchyLevel": 0,
+      "parentXmlid": null,
+      "sequence": 30,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "TotalA.balance - TotalB.balance",
+      "references": {
+        "tags": [],
+        "lineCodes": ["TotalA", "TotalB"],
+        "accountCodes": []
+      },
+      "expressions": []
+    },
+    {
+      "xmlid": "total_output_tax",
+      "code": "TotalA",
+      "name": {
+        "en_US": "[13] Total A: TOTAL OUTPUT TAX (4 + 4A + 9 + 11 + 12)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "total_vat_payable",
+      "sequence": 40,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "VAT4.balance + VAT4A.balance + (SEC6.balance * 0.6 + SEC7.balance) + VAT11.balance + VAT12.balance",
+      "references": {
+        "tags": [],
+        "lineCodes": ["VAT4", "VAT4A", "SEC6", "SEC7", "VAT11", "VAT12"],
+        "accountCodes": []
+      },
+      "expressions": []
+    },
+    {
+      "xmlid": "standard_rate_exclude_capital_goods_service",
+      "code": "VAT1",
+      "name": {
+        "en_US": "[1] Standard Rate (Excluding Capital goods and/or services and accomodation)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "total_output_tax",
+      "sequence": 50,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "references": {
+        "tags": ["[1] Standard Rate (Excluding Capital goods and/or services and accomodation)"],
+        "lineCodes": [],
+        "accountCodes": []
+      },
+      "expressions": [
+        {
+          "xmlid": "standard_rate_exclude_capital_goods_service_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-[1] Standard Rate (Excluding Capital goods and/or services and accomodation)",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": [
+              "[1] Standard Rate (Excluding Capital goods and/or services and accomodation)"
+            ],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_on_standard_rate_exclude_capital_goods_service",
+      "code": "VAT4",
+      "name": {
+        "en_US": "[4] x 15/ (100 + 15)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "total_output_tax",
+      "sequence": 60,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "references": {
+        "tags": ["[4] x 15/ (100 + 15)"],
+        "lineCodes": [],
+        "accountCodes": []
+      },
+      "expressions": [
+        {
+          "xmlid": "vat_on_standard_rate_exclude_capital_goods_service_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-[4] x 15/ (100 + 15)",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["[4] x 15/ (100 + 15)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "standard_rate_only_capital_goods_service",
+      "code": "VAT1A",
+      "name": {
+        "en_US": "[1A] Standard Rate (Only Capital goods and/or services)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "total_output_tax",
+      "sequence": 70,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "references": {
+        "tags": ["[1A] Standard Rate (Only Capital goods and/or services)"],
+        "lineCodes": [],
+        "accountCodes": []
+      },
+      "expressions": [
+        {
+          "xmlid": "standard_rate_only_capital_goods_service_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-[1A] Standard Rate (Only Capital goods and/or services)",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["[1A] Standard Rate (Only Capital goods and/or services)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_on_standard_rate_only_capital_goods_service",
+      "code": "VAT4A",
+      "name": {
+        "en_US": "[4A] x 15/ (100 + 15)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "total_output_tax",
+      "sequence": 80,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "references": {
+        "tags": ["[4A] x 15/ (100 + 15)"],
+        "lineCodes": [],
+        "accountCodes": []
+      },
+      "expressions": [
+        {
+          "xmlid": "vat_on_standard_rate_only_capital_goods_service_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-[4A] x 15/ (100 + 15)",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["[4A] x 15/ (100 + 15)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "zero_rate_exclude_goods_exported",
+      "code": "VAT2",
+      "name": {
+        "en_US": "[2] Zero Rate (excluding goods exported)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "total_output_tax",
+      "sequence": 90,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "references": {
+        "tags": ["[2] Zero Rate (excluding goods exported)"],
+        "lineCodes": [],
+        "accountCodes": []
+      },
+      "expressions": [
+        {
+          "xmlid": "zero_rate_exclude_goods_exported_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-[2] Zero Rate (excluding goods exported)",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["[2] Zero Rate (excluding goods exported)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "zero_rate_only_goods_exported",
+      "code": "VAT2A",
+      "name": {
+        "en_US": "[2A] Zero Rate (Only goods exported)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "total_output_tax",
+      "sequence": 100,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "references": {
+        "tags": ["[2A] Zero Rate (Only goods exported)"],
+        "lineCodes": [],
+        "accountCodes": []
+      },
+      "expressions": [
+        {
+          "xmlid": "zero_rate_only_goods_exported_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-[2A] Zero Rate (Only goods exported)",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["[2A] Zero Rate (Only goods exported)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "exempt_and_non_supplies",
+      "code": "VAT3",
+      "name": {
+        "en_US": "[3] Exempt and Non supplies"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "total_output_tax",
+      "sequence": 110,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "references": {
+        "tags": ["[3] Exempt and Non supplies"],
+        "lineCodes": [],
+        "accountCodes": []
+      },
+      "expressions": [
+        {
+          "xmlid": "exempt_and_non_supplies_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-[3] Exempt and Non supplies",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["[3] Exempt and Non supplies"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "accomodation_exceeding_28_days",
+      "code": "VAT5",
+      "name": {
+        "en_US": "[5] Accomodation exceeding 28 days"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "total_output_tax",
+      "sequence": 120,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "references": {
+        "tags": ["[5] Accomodation exceeding 28 days"],
+        "lineCodes": [],
+        "accountCodes": []
+      },
+      "expressions": [
+        {
+          "xmlid": "accomodation_exceeding_28_days_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-[5] Accomodation exceeding 28 days",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["[5] Accomodation exceeding 28 days"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "accomodation_exceeding_28_days_60_percent",
+      "code": null,
+      "name": {
+        "en_US": "[6] x 60%"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "total_output_tax",
+      "sequence": 130,
+      "foldability": "never_unfolded",
+      "aggregationFormula": "VAT5.balance * 0.6",
+      "references": {
+        "tags": [],
+        "lineCodes": ["VAT5"],
+        "accountCodes": []
+      },
+      "expressions": []
+    },
+    {
+      "xmlid": "accomodation_under_28_days",
+      "code": "VAT7",
+      "name": {
+        "en_US": "[7] Accomodation under 28 days"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "total_output_tax",
+      "sequence": 140,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "references": {
+        "tags": ["[7] Accomodation under 28 days"],
+        "lineCodes": [],
+        "accountCodes": []
+      },
+      "expressions": [
+        {
+          "xmlid": "accomodation_under_28_days_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-[7] Accomodation under 28 days",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["[7] Accomodation under 28 days"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "accomodation_28_days",
+      "code": null,
+      "name": {
+        "en_US": "[8] Total (6 + 7)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "total_output_tax",
+      "sequence": 150,
+      "foldability": "never_unfolded",
+      "aggregationFormula": "(VAT5.balance * 0.6) + VAT7.balance",
+      "references": {
+        "tags": [],
+        "lineCodes": ["VAT5", "VAT7"],
+        "accountCodes": []
+      },
+      "expressions": []
+    },
+    {
+      "xmlid": "vat_on_accomodation_28_days",
+      "code": null,
+      "name": {
+        "en_US": "[9] x 15 / 100 "
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "total_output_tax",
+      "sequence": 160,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "SEC6.balance * 0.6 + SEC7.balance ",
+      "references": {
+        "tags": [],
+        "lineCodes": ["SEC6", "SEC7"],
+        "accountCodes": []
+      },
+      "expressions": []
+    },
+    {
+      "xmlid": "vat_on_accomodation_exceeding_28_days",
+      "code": "SEC6",
+      "name": {
+        "en_US": "VAT on Accomodation exceeding 28 days"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "vat_on_accomodation_28_days",
+      "sequence": 170,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "references": {
+        "tags": ["VAT on Accomodation exceeding 28 days"],
+        "lineCodes": [],
+        "accountCodes": []
+      },
+      "expressions": [
+        {
+          "xmlid": "vat_on_accomodation_exceeding_28_days_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-VAT on Accomodation exceeding 28 days",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT on Accomodation exceeding 28 days"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_on_accomodation_under_28_days",
+      "code": "SEC7",
+      "name": {
+        "en_US": "VAT on Accomodation under 28 days"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "vat_on_accomodation_28_days",
+      "sequence": 180,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "references": {
+        "tags": ["VAT on Accomodation under 28 days"],
+        "lineCodes": [],
+        "accountCodes": []
+      },
+      "expressions": [
+        {
+          "xmlid": "vat_on_accomodation_under_28_days_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-VAT on Accomodation under 28 days",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["VAT on Accomodation under 28 days"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_plus_base_of_second_hand_goods_export",
+      "code": null,
+      "name": {
+        "en_US": "[10] Change in use and export of second-hand goods"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "total_output_tax",
+      "sequence": 190,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "VAT10a.balance + VAT11.balance",
+      "references": {
+        "tags": [],
+        "lineCodes": ["VAT10a", "VAT11"],
+        "accountCodes": []
+      },
+      "expressions": []
+    },
+    {
+      "xmlid": "second_hand_goods_export",
+      "code": "VAT10a",
+      "name": {
+        "en_US": "[10] Base Amount: Change in use and export of second-hand goods"
+      },
+      "hierarchyLevel": 7,
+      "parentXmlid": "vat_plus_base_of_second_hand_goods_export",
+      "sequence": 200,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "references": {
+        "tags": ["[10] Change in use and export of second-hand goods"],
+        "lineCodes": [],
+        "accountCodes": []
+      },
+      "expressions": [
+        {
+          "xmlid": "second_hand_goods_export_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-[10] Change in use and export of second-hand goods",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["[10] Change in use and export of second-hand goods"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "vat_on_second_hand_goods_export",
+      "code": "VAT11",
+      "name": {
+        "en_US": "[11] x 15 / (100 + 15)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "total_output_tax",
+      "sequence": 210,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "references": {
+        "tags": ["[11] x 15 / (100 + 15)"],
+        "lineCodes": [],
+        "accountCodes": []
+      },
+      "expressions": [
+        {
+          "xmlid": "vat_on_second_hand_goods_export_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-[11] x 15 / (100 + 15)",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["[11] x 15 / (100 + 15)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "other_imported_services",
+      "code": "VAT12",
+      "name": {
+        "en_US": "[12] Other and imported services"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "total_output_tax",
+      "sequence": 220,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "references": {
+        "tags": ["[12] Other and imported services"],
+        "lineCodes": [],
+        "accountCodes": []
+      },
+      "expressions": [
+        {
+          "xmlid": "other_imported_services_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "-[12] Other and imported services",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["[12] Other and imported services"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "total_input_tax",
+      "code": "TotalB",
+      "name": {
+        "en_US": "[19] Total B: TOTAL INPUT TAX (14 + 14A + 15 + 15A + 16 + 17 + 18)"
+      },
+      "hierarchyLevel": 3,
+      "parentXmlid": "total_vat_payable",
+      "sequence": 230,
+      "foldability": "always_unfolded",
+      "aggregationFormula": "VAT14.balance + VAT14A.balance + VAT15.balance + VAT15A.balance + VAT16.balance + VAT17.balance + VAT18.balance",
+      "references": {
+        "tags": [],
+        "lineCodes": ["VAT14", "VAT14A", "VAT15", "VAT15A", "VAT16", "VAT17", "VAT18"],
+        "accountCodes": []
+      },
+      "expressions": []
+    },
+    {
+      "xmlid": "capital_goods_services_supplied",
+      "code": "VAT14",
+      "name": {
+        "en_US": "[14] Capital Goods and/or services supplied to you"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "total_input_tax",
+      "sequence": 240,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "references": {
+        "tags": ["[14] Capital Goods and/or services supplied to you"],
+        "lineCodes": [],
+        "accountCodes": []
+      },
+      "expressions": [
+        {
+          "xmlid": "capital_goods_services_supplied_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "[14] Capital Goods and/or services supplied to you",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["[14] Capital Goods and/or services supplied to you"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "capital_goods_imported",
+      "code": "VAT14A",
+      "name": {
+        "en_US": "[14A] Capital Goods imported by you"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "total_input_tax",
+      "sequence": 250,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "references": {
+        "tags": ["[14A] Capital Goods imported by you"],
+        "lineCodes": [],
+        "accountCodes": []
+      },
+      "expressions": [
+        {
+          "xmlid": "capital_goods_imported_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "[14A] Capital Goods imported by you",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["[14A] Capital Goods imported by you"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "other_goods_services_supplied",
+      "code": "VAT15",
+      "name": {
+        "en_US": "[15] Other goods and/or services supplied to you (not Capital Goods)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "total_input_tax",
+      "sequence": 260,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "references": {
+        "tags": ["[15] Other goods and/or services supplied to you (not Capital Goods)"],
+        "lineCodes": [],
+        "accountCodes": []
+      },
+      "expressions": [
+        {
+          "xmlid": "other_goods_services_supplied_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "[15] Other goods and/or services supplied to you (not Capital Goods)",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["[15] Other goods and/or services supplied to you (not Capital Goods)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "other_goods_imported",
+      "code": "VAT15A",
+      "name": {
+        "en_US": "[15A] Other goods imported by you (not Capital Goods)"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "total_input_tax",
+      "sequence": 270,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "references": {
+        "tags": ["[15A] Other goods imported by you (not Capital Goods)"],
+        "lineCodes": [],
+        "accountCodes": []
+      },
+      "expressions": [
+        {
+          "xmlid": "other_goods_imported_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "[15A] Other goods imported by you (not Capital Goods)",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["[15A] Other goods imported by you (not Capital Goods)"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "change_in_use",
+      "code": "VAT16",
+      "name": {
+        "en_US": "[16] Change in Use"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "total_input_tax",
+      "sequence": 280,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "references": {
+        "tags": ["[16] Change in Use"],
+        "lineCodes": [],
+        "accountCodes": []
+      },
+      "expressions": [
+        {
+          "xmlid": "change_in_use_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "[16] Change in Use",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["[16] Change in Use"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "bad_debts",
+      "code": "VAT17",
+      "name": {
+        "en_US": "[17] Bad Debts"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "total_input_tax",
+      "sequence": 290,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "references": {
+        "tags": ["[17] Bad Debts"],
+        "lineCodes": [],
+        "accountCodes": []
+      },
+      "expressions": [
+        {
+          "xmlid": "bad_debts_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "[17] Bad Debts",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["[17] Bad Debts"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    },
+    {
+      "xmlid": "others",
+      "code": "VAT18",
+      "name": {
+        "en_US": "[18] Other"
+      },
+      "hierarchyLevel": 5,
+      "parentXmlid": "total_input_tax",
+      "sequence": 300,
+      "foldability": "always_unfolded",
+      "aggregationFormula": null,
+      "references": {
+        "tags": ["[18] Other"],
+        "lineCodes": [],
+        "accountCodes": []
+      },
+      "expressions": [
+        {
+          "xmlid": "others_tag",
+          "label": "balance",
+          "engine": "tax_tags",
+          "formula": "[18] Other",
+          "subformula": null,
+          "dateScope": "strict_range",
+          "carryoverTarget": null,
+          "references": {
+            "tags": ["[18] Other"],
+            "lineCodes": [],
+            "accountCodes": []
+          }
+        }
+      ]
+    }
+  ]
+}

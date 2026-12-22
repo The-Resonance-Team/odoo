@@ -311,3 +311,9 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Singapore localization](l10n-sg.md) | Chart/tax/group bundle, chart-template defaults, GST tax report structure, UEN validation and partner helpers, PayNow QR payload, customer-accounting GST, invoice-report and Peppol decisions |
 | [Slovakia localization](l10n-sk.md) | PAY by square QR data model, framing and eligibility, the DPHv25 report structure, chart-template defaults, the SK chart/tax bundle, taxable supply date, SK_TIN identifier sync and print decisions |
 | [Slovenia localization](l10n-si.md) | SI payment references, taxable supply date decisions, chart template defaults and data, address format and the DDV-O/IR/PD-O/PR report structures |
+| [Chad localization](l10n-td.md) | SYSCOHADA/SYSCEBNL Chad chart-template defaults, tax groups, taxes, fiscal positions and the VAT report structure |
+| [Senegal localization](l10n-sn.md) | `sn`/`sn_syscebnl` chart-template defaults, tax groups, taxes, fiscal positions and their tax maps, and the VAT report structure |
+| [Togo localization](l10n-tg.md) | Chart template declarations, company defaults, tax/group/fiscal-position definitions and the VAT report structure |
+| [Tunisia localization](l10n-tn.md) | Chart/tax bundle, chart-template defaults and Tax Report structure |
+| [Ukraine localization](l10n-ua.md) | Chart-template defaults and the account/tax/tax-group/VAT-tag bundle |
+| [Uzbekistan localization](l10n-uz.md) | Chart/tax/tag bundle data, chart-template defaults and the partner company heuristic |

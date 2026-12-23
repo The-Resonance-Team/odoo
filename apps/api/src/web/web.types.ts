@@ -54,6 +54,22 @@ export interface LoadedAction {
   readonly help?: string;
 }
 
+/** One entry of POST /web/action/load_breadcrumbs (action_plugin.js _loadBreadcrumbs). */
+export interface BreadcrumbAction {
+  /** Action id, xmlid or path; absent for a plain model/record entry. */
+  readonly action?: number | string;
+  readonly model?: string;
+  readonly resId?: number | string;
+}
+
+/**
+ * One breadcrumb answer: the display name of the action or record, or the
+ * error that removes the entry from the breadcrumb (Odoo's two shapes).
+ */
+export type BreadcrumbResult =
+  | { readonly display_name: string | null }
+  | { readonly error: string };
+
 /** POST /web/dataset/call_kw: Odoo's model/method envelope. */
 export interface CallKwBody {
   readonly model: string;

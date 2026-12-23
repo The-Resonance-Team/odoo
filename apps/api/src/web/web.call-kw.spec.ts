@@ -95,6 +95,25 @@ describe('WebService.callKw', () => {
     expect(records).toEqual([{ id: 1, name: 'My Company', child_ids: [4] }]);
   });
 
+  test('call_button uses the same dispatch as call_kw', async () => {
+    const service = serviceWith({
+      user: { findUnique: async () => ({ id: 7n }) },
+      externalIdentifier: {
+        findUnique: async () => ({ modelName: 'res.groups', recordId: 6n }),
+      },
+      userRole: { findMany: async () => [{ roleId: 6n }] },
+      roleInheritance: { findMany: async () => [] },
+    });
+
+    expect(
+      await service.callButton({
+        model: 'res.users',
+        method: 'has_group',
+        args: [7, 'base.group_system'],
+      }),
+    ).toBe(true);
+  });
+
   test('an unexposed model method fails loudly', async () => {
     const service = serviceWith({});
     await expect(service.callKw({ model: 'mail.message', method: 'read' })).rejects.toBeInstanceOf(

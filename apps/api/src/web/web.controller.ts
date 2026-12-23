@@ -5,7 +5,7 @@ import { ApiOperation, ApiTags } from '@nestjs/swagger';
 
 import { WebService } from './web.service';
 
-import type { CallKwBody } from './web.types';
+import type { BreadcrumbAction, CallKwBody } from './web.types';
 
 /** The id of the session user as the bigint the readers take, when there is one. */
 function userIdOf(user: Record<string, unknown> | null): bigint | undefined {
@@ -67,6 +67,27 @@ export class WebController {
 
   @Public()
   @Can.Anyone()
+  @Post('action/load_breadcrumbs')
+  @ApiOperation({ summary: 'Load the display names of the breadcrumb actions' })
+  loadBreadcrumbs(@Body() body: { readonly actions?: readonly BreadcrumbAction[] }) {
+    return this.web.loadBreadcrumbs(body.actions ?? []);
+  }
+
+  // Gap: the rewrite has no ir.actions.server runner, so the answer is always
+  // Odoo's False for an action that yields no action dict.
+  @Public()
+  @Can.Anyone()
+  @Post('action/run')
+  @ApiOperation({ summary: 'Run a server action (not served by the rewrite)' })
+  runAction(
+    @Body()
+    body: { readonly action_id?: number | string; readonly context?: Record<string, unknown> },
+  ) {
+    return this.web.runAction(body.action_id ?? '', body.context);
+  }
+
+  @Public()
+  @Can.Anyone()
   @Post('dataset/call_kw')
   @ApiOperation({ summary: 'Odoo call_kw dispatcher' })
   callKw(@Body() body: CallKwBody, @CurrentUser() user: Record<string, unknown> | null) {
@@ -84,5 +105,26 @@ export class WebController {
     @CurrentUser() user: Record<string, unknown> | null,
   ) {
     return this.web.callKw({ ...body, model, method }, userIdOf(user));
+  }
+
+  @Public()
+  @Can.Anyone()
+  @Post('dataset/call_button')
+  @ApiOperation({ summary: 'Odoo call_button dispatcher' })
+  callButton(@Body() body: CallKwBody, @CurrentUser() user: Record<string, unknown> | null) {
+    return this.web.callButton(body, userIdOf(user));
+  }
+
+  @Public()
+  @Can.Anyone()
+  @Post('dataset/call_button/:model/:method')
+  @ApiOperation({ summary: 'Odoo call_button dispatcher (url form)' })
+  callButtonUrl(
+    @Param('model') model: string,
+    @Param('method') method: string,
+    @Body() body: Omit<CallKwBody, 'model' | 'method'>,
+    @CurrentUser() user: Record<string, unknown> | null,
+  ) {
+    return this.web.callButton({ ...body, model, method }, userIdOf(user));
   }
 }

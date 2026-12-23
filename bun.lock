@@ -2804,6 +2804,10 @@
         "@odoo/addon-uom": "workspace:*",
       },
     },
+    "packages/addon-mrp-product-expiry": {
+      "name": "@odoo/addon-mrp-product-expiry",
+      "version": "0.0.0",
+    },
     "packages/addon-payment": {
       "name": "@odoo/addon-payment",
       "version": "0.0.0",
@@ -2994,11 +2998,71 @@
         "@odoo/pkg-currency": "workspace:*",
       },
     },
+    "packages/addon-sale-edi-ubl": {
+      "name": "@odoo/addon-sale-edi-ubl",
+      "version": "0.0.0",
+      "dependencies": {
+        "@odoo/addon-account-edi-ubl-cii": "workspace:*",
+        "@odoo/addon-sale": "workspace:*",
+      },
+    },
+    "packages/addon-sale-expense": {
+      "name": "@odoo/addon-sale-expense",
+      "version": "0.0.0",
+      "dependencies": {
+        "@odoo/addon-hr-expense": "workspace:*",
+      },
+      "devDependencies": {
+        "@types/bun": "^1.3.3",
+        "@types/node": "^26.6.12",
+      },
+    },
+    "packages/addon-sale-gelato": {
+      "name": "@odoo/addon-sale-gelato",
+      "version": "0.0.0",
+    },
+    "packages/addon-sale-loyalty": {
+      "name": "@odoo/addon-sale-loyalty",
+      "version": "0.0.0",
+      "dependencies": {
+        "@odoo/pkg-currency": "workspace:*",
+      },
+    },
     "packages/addon-sale-management": {
       "name": "@odoo/addon-sale-management",
       "version": "0.0.0",
       "dependencies": {
         "@odoo/addon-digest": "workspace:*",
+        "@odoo/pkg-tax": "workspace:*",
+      },
+    },
+    "packages/addon-sale-margin": {
+      "name": "@odoo/addon-sale-margin",
+      "version": "0.0.0",
+      "dependencies": {
+        "@odoo/addon-uom": "workspace:*",
+        "@odoo/pkg-currency": "workspace:*",
+        "@odoo/pkg-tax": "workspace:*",
+      },
+    },
+    "packages/addon-sale-mrp": {
+      "name": "@odoo/addon-sale-mrp",
+      "version": "0.0.0",
+      "dependencies": {
+        "@odoo/addon-mrp": "workspace:*",
+        "@odoo/addon-sale-stock": "workspace:*",
+        "@odoo/addon-uom": "workspace:*",
+      },
+    },
+    "packages/addon-sale-pdf-quote-builder": {
+      "name": "@odoo/addon-sale-pdf-quote-builder",
+      "version": "0.0.0",
+    },
+    "packages/addon-sale-product-matrix": {
+      "name": "@odoo/addon-sale-product-matrix",
+      "version": "0.0.0",
+      "dependencies": {
+        "@odoo/addon-product-matrix": "workspace:*",
         "@odoo/pkg-tax": "workspace:*",
       },
     },
@@ -3010,6 +3074,10 @@
         "@odoo/addon-uom": "workspace:*",
         "@odoo/pkg-tax": "workspace:*",
       },
+    },
+    "packages/addon-sale-service": {
+      "name": "@odoo/addon-sale-service",
+      "version": "0.0.0",
     },
     "packages/addon-sale-sms": {
       "name": "@odoo/addon-sale-sms",
@@ -3028,6 +3096,18 @@
         "@odoo/addon-stock": "workspace:*",
         "@odoo/addon-stock-account": "workspace:*",
         "@odoo/addon-uom": "workspace:*",
+      },
+    },
+    "packages/addon-sale-timesheet": {
+      "name": "@odoo/addon-sale-timesheet",
+      "version": "0.0.0",
+      "dependencies": {
+        "@odoo/addon-hr-timesheet": "workspace:*",
+        "@odoo/addon-uom": "workspace:*",
+      },
+      "devDependencies": {
+        "@types/bun": "^1.3.3",
+        "@types/node": "^26.6.12",
       },
     },
     "packages/addon-slides": {
@@ -4164,6 +4244,8 @@
 
     "@odoo/addon-mrp-account": ["@odoo/addon-mrp-account@workspace:packages/addon-mrp-account"],
 
+    "@odoo/addon-mrp-product-expiry": ["@odoo/addon-mrp-product-expiry@workspace:packages/addon-mrp-product-expiry"],
+
     "@odoo/addon-payment": ["@odoo/addon-payment@workspace:packages/addon-payment"],
 
     "@odoo/addon-payment-stripe": ["@odoo/addon-payment-stripe@workspace:packages/addon-payment-stripe"],
@@ -4208,13 +4290,33 @@
 
     "@odoo/addon-sale-crm": ["@odoo/addon-sale-crm@workspace:packages/addon-sale-crm"],
 
+    "@odoo/addon-sale-edi-ubl": ["@odoo/addon-sale-edi-ubl@workspace:packages/addon-sale-edi-ubl"],
+
+    "@odoo/addon-sale-expense": ["@odoo/addon-sale-expense@workspace:packages/addon-sale-expense"],
+
+    "@odoo/addon-sale-gelato": ["@odoo/addon-sale-gelato@workspace:packages/addon-sale-gelato"],
+
+    "@odoo/addon-sale-loyalty": ["@odoo/addon-sale-loyalty@workspace:packages/addon-sale-loyalty"],
+
     "@odoo/addon-sale-management": ["@odoo/addon-sale-management@workspace:packages/addon-sale-management"],
 
+    "@odoo/addon-sale-margin": ["@odoo/addon-sale-margin@workspace:packages/addon-sale-margin"],
+
+    "@odoo/addon-sale-mrp": ["@odoo/addon-sale-mrp@workspace:packages/addon-sale-mrp"],
+
+    "@odoo/addon-sale-pdf-quote-builder": ["@odoo/addon-sale-pdf-quote-builder@workspace:packages/addon-sale-pdf-quote-builder"],
+
+    "@odoo/addon-sale-product-matrix": ["@odoo/addon-sale-product-matrix@workspace:packages/addon-sale-product-matrix"],
+
     "@odoo/addon-sale-purchase": ["@odoo/addon-sale-purchase@workspace:packages/addon-sale-purchase"],
+
+    "@odoo/addon-sale-service": ["@odoo/addon-sale-service@workspace:packages/addon-sale-service"],
 
     "@odoo/addon-sale-sms": ["@odoo/addon-sale-sms@workspace:packages/addon-sale-sms"],
 
     "@odoo/addon-sale-stock": ["@odoo/addon-sale-stock@workspace:packages/addon-sale-stock"],
+
+    "@odoo/addon-sale-timesheet": ["@odoo/addon-sale-timesheet@workspace:packages/addon-sale-timesheet"],
 
     "@odoo/addon-slides": ["@odoo/addon-slides@workspace:packages/addon-slides"],
 

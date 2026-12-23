@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { BadRequestException, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
 
 import { callModel } from './web.orm';
 import { prismaWith } from './web.spec-support';
@@ -26,13 +26,43 @@ describe('callModel guards', () => {
   });
 
   test.each(['create', 'write', 'unlink', 'web_save', 'web_save_multi'])(
-    'a write method (%s) is a 400 even on an allow-listed model',
+    'a write method (%s) is a 400 on a read-only allow-listed model',
     async (method) => {
       await expect(
         callModel(prisma, { model: 'ir.ui.menu', method, args: [[], {}] }),
       ).rejects.toBeInstanceOf(BadRequestException);
     },
   );
+
+  test('onchange is served for every allow-listed model as an empty result', async () => {
+    expect(
+      await callModel(prisma, { model: 'ir.ui.menu', method: 'onchange', args: [{}, [], {}] }),
+    ).toEqual({});
+  });
+
+  const servedWriteArgs: Record<string, unknown[]> = {
+    create: [{}],
+    write: [[], {}],
+    unlink: [[]],
+    web_unlink: [[]],
+    name_create: ['New'],
+    web_save: [[], {}, {}],
+  };
+
+  test.each(Object.entries(servedWriteArgs))(
+    'a served write method (%s) on res.partner without a session is a 403',
+    async (method, args) => {
+      await expect(
+        callModel(prismaWith({}), { model: 'res.partner', method, args }),
+      ).rejects.toBeInstanceOf(ForbiddenException);
+    },
+  );
+
+  test('a write method outside the served set is a 400 even on a writable model', async () => {
+    await expect(
+      callModel(prisma, { model: 'res.partner', method: 'web_save_multi', args: [[], []] }),
+    ).rejects.toThrow('not served');
+  });
 
   test('an unknown method is a 400 naming the read methods', async () => {
     await expect(

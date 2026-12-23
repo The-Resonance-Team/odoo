@@ -1,0 +1,131 @@
+import { BadRequestException } from '@nestjs/common';
+
+import type { ModelDescriptor } from './web.models';
+import type { ModelWrites } from './web.writes';
+
+/** An id list argument: positive integer ids only, deduplicated. */
+export function idList(value: unknown): bigint[] {
+  if (!Array.isArray(value)) {
+    throw new BadRequestException('ids must be a list');
+  }
+  const ids = value.map((item): bigint => {
+    if (typeof item === 'bigint' && item > 0n) return item;
+    if (typeof item === 'number' && Number.isSafeInteger(item) && item > 0) return BigInt(item);
+    throw new BadRequestException(`invalid id ${String(item)}`);
+  });
+  return [...new Set(ids)];
+}
+
+/** One values dictionary, as Odoo's write takes it. */
+export function recordValues(value: unknown): Record<string, unknown> {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    throw new BadRequestException('values must be an object');
+  }
+  return value as Record<string, unknown>;
+}
+
+/** create also accepts Odoo's one-element list of values. */
+export function createValues(value: unknown): Record<string, unknown> {
+  if (Array.isArray(value)) {
+    if (value.length !== 1) {
+      throw new BadRequestException('batch create is not served by the rewrite model API');
+    }
+    return recordValues(value[0]);
+  }
+  return recordValues(value);
+}
+
+/** One scalar field value, checked against the Odoo field metadata. */
+function scalarValue(
+  descriptor: ModelDescriptor,
+  name: string,
+  field: {
+    readonly type: string;
+    readonly selection?: readonly (readonly [string, string])[];
+  },
+  value: unknown,
+): unknown {
+  const label = `${descriptor.model}.${name}`;
+  switch (field.type) {
+    case 'char':
+    case 'text':
+    case 'html':
+      if (typeof value !== 'string') throw new BadRequestException(`${label} expects a string`);
+      return value;
+    case 'boolean':
+      if (typeof value !== 'boolean') throw new BadRequestException(`${label} expects a boolean`);
+      return value;
+    case 'integer':
+      if (typeof value !== 'number' || !Number.isInteger(value)) {
+        throw new BadRequestException(`${label} expects an integer`);
+      }
+      return value;
+    case 'selection': {
+      if (typeof value !== 'string') throw new BadRequestException(`${label} expects a string`);
+      const selection = field.selection;
+      if (selection !== undefined && !selection.some(([key]) => key === value)) {
+        throw new BadRequestException(
+          `${label} is not one of ${selection.map(([key]) => key).join(', ')}`,
+        );
+      }
+      return value;
+    }
+    default:
+      throw new BadRequestException(`${label}: ${field.type} values are not supported yet`);
+  }
+}
+
+/** many2one values: false/null clears, an id or [id, name] sets the FK. */
+function many2oneValue(descriptor: ModelDescriptor, name: string, value: unknown): bigint | null {
+  if (value === false || value === null || value === undefined) return null;
+  if (typeof value === 'number' && Number.isSafeInteger(value) && value > 0) return BigInt(value);
+  if (
+    Array.isArray(value) &&
+    typeof value[0] === 'number' &&
+    Number.isSafeInteger(value[0]) &&
+    value[0] > 0
+  ) {
+    return BigInt(value[0]);
+  }
+  throw new BadRequestException(`${descriptor.model}.${name} expects an id, [id, name] or false`);
+}
+
+/** Validates Odoo values and converts them to Prisma column values. */
+export function writeData(
+  descriptor: ModelDescriptor,
+  writes: ModelWrites,
+  values: Record<string, unknown>,
+): Record<string, unknown> {
+  const data: Record<string, unknown> = {};
+  for (const [name, value] of Object.entries(values)) {
+    const field = descriptor.fields[name];
+    if (field === undefined) {
+      throw new BadRequestException(`${descriptor.model} has no field ${name}`);
+    }
+    if (field.type === 'one2many' || field.type === 'many2many') {
+      throw new BadRequestException(
+        `${descriptor.model}.${name}: x2many values are not supported yet`,
+      );
+    }
+    const column = writes.columns[name] ?? writes.many2one[name];
+    if (column === undefined) {
+      throw new BadRequestException(
+        `${descriptor.model}.${name} is not writable by the rewrite model API`,
+      );
+    }
+    data[column] =
+      field.type === 'many2one'
+        ? many2oneValue(descriptor, name, value)
+        : scalarValue(descriptor, name, field, value);
+  }
+  return data;
+}
+
+/** Odoo's required fields: the client must send them on create. */
+export function checkRequired(descriptor: ModelDescriptor, values: Record<string, unknown>): void {
+  for (const [name, field] of Object.entries(descriptor.fields)) {
+    if (field.required === true && !(name in values)) {
+      throw new BadRequestException(`${descriptor.model}.${name} is required`);
+    }
+  }
+}

@@ -3,6 +3,8 @@ import { PrismaService } from '@odoo/pkg-db';
 
 import { resolveTranslatedText } from '../common/translated-text';
 
+import { partnerWrites } from './web.writes.partner';
+
 import type { ModelDescriptor } from './web.models';
 import type { OrmRecord } from './web.types';
 
@@ -14,6 +16,7 @@ import type { OrmRecord } from './web.types';
 export const partnerModel: ModelDescriptor = {
   model: 'res.partner',
   order: 'complete_name, id',
+  writes: partnerWrites,
   fields: {
     id: { type: 'integer', string: 'ID' },
     name: { type: 'char', string: 'Name' },

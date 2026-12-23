@@ -22,6 +22,7 @@ import { exposedModelNames, modelDescriptor } from './web.models';
 import { availableModels, displayNameFor } from './web.models.model';
 import { orderRecords, paginate } from './web.records';
 import { getViews } from './web.views';
+import { create, nameCreate, unlink, webSave, write } from './web.writes';
 
 import type { ModelDescriptor } from './web.models';
 import type { CallKwBody, OrmRecord } from './web.types';
@@ -62,6 +63,16 @@ const WRITE_METHODS = new Set([
   'name_create',
   'toggle_active',
   'web_resequence',
+]);
+
+/** The write methods served on a model whose descriptor has a write surface. */
+const SERVED_WRITE_METHODS = new Set([
+  'create',
+  'write',
+  'unlink',
+  'web_unlink',
+  'web_save',
+  'name_create',
 ]);
 
 async function readRecords(
@@ -139,13 +150,47 @@ export async function callModel(
       `Model ${model || '(none)'} is not exposed by the rewrite API; exposed models: ${exposedModelNames().join(', ')}`,
     );
   }
-  if (WRITE_METHODS.has(method)) {
-    throw new BadRequestException(
-      `${model}.${method} writes data; the rewrite model API is read-only`,
-    );
-  }
   const args = Array.isArray(call.args) ? call.args : [];
   const kwargs = call.kwargs ?? {};
+  if (method === 'onchange') {
+    // No onchange recomputation yet: Odoo's base onchange with no handler also
+    // returns an empty result. Gap: docs/diff/web-write.md.
+    return {};
+  }
+  if (WRITE_METHODS.has(method)) {
+    if (descriptor.writes === undefined) {
+      throw new BadRequestException(
+        `${model}.${method} writes data; ${model} is read-only in the rewrite model API`,
+      );
+    }
+    if (!SERVED_WRITE_METHODS.has(method)) {
+      throw new BadRequestException(
+        `${model}.${method} is not served by the rewrite model API; write methods: ${[...SERVED_WRITE_METHODS].join(', ')}`,
+      );
+    }
+    switch (method) {
+      case 'create':
+        return await create(prisma, descriptor, args[0], sessionUserId);
+      case 'write':
+        return await write(prisma, descriptor, args[0], args[1], sessionUserId);
+      case 'unlink':
+      case 'web_unlink':
+        return await unlink(prisma, descriptor, args[0], sessionUserId);
+      case 'name_create':
+        return await nameCreate(prisma, descriptor, args[0], sessionUserId);
+      case 'web_save':
+        return await webSave(
+          prisma,
+          descriptor,
+          args[0],
+          args[1],
+          kwargs.specification ?? args[2],
+          sessionUserId,
+        );
+      default:
+        throw new BadRequestException(`${model}.${method} is not served by the rewrite model API`);
+    }
+  }
   try {
     if (model === 'res.users' && method === 'has_group') {
       // Odoo rejects reading another user's groups: the session user wins.

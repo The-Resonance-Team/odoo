@@ -13,6 +13,7 @@ import { viewModel } from './web.models.view';
 
 import type { FieldMap } from './web.fields';
 import type { OrmRecord } from './web.types';
+import type { ModelWrites } from './web.writes';
 
 /**
  * One Odoo model the rewrite serves from its Prisma tables: the Odoo field
@@ -28,6 +29,8 @@ export interface ModelDescriptor {
     prisma: PrismaService,
     ids?: readonly bigint[],
   ) => Promise<Map<bigint, OrmRecord>>;
+  /** The model's write surface; absent means the model is read-only. */
+  readonly writes?: ModelWrites;
 }
 
 /** The model allow-list: an Odoo model name is served only when it is here. */

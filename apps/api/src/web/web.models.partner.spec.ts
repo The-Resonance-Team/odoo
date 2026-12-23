@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+import { ForbiddenException } from '@nestjs/common';
 
 import { callModel } from './web.orm';
 import { prismaWith } from './web.spec-support';
@@ -113,10 +114,13 @@ describe('res.partner adapter', () => {
     ).toEqual([[5, 'Alice']]);
   });
 
-  test('a write on res.partner is still rejected', async () => {
-    const prisma = prismaWith({ partner: { findMany: async () => [] } });
+  test('a write on res.partner without a session is forbidden', async () => {
     await expect(
-      callModel(prisma, { model: 'res.partner', method: 'write', args: [[5], { name: 'X' }] }),
-    ).rejects.toThrow('read-only');
+      callModel(prismaWith({}), {
+        model: 'res.partner',
+        method: 'write',
+        args: [[5], { name: 'X' }],
+      }),
+    ).rejects.toBeInstanceOf(ForbiddenException);
   });
 });

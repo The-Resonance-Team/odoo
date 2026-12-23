@@ -32,6 +32,23 @@ export const ROUTED_MODELS: readonly string[] = [
   'res.users',
 ];
 
+/**
+ * The models whose descriptor has a write surface (apps/api/src/web/web.models.ts):
+ * the generic write methods are routed only for these. A write on any other
+ * model stays on the legacy JSON-RPC transport during the migration.
+ */
+export const WRITABLE_MODELS: readonly string[] = ['res.partner'];
+
+/** The write methods of the generic surface (apps/api/src/web/web.orm.ts). */
+export const ROUTED_WRITE_METHODS: readonly string[] = [
+  'create',
+  'write',
+  'unlink',
+  'web_unlink',
+  'name_create',
+  'web_save',
+];
+
 /** The read methods of the generic surface (apps/api/src/web/web.orm.ts). */
 export const ROUTED_METHODS: readonly string[] = [
   'read',
@@ -66,6 +83,23 @@ function isModelRead(call: RpcCall): boolean {
     call.method !== undefined &&
     ROUTED_MODELS.includes(call.model) &&
     ROUTED_METHODS.includes(call.method)
+  );
+}
+
+/** onchange: the form view's recompute, answered for every allow-listed model. */
+function isModelOnchange(call: RpcCall): boolean {
+  return (
+    call.model !== undefined && call.method === 'onchange' && ROUTED_MODELS.includes(call.model)
+  );
+}
+
+/** The generic write surface: write-mapped model, served write method. */
+function isModelWrite(call: RpcCall): boolean {
+  return (
+    call.model !== undefined &&
+    call.method !== undefined &&
+    WRITABLE_MODELS.includes(call.model) &&
+    ROUTED_WRITE_METHODS.includes(call.method)
   );
 }
 
@@ -182,6 +216,18 @@ export const routes: readonly ApiRoute[] = [
     // The generic model surface: read/search/search_read/search_count/
     // fields_get/name_search/get_views on the allow-listed models.
     test: isModelRead,
+    request: modelCall,
+  },
+  {
+    // The form view's onchange recompute: the API answers it for every
+    // allow-listed model (an empty result until handlers are ported).
+    test: isModelOnchange,
+    request: modelCall,
+  },
+  {
+    // The generic write surface: create/write/unlink/web_unlink/name_create/
+    // web_save on the models whose descriptor has a write mapping.
+    test: isModelWrite,
     request: modelCall,
   },
 ];

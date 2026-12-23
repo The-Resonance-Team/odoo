@@ -93,9 +93,11 @@ Every call the client makes at boot and on the home menu goes to the API:
 | `ir.http.lazy_session_info` | `POST /web/dataset/call_kw` |
 | `ir.model.display_name_for`, `ir.model.get_available_models` | `POST /web/dataset/call_kw` |
 | `read`/`search`/`search_read`/`search_count`/`fields_get`/`name_search`/`get_views` on the API's allow-listed models | `POST /web/dataset/call_kw` |
+| `onchange` on the API's allow-listed models | `POST /web/dataset/call_kw` |
+| `create`/`write`/`unlink`/`web_unlink`/`name_create`/`web_save` on the API's writable models (`res.partner`) | `POST /web/dataset/call_kw` |
 
 The generic allow-list is mirrored in `routes.ts` (`ROUTED_MODELS`,
-`ROUTED_METHODS`) and enforced by the API
+`ROUTED_METHODS`, `WRITABLE_MODELS`) and enforced by the API
 (`apps/api/src/web/web.models.ts`); model methods with their own route
 (`res.users.has_group`, `ir.http.lazy_session_info`, the `ir.model` helpers)
 are matched before the generic surface.
@@ -105,8 +107,8 @@ are matched before the generic surface.
 `entry.js` installs the bridge with `fallback: true`, so anything without a
 route keeps using Odoo's JSON-RPC transport:
 
-- writes on any model (`create`, `write`, `unlink`, `web_save`, ...): the API
-  model surface is read-only;
+- writes on models without a write surface (`create`, `write`, `unlink`,
+  `web_save`, ...): only `res.partner` has a write mapping in the API;
 - models outside the allow-list: `ir.filters`, `mail.*`,
   `res.users.settings.*`, `product.*`, and every other model;
 - reads on an allow-listed model that the dispatcher does not serve, such as

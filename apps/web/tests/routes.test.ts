@@ -3,10 +3,17 @@ import { describe, expect, test } from 'bun:test';
 import {
   ApiClient,
   parseRpcCall,
+  UnmappedRpcError,
   type ApiRoute,
   type RpcCall,
 } from '../src/core/network/api-client';
-import { ROUTED_METHODS, ROUTED_MODELS, routes } from '../src/core/network/routes';
+import {
+  ROUTED_WRITE_METHODS,
+  ROUTED_METHODS,
+  ROUTED_MODELS,
+  routes,
+} from '../src/core/network/routes';
+import { installRpcBridge, type RpcTransport } from '../src/core/network/rpc-bridge';
 
 function recordingClient() {
   const calls: { url: string; init?: RequestInit }[] = [];
@@ -115,7 +122,72 @@ describe('routes', () => {
     }
   });
 
-  test('a write method has no route, so it stays on the legacy transport', () => {
+  for (const method of ROUTED_WRITE_METHODS) {
+    test(`res.partner.${method} goes to call_kw with the parsed body`, async () => {
+      const { calls, client } = recordingClient();
+      const args = [[1, 2], { name: 'Alice' }];
+      const kwargs = { context: { lang: 'en_US' } };
+      await client.rpc(`/web/dataset/call_kw/res.partner/${method}`, {
+        model: 'res.partner',
+        method,
+        args,
+        kwargs,
+      });
+      expect(calls[0]?.url).toBe('http://api.test/web/dataset/call_kw');
+      expect(calls[0]?.init?.method).toBe('POST');
+      expect(JSON.parse(String(calls[0]?.init?.body))).toEqual({
+        model: 'res.partner',
+        method,
+        args,
+        kwargs,
+      });
+    });
+  }
+
+  test('onchange maps for another routed model', async () => {
+    const { calls, client } = recordingClient();
+    await client.rpc('/web/dataset/call_kw/res.company/onchange', {
+      model: 'res.company',
+      method: 'onchange',
+      args: [[1], { name: 'Acme' }, ['name'], {}],
+      kwargs: {},
+    });
+    expect(calls[0]?.url).toBe('http://api.test/web/dataset/call_kw');
+    expect(JSON.parse(String(calls[0]?.init?.body))).toEqual({
+      model: 'res.company',
+      method: 'onchange',
+      args: [[1], { name: 'Acme' }, ['name'], {}],
+      kwargs: {},
+    });
+  });
+
+  test('a write on a non-writable model stays unmapped and falls back', async () => {
+    const { client } = recordingClient();
+    const legacy: string[] = [];
+    const transport: RpcTransport = {
+      _rpc: async (url: string) => {
+        legacy.push(url);
+        return 'legacy';
+      },
+    };
+    const restore = installRpcBridge({ transport, client, fallback: true });
+    try {
+      const results = await Promise.all(
+        ROUTED_WRITE_METHODS.map(async (method) => {
+          const call = callKwCall('ir.ui.menu', method);
+          expect(client.routeFor(call)).toBeUndefined();
+          await expect(client.rpc(call.url, call.params)).rejects.toBeInstanceOf(UnmappedRpcError);
+          return transport._rpc(call.url, call.params);
+        }),
+      );
+      expect(results).toEqual(ROUTED_WRITE_METHODS.map(() => 'legacy'));
+      expect(legacy).toHaveLength(ROUTED_WRITE_METHODS.length);
+    } finally {
+      restore();
+    }
+  });
+
+  test('a write method has no route on a non-writable model, so it stays on the legacy transport', () => {
     const { client } = recordingClient();
     for (const method of ['create', 'write', 'unlink', 'web_save']) {
       expect(client.routeFor(callKwCall('res.company', method))).toBeUndefined();

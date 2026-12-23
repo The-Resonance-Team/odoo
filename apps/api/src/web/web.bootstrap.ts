@@ -186,6 +186,7 @@ export async function loadAction(
       type: action.type,
       tag: client.tag,
       name,
+      ...(action.path ? { path: action.path } : {}),
       ...(client.target ? { target: client.target } : {}),
       ...(client.context && client.context !== '{}'
         ? { context: parseExpression(client.context) }
@@ -213,12 +214,13 @@ export async function loadAction(
       views: viewModes,
       domain: parseExpression(window.domain),
       context: parseExpression(window.context),
+      ...(action.path ? { path: action.path } : {}),
       ...(window.target ? { target: window.target } : {}),
       ...(window.limit ? { limit: window.limit } : {}),
       ...(action.help ? { help: resolveTranslatedText(action.help, language) ?? '' } : {}),
     };
   }
-  return { id, type: action.type, name };
+  return { id, type: action.type, name, ...(action.path ? { path: action.path } : {}) };
 }
 
 export async function findAction(prisma: PrismaService, actionId: number | string) {

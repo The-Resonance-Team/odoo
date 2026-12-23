@@ -1,131 +1,158 @@
 # Chile localization behavior
 
-## Scope
+`packages/addon-l10n-cl` ports the pure part of Odoo 20's `l10n_cl`
+localization. The public entry point is `packages/addon-l10n-cl/index.ts`;
+implementation lives in `lib/` and is private. The package carries the Chile
+chart, tax, document-type, tax-report and reference data as generated bundles
+and ports the localization's pure decisions as functions over plain values.
 
-`packages/addon-l10n-cl` ports the pure, database-free behavior of Odoo 20's
-`l10n_cl` addon (odoo-old commit `67611077d3ee`). The public entry point is
-`packages/addon-l10n-cl/index.ts`; everything under `lib/` is private.
+No database loader is included and nothing here reads or writes the ORM:
+loading the data, views, reports and demo data are out of scope (see the
+last section). Recordsets are replaced by plain inputs, Odoo refs by xmlids,
+and Odoo currencies by `{ name, decimalPlaces, rounding }`.
 
-The package carries Odoo's chart, tax, document-type, tag, unit, currency and
-customs reference data as `lib/bundle.json`, and the F29 report structure as
-`lib/report-bundle.json`, both generated once by `generate/bundle.ts` against
-the pinned source. Nothing reads `odoo-old` at runtime. ORM record loading,
-views, PDF/XLSX reports, assets, translations, demo data and migrations stay
-out of scope (see [Out of scope](#out-of-scope)); no database behavior is
-claimed.
+Status is per method, not general parity. "Ported" means the function is
+implemented and its tests pin the source's cases; no Odoo runtime is available
+here, so no test is a differential run against Odoo itself.
 
-## RUT/RUN validation and partner identifiers
+## Data bundles
 
-| Odoo 20 method | Source | Rewrite entry point | Status |
-| --- | --- | --- | --- |
-| `cl_rut.validate` (stdnum) via `CL_ADDITIONAL_IDENTIFIERS_METADATA` | `tools/partner_identifiers.py:8-16` | `validateRut`, `isValidRut`, `rutCheckDigit`, `compactRut` | **Ported, verified**. Same 8-9 character length rule, digit body and mod-11 check digit (11 -> 0, 10 -> K). `compactRut` also drops the dots of the dotted display form, so `76.201.224-3` validates; whether stdnum's `compact` drops dots is not evidenced (stdnum is not vendored in the pinned tree). |
-| `_format_dotted_vat_cl` | `models/res_partner.py:34-38` | `formatDottedVatCl` | **Ported, verified** for `76201224-3` -> `76.201.224-3`, `60805000-0` -> `60.805.000-0` and `1000000-K` -> `1.000.000-K`. Odoo raises `IndexError`/`ValueError` on a malformed VAT; the port raises `ClDataError` code `invalid_vat_format` (intentional). |
-| `_get_all_additional_identifiers_metadata` | `models/res_partner.py:27-29` | `allAdditionalIdentifiersMetadata` | **Ported**. The `_lt` lazy translations are not modelled: the metadata keeps Odoo's English source strings. |
-| `_commercial_fields` | `models/res_partner.py:31-32` | `commercialFields` | **Ported**. |
-| `l10n_cl_sii_taxpayer_type` selection and help | `models/res_partner.py:11-23` | `SII_TAXPAYER_TYPES`, `SII_TAXPAYER_TYPE_HELP`, `taxpayerTypeLabel` | **Ported as data**; the field itself is storage (out of scope). |
+Generated from odoo-old (Odoo 20 @67611077d3ee) by `generate/bundle.ts`
+(`ODOO_OLD` selects the checkout; every generator asserts its counts).
 
-## Document types and account.move decisions
-
-| Odoo 20 method | Source | Rewrite entry point | Status |
-| --- | --- | --- | --- |
-| `_format_document_number` (CL) | `models/l10n_latam_document_type.py:22-34` | `formatDocumentNumber` | **Ported, verified**: the folio is zero-filled to 6 digits, an empty folio stays `false`. Return `null` means Odoo delegates to the base module, whose branch is not modelled. |
-| `_is_doc_type_vendor` | `models/l10n_latam_document_type.py:36-37` | `isDocTypeVendor` | **Ported, verified**: only code 46. |
-| `_is_doc_type_export` | `models/l10n_latam_document_type.py:39-40` | `isDocTypeExport` | **Ported, verified**: codes 110/111/112 and country CL. |
-| `_is_doc_type_electronic_ticket` | `models/l10n_latam_document_type.py:42-43` | `isDocTypeElectronicTicket` | **Ported, verified**: codes 39/41 and country CL. |
-| `_get_l10n_latam_documents_domain` | `models/account_move.py:32-66` | `latamDocumentsDomain` | **Ported, verified** for every CL branch: sale journal (invoice/refund/other, VAT-affected company partner), purchase (invoice/refund), partner taxpayer types 1 (TGR and non-TGR), 2, 3, 4, foreign and unknown. `null` marks the base-module branch (non-CL fiscal country or no documents), which is not modelled. |
-| `_check_document_types_post` | `models/account_move.py:68-112` | `documentTypePostError` | **Ported, verified** for the reachable branches: mandatory taxpayer type, DIN only for the TGR RUT, fee issuer document, VAT-affected/end-consumer fee and import refusals, foreign supplier code 46, the credit-note reference exemption, and the foreign-customer export/receipt rule. Returns Odoo's first error instead of raising. Finding: the supplier "tax payer type and vat number are mandatory" message is unreachable in Odoo 20 because the earlier customer check raises on the same condition; the code is kept for fidelity. |
-| `_check_l10n_latam_document_number_is_numeric` | `models/account_move.py:19-29` | `documentNumberNumericError` | **Ported, verified**. The ORM constraint trigger is not ported (no move storage in this package). |
-| `_l10n_cl_include_sii` | `models/account_move.py:181-183` | `includeSii` | **Ported, verified** for codes 39, 41, 110, 111, 112, 34 and others. |
-| `_l10n_cl_get_formatted_sequence` | `models/account_move.py:122-123` | `formattedSequence` | **Ported, verified**, including Python's `%06d` sign handling for negative input. |
-| `_get_starting_sequence` | `models/account_move.py:125-131` | `startingSequence` | **Ported, verified** for the CL document branch; `null` marks the base branch (not modelled). |
-| `_get_name_invoice_report` | `models/account_move.py:149-159` | `invoiceReportName` | **Ported, verified**: customer invoice/refund or document type 46 in a CL document company. `null` marks the base branch. |
-| `_is_manual_document_number` | `models/account_move.py:185-188` | `isManualDocumentNumber` | **Ported, verified** for CL journals; `null` marks the base branch. |
-| `_l10n_cl_onchange_journal` | `models/account_move.py:114-117` | `onchangeJournalResetsDocumentType` | **Ported**: the decision (company country is CL) is pure; the write is not modelled. |
-| `_get_last_sequence_domain` | `models/account_move.py:133-147` | `moveTypesForDocumentType` | **Partly ported**: the vendor/non-vendor move-type selection is pure and verified. The SQL condition built around it is a database query, out of scope. |
-| `_l10n_cl_get_invoice_totals_for_report` | `models/account_move.py:164-179` | `siiTaxGroupIdsToExclude` | **Ported**: the tax groups present in the totals whose SII code is 14. The tax-totals exclusion service is `addon-account`'s, not duplicated here. |
-| `_compute_tax_totals` display flag | `models/account_move.py:288-296` | `displayTaxTotalsInCompanyCurrency` | **Ported**: the company-currency recap is hidden on the Chilean invoice report. |
-| `_post` | `models/account_move.py:118-120` | - | **Out of scope**: posting workflow lives in `addon-account`. |
-
-## Chart template defaults and chart data
-
-| Odoo 20 method | Source | Rewrite entry point | Status |
-| --- | --- | --- | --- |
-| `_get_cl_template_data` | `models/template_cl.py:9-13` | `clChartTemplateDefaults().codeDigits` | **Ported**: `code_digits` is 6, matching every 6-digit account code in the bundle. |
-| `_get_cl_res_company` | `models/template_cl.py:15-41` | `clChartTemplateDefaults().company` | **Ported as data**: all 21 company defaults with literal values or xmlid refs. Keys stay Odoo field names because no rewrite model consumes the mapping yet. |
-| `_get_cl_account_account` | `models/template_cl.py:43-56` | `clChartTemplateDefaults().accounts` | **Ported as data** for the 7 accounts that set stock/depreciation targets. |
-| `_get_cl_account_journal` | `models/template_cl.py:58-70` | `clChartTemplateDefaults().journals` | **Ported as data**: the DMP domestic purchase journal. |
-| `account.account`, `account.tax`, `account.tax.group`, `account.fiscal.position`, `account.depreciation.model` template CSVs | `data/template/*.csv` | `CL_ACCOUNTS`, `CL_TAXES`, `CL_TAX_GROUPS`, `CL_FISCAL_POSITIONS`, `CL_DEPRECIATION_MODELS` | **Ported as data**: 211 accounts, 27 taxes (25 percent + 2 fixed) with 108 repartition lines and 25 distinct repartition tag names, 5 groups, 13 fiscal positions with 12 account mappings, 4 depreciation models. Parsing mirrors `chart_template._parse_csv` (continuation rows, `||` tag delimiter). |
-| Template loading into records | `models/chart_template.py` (account) | - | **Out of scope**: ORM loading is left to the ledger. |
-| `l10n_latam.document.type` CSV | `data/l10n_latam.document.type.csv` | `CL_DOCUMENT_TYPES` | **Ported as data**: 58 document types, all country CL. |
-| `uom.uom` SII codes | `data/uom_data.xml` | `CL_UOM_SII_CODES` | **Ported as data**: 6 units. |
-| `res.currency` SII codes and short names | `data/res.currency.csv`, `data/res_currency_data.xml` | `CL_CURRENCY_CODES` | **Ported as data**: the 27 CSV currencies (e.g. CLP 200, USD 13). The UF/UTM/OTR records of the XML are ORM data, out of scope. |
-| `res.country` customs codes | `data/res.country.csv` | `CL_COUNTRY_CUSTOMS_CODES` | **Ported as data**: 167 country customs codes (CL 997, US 225). The `l10n_cl_customs_code`/`name`/`abbreviation` fields are storage, out of scope. |
-
-## Tax report structure (F29)
-
-| Odoo 20 data | Source | Rewrite entry point | Status |
-| --- | --- | --- | --- |
-| `account.report` `tax_report` and its lines/expressions | `data/account_tax_report_data.xml` | `CL_TAX_REPORT` | **Ported as structure**: 1 report (balance column), 32 lines and 32 `tax_tags` expressions, verbatim formulas, XML names en_US/es_419, country `base.cl`, root `account.generic_tax_report`, `allow_foreign_vat` true and availability `country`. Sequences reproduce the loader `auto_sequence` (report 10, column 20, lines 30-340). |
-| `_compute_foldability` for this report | `addons/account/models/account_report.py:490-502` | `CL_TAX_REPORT.lines[].foldability` | **Ported as data**: every CL line is `always_unfolded` (children, or only `tax_tags` expressions). |
-| `_compute_hierarchy_level` | `addons/account/models/account_report.py:455-475` | `hierarchyLevels` | **Ported, verified**: roots are 1 and children 2 deeper (the XML sets no explicit level). |
-| Report tag references | `data/account_tax_report_data.xml` | `reportTagReferences` | **Ported, verified**: 32 distinct referenced tag names; 25 exist as tax repartition tags and 7 are report-only (`Base Imponible Ventas`, `Compras No Gravadas Con IVA`, `Impuesto Originado por la Venta`, `Impuesto a la Renta Primera Categoría a Pagar`, `Impuestos Pagados en la Compra`, `PPM`, `Ventas Exentas`). |
-| `account.account.tag` records | `data/l10n_cl_chart_data.xml`, `data/account_tax_tags_data.xml` | `CL_ACCOUNT_TAGS` | **Ported as data**: 53 tags (26 account tags, 27 tax tags) with applicability and country. |
-| Report engine evaluation, PDF/XLSX export, UI | - | - | **Unknown / not built**: no engine consumes the rows, so evaluation behavior is unknown. |
-| Odoo fields the XML does not set (active, search bar, load-more limit, ...) | - | - | **Unknown**: left unrecorded rather than claimed at the database default. |
-
-## Other model helpers
-
-| Odoo 20 method | Source | Rewrite entry point | Status |
-| --- | --- | --- | --- |
-| `_localization_use_documents` | `models/res_company.py:12-15` | `localizationUseDocuments` | **Ported, verified**: chart template `cl`, fiscal country CL, or the base result. |
-| `l10n_cl_sii_code` on `account.tax` | `models/account_tax.py:9` | `CL_TAXES[].l10nClSiiCode` | **Data ported**; the field is storage (out of scope). SII code 14 is VAT and drives `includeSii` and the tax-total exclusion. |
-| `l10n_cl_sii_code` on `uom.uom` | `models/uom_uom.py:9` | `CL_UOM_SII_CODES` | **Data ported**; the field is storage (out of scope). |
-| `l10n_cl_currency_code`/`l10n_cl_short_name` on `res.currency` | `models/res_currency.py:8-9` | `CL_CURRENCY_CODES` | **Data ported**; the fields are storage (out of scope). |
-| `l10n_cl_customs_*` on `res.country` | `models/res_country.py:9-11` | `CL_COUNTRY_CUSTOMS_CODES` | **Customs code data ported**; the fields are storage (out of scope). |
-| `l10n_cl_active` / `internal_type` on `l10n_latam.document.type` | `models/l10n_latam_document_type.py:9-20` | `CL_DOCUMENT_TYPES` | **Data ported**; the selection additions are storage (out of scope). |
-
-## Gaps: invoice amount computation
-
-| Odoo 20 method | Source | Status |
+| Odoo source | Rewrite representation | Counts |
 | --- | --- | --- |
-| `_l10n_cl_get_amounts` | `models/account_move.py:190-259` | **Gap**. It reads ORM recordsets (move lines, currencies, tax totals) and calls `_l10n_cl_normalize_currency_name`, which is referenced at lines 211 and 225 but defined nowhere in the pinned l10n_cl addon (only the call sites exist per `grep -rn`), so its behavior cannot be evidenced from this source. No Odoo test pins the result either. |
-| `_l10n_cl_get_withholdings` | `models/account_move.py:261-283` | **Gap**. It browses tax groups by xmlid ref and aggregates invoice-line balances against tax-line SII codes; porting it needs the tax-line ORM shape, and Odoo has no test for it. |
-| `_l10n_cl_get_line_amounts` | `models/account_move_line.py:42-...` | **Gap**. It depends on `invoice_currency_rate`, `price_total`, currency rounding and `_format_length` (undefined in the pinned addon), and Odoo has no test for it. |
-| `_l10n_cl_prices_and_taxes` | `models/account_move_line.py:10-40` | **Gap / deprecated** by its own docstring; the same missing context as above. |
-| `_format_lang_totals`, `_float_repr_float_round` | `models/account_move.py:161-162, 285-286` | **Out of scope**: formatting helpers of the ORM display layer. |
+| `data/template/account.account-cl.csv` | `CL_ACCOUNTS` (`lib/chart.ts`) | 211 accounts |
+| `data/template/account.tax-cl.csv` | `CL_TAXES` | 27 taxes, 108 repartition lines |
+| `data/template/account.tax.group-cl.csv` | `CL_TAX_GROUPS` | 5 groups |
+| `data/template/account.fiscal.position-cl.csv` | `CL_FISCAL_POSITIONS` | 13 positions, 12 account mappings |
+| `data/template/account.depreciation.model-cl.csv` | `CL_DEPRECIATION_MODELS` | 4 models |
+| `data/l10n_cl_chart_data.xml`, `data/account_tax_tags_data.xml` | `CL_TAGS` | 53 tags (26 accounts, 27 taxes) |
+| `data/l10n_latam.document.type.csv` | `CL_DOCUMENT_TYPES` (`lib/document-type.ts`) | 58 types, 40 active, 7 `l10n_cl_active` |
+| `data/account_tax_report_data.xml` | `CL_TAX_REPORT` (`lib/tax-report.ts`) | 1 report, 1 column, 32 lines, 32 expressions |
+| `data/uom_data.xml` | `CL_UOM_SII_CODES` (`lib/catalogs.ts`) | 6 units |
+| `data/res.currency.csv`, `data/res_currency_data.xml` | `CL_CURRENCY_CODES`, `CL_EXTRA_CURRENCIES` | 27 currencies, UF/UTM/OTR |
+| `data/res.country.csv` | `CL_COUNTRY_CUSTOMS_CODES` | 167 countries |
+| `data/res_partner.xml` | `CL_REFERENCE_PARTNERS` | 3 partners |
 
-## Out of scope
+The JSON files are generated deployment data, not linted source; `lib/*.ts`
+is their typed surface. `CL_TAG_NAMES` is the union of the declared tag names
+and the tag names of the tax repartition lines (Odoo creates those tags by
+name while loading the tax CSV).
 
-- ORM field definitions and record loading for every ported data row, and the
-  chart-template loader itself.
-- `data/res_partner.xml`, `data/res_country.xml`, `data/res_currency_data.xml`,
-  `data/product_data.xml`, `data/res.city.csv` and the base country/currency
-  records: reference data loaded by the ORM.
-- Views (`views/`), reports (`views/report_invoice.xml`), assets, i18n, demo
-  data and migrations.
-- The `l10n_cl_edi` addon (DTE XML generation, SII submission) is not part of
-  the pinned `l10n_cl` source; only the DTE decisions present in `l10n_cl`
-  itself are ported.
+## Method mapping
+
+### Partner and company
+
+| Odoo 20 method | Source | Rewrite entry point | Status |
+| --- | --- | --- | --- |
+| `res.partner.l10n_cl_sii_taxpayer_type` selection and help | `models/res_partner.py:11-23` | `CL_TAXPAYER_TYPES`, `CL_TAXPAYER_TYPE_HELP`, `taxpayerType` | **Ported** as data (labels, help lines, lookup). The field itself is stored in `PartnerL10nCl` (`packages/pkg-db/prisma/models/l10n_cl/sidecars.prisma`). |
+| `l10n_cl_activity_description` | `res_partner.py:24` | - | **Out of scope**: a plain Char column. |
+| `_get_all_additional_identifiers_metadata` | `res_partner.py:26-28` | `allAdditionalIdentifiersMetadata` | **Ported** as the dictionary merge (CL_RUN wins a duplicate); the base metadata shape is not modelled. |
+| `_commercial_fields` | `res_partner.py:30-32` | `commercialFields` | **Ported**, verified that the base list is not mutated. |
+| `_format_dotted_vat_cl` | `res_partner.py:34-37` | `formatDottedVatCl` | **Ported**, verified for '76.201.224-3', '60.805.000-0', '60.803.000-K'. A missing dash or a non-integer body throws where Odoo raises IndexError/ValueError. Large bodies rely on JS number precision. |
+| `CL_RUN.validation_function` (`stdnum.cl.rut.validate`) | `tools/partner_identifiers.py:8-18` | `validateRut`, `isValidRut`, `compactRut`, `rutCheckDigit` | **Ported** the documented modulo-11 algorithm with stdnum's three failure classes (`invalid_length`, `invalid_format`, `invalid_checksum`). stdnum itself is an external dependency, not in the pinned tree; exact exception messages are not claimed. |
+| `res.company._localization_use_documents` | `models/res_company.py:12-15` | `localizationUseDocuments` | **Ported**, verified for chart 'cl', fiscal country CL, the base result and the false case. The base implementation is not ported (caller supplies `baseResult`). |
+
+### Chart template
+
+| Odoo 20 method | Source | Rewrite entry point | Status |
+| --- | --- | --- | --- |
+| `_get_cl_template_data` | `models/template_cl.py:10-14` | `clChartTemplateDefaults().codeDigits` | **Ported**: `'6'`. |
+| `_get_cl_res_company` | `template_cl.py:16-42` | `clChartTemplateDefaults().company` | **Ported** as the field-to-value mapping (21 fields, refs by xmlid). `deferredExpenseAccountId` has no column in the pinned schema; `downpaymentAccountId` is on the sale company sidecar and `withholdingTaxBaseAccountId` on the withholding sidecar, not `CompanyAccount`; `accountProductionWipAccountId` and `accountProductionWipOverheadAccountId` are on the stock-account sidecar. |
+| `_get_cl_account_account` | `template_cl.py:44-57` | `clChartTemplateDefaults().accounts` | **Ported** as 7 account rows with asset depreciation/expense and stock expense/variation refs. |
+| `_get_cl_account_journal` | `template_cl.py:59-68` | `clChartTemplateDefaults().journals` | **Ported**: the `domestic_purchase` journal (DMP, purchase, sequence 2, LATAM documents, default account). |
+| Template loading (`_load`, CSV/XML parsing, noupdate) | `addons/account/models/chart_template.py` | - | **Out of scope**: no loader in this package. |
+
+Every ref target of the defaults is checked against the shipped bundle and a
+missing one throws `unknown_template_default_target`.
+
+### Document types
+
+| Odoo 20 method | Source | Rewrite entry point | Status |
+| --- | --- | --- | --- |
+| `_format_document_number` | `models/l10n_latam_document_type.py:22-34` | `formatDocumentNumber` | **Ported**, verified for the six-digit left padding, empty numbers (False) and the non-CL branch (the base returns the number unchanged). |
+| `_is_doc_type_vendor` | `l10n_latam_document_type.py:36-37` | `isDocTypeVendor` | **Ported**: only code 46. |
+| `_is_doc_type_export` | `l10n_latam_document_type.py:39-40` | `isDocTypeExport` | **Ported**: 110/111/112 for a CL document type. |
+| `_is_doc_type_electronic_ticket` | `l10n_latam_document_type.py:42-43` | `isDocTypeElectronicTicket` | **Ported**: 39/41 for a CL document type. |
+| `l10n_cl_active` boolean | `l10n_latam_document_type.py:18-19` | `CL_DOCUMENT_TYPES[].l10nClActive` | **Ported** as data; stored in `L10nLatamDocumentTypeL10nCl`. |
+| Document-type rows | `data/l10n_latam.document.type.csv` | `CL_DOCUMENT_TYPES`, `clDocumentTypeByXmlid`, `clDocumentTypesByCode` | **Ported** as data. Loading the CSV is out of scope. |
+
+### Account move decisions
+
+| Odoo 20 method | Source | Rewrite entry point | Status |
+| --- | --- | --- | --- |
+| `_check_l10n_latam_document_number_is_numeric` | `models/account_move.py:19-30` | `checkDocumentNumberIsNumeric` | **Ported**, verified for a non-numeric folio, digits, an empty number, a non-CL company and a journal without documents. Returns Odoo's message; the constraint trigger is not ported. |
+| `_get_l10n_latam_documents_domain` | `account_move.py:32-66` | `latamDocumentsDomain` | **Ported** every branch: sale internal types, the VAT-affected company filter, purchase refund internal type, and the six partner-code filters. Domains are returned as `(field, operator, value)` leaves, not executed. The base domain is a caller input. |
+| `_check_document_types_post` | `account_move.py:68-112` | `checkDocumentTypesPost` | **Ported** in source order, with every message: the foreign-fee exemption, the customer-worded mandatory check (which also runs on purchase journals), the foreign sale export/receipt rule, the DIN RUT rule, the supplier mandatory check, the 2nd-category and fees/imports entitlement rules and the foreign-supplier rule. |
+| `_l10n_cl_onchange_journal` | `account_move.py:114-116` | - | **Gap**: an ORM onchange that clears `l10n_latam_document_type_id` when the company country is CL. Its only decision is that clearing; no pure function was extracted. |
+| `_post` override | `account_move.py:118-120` | `checkDocumentTypesPost` | **Out of scope** for the posting itself; the check it calls is ported. |
+| `_l10n_cl_get_formatted_sequence` | `account_move.py:122-123` | `formattedSequence` | **Ported**, including Python's `%06d` sign handling. |
+| `_get_starting_sequence` | `account_move.py:125-131` | `startingSequence` | **Ported** the CL branch; returns null where Odoo calls `super()` (the base sequence is not ported). |
+| `_get_last_sequence_domain` | `account_move.py:133-147` | `lastSequenceFilter` | **Ported, partial**: the filter decisions (journal not null, document type id or 0, company id or false, vendor vs customer move types) are returned as data. Building and executing the SQL condition is out of scope. |
+| `_get_name_invoice_report` | `account_move.py:149-159` | `invoiceReportName` | **Ported** the decision (`l10n_cl.report_invoice_document` for out invoices/refunds and purchase invoice 46); the QWeb report is out of scope. |
+| `_format_lang_totals` | `account_move.py:161-162` | - | **Out of scope**: locale/currency display through `formatLang`. |
+| `_l10n_cl_get_invoice_totals_for_report` | `account_move.py:164-179` | `invoiceTotalsForReport` (`lib/tax-totals.ts`) | **Ported**: with SII lines, the tax groups whose SII code is 14 are removed from the totals through `pkg-tax`'s `excludeTaxGroupsFromTaxTotalsSummary`; verified that the total amount is not adjusted. |
+| `_l10n_cl_include_sii` | `account_move.py:181-183` | `includeSii` | **Ported** for 39/41/110/111/112/34 and the false cases. |
+| `_is_manual_document_number` | `account_move.py:185-188` | `isManualDocumentNumber` | **Ported**; non-CL journals default to the base l10n_latam answer (purchase journals are manual), overridable through `baseResult`. |
+| `_float_repr_float_round` | `account_move.py:285-286` | `floatReprFloatRound` | **Ported**: Odoo half-up `float_round` then Python digits; verified that 2.675 formats as '2.68'. |
+| `_compute_tax_totals` override | `account_move.py:288-296` | - | **Out of scope**: it only flips `display_in_company_currency` on the report's totals dict. |
+| `partner_id_vat` related field | `account_move.py:16` | caller input `partnerVat` | **Out of scope**: a related stored field. |
+
+### Account move amounts
+
+| Odoo 20 method | Source | Rewrite entry point | Status |
+| --- | --- | --- | --- |
+| `_l10n_cl_get_amounts` | `account_move.py:190-259` | `moveAmounts` (`lib/move-amounts.ts`) | **Ported** with the domestic/export currency swap, out-invoice sign, VAT and taxable/exempt subtotals, second currency block (total, rate, name), global discounts and the two-decimal VAT percent. Tests cover same-currency, other-currency and export invoices. |
+| `_l10n_cl_normalize_currency_name` | not defined in the pinned l10n_cl tree | `normalizeCurrencyName` input | **Gap**: the method is called at `account_move.py:211` and `:225` but defined nowhere in the checkout (a grep over odoo-old finds only the calls); it lives in an addon outside this tree. The port takes it as an optional callback, identity by default, and claims no parity. |
+| `_l10n_cl_get_withholdings` | `account_move.py:261-283` | `getWithholdings` | **Ported**: ILA/withholding group lines, the SII-code-matched tax base (absolute), percentage and both rounded amounts. Tax groups are matched by xmlid so the function stays DB-free. |
+
+### Account move line amounts
+
+| Odoo 20 method | Source | Rewrite entry point | Status |
+| --- | --- | --- | --- |
+| `_l10n_cl_prices_and_taxes` | `models/account_move_line.py:10-40` | `pricesAndTaxes` (`lib/move-line.ts`) | **Ported** using `pkg-tax`'s `computeAll`: the SII-14 filter, the untaxed unit price when no tax is included, the tax-included unit and subtotal otherwise, and `price_net`. The source's first compute uses `round_globally` and the others the company method; both are parameters. |
+| `_l10n_cl_get_line_amounts` | `account_move_line.py:42-142` | `lineAmounts` | **Ported** for non-product lines, the domestic/export currency fields, line sign, electronic-ticket document prices, discounts, rounding, exempt flag and the second-currency block. Tests cover the company currency, electronic tickets, 100% discount, other-currency and export cases. |
+| `_format_length` | not defined in the pinned l10n_cl tree | `formatLength` input | **Gap**: called at `account_move_line.py:118` and defined nowhere in the checkout. Optional callback, identity by default, no parity claimed. |
+| Line fields read as inputs (`price_subtotal`, `price_total`, `balance`, `label`, `invoice_currency_rate`) | `account_move_line.py` and `account_move.py` | the input interfaces | **Out of scope**: they are computed by the account module; the caller supplies them. |
 
 ## Verified versus unknown
 
-Verified by the tests under `packages/addon-l10n-cl/tests/`: the RUT/RUN
-algorithm and dotted formatting; the document-type decisions; all CL branches
-of the documents domain and the post checks; the move/company helpers; the
-chart-template defaults and their fail-closed target validation; the bundle
-counts and cross-references; and the F29 structure, hierarchy and tag
-references.
+Tests live in `packages/addon-l10n-cl/tests/`: `rut`, `document-type`,
+`chart`, `template-defaults`, `tax-report`, `move-domain`, `move-post`,
+`move-sequence`, `move-amounts`, `withholdings`, `move-line` and
+`tax-totals`, plus `partner-company` and `catalogs`.
+
+Verified by those tests: the RUT check digit and its failure classes; the
+document-type classifications and six-digit padding; every pinned bundle
+count; all template-default targets; the report counts and its auto-sequence
+numbers (report 10, column 20, first line 30, last line 340); every domain and
+post-check branch; the sequence helpers; the amount computations on
+hand-transcribed cases; and that the reference partners' RUTs validate.
 
 Unknown or not implemented:
 
-- Any runtime behavior that needs records: constraints, onchanges writing
-  fields, sequences stored on moves, tax totals services and DTE XML output.
-- The `_l10n_cl_normalize_currency_name` helper (undefined in the pinned
-  source) and therefore the exact amounts of the Chilean invoice grid.
-- Whether the F29 report renders or evaluates; no engine consumes it here.
-- stdnum's exact `compact` behavior (not vendored); the check digit and length
-  rules are verified against known RUTs.
+- ORM loading of any data file, and the chart template loader itself.
+- The two methods the pinned source calls but does not define
+  (`_l10n_cl_normalize_currency_name`, `_format_length`).
+- Report rendering, QWeb templates, PDF/XLSX export and the report engine
+  (nothing evaluates the tax report rows).
+- Locale-dependent formatting (`formatLang`, `_format_lang_totals`).
+- Multi-record behavior: every function decides one record at a time and the
+  caller loops.
+- Odoo floating-point edge cases beyond the values pkg-currency/pkg-tax and
+  the tests cover.
 
-Evidence: `odoo-old/addons/l10n_cl` at commit `67611077d3ee`,
-`odoo-old/addons/account/models/account_report.py` and the generated bundles
-`packages/addon-l10n-cl/lib/bundle.json` / `lib/report-bundle.json`.
+Evidence: `odoo-old/addons/l10n_cl/` (models, data, tests) at commit
+67611077d3ee, `odoo-old/addons/l10n_latam_invoice_document/models/`,
+`odoo-old/addons/account/models/account_tax.py` and
+`packages/addon-l10n-cl/tests/`.
+
+## Out of scope
+
+Views and reports (`views/`, `static/`), translations (`i18n/`),
+migrations (`migrations/`), demo data (`demo/`, including
+`account_demo.py`'s move creation and posting), the ORM records and their
+loading, access rules, and the database sidecars themselves. The sidecar
+schemas already exist under `packages/pkg-db/prisma/models/l10n_cl/`; this
+package supplies the pure data and behavior, not the writes.

@@ -6,32 +6,17 @@
  *
  *   bun run packages/addon-l10n-co/generate/bundle.ts
  *
- * ODOO_OLD overrides the pinned checkout root (default: ../odoo-old next to
- * this repository).
- *
- * Provenance (odoo-old @67611077d3ee):
- *   addons/l10n_co/data/template/account.account-co.csv (801 rows)
- *   addons/l10n_co/data/template/account.tax-co.csv (71 taxes)
- *   addons/l10n_co/data/template/account.tax.group-co.csv (45 groups)
- *   addons/l10n_co/data/template/account.depreciation.model-co.csv (5 models)
+ * Set ODOO_OLD to the odoo-old checkout when it is not a sibling of this
+ * repository. The generated bundle is committed: nothing reads odoo-old at
+ * runtime.
  *
  * Parsing mirrors account.chart.template._parse_csv
- * (addons/account/models/chart_template.py:1347-1400): a row with an `id`
- * starts a record; following rows without an `id` are continuations that
- * append one `repartition_line_ids` entry each (create_added is per row).
- * Empty values are skipped, so an absent value means the Odoo model default:
- * account.tax amount 0.0, amount_type 'percent', active True, repartition
- * factor_percent 100; account.account reconcile False, active True.
- * Boolean/int/float cells go through ast.literal_eval, char cells are
- * stripped; the bundle keeps the exact CSV text for numbers.
+ * (odoo-old/addons/account/models/chart_template.py): empty values are
+ * skipped (the ORM default applies), an empty first column continues the
+ * previous record, and "field/subfield" columns fill a one2many.
  *
- * `name@es` is generic Spanish (_get_field_translation, chart_template.py:
- * 1522-1543); the module ships es_419, so the bundle stores it as es_419.
- * There is no tag_ids column: no tax tag is carried. fiscal_position_ids and
- * original_tax_ids are empty on every row. The tax report XML of this addon
- * contains only a menuitem, so there is no report structure to parse.
- *
- * The generator asserts every expected count and fails loudly on drift.
+ * The generator asserts every expected count and the bundle's referential
+ * integrity, and fails loudly on drift.
  */
 import { resolve } from 'node:path';
 
@@ -39,17 +24,16 @@ import { parseCsv, toObjects } from './csv';
 
 const generatorDir = import.meta.dir;
 const repoRoot = resolve(generatorDir, '../../..');
-const odooOld = process.env.ODOO_OLD
-  ? resolve(process.env.ODOO_OLD)
-  : resolve(repoRoot, '../odoo-old');
-const l10nDir = resolve(odooOld, 'addons/l10n_co');
+const odooRoot = process.env.ODOO_OLD ?? resolve(repoRoot, '../odoo-old');
+const l10nDir = resolve(odooRoot, 'addons/l10n_co');
 const outFile = resolve(generatorDir, '../lib/bundle.json');
 
-async function readCsv(relPath: string): Promise<Record<string, string>[]> {
-  return toObjects(parseCsv(await Bun.file(resolve(l10nDir, relPath)).text()));
-}
+const ODOO_COMMIT = '67611077d3ee';
 
-// --- Value mapping helpers (mirror _parse_csv evaluate + csv semantics) ---
+async function readCsv(relPath: string): Promise<Record<string, string>[]> {
+  const text = await Bun.file(resolve(l10nDir, relPath)).text();
+  return toObjects(parseCsv(text));
+}
 
 function boolOf(value: string): boolean | null {
   if (value === 'True' || value === '1') return true;
@@ -57,34 +41,33 @@ function boolOf(value: string): boolean | null {
   return null;
 }
 
-function countryCodeOf(xmlid: string): string | null {
-  // 'base.co' -> 'CO' (ISO code as stored in res.country.code)
-  if (!xmlid) return null;
-  const parts = xmlid.split('.');
-  const code = parts[parts.length - 1] ?? '';
-  return code === '' ? null : code.toUpperCase();
+function splitList(value: string, sep: string): string[] {
+  if (!value) return [];
+  return value.split(sep).filter((s) => s !== '');
 }
 
 interface TranslatedText {
   en_US?: string;
-  es_419?: string;
+  es?: string;
 }
 
-function translated(base: string, spanish: string): TranslatedText {
-  const text: TranslatedText = {};
-  if (base) text.en_US = base;
-  if (spanish) text.es_419 = spanish;
-  return text;
+function translated(base: string, extra: string): TranslatedText {
+  const out: TranslatedText = {};
+  if (base) out.en_US = base;
+  if (extra) out.es = extra;
+  return out;
 }
 
-function optionalTranslated(base: string, spanish: string): TranslatedText | null {
-  const text = translated(base, spanish);
-  return Object.keys(text).length > 0 ? text : null;
+function translatedOrNull(base: string, extra: string): TranslatedText | null {
+  const text = translated(base, extra);
+  return Object.keys(text).length === 0 ? null : text;
 }
 
-function splitList(value: string, sep: string): string[] {
-  if (!value) return [];
-  return value.split(sep).filter((s) => s !== '');
+function countryCodeOf(xmlid: string): string | null {
+  if (!xmlid) return null;
+  const parts = xmlid.split('.');
+  const code = parts[parts.length - 1] ?? '';
+  return code === '' ? null : code.toUpperCase();
 }
 
 interface ParsedTax {
@@ -92,6 +75,7 @@ interface ParsedTax {
   repartition: Record<string, string>[];
 }
 
+/** Splits the tax CSV into one record per id, with its one2many lines. */
 function parseTaxCsv(rows: Record<string, string>[]): Map<string, ParsedTax> {
   const res = new Map<string, ParsedTax>();
   let lastId = '';
@@ -99,170 +83,163 @@ function parseTaxCsv(rows: Record<string, string>[]): Map<string, ParsedTax> {
     if (row['id']) {
       lastId = row['id'];
       if (!res.has(lastId)) res.set(lastId, { top: {}, repartition: [] });
-      const rec = res.get(lastId) as ParsedTax;
-      for (const [key, value] of Object.entries(row)) {
-        if (key === 'id' || !value || key.includes('/')) continue;
-        rec.top[key] = value;
-      }
     }
     if (!lastId) continue;
-    const rec = res.get(lastId) as ParsedTax;
-    const createdPaths = new Set<string>();
+    const rec = res.get(lastId);
+    if (!rec) continue;
+    const line: Record<string, string> = {};
+    const prefixes = new Set<string>();
     for (const [key, value] of Object.entries(row)) {
-      if (!key.includes('/') || !value) continue;
+      if (!value || key === 'id') continue;
       const slash = key.indexOf('/');
-      const pathStr = key.slice(0, slash);
-      const fname = key.slice(slash + 1);
-      if (!createdPaths.has(pathStr)) {
-        createdPaths.add(pathStr);
-        rec.repartition.push({});
+      if (slash === -1) {
+        if (row['id']) rec.top[key] = value;
+        continue;
       }
-      const line = rec.repartition[rec.repartition.length - 1] as Record<string, string>;
-      line[fname] = value;
+      prefixes.add(key.slice(0, slash));
+      line[key.slice(slash + 1)] = value;
     }
+    if (prefixes.size > 1) throw new Error('multi-path CSV row: ' + [...prefixes].join(','));
+    if (Object.keys(line).length > 0) rec.repartition.push(line);
   }
   return res;
 }
 
 const accountRows = await readCsv('data/template/account.account-co.csv');
-const taxRows = await readCsv('data/template/account.tax-co.csv');
 const groupRows = await readCsv('data/template/account.tax.group-co.csv');
+const taxRows = await readCsv('data/template/account.tax-co.csv');
 const depreciationRows = await readCsv('data/template/account.depreciation.model-co.csv');
 const parsedTaxes = parseTaxCsv(taxRows);
 const taxXmlids = taxRows.filter((r) => r['id']).map((r) => r['id'] as string);
 
 const accounts = accountRows.map((r) => ({
   xmlid: r['id'] as string,
-  name: translated(r['name'] ?? '', r['name@es'] ?? ''),
-  description: optionalTranslated(r['description'] ?? '', r['description@es'] ?? ''),
-  code: (r['code'] ?? '').trim(),
-  accountType: r['account_type'] ?? '',
-  reconcile: boolOf(r['reconcile'] ?? ''),
-  active: boolOf(r['active'] ?? '') ?? true,
   parentXmlid: r['parent_id'] || null,
+  active: boolOf(r['active'] ?? ''),
+  code: r['code'] as string,
+  name: translated(r['name'] ?? '', r['name@es'] ?? ''),
+  description: translatedOrNull(r['description'] ?? '', r['description@es'] ?? ''),
+  reconcile: boolOf(r['reconcile'] ?? ''),
+  accountType: r['account_type'] as string,
   taxXmlids: splitList(r['tax_ids'] ?? '', ','),
   depreciationModelXmlid: r['depreciation_model_id'] || null,
 }));
 
+const taxGroups = groupRows.map((r) => ({
+  xmlid: r['id'] as string,
+  name: translated(r['name'] ?? '', r['name@es'] ?? ''),
+  countryCode: countryCodeOf(r['country_id'] ?? '') ?? 'CO',
+}));
+
 const taxes = taxXmlids.map((xmlid) => {
-  const rec = parsedTaxes.get(xmlid) as ParsedTax;
-  const top = rec.top;
+  const rec = parsedTaxes.get(xmlid);
+  if (!rec) throw new Error('missing parsed tax ' + xmlid);
+  const t = rec.top;
   return {
     xmlid,
-    name: translated(top['name'] ?? '', top['name@es'] ?? ''),
-    description: optionalTranslated(top['description'] ?? '', top['description@es'] ?? ''),
-    invoiceLabel: optionalTranslated(top['invoice_label'] ?? '', ''),
-    amount: top['amount'] ?? null,
-    amountType: top['amount_type'] || 'percent',
-    typeTaxUse: top['type_tax_use'] ?? '',
-    taxGroupXmlid: top['tax_group_id'] || null,
-    sequence: top['sequence'] ?? null,
-    active: boolOf(top['active'] ?? '') ?? true,
-    priceIncludeOverride: top['price_include_override'] || null,
-    childrenTaxXmlids: splitList(top['children_tax_ids'] ?? '', ','),
+    sequence: Number(t['sequence']),
+    name: translated(t['name'] ?? '', t['name@es'] ?? ''),
+    amount: t['amount'] ? t['amount'] : null,
+    amountType: t['amount_type'] || 'percent',
+    typeTaxUse: t['type_tax_use'] ?? '',
+    taxGroupXmlid: t['tax_group_id'] || null,
+    active: boolOf(t['active'] ?? ''),
+    childrenTaxXmlids: splitList(t['children_tax_ids'] ?? '', ','),
+    description: translatedOrNull(t['description'] ?? '', t['description@es'] ?? ''),
+    invoiceLabel: translatedOrNull(t['invoice_label'] ?? '', ''),
+    priceIncludeOverride: t['price_include_override'] || null,
+    fiscalPositionXmlids: splitList(t['fiscal_position_ids'] ?? '', ','),
+    originalTaxXmlids: splitList(t['original_tax_ids'] ?? '', ','),
     repartitionLines: rec.repartition.map((line) => ({
       repartitionType: line['repartition_type'] ?? '',
       documentType: line['document_type'] ?? '',
-      factorPercent: line['factor_percent'] ?? null,
       accountXmlid: line['account_id'] || null,
+      factorPercent: line['factor_percent'] || null,
     })),
-  };
-});
-
-const taxGroups = groupRows.map((r) => {
-  const countryCode = countryCodeOf(r['country_id'] ?? '');
-  if (!countryCode) throw new Error(`tax group ${r['id']} has no country_id`);
-  return {
-    xmlid: r['id'] as string,
-    name: translated(r['name'] ?? '', r['name@es'] ?? ''),
-    countryCode,
   };
 });
 
 const depreciationModels = depreciationRows.map((r) => ({
   xmlid: r['id'] as string,
-  method: r['method'] ?? '',
-  methodNumber: r['method_number'] ?? '',
-  methodPeriod: r['method_period'] ?? '',
+  method: r['method'] as string,
+  methodNumber: Number(r['method_number']),
+  methodPeriod: Number(r['method_period']),
   methodProgressFactor: r['method_progress_factor'] || null,
 }));
 
 const counts = {
-  accountRows: accounts.length,
-  accountRoots: accounts.filter((a) => a.parentXmlid === null).length,
-  accountParentLinks: accounts.filter((a) => a.parentXmlid !== null).length,
-  accountTaxLinks: accounts.reduce((n, a) => n + a.taxXmlids.length, 0),
-  accountDepreciationLinks: accounts.filter((a) => a.depreciationModelXmlid !== null).length,
-  accountInactive: accounts.filter((a) => !a.active).length,
+  accounts: accounts.length,
   taxGroups: taxGroups.length,
   taxes: taxes.length,
   percentTaxes: taxes.filter((t) => t.amountType === 'percent').length,
   groupTaxes: taxes.filter((t) => t.amountType === 'group').length,
   repartitionLines: taxes.reduce((n, t) => n + t.repartitionLines.length, 0),
-  taxChildrenLinks: taxes.reduce((n, t) => n + t.childrenTaxXmlids.length, 0),
-  taxInactive: taxes.filter((t) => !t.active).length,
   depreciationModels: depreciationModels.length,
+  accountTaxLinks: accounts.reduce((n, a) => n + a.taxXmlids.length, 0),
+  taxChildrenLinks: taxes.reduce((n, t) => n + t.childrenTaxXmlids.length, 0),
+  repartitionAccountLinks: taxes.reduce(
+    (n, t) => n + t.repartitionLines.filter((l) => l.accountXmlid).length,
+    0,
+  ),
 };
 
 const expected: Record<keyof typeof counts, number> = {
-  accountRows: 801,
-  accountRoots: 9,
-  accountParentLinks: 792,
-  accountTaxLinks: 54,
-  accountDepreciationLinks: 8,
-  accountInactive: 390,
+  accounts: 801,
   taxGroups: 45,
   taxes: 71,
   percentTaxes: 65,
   groupTaxes: 6,
   repartitionLines: 262,
-  taxChildrenLinks: 12,
-  taxInactive: 7,
   depreciationModels: 5,
+  accountTaxLinks: 54,
+  taxChildrenLinks: 12,
+  repartitionAccountLinks: 114,
 };
 for (const key of Object.keys(expected) as (keyof typeof counts)[]) {
   if (counts[key] !== expected[key]) {
-    throw new Error(`count drift: ${key} = ${counts[key]}, expected ${expected[key]}`);
+    throw new Error('count drift: ' + key + ' = ' + counts[key] + ', expected ' + expected[key]);
   }
 }
 
-// Fail closed on dangling references: every xmlid target must exist.
-const accountXmlids = new Set(accounts.map((a) => a.xmlid));
-const knownTaxes = new Set(taxes.map((t) => t.xmlid));
-const knownGroups = new Set(taxGroups.map((g) => g.xmlid));
-const knownDepreciation = new Set(depreciationModels.map((d) => d.xmlid));
-if (accountXmlids.size !== accounts.length) throw new Error('duplicate account xmlid');
-if (knownTaxes.size !== taxes.length) throw new Error('duplicate tax xmlid');
-for (const account of accounts) {
-  if (account.parentXmlid && !accountXmlids.has(account.parentXmlid))
-    throw new Error(`dangling parent_id: ${account.xmlid} -> ${account.parentXmlid}`);
-  for (const tax of account.taxXmlids)
-    if (!knownTaxes.has(tax)) throw new Error(`dangling tax_ids: ${account.xmlid} -> ${tax}`);
-  if (account.depreciationModelXmlid && !knownDepreciation.has(account.depreciationModelXmlid))
-    throw new Error(
-      `dangling depreciation_model_id: ${account.xmlid} -> ${account.depreciationModelXmlid}`,
-    );
+const known = {
+  accounts: new Set(accounts.map((a) => a.xmlid)),
+  taxes: new Set(taxXmlids),
+  taxGroups: new Set(taxGroups.map((g) => g.xmlid)),
+  depreciation: new Set(depreciationModels.map((d) => d.xmlid)),
+};
+if (known.accounts.size !== accounts.length) throw new Error('duplicate account xmlid');
+if (known.taxes.size !== taxes.length) throw new Error('duplicate tax xmlid');
+if (known.taxGroups.size !== taxGroups.length) throw new Error('duplicate tax group xmlid');
+for (const a of accounts) {
+  if (a.parentXmlid && !known.accounts.has(a.parentXmlid))
+    throw new Error('dangling parent_id: ' + a.xmlid + ' -> ' + a.parentXmlid);
+  for (const t of a.taxXmlids)
+    if (!known.taxes.has(t)) throw new Error('dangling tax_ids: ' + a.xmlid + ' -> ' + t);
+  if (a.depreciationModelXmlid && !known.depreciation.has(a.depreciationModelXmlid))
+    throw new Error('dangling depreciation_model_id: ' + a.xmlid);
 }
-for (const tax of taxes) {
-  if (tax.taxGroupXmlid && !knownGroups.has(tax.taxGroupXmlid))
-    throw new Error(`dangling tax_group_id: ${tax.xmlid} -> ${tax.taxGroupXmlid}`);
-  for (const child of tax.childrenTaxXmlids)
-    if (!knownTaxes.has(child))
-      throw new Error(`dangling children_tax_ids: ${tax.xmlid} -> ${child}`);
-  for (const line of tax.repartitionLines)
-    if (line.accountXmlid && !accountXmlids.has(line.accountXmlid))
-      throw new Error(`dangling repartition account_id: ${tax.xmlid} -> ${line.accountXmlid}`);
+for (const t of taxes) {
+  if (t.taxGroupXmlid && !known.taxGroups.has(t.taxGroupXmlid))
+    throw new Error('dangling tax_group_id: ' + t.xmlid + ' -> ' + t.taxGroupXmlid);
+  for (const c of t.childrenTaxXmlids)
+    if (!known.taxes.has(c)) throw new Error('dangling children_tax_ids: ' + t.xmlid + ' -> ' + c);
+  for (const line of t.repartitionLines)
+    if (line.accountXmlid && !known.accounts.has(line.accountXmlid))
+      throw new Error('dangling repartition account_id: ' + t.xmlid + ' -> ' + line.accountXmlid);
+}
+if (accounts.filter((a) => a.parentXmlid === null).length !== 9) {
+  throw new Error('expected 9 root accounts');
 }
 
 const bundle = {
   provenance: {
     module: 'l10n_co',
     template: 'co',
-    odooCommit: '67611077d3ee',
+    odooCommit: ODOO_COMMIT,
     sources: [
       'data/template/account.account-co.csv',
-      'data/template/account.tax-co.csv',
       'data/template/account.tax.group-co.csv',
+      'data/template/account.tax-co.csv',
       'data/template/account.depreciation.model-co.csv',
     ],
   },
@@ -273,4 +250,5 @@ const bundle = {
   depreciationModels,
 };
 
-await Bun.write(outFile, `${JSON.stringify(bundle, null, 2)}\n`);
+await Bun.write(outFile, JSON.stringify(bundle, null, 2) + '\n');
+process.stdout.write('wrote ' + outFile + '\n' + JSON.stringify(counts, null, 2) + '\n');

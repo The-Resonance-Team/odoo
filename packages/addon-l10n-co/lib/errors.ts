@@ -1,18 +1,18 @@
 /**
- * Errors raised by the Colombia localization helpers.
+ * Errors raised by the Colombia localization pure modules.
  *
  * `unknown_template_default_target` is the fail-closed check of the chart
  * template defaults: an xmlid the CO bundle does not contain never becomes a
  * dangling default.
  */
-export type CoLoadErrorCode = 'unknown_template_default_target';
+export type CoTemplateErrorCode = 'unknown_template_default_target';
 
-export class CoLoadError extends Error {
-  readonly code: CoLoadErrorCode;
+export class CoTemplateError extends Error {
+  readonly code: CoTemplateErrorCode;
 
-  constructor(code: CoLoadErrorCode, message: string) {
+  constructor(code: CoTemplateErrorCode, message: string) {
     super(message);
-    this.name = 'CoLoadError';
+    this.name = 'CoTemplateError';
     this.code = code;
   }
 }

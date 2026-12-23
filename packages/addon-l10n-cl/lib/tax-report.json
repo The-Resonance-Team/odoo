@@ -1,0 +1,580 @@
+{
+  "provenance": {
+    "source": "addons/l10n_cl/data/account_tax_report_data.xml"
+  },
+  "counts": {
+    "reports": 1,
+    "columns": 1,
+    "lines": 32,
+    "expressions": 32
+  },
+  "report": {
+    "xmlid": "tax_report",
+    "name": {
+      "en_US": "Tax Report",
+      "es_419": "Informe Fiscal"
+    },
+    "rootReportXmlid": "account.generic_tax_report",
+    "countryXmlid": "base.cl",
+    "allowForeignVat": null,
+    "availabilityCondition": "country",
+    "sequence": 10,
+    "columns": [
+      {
+        "xmlid": "tax_report_balance",
+        "name": {
+          "en_US": "Balance",
+          "es_419": "Saldo"
+        },
+        "expressionLabel": "balance",
+        "sequence": 20
+      }
+    ],
+    "lines": [
+      {
+        "xmlid": "tax_report_base_imponible_ventas",
+        "name": {
+          "en_US": "Taxable Sales Base",
+          "es_419": "Base Imponible Ventas"
+        },
+        "parentXmlid": null,
+        "sequence": 30,
+        "expressions": [
+          {
+            "xmlid": "tax_report_base_imponible_ventas_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Base Imponible Ventas"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_ventas_exentas",
+        "name": {
+          "en_US": "Exempt Sales",
+          "es_419": "Ventas Exentas"
+        },
+        "parentXmlid": "tax_report_base_imponible_ventas",
+        "sequence": 40,
+        "expressions": [
+          {
+            "xmlid": "tax_report_ventas_exentas_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Ventas Exentas"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_impuestos_renta",
+        "name": {
+          "en_US": "First Category Income Taxes Payable",
+          "es_419": "Impuesto a la Renta Primera Categoría a Pagar"
+        },
+        "parentXmlid": "tax_report_base_imponible_ventas",
+        "sequence": 50,
+        "expressions": [
+          {
+            "xmlid": "tax_report_impuestos_renta_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Impuesto a la Renta Primera Categoría a Pagar"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_retencion_total_compras",
+        "name": {
+          "en_US": "Total retention (purchases)",
+          "es_419": "Retención Total (compras)"
+        },
+        "parentXmlid": null,
+        "sequence": 60,
+        "expressions": [
+          {
+            "xmlid": "tax_report_retencion_total_compras_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Retención Total (compras)"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_ventas_netas_gravadas_c_iva",
+        "name": {
+          "en_US": "Net Sales Taxed with VAT",
+          "es_419": "Ventas Netas Gravadas con IVA"
+        },
+        "parentXmlid": null,
+        "sequence": 70,
+        "expressions": [
+          {
+            "xmlid": "tax_report_ventas_netas_gravadas_c_iva_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-Ventas Netas Gravadas con IVA"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_impuestos_originados_venta",
+        "name": {
+          "en_US": "Sales Tax",
+          "es_419": "Impuesto Originado por la Venta"
+        },
+        "parentXmlid": null,
+        "sequence": 80,
+        "expressions": [
+          {
+            "xmlid": "tax_report_impuestos_originados_venta_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Impuesto Originado por la Venta"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_iva_debito_fiscal",
+        "name": {
+          "en_US": "VAT Tax Debit",
+          "es_419": "IVA Débito Fiscal"
+        },
+        "parentXmlid": null,
+        "sequence": 90,
+        "expressions": [
+          {
+            "xmlid": "tax_report_iva_debito_fiscal_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-IVA Debito Fiscal"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_ppm",
+        "name": {
+          "en_US": "PPM",
+          "es_419": "PPM"
+        },
+        "parentXmlid": null,
+        "sequence": 100,
+        "expressions": [
+          {
+            "xmlid": "tax_report_ppm_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "PPM"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_compras_netas_gr_iva_recup",
+        "name": {
+          "en_US": "Net Purchases Taxed with VAT (recoverable)",
+          "es_419": "Compras Netas Gravadas Con IVA (recuperable)"
+        },
+        "parentXmlid": null,
+        "sequence": 110,
+        "expressions": [
+          {
+            "xmlid": "tax_report_compras_netas_gr_iva_recup_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Compras Netas Gravadas Con IVA (recuperable)"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_compras_netas_gr_iva_uso_comun",
+        "name": {
+          "en_US": "Purchase Engraved Nets With VAT Communal Use",
+          "es_419": "Compra Netas Gravadas Con IVA Uso Comun"
+        },
+        "parentXmlid": null,
+        "sequence": 120,
+        "expressions": [
+          {
+            "xmlid": "tax_report_compras_netas_gr_iva_uso_comun_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Compra Netas Gravadas Con IVA Uso Comun"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_compras_netas_gr_iva_no_recuperable",
+        "name": {
+          "en_US": "Purchases Non-recoverable VAT",
+          "es_419": "Compras IVA No Recuperable"
+        },
+        "parentXmlid": null,
+        "sequence": 130,
+        "expressions": [
+          {
+            "xmlid": "tax_report_compras_netas_gr_iva_no_recuperable_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Compras IVA No Recuperable"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_compras_supermercado",
+        "name": {
+          "en_US": "Supermarket Shopping",
+          "es_419": "Compras de Supermercado"
+        },
+        "parentXmlid": null,
+        "sequence": 140,
+        "expressions": [
+          {
+            "xmlid": "tax_report_compras_supermercado_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Compras De Supermercado"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_compras_activo_fijo",
+        "name": {
+          "en_US": "Purchases of fixed assets",
+          "es_419": "Compras de Activo Fijo"
+        },
+        "parentXmlid": null,
+        "sequence": 150,
+        "expressions": [
+          {
+            "xmlid": "tax_report_compras_activo_fijo_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Compras de Activo Fijo"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_compras_activo_fijo_uso_comun",
+        "name": {
+          "en_US": "Purchases of Fixed Assets Common Use",
+          "es_419": "Compras de Activo Fijo Uso Común"
+        },
+        "parentXmlid": null,
+        "sequence": 160,
+        "expressions": [
+          {
+            "xmlid": "tax_report_compras_activo_fijo_uso_comun_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Compras de Activo Fijo Uso Común"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_compras_activo_fijo_no_recup",
+        "name": {
+          "en_US": "Purchases of non-recoverable fixed assets",
+          "es_419": "Compras de Activo Fijo No Recuperable"
+        },
+        "parentXmlid": null,
+        "sequence": 170,
+        "expressions": [
+          {
+            "xmlid": "tax_report_compras_activo_fijo_no_recup_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Compras de Activo Fijo No Recuperable"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_compras_no_gravadas_iva",
+        "name": {
+          "en_US": "Purchases Not Taxed With VAT",
+          "es_419": "Compras No Gravadas Con IVA"
+        },
+        "parentXmlid": null,
+        "sequence": 180,
+        "expressions": [
+          {
+            "xmlid": "tax_report_compras_no_gravadas_iva_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Compras No Gravadas Con IVA"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_impuestos_pagados_compra",
+        "name": {
+          "en_US": "Taxes Paid on Purchase",
+          "es_419": "Impuestos Pagados en la Compra"
+        },
+        "parentXmlid": null,
+        "sequence": 190,
+        "expressions": [
+          {
+            "xmlid": "tax_report_impuestos_pagados_compra_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Impuestos Pagados en la Compra"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_compras_iva_recup",
+        "name": {
+          "en_US": "VAT Paid Purchases Recoverable",
+          "es_419": "IVA Pagado Compras Recuperables"
+        },
+        "parentXmlid": null,
+        "sequence": 200,
+        "expressions": [
+          {
+            "xmlid": "tax_report_compras_iva_recup_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "IVA Pagado Compras Recuperables"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_compras_iva_uso_comun",
+        "name": {
+          "en_US": "VAT Paid Purchases Common Use",
+          "es_419": "IVA Pagado Compras Uso Común"
+        },
+        "parentXmlid": null,
+        "sequence": 210,
+        "expressions": [
+          {
+            "xmlid": "tax_report_compras_iva_uso_comun_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "IVA Pagado Compras Uso Común"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_compras_iva_no_recup",
+        "name": {
+          "en_US": "VAT Paid Not Recoverable",
+          "es_419": "IVA Pagado No Recuperable"
+        },
+        "parentXmlid": null,
+        "sequence": 220,
+        "expressions": [
+          {
+            "xmlid": "tax_report_compras_iva_no_recup_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "IVA Pagado No Recuperable"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_compras_iva_supermercado",
+        "name": {
+          "en_US": "VAT Paid Supermarket Purchases",
+          "es_419": "IVA Pagado Compras Supermercado"
+        },
+        "parentXmlid": null,
+        "sequence": 230,
+        "expressions": [
+          {
+            "xmlid": "tax_report_compras_iva_supermercado_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "IVA Pagado Compras Supermercado"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_compras_iva_activo_fijo",
+        "name": {
+          "en_US": "Purchases Fixed Assets",
+          "es_419": "Compras Activo Fijo"
+        },
+        "parentXmlid": null,
+        "sequence": 240,
+        "expressions": [
+          {
+            "xmlid": "tax_report_compras_iva_activo_fijo_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Compras Activo Fijo"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_compras_iva_activo_fijo_uso_comun",
+        "name": {
+          "en_US": "Purchases of Fixed Assets Common Use",
+          "es_419": "Compras de Activo Fijo Uso Común"
+        },
+        "parentXmlid": null,
+        "sequence": 250,
+        "expressions": [
+          {
+            "xmlid": "tax_report_compras_iva_activo_fijo_uso_comun_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Compras Activo Fijo Uso Común"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_compras_iva_activo_fijo_no_recup",
+        "name": {
+          "en_US": "Purchases of Non Recoverable Fixed Assets",
+          "es_419": "Compras Activo Fijo No Recuperables"
+        },
+        "parentXmlid": null,
+        "sequence": 260,
+        "expressions": [
+          {
+            "xmlid": "tax_report_compras_iva_activo_fijo_no_recup_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Compras Activo Fijo No Recuperables"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_retencion_segunda_categ",
+        "name": {
+          "en_US": "Second Category Withholding",
+          "es_419": "Retención Segunda Categoría"
+        },
+        "parentXmlid": null,
+        "sequence": 270,
+        "expressions": [
+          {
+            "xmlid": "tax_report_retencion_segunda_categ_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Retención Segunda Categoría"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_base_retencion_segunda_categ",
+        "name": {
+          "en_US": "Second Category Withholding Base",
+          "es_419": "Base Retención Segunda Categoría"
+        },
+        "parentXmlid": null,
+        "sequence": 280,
+        "expressions": [
+          {
+            "xmlid": "tax_report_base_retencion_segunda_categ_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Base Retención Segunda Categoría"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_base_ila_compras",
+        "name": {
+          "en_US": "ILA Withholding Base (purchases)",
+          "es_419": "Base Retenciones ILA (compras)"
+        },
+        "parentXmlid": null,
+        "sequence": 290,
+        "expressions": [
+          {
+            "xmlid": "tax_report_base_ila_compras_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Base Retenciones ILA (compras)"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_tax_ila_compras",
+        "name": {
+          "en_US": "Ret Suffered Tax ILA (purchases)",
+          "es_419": "Impuesto Ret Sufrida ILA (compras)"
+        },
+        "parentXmlid": null,
+        "sequence": 300,
+        "expressions": [
+          {
+            "xmlid": "tax_report_tax_ila_compras_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Retenciones ILA (compras)"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_base_ila_ventas",
+        "name": {
+          "en_US": "ILA Withholding Base (sales)",
+          "es_419": "Base Retenciones ILA (ventas)"
+        },
+        "parentXmlid": null,
+        "sequence": 310,
+        "expressions": [
+          {
+            "xmlid": "tax_report_base_ila_ventas_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-Base Retenciones ILA (ventas)"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_tax_ila_ventas",
+        "name": {
+          "en_US": "ILA Tax Ret Practiced (sales)",
+          "es_419": "Impuesto Ret Practicadas ILA (ventas)"
+        },
+        "parentXmlid": null,
+        "sequence": 320,
+        "expressions": [
+          {
+            "xmlid": "tax_report_tax_ila_ventas_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "-Retenciones ILA (ventas)"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_base_compras_combustibles",
+        "name": {
+          "en_US": "Fuel Purchases (Base)",
+          "es_419": "Base Compras de Combustibles"
+        },
+        "parentXmlid": null,
+        "sequence": 330,
+        "expressions": [
+          {
+            "xmlid": "tax_report_base_compras_combustibles_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "Compras des Combustibles"
+          }
+        ]
+      },
+      {
+        "xmlid": "tax_report_tax_compras_combustibles",
+        "name": {
+          "en_US": "Fuel Purchases (Tax)",
+          "es_419": "Impuesto Compras de Combustibles"
+        },
+        "parentXmlid": null,
+        "sequence": 340,
+        "expressions": [
+          {
+            "xmlid": "tax_report_tax_compras_combustibles_tag",
+            "label": "balance",
+            "engine": "tax_tags",
+            "formula": "IEC Compras des Combustibles"
+          }
+        ]
+      }
+    ]
+  }
+}

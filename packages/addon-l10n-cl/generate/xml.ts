@@ -1,114 +1,113 @@
-/** Minimal XML tree reader for the declarative Odoo data files (records and fields only). */
-export interface XmlElement {
+/**
+ * Minimal XML tree reader for the one-off bundle generator.
+ * Comments, processing instructions and doctypes are dropped, entities are
+ * decoded, and attributes may contain '>' inside quotes. It is not a general
+ * XML parser: it assumes the well-formed, simple Odoo data files it reads.
+ */
+export interface XmlNode {
   readonly tag: string;
   readonly attrs: Readonly<Record<string, string>>;
-  readonly children: readonly (XmlElement | string)[];
+  readonly children: XmlNode[];
+  text: string;
 }
 
-interface MutableElement {
-  tag: string;
-  attrs: Record<string, string>;
-  children: (MutableElement | string)[];
+const ENTITIES: Readonly<Record<string, string>> = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+};
+
+function decode(text: string): string {
+  return text.replace(/&(#x?[0-9a-fA-F]+|[a-z]+);/g, (whole, body: string) => {
+    if (body.startsWith('#x') || body.startsWith('#X')) {
+      return String.fromCodePoint(Number.parseInt(body.slice(2), 16));
+    }
+    if (body.startsWith('#')) return String.fromCodePoint(Number.parseInt(body.slice(1), 10));
+    return ENTITIES[body] ?? whole;
+  });
 }
 
-const TAG = /<(\/?)([A-Za-z_][\w.:-]*)((?:\s+[\w.:-]+\s*=\s*"[^"]*")*)\s*(\/?)>/g;
-const ATTR = /([\w.:-]+)\s*=\s*"([^"]*)"/g;
+function tagEnd(source: string, start: number): number {
+  let quote: string | null = null;
+  for (let i = start + 1; i < source.length; i += 1) {
+    const ch = source[i]!;
+    if (quote !== null) {
+      if (ch === quote) quote = null;
+    } else if (ch === '"' || ch === "'") {
+      quote = ch;
+    } else if (ch === '>') {
+      return i;
+    }
+  }
+  throw new Error('unterminated tag at ' + start);
+}
 
-function attrsOf(source: string): Record<string, string> {
+const ATTR = /([^\s=]+)\s*=\s*("([^"]*)"|'([^']*)')/g;
+
+function parseAttrs(source: string): Record<string, string> {
   const attrs: Record<string, string> = {};
   for (const match of source.matchAll(ATTR)) {
-    attrs[match[1] as string] = match[2] as string;
+    attrs[match[1]!] = decode(match[3] ?? match[4] ?? '');
   }
   return attrs;
 }
 
-export function parseXml(text: string): XmlElement {
-  const clean = text.replace(/<!--[\s\S]*?-->/g, '').replace(/<\?[\s\S]*?\?>/g, '');
-  const root: MutableElement = { tag: '#document', attrs: {}, children: [] };
-  const stack: MutableElement[] = [root];
-  let last = 0;
-  for (const match of clean.matchAll(TAG)) {
-    const index = match.index ?? 0;
-    const between = clean.slice(last, index);
-    const parent = stack[stack.length - 1] as MutableElement;
-    if (between.trim()) parent.children.push(between.trim());
-    last = index + match[0].length;
-    if (match[1] === '/') {
-      if (stack.length === 1) throw new Error('unbalanced XML: unexpected closing tag');
-      stack.pop();
+export function parseXml(source: string): XmlNode {
+  const root: XmlNode = { tag: '#root', attrs: {}, children: [], text: '' };
+  const stack: XmlNode[] = [root];
+  let i = 0;
+  while (i < source.length) {
+    const lt = source.indexOf('<', i);
+    if (lt < 0) {
+      stack[stack.length - 1]!.text += decode(source.slice(i));
+      break;
+    }
+    if (lt > i) stack[stack.length - 1]!.text += decode(source.slice(i, lt));
+    if (source.startsWith('<!--', lt)) {
+      i = source.indexOf('-->', lt) + 3;
       continue;
     }
-    const el: MutableElement = {
-      tag: match[2] as string,
-      attrs: attrsOf(match[3] ?? ''),
-      children: [],
-    };
-    parent.children.push(el);
-    if (match[4] !== '/') stack.push(el);
+    if (source.startsWith('<?', lt)) {
+      i = source.indexOf('?>', lt) + 2;
+      continue;
+    }
+    if (source.startsWith('<!', lt)) {
+      i = source.indexOf('>', lt) + 1;
+      continue;
+    }
+    const gt = tagEnd(source, lt);
+    const inside = source.slice(lt + 1, gt).trim();
+    if (inside.startsWith('/')) {
+      stack.pop();
+    } else {
+      const selfClosing = inside.endsWith('/');
+      const body = selfClosing ? inside.slice(0, -1) : inside;
+      const space = body.search(/\s/);
+      const tag = space < 0 ? body : body.slice(0, space);
+      const node: XmlNode = {
+        tag,
+        attrs: parseAttrs(space < 0 ? '' : body.slice(space)),
+        children: [],
+        text: '',
+      };
+      stack[stack.length - 1]!.children.push(node);
+      if (!selfClosing) stack.push(node);
+    }
+    i = gt + 1;
   }
-  if (stack.length !== 1) throw new Error('unbalanced XML: unclosed element');
   return root;
 }
 
-export function childElements(el: XmlElement | string | undefined, tag?: string): XmlElement[] {
-  if (!el || typeof el === 'string') return [];
-  return el.children.filter(
-    (c): c is XmlElement => typeof c !== 'string' && (tag === undefined || c.tag === tag),
-  );
-}
-
-export function textOf(el: XmlElement | string | undefined): string {
-  if (el === undefined) return '';
-  if (typeof el === 'string') return el;
-  return el.children
-    .map((c) => (typeof c === 'string' ? c : textOf(c)))
-    .join('')
-    .trim();
-}
-
-/** Value of a <field name="..."/> inside a <record>: text content, or the ref/eval/type attribute. */
-export function fieldOf(record: XmlElement, name: string): string | null {
-  for (const field of childElements(record, 'field')) {
-    if (field.attrs.name !== name) continue;
-    if (field.attrs.ref !== undefined) return field.attrs.ref;
-    if (field.attrs.eval !== undefined) return field.attrs.eval;
-    if (field.attrs.type !== undefined) return field.attrs.type;
-    return textOf(field);
-  }
-  return null;
-}
-
-export function fieldElement(record: XmlElement, name: string): XmlElement | null {
-  return childElements(record, 'field').find((f) => f.attrs.name === name) ?? null;
-}
-
-export function records(el: XmlElement): XmlElement[] {
-  return childElements(el, 'record');
-}
-
-/** Every <record> under the document root, in document order (walks <odoo>/<data>). */
-export function allRecords(el: XmlElement): XmlElement[] {
-  const out: XmlElement[] = [];
-  const walk = (node: XmlElement): void => {
-    if (node.tag === 'record') {
-      out.push(node);
-      return;
-    }
-    for (const child of node.children) {
-      if (typeof child !== 'string') walk(child);
+export function findAll(node: XmlNode, tag: string): XmlNode[] {
+  const found: XmlNode[] = [];
+  const walk = (current: XmlNode): void => {
+    for (const child of current.children) {
+      if (child.tag === tag) found.push(child);
+      walk(child);
     }
   };
-  walk(el);
-  return out;
-}
-
-/** The <field> values of one <record> as name -> text/ref/eval/type. */
-export function fieldsOf(record: XmlElement): Record<string, string> {
-  const out: Record<string, string> = {};
-  for (const field of childElements(record, 'field')) {
-    const name = field.attrs.name;
-    if (!name) continue;
-    out[name] = field.attrs.ref ?? field.attrs.eval ?? field.attrs.type ?? textOf(field);
-  }
-  return out;
+  walk(node);
+  return found;
 }

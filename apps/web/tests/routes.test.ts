@@ -172,12 +172,15 @@ describe('routes', () => {
     };
     const restore = installRpcBridge({ transport, client, fallback: true });
     try {
-      for (const method of ROUTED_WRITE_METHODS) {
-        const call = callKwCall('ir.ui.menu', method);
-        expect(client.routeFor(call)).toBeUndefined();
-        await expect(client.rpc(call.url, call.params)).rejects.toBeInstanceOf(UnmappedRpcError);
-        expect(await transport._rpc(call.url, call.params)).toBe('legacy');
-      }
+      const results = await Promise.all(
+        ROUTED_WRITE_METHODS.map(async (method) => {
+          const call = callKwCall('ir.ui.menu', method);
+          expect(client.routeFor(call)).toBeUndefined();
+          await expect(client.rpc(call.url, call.params)).rejects.toBeInstanceOf(UnmappedRpcError);
+          return transport._rpc(call.url, call.params);
+        }),
+      );
+      expect(results).toEqual(ROUTED_WRITE_METHODS.map(() => 'legacy'));
       expect(legacy).toHaveLength(ROUTED_WRITE_METHODS.length);
     } finally {
       restore();

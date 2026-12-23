@@ -1,53 +1,39 @@
-/** Minimal RFC4180 CSV parser (quote-aware; the Odoo template data has no embedded newlines). */
+/**
+ * Minimal RFC 4180 CSV reader for the one-off bundle generator.
+ * Quoted fields may contain commas, doubled quotes and newlines; CRLF and LF
+ * both end a record; a short row is padded with empty strings.
+ */
 export function parseCsv(text: string): string[][] {
   const rows: string[][] = [];
   let row: string[] = [];
   let field = '';
-  let inQuotes = false;
-  let i = 0;
-  const n = text.length;
-  while (i < n) {
-    const c = text[i] as string;
-    if (inQuotes) {
-      if (c === '"') {
+  let quoted = false;
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i]!;
+    if (quoted) {
+      if (ch === '"') {
         if (text[i + 1] === '"') {
           field += '"';
-          i += 2;
-          continue;
+          i += 1;
+        } else {
+          quoted = false;
         }
-        inQuotes = false;
-        i += 1;
-        continue;
+      } else {
+        field += ch;
       }
-      field += c;
-      i += 1;
-      continue;
-    }
-    if (c === '"') {
-      inQuotes = true;
-      i += 1;
-      continue;
-    }
-    if (c === ',') {
+    } else if (ch === '"') {
+      quoted = true;
+    } else if (ch === ',') {
       row.push(field);
       field = '';
-      i += 1;
-      continue;
-    }
-    if (c === '\r') {
-      i += 1;
-      continue;
-    }
-    if (c === '\n') {
+    } else if (ch === '\n') {
       row.push(field);
       rows.push(row);
       row = [];
       field = '';
-      i += 1;
-      continue;
+    } else if (ch !== '\r') {
+      field += ch;
     }
-    field += c;
-    i += 1;
   }
   if (field !== '' || row.length > 0) {
     row.push(field);
@@ -57,12 +43,10 @@ export function parseCsv(text: string): string[][] {
 }
 
 export function toObjects(rows: string[][]): Record<string, string>[] {
-  const header = rows[0] as string[];
-  return rows.slice(1).map((r) => {
-    const o: Record<string, string> = {};
-    header.forEach((h, idx) => {
-      o[h] = r[idx] ?? '';
-    });
-    return o;
-  });
+  const header = rows[0];
+  if (!header) return [];
+  return rows
+    .slice(1)
+    .filter((row) => row.some((cell) => cell !== ''))
+    .map((row) => Object.fromEntries(header.map((name, index) => [name, row[index] ?? ''])));
 }

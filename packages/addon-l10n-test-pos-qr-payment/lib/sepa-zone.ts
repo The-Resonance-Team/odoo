@@ -1,0 +1,60 @@
+// The countries of base.sepa_zone, the reference data the SEPA QR checks read.
+//
+// Source: odoo-old/odoo/addons/base/data/res_country_data.xml:1747-1761 (Odoo
+// 20 @ 67611077d3ee), the res.country.group with xmlid sepa_zone and code
+// SEPA. account_qr_code_sepa/models/res_bank.py:54 maps the group's country
+// codes. The list is data, not schema; it is kept here because the POS QR
+// scenarios need it and addon-account does not expose it yet.
+
+/** base.sepa_zone.country_ids.mapped('code'), in the XML's order (49 codes). */
+export const SEPA_COUNTRY_CODES: readonly string[] = Object.freeze([
+  'AD',
+  'AT',
+  'AX',
+  'BE',
+  'BG',
+  'BL',
+  'CH',
+  'CY',
+  'CZ',
+  'DE',
+  'DK',
+  'EE',
+  'ES',
+  'FI',
+  'FR',
+  'GB',
+  'GF',
+  'GG',
+  'GI',
+  'GP',
+  'GR',
+  'HR',
+  'HU',
+  'IE',
+  'IM',
+  'IS',
+  'IT',
+  'JE',
+  'LI',
+  'LT',
+  'LU',
+  'LV',
+  'MC',
+  'MF',
+  'MQ',
+  'MT',
+  'NL',
+  'NO',
+  'PL',
+  'PM',
+  'PT',
+  'RE',
+  'RO',
+  'SE',
+  'SI',
+  'SK',
+  'SM',
+  'VA',
+  'YT',
+]);

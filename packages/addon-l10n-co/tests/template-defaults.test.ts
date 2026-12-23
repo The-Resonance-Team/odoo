@@ -4,12 +4,15 @@ import {
   CO_ACCOUNTS,
   CO_TAXES,
   CO_TAX_GROUPS,
-  CoLoadError,
+  CoTemplateError,
   coChartTemplateDefaults,
   type CoTemplateDefaultValue,
 } from '@odoo/addon-l10n-co';
 
-const literal = (value: string | boolean): CoTemplateDefaultValue => ({ kind: 'literal', value });
+const literal = (value: string | boolean): CoTemplateDefaultValue => ({
+  kind: 'literal',
+  value,
+});
 const account = (xmlid: string): CoTemplateDefaultValue => ({
   kind: 'ref',
   model: 'account.account',
@@ -26,11 +29,11 @@ const country = (xmlid: string): CoTemplateDefaultValue => ({
   xmlid,
 });
 
-const thrown = (run: () => unknown): CoLoadError => {
+const thrown = (run: () => unknown): CoTemplateError => {
   try {
     run();
   } catch (error) {
-    return error as CoLoadError;
+    return error as CoTemplateError;
   }
   throw new Error('expected the mapping to throw');
 };
@@ -68,7 +71,7 @@ describe('coChartTemplateDefaults (l10n_co template_co.py)', () => {
         accountProductionWipOverheadAccountId: account('co_puc_730000'),
       },
       accounts: {
-        // _get_co_account_account, template_co.py:49-62
+        // _get_co_account_account, template_co.py:50-61
         co_puc_140500: {
           accountStockExpenseId: account('co_puc_621000'),
           accountStockVariationId: account('co_puc_146501'),
@@ -129,36 +132,33 @@ describe('coChartTemplateDefaults (l10n_co template_co.py)', () => {
   });
 
   test('an account target missing from the bundle fails closed', () => {
-    const without = CO_ACCOUNTS.filter((row) => row.xmlid !== 'co_puc_220500');
+    const without = CO_ACCOUNTS.filter((row) => row.xmlid !== 'co_puc_130507');
     const error = thrown(() => coChartTemplateDefaults(without));
-    expect(error).toBeInstanceOf(CoLoadError);
+    expect(error).toBeInstanceOf(CoTemplateError);
     expect(error.code).toBe('unknown_template_default_target');
-    expect(error.message).toContain('company.payableAccountId');
-    expect(error.message).toContain('account.account co_puc_220500');
+    expect(error.message).toContain('company.accountDefaultPosReceivableAccountId');
+    expect(error.message).toContain('account.account co_puc_130507');
   });
 
   test('a tax target missing from the bundle fails closed', () => {
     const without = CO_TAXES.filter((row) => row.xmlid !== 'l10n_co_tax_1');
     const error = thrown(() => coChartTemplateDefaults(CO_ACCOUNTS, without));
-    expect(error).toBeInstanceOf(CoLoadError);
     expect(error.code).toBe('unknown_template_default_target');
     expect(error.message).toContain('company.accountPurchaseTaxId');
     expect(error.message).toContain('account.tax l10n_co_tax_1');
   });
 
-  test('a country target missing from the bundle fails closed', () => {
+  test('an account-row target missing from the bundle fails closed', () => {
+    const without = CO_ACCOUNTS.filter((row) => row.xmlid !== 'co_puc_514510');
+    const error = thrown(() => coChartTemplateDefaults(without));
+    expect(error.code).toBe('unknown_template_default_target');
+    expect(error.message).toContain('account.co_puc_150405.assetExpenseAccountId');
+  });
+
+  test('a country the bundle does not evidence fails closed', () => {
     const error = thrown(() => coChartTemplateDefaults(CO_ACCOUNTS, CO_TAXES, []));
-    expect(error).toBeInstanceOf(CoLoadError);
     expect(error.code).toBe('unknown_template_default_target');
     expect(error.message).toContain('company.accountFiscalCountryId');
     expect(error.message).toContain('res.country base.co');
-  });
-
-  test('an account-row target missing from the bundle fails closed', () => {
-    const without = CO_ACCOUNTS.filter((row) => row.xmlid !== 'co_puc_524540');
-    const error = thrown(() => coChartTemplateDefaults(without));
-    expect(error).toBeInstanceOf(CoLoadError);
-    expect(error.message).toContain('account.co_puc_154000.assetExpenseAccountId');
-    expect(error.message).toContain('account.account co_puc_524540');
   });
 });

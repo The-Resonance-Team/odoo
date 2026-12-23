@@ -1,72 +1,108 @@
 # Colombia localization behavior
 
-`packages/addon-l10n-co` ports the pure parts of Odoo 20's `l10n_co`
-addon at commit 67611077d3ee. The public entry point is
-`packages/addon-l10n-co/index.ts`; `lib/dian.ts`, `lib/template-defaults.ts`
-and `lib/bundle.ts` stay private. The bundle is generated deployment data
-from the addon's CSV templates. ORM loading is not ported, so no database or
-endpoint behavior is claimed.
+`packages/addon-l10n-co` ports the pure behavior of Odoo 20's `l10n_co`
+(odoo-old @67611077d3ee). The public entry point is
+`packages/addon-l10n-co/index.ts`; the implementation under `lib/` stays
+private. The addon depends on `account_debit_note` and `account` in Odoo; no
+ORM behavior is ported here, so this package imports no addon.
 
-## Method mapping
+## Chart template defaults
 
-Status is per method, not general parity. "Verified" means the listed cases
-are checked against the Odoo method's logic; "Unknown" means no evidence.
+`lib/template-defaults.ts` exposes template_co.py as data:
+`coChartTemplateDefaults()` returns `codeDigits`, the `res.company` field
+mapping and the per-account `account.account` mapping. Values are either
+literals or references to bundle xmlids; the function fails closed with
+`CoTemplateError('unknown_template_default_target')` when a referenced
+record is not in the bundle it is given.
 
 | Odoo 20 method | Source | Rewrite entry point | Status |
 | --- | --- | --- | --- |
-| `CO_DIAN_CODES`, `CO_NIT_DIAN_CODE`, `CO_FOREIGN_VAT_DIAN_CODE`, `CO_FOREIGN_ID_DIAN_CODE` | `l10n_co/tools/partner_identifiers.py:6-20` | `CO_DIAN_CODES`, `CO_NIT_DIAN_CODE`, `CO_FOREIGN_VAT_DIAN_CODE`, `CO_FOREIGN_ID_DIAN_CODE` | **Ported, verified**: all nine key/code pairs are pinned; the three fallback codes are pinned as 31/50/42. |
-| `CO_ADDITIONAL_IDENTIFIERS_METADATA` | `l10n_co/tools/partner_identifiers.py:22-70` | `CO_ADDITIONAL_IDENTIFIERS_METADATA` | **Ported, verified**: eight keys, each with category CN and countries CO; labels and helps keep the `en_US` source and the `es_419` translation from `l10n_co/i18n/es_419.po`. |
-| `_get_all_additional_identifiers_metadata` | `l10n_co/models/res_partner.py:52-54` | `coAdditionalIdentifiersMetadata` | **Ported, verified**: `{**super(), **CO}` merge order, so a CO entry wins on a collision and base-only entries survive. |
-| `_compute_l10n_co_dian_id` | `l10n_co/models/res_partner.py:31-50` | `coDianIdentification` | **Ported, verified** by a 16-case matrix: every `CO_DIAN_CODES` key, CO TIN/VAT (31), foreign TIN (50), a non-TIN category (42), no category (42), no identifier (null) and a known key with odd metadata (the key mapping wins). A `toString` key is treated like a missing dict entry, not like an inherited object property. The stored compute fields and their `@api.depends` wiring are not ported. |
-| `_get_portal_additional_identifiers_whitelist` | `l10n_co/models/res_partner.py:56-63` | `coPortalAdditionalIdentifiersWhitelist` | **Ported, verified** for the empty base, a non-CO company, a CO company without a country, a CO company with a non-CO country, a CO company with CO and a pre-populated base set. Odoo mutates and returns the set from `super()`; the rewrite takes the base set and returns a new set, leaving the argument untouched (account's base implementation returns an empty set, `account/models/partner.py:840-846`). |
-| `_get_co_template_data` | `l10n_co/models/template_co.py:9-13` | `coChartTemplateDefaults().codeDigits` | **Ported, verified**: `'0'`; CO account codes are full PUC codes. |
-| `_get_co_res_company` | `l10n_co/models/template_co.py:15-45` | `coChartTemplateDefaults().company` | **Ported as data, verified**: all 25 fields pinned with their literal or xmlid target. Keys are Prisma field names of CompanyAccount or the owning sidecar (`downpaymentAccountId` sale, `withholdingTaxBaseAccountId` withholding tax, the two production WIP fields stock). `deferredExpenseAccountId`/`deferredRevenueAccountId` have no column in the pinned schema. Applying the mapping to rows is not ported. |
-| `_get_co_account_account` | `l10n_co/models/template_co.py:47-62` | `coChartTemplateDefaults().accounts` | **Ported as data, verified**: nine accounts and their stock/depreciation/expense targets pinned. Applying the mapping to rows is not ported. |
-| Chart template CSVs | `l10n_co/data/template/account.account-co.csv`, `account.tax-co.csv`, `account.tax.group-co.csv`, `account.depreciation.model-co.csv` | `CO_ACCOUNTS`, `CO_TAXES`, `CO_TAX_GROUPS`, `CO_DEPRECIATION_MODELS` | **Ported as data, verified**: 801 accounts, 71 taxes, 45 tax groups and 5 depreciation models; all references resolve inside the bundle. Exact CSV decimal text is kept. Odoo model defaults for absent cells (amount 0.0, amount_type percent, active true, factor 100, reconcile false) are documented, not materialized. |
-| NIT/VAT validation | not in `l10n_co`: base `res.partner._check_vat_number` (`odoo/addons/base/models/res_partner.py:1509-1512`) uses stdnum's `co.vat`; formatting is `format_vat_co` (`:2403-2409`) | - | **Out of scope**: base-addon behavior, not this localization. The addon itself validates no NIT. |
-| Tax report structure | `l10n_co/data/account_chart_template_data.xml:3` is a single menuitem; the addon ships no `account.report` data | - | **Out of scope**: there is no report structure to port. |
-| E-invoice export decisions | none in `l10n_co`; `l10n_co_pos/models/pos_order.py:9-14` only sets `l10n_co_edi_description_code_credit` when `l10n_co_edi` is installed, and that module is not in the pinned tree | - | **Out of scope**. |
-| Domain/context builders | none in the addon | - | **Out of scope**. |
-| ORM loading, views, demo data, translations, migration | `account.chart.template.try_loading`, `demo/demo_company.xml`, `i18n/`, `migrations/1.0/end-migrate_update_taxes.py` | - | **Out of scope**: data loading and migration are ORM work. |
+| `_get_co_template_data` | `l10n_co/models/template_co.py:9-13` | `coChartTemplateDefaults().codeDigits` | **Ported**: `code_digits` is `'0'` (codes are not padded). |
+| `_get_co_res_company` | `l10n_co/models/template_co.py:15-45` | `coChartTemplateDefaults().company` | **Ported** as data: all 25 fields with their targets. Field names are the camelCase Odoo names. |
+| `_get_co_account_account` | `l10n_co/models/template_co.py:47-62` | `coChartTemplateDefaults().accounts` | **Ported** as data: 9 account entries, each depreciation target pointing at the account itself. |
 
-## What the bundle represents
+The `res.company` targets do not all live on the same table in the pinned
+schema: `downpaymentAccountId` is on the sale company sidecar,
+`withholdingTaxBaseAccountId` on the withholding sidecar and
+`accountProductionWipAccountId` on the stock company sidecar;
+`deferredExpenseAccountId`, `deferredRevenueAccountId` and
+`accountProductionWipOverheadAccountId` have no column. The
+`assetDepreciationAccountId`/`assetExpenseAccountId` account defaults have no
+column either because `account_asset` is not ported. The mapping still
+carries every Odoo value; applying it is the ledger's job.
 
-| Source records | Count | Bundle representation |
+## DIAN partner identification
+
+`lib/partner-identifiers.ts` carries the CO identifier constants and
+metadata; `lib/dian.ts` carries the decisions.
+
+| Odoo 20 method | Source | Rewrite entry point | Status |
+| --- | --- | --- | --- |
+| `CO_DIAN_CODES`, `CO_NIT_DIAN_CODE`, `CO_FOREIGN_VAT_DIAN_CODE`, `CO_FOREIGN_ID_DIAN_CODE` | `l10n_co/tools/partner_identifiers.py:6-20` | same names | **Ported**: all nine mapped keys (13, 22, 91, 47, 48, 11, 21, 12, 41) and the 31/50/42 fallbacks. |
+| `CO_ADDITIONAL_IDENTIFIERS_METADATA` | `l10n_co/tools/partner_identifiers.py:22-71` | `CO_ADDITIONAL_IDENTIFIERS_METADATA` | **Ported**: eight identifiers, all `category: 'CN'` and `countries: ['CO']`. The `_lt()` labels/helps are the English source strings; the es_419 catalog is not ported. |
+| `_compute_l10n_co_dian_id` | `l10n_co/models/res_partner.py:33-50` | `coDianId`, `coDianCodeForIdentifier` | **Ported, verified**: no identifier gives null; a mapped key wins; otherwise non-TIN category → 42, TIN with country CO → 31, TIN without CO → 50. The recordset loop and the stored computed fields are not ported. |
+| `_get_all_additional_identifiers_metadata` | `l10n_co/models/res_partner.py:52-54` | `coAllAdditionalIdentifiersMetadata` | **Ported**: CO entries override base entries with the same key. |
+| `_get_portal_additional_identifiers_whitelist` | `l10n_co/models/res_partner.py:56-63` | `coPortalAdditionalIdentifiersWhitelist` | **Ported, verified**: CO fiscal country adds PASSPORT; CO country adds CO_CC/CO_CE. The base whitelist is an input, not reimplemented. |
+
+### Gaps
+
+- Base's identifier registry, metadata for every country, validation and
+  `_get_preferred_legal_entity_identifier_vals()` are not ported:
+  `coDianId` takes the vals that method returns (`key`, `value`, `category`,
+  `countries`, ...). `l10n_co` itself adds no check-digit validation, so
+  "fiscal code validation" here is only the DIAN code classification.
+- Translations (i18n/es_419.po) are not ported; metadata text is the English
+  source string and the CSV texts keep their `es` column.
+- The stored compute fields, their dependencies, and recordset iteration are
+  ORM behavior and are not ported.
+
+## Chart, tax and tax-group data
+
+`lib/bundle.json` (typed by `lib/bundle.ts`) is generated once by
+`generate/bundle.ts` from the template CSVs and committed; nothing reads
+odoo-old at runtime.
+
+| CSV | Rows | Rewrite representation |
 | --- | --- | --- |
-| `account.account` | 801 | `accounts`: xmlid, en_US/es_419 name and description, code, account type, reconcile, active, parent, tax ids, depreciation model |
-| `account.tax` | 71 (65 percent + 6 group) | `taxes`: xmlid, names, amount text, amount type, tax use, group, sequence, active, price-include override, children and 262 repartition lines (type, document type, factor, account) |
-| `account.tax.group` | 45 | `taxGroups`: xmlid, name, country code (all CO) |
-| `account.depreciation.model` | 5 | `depreciationModels`: method, number, period, progress factor |
+| `account.account-co.csv` | 801 (9 roots) | `CO_ACCOUNTS`: xmlid, parent, active, exact code, en/es name and description, reconcile, account type, tax links, depreciation model |
+| `account.tax.group-co.csv` | 45 | `CO_TAX_GROUPS`: xmlid, en/es name, country code (all CO) |
+| `account.tax-co.csv` | 71 (65 percent, 6 group) | `CO_TAXES`: sequence, en/es name, exact amount text, amount type, tax use, group, active, children, description, invoice label, price-include override, fiscal-position/original-tax links, 262 repartition lines (114 with an account) |
+| `account.depreciation.model-co.csv` | 5 | `CO_DEPRECIATION_MODELS`: method, number, period, progress factor |
 
-The tax CSV has no `tag_ids` column, so the bundle carries no tax tag, and
-`fiscal_position_ids`/`original_tax_ids` are empty on every row. The six group
-taxes have no template repartition lines; Odoo adds four default lines when it
-loads them (`account/models/chart_template.py:1347-1400`).
+Empty CSV cells become `null`, meaning "Odoo's default applies" (for
+example `active` on a tax, or `amount` on a group tax). Cross counts
+(54 account-tax links, 12 children links, 114 repartition account links) and
+all internal references are asserted by the generator and by
+`tests/bundle.test.ts`.
+
+## Tax report structure
+
+**Out of scope / absent**: l10n_co has no report data. Its only XML,
+`data/account_chart_template_data.xml`, declares a `menuitem` for Colombia
+and no `account.report` records.
+
+## Other addon content
+
+| Content | Status |
+| --- | --- |
+| XML/CSV loading into the ORM (`account.chart.template.try_loading`) | **Out of scope** (ledger) |
+| Menu item, views, report rendering | **Out of scope** (ledger) |
+| Demo company (`demo/demo_company.xml`) | **Out of scope** (demo data) |
+| Migration 1.0 (`end-migrate_update_taxes.py`, reloads the chart template) | **Out of scope** (database migration) |
+| Export decisions, domain/context builders | **Absent** in the addon: nothing beyond the portal whitelist, which is ported |
 
 ## Verified versus unknown
 
-Verified by `packages/addon-l10n-co/tests/bundle.test.ts`,
-`tests/dian.test.ts` and `tests/template-defaults.test.ts`: the counts and
-reference closure above, the DIAN decision matrix, the metadata merge, the
-portal whitelist, every chart-template default, and the fail-closed error for a
-missing account, tax or country target.
+Verified by `packages/addon-l10n-co/tests/`: the DIAN branch matrix, the
+metadata merge and whitelist decisions, every pinned template default with
+its fail-closed checks, and the bundle counts, references and transcribed
+rows.
 
-Unknown or not implemented:
+Unknown or not implemented: ORM loading and reload behavior, company
+application of the defaults, translations, and anything a tax report engine
+would do (the addon defines no report). No Odoo test file exists for
+l10n_co at the pinned commit, so expected values are transcribed from the
+source data and Python.
 
-- Applying the bundle or the template mapping to database rows (the loader,
-  company sidecars, journals, account defaults outside the bundle).
-- Runtime tax computation on these 71 taxes, and the four default repartition
-  lines Odoo adds for group taxes.
-- Parent-template data: `co` declares no parent in `template_co.py`.
-- Translations other than the CSV `@es` values and the `es_419.po` strings
-  carried with the identifier metadata.
-
-## Evidence
-
-`odoo-old/addons/l10n_co` (models, tools and data/template) at commit
-67611077d3ee, `odoo/tools/partner_identifiers.py`,
-`odoo/addons/base/models/res_partner.py`,
-`account/models/chart_template.py`, and the tests under
-`packages/addon-l10n-co/tests/`. The bundle is reproducible with
-`bun run packages/addon-l10n-co/generate/bundle.ts` against the pinned
-checkout (`ODOO_OLD` overrides its location).
+Evidence: `odoo-old/addons/l10n_co/` (models, tools, data, demo, migrations)
+and the tests under `packages/addon-l10n-co/tests/`.

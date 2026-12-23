@@ -16,10 +16,10 @@ const PACKAGES_ROOT = 'packages';
  * Addon tier order, lowest tier first. An addon may import addons below it,
  * never above it. Declared when real addons land (packages/README.md).
  * Tier 1: addon-account-tax-python, addon-barcodes, addon-base, addon-base-address-extended, addon-iap, addon-product-margin, addon-product-matrix, addon-resource, addon-uom.
- * Tier 2: addon-analytic, addon-hr, addon-hr-address-extended, addon-hr-skills, addon-hr-work-entry, addon-mail, addon-phone-validation, addon-product, addon-slides, addon-utm.
+ * Tier 2: addon-analytic, addon-hr, addon-hr-address-extended, addon-hr-skills, addon-hr-work-entry, addon-l10n-pl-edi-jst, addon-mail, addon-phone-validation, addon-product, addon-slides, addon-utm.
  * Tier 3: addon-account, addon-calendar, addon-crm, addon-digest, addon-event, addon-fleet, addon-hr-attendance, addon-hr-holidays, addon-hr-recruitment, addon-iap-mail, addon-maintenance, addon-stock, addon-survey.
  * Tier 4: addon-account-check-printing, addon-account-debit-note, addon-account-edi, addon-account-edi-ubl-cii, addon-account-fleet, addon-account-qr-code-emv, addon-account-qr-code-sepa, addon-account-update-tax-tags, addon-hr-expense, addon-hr-fleet, addon-hr-holidays-attendance, addon-hr-maintenance, addon-hr-recruitment-skills, addon-hr-skills-slides, addon-hr-timesheet, addon-hr-timesheet-attendance, addon-l10n-es-edi-facturae, addon-l10n-fr-hr-holidays, addon-l10n-in-hr-holidays, addon-l10n-latam-check, addon-l10n-latam-invoice-document, addon-l10n-ph-invoice, addon-product-email-template, addon-product-expiry, addon-project, addon-purchase, addon-sale, addon-sale-management, addon-sms, addon-stock-account, addon-stock-fleet, addon-stock-maintenance.
- * Tier 5: addon-hr-presence, addon-hr-recruitment-sms, addon-l10n-ae-ubl-pint, addon-l10n-anz-ubl-pint, addon-l10n-cf, addon-l10n-fr-facturx-chorus-pro, addon-l10n-fr-pdp, addon-l10n-hk, addon-l10n-hr-edi, addon-l10n-jo-edi, addon-l10n-kh, addon-l10n-mm, addon-l10n-ro-edi, addon-l10n-sa-edi, addon-l10n-sg, addon-mrp, addon-project-account, addon-project-sms, addon-project-stock, addon-project-timesheet-holidays, addon-purchase-stock, addon-sale-crm, addon-sale-purchase, addon-sale-sms, addon-sale-stock, addon-stock-sms.
+ * Tier 5: addon-hr-presence, addon-hr-recruitment-sms, addon-l10n-account-edi-ubl-cii-tests, addon-l10n-ae-ubl-pint, addon-l10n-anz-ubl-pint, addon-l10n-cf, addon-l10n-fr-facturx-chorus-pro, addon-l10n-fr-pdp, addon-l10n-hk, addon-l10n-hr-edi, addon-l10n-jo-edi, addon-l10n-kh, addon-l10n-mm, addon-l10n-ro-edi, addon-l10n-sa-edi, addon-l10n-sg, addon-l10n-sg-ubl-pint, addon-mrp, addon-project-account, addon-project-sms, addon-project-stock, addon-project-timesheet-holidays, addon-purchase-stock, addon-sale-crm, addon-sale-purchase, addon-sale-sms, addon-sale-stock, addon-stock-sms.
  * Tier 6: addon-l10n-it-stock-ddt, addon-mrp-account.
  * @type {readonly (readonly string[])[]}
  */
@@ -41,6 +41,7 @@ const ADDON_TIERS = [
     'addon-hr-address-extended',
     'addon-hr-skills',
     'addon-hr-work-entry',
+    'addon-l10n-pl-edi-jst',
     'addon-mail',
     'addon-phone-validation',
     'addon-product',
@@ -99,6 +100,7 @@ const ADDON_TIERS = [
   [
     'addon-hr-presence',
     'addon-hr-recruitment-sms',
+    'addon-l10n-account-edi-ubl-cii-tests',
     'addon-l10n-ae-ubl-pint',
     'addon-l10n-anz-ubl-pint',
     'addon-l10n-cf',
@@ -112,6 +114,7 @@ const ADDON_TIERS = [
     'addon-l10n-ro-edi',
     'addon-l10n-sa-edi',
     'addon-l10n-sg',
+    'addon-l10n-sg-ubl-pint',
     'addon-mrp',
     'addon-project-account',
     'addon-project-sms',
@@ -125,6 +128,8 @@ const ADDON_TIERS = [
     'addon-stock-sms',
   ],
   ['addon-l10n-it-stock-ddt', 'addon-mrp-account'],
+  ['addon-l10n-test-pos-qr-payment'],
+  ['addon-l10n-my-edi-pos'],
 ];
 
 // --- derived patterns (no need to edit) -------------------------------------

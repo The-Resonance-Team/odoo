@@ -1,221 +1,173 @@
-/** Chart-template data of l10n_cl (accounts, taxes, groups, positions, depreciation models). */
-import { resolve } from 'node:path';
+// Generates lib/chart-bundle.json from the pinned l10n_cl template data.
+import { findAll } from './xml';
+import {
+  boolOrNull,
+  numberOrNull,
+  readCsv,
+  readXml,
+  refField,
+  splitList,
+  textField,
+  translated,
+  writeBundle,
+} from './io';
 
-import { parseCsv, toObjects } from './csv';
-import { boolOf, countryCodeOf, intOf, splitList, translations } from './values';
-
-export async function readText(l10nDir: string, relPath: string): Promise<string> {
-  return Bun.file(resolve(l10nDir, relPath)).text();
-}
-
-export async function readCsv(l10nDir: string, relPath: string): Promise<Record<string, string>[]> {
-  return toObjects(parseCsv(await readText(l10nDir, relPath)));
-}
-
-export interface ParsedTax {
-  top: Record<string, string>;
-  repartition: Record<string, string>[];
-}
-
-/** Odoo's CSV rows: a tax row opens a record, following rows without id continue it. */
-export function parseTaxCsv(rows: Record<string, string>[]): Map<string, ParsedTax> {
-  const res = new Map<string, ParsedTax>();
-  let lastId = '';
-  for (const row of rows) {
-    if (row['id']) {
-      lastId = row['id'];
-      if (!res.has(lastId)) res.set(lastId, { top: {}, repartition: [] });
-      const rec = res.get(lastId);
-      if (rec) {
-        for (const [key, value] of Object.entries(row)) {
-          if (key === 'id' || !value || key.includes('/')) continue;
-          rec.top[key] = value;
-        }
+export async function generateChartBundle(): Promise<void> {
+  const provenance = {
+    odooCommit: '67611077d3ee',
+    sources: [
+      'addons/l10n_cl/data/template/account.account-cl.csv',
+      'addons/l10n_cl/data/template/account.tax-cl.csv',
+      'addons/l10n_cl/data/template/account.tax.group-cl.csv',
+      'addons/l10n_cl/data/template/account.fiscal.position-cl.csv',
+      'addons/l10n_cl/data/template/account.depreciation.model-cl.csv',
+      'addons/l10n_cl/data/l10n_cl_chart_data.xml',
+      'addons/l10n_cl/data/account_tax_tags_data.xml',
+    ],
+  };
+  const accounts = (await readCsv('data/template/account.account-cl.csv')).map((row) => ({
+    xmlid: row.id!,
+    code: row.code || null,
+    name: translated(row.name, row['name@es']),
+    accountType: row.account_type,
+    reconcile: boolOrNull(row.reconcile),
+    nonTrade: boolOrNull(row.non_trade),
+    tagXmlids: splitList(row.tag_ids),
+    description: translated(row.description || undefined, row['description@es'] || undefined),
+    depreciationModelXmlid: row.depreciation_model_id || null,
+    taxXmlids: splitList(row.tax_ids),
+  }));
+  const taxGroups = (await readCsv('data/template/account.tax.group-cl.csv')).map((row) => ({
+    xmlid: row.id!,
+    name: translated(row.name, row['name@es']),
+    countryCode: row.country_id ? row.country_id.split('.')[1]!.toUpperCase() : null,
+  }));
+  const taxes: Record<string, unknown>[] = [];
+  {
+    let current:
+      | (Record<string, unknown> & { repartitionLines: Record<string, unknown>[] })
+      | null = null;
+    for (const row of await readCsv('data/template/account.tax-cl.csv')) {
+      if (row.id) {
+        current = {
+          xmlid: row.id,
+          name: translated(row.name, row['name@es']),
+          description: translated(row.description || undefined, row['description@es'] || undefined),
+          invoiceLabel: translated(row.invoice_label, row['invoice_label@es']),
+          amount: row.amount || null,
+          amountType: row.amount_type || null,
+          typeTaxUse: row.type_tax_use || null,
+          siiCode: numberOrNull(row.l10n_cl_sii_code),
+          taxGroupXmlid: row.tax_group_id || null,
+          active: boolOrNull(row.active),
+          sequence: numberOrNull(row.sequence),
+          fiscalPositionXmlids: splitList(row.fiscal_position_ids),
+          originalTaxXmlids: splitList(row.original_tax_ids),
+          repartitionLines: [],
+        };
+        taxes.push(current);
       }
-    }
-    if (!lastId) continue;
-    const rec = res.get(lastId);
-    if (!rec) continue;
-    const createdPaths = new Set<string>();
-    for (const [key, value] of Object.entries(row)) {
-      if (!key.includes('/') || !value) continue;
-      const slash = key.indexOf('/');
-      const pathStr = key.slice(0, slash);
-      const fname = key.slice(slash + 1);
-      if (!createdPaths.has(pathStr)) {
-        createdPaths.add(pathStr);
-        rec.repartition.push({});
+      if (!current) continue;
+      if (Object.keys(row).some((key) => key.startsWith('repartition_line_ids/') && row[key])) {
+        current.repartitionLines.push({
+          repartitionType: row['repartition_line_ids/repartition_type'] || null,
+          documentType: row['repartition_line_ids/document_type'] || null,
+          tagNames: splitList(row['repartition_line_ids/tag_ids']),
+          accountXmlid: row['repartition_line_ids/account_id'] || null,
+          factorPercent: numberOrNull(row['repartition_line_ids/factor_percent']),
+        });
       }
-      const line = rec.repartition[rec.repartition.length - 1];
-      if (line) line[fname] = value;
     }
   }
-  return res;
-}
-
-export interface AccountRow {
-  xmlid: string;
-  code: string | null;
-  name: Record<string, string>;
-  description: Record<string, string> | null;
-  accountType: string;
-  reconcile: boolean | null;
-  nonTrade: boolean | null;
-  depreciationModelXmlid: string | null;
-  tagXmlids: readonly string[];
-  taxXmlids: readonly string[];
-}
-
-export interface TaxGroupRow {
-  xmlid: string;
-  name: Record<string, string>;
-  countryCode: string;
-}
-
-export interface RepartitionRow {
-  repartitionType: string;
-  documentType: string;
-  tagNames: readonly string[];
-  accountXmlid: string | null;
-  factorPercent: string;
-  useInTaxClosing: boolean | null;
-}
-
-export interface TaxRow {
-  xmlid: string;
-  name: Record<string, string>;
-  description: Record<string, string> | null;
-  invoiceLabel: Record<string, string> | null;
-  amount: string | null;
-  amountType: string;
-  typeTaxUse: string;
-  l10nClSiiCode: number | null;
-  active: boolean | null;
-  sequence: number | null;
-  taxGroupXmlid: string | null;
-  fiscalPositionXmlids: readonly string[];
-  originalTaxXmlids: readonly string[];
-  repartitionLines: readonly RepartitionRow[];
-}
-
-export interface FiscalPositionRow {
-  xmlid: string;
-  name: Record<string, string>;
-  countryCode: string | null;
-  accountMappings: readonly { sourceXmlid: string; destXmlid: string }[];
-}
-
-export interface DepreciationModelRow {
-  xmlid: string;
-  method: string;
-  methodNumber: number | null;
-  methodPeriod: number | null;
-  methodProgressFactor: string | null;
-}
-
-function optionalTranslations(
-  row: Record<string, string>,
-  field: string,
-): Record<string, string> | null {
-  const value = translations(row, field);
-  return Object.keys(value).length === 0 ? null : value;
-}
-
-export async function loadChartData(l10nDir: string): Promise<{
-  accounts: AccountRow[];
-  taxGroups: TaxGroupRow[];
-  taxes: TaxRow[];
-  fiscalPositions: FiscalPositionRow[];
-  depreciationModels: DepreciationModelRow[];
-}> {
-  const accountRows = await readCsv(l10nDir, 'data/template/account.account-cl.csv');
-  const groupRows = await readCsv(l10nDir, 'data/template/account.tax.group-cl.csv');
-  const taxRows = await readCsv(l10nDir, 'data/template/account.tax-cl.csv');
-  const fpRows = await readCsv(l10nDir, 'data/template/account.fiscal.position-cl.csv');
-  const depRows = await readCsv(l10nDir, 'data/template/account.depreciation.model-cl.csv');
-
-  const accounts: AccountRow[] = accountRows.map((r) => ({
-    xmlid: r['id'] as string,
-    code: r['code'] || null,
-    name: translations(r, 'name'),
-    description: optionalTranslations(r, 'description'),
-    accountType: r['account_type'] ?? '',
-    reconcile: boolOf(r['reconcile'] ?? ''),
-    nonTrade: boolOf(r['non_trade'] ?? ''),
-    depreciationModelXmlid: r['depreciation_model_id'] || null,
-    tagXmlids: splitList(r['tag_ids'] ?? '', ','),
-    taxXmlids: splitList(r['tax_ids'] ?? '', ','),
-  }));
-
-  const taxGroups: TaxGroupRow[] = groupRows.map((r) => ({
-    xmlid: r['id'] as string,
-    name: translations(r, 'name'),
-    countryCode: countryCodeOf(r['country_id'] ?? '') ?? 'CL',
-  }));
-
-  const parsedTaxes = parseTaxCsv(taxRows);
-  const taxes: TaxRow[] = [...parsedTaxes.entries()].map(([xmlid, rec]) => {
-    const top = rec.top;
-    return {
-      xmlid,
-      name: translations(top, 'name'),
-      description: optionalTranslations(top, 'description'),
-      invoiceLabel: optionalTranslations(top, 'invoice_label'),
-      amount: top['amount'] || null,
-      amountType: top['amount_type'] || 'percent',
-      typeTaxUse: top['type_tax_use'] ?? '',
-      l10nClSiiCode: intOf(top['l10n_cl_sii_code'] ?? ''),
-      active: boolOf(top['active'] ?? ''),
-      sequence: intOf(top['sequence'] ?? ''),
-      taxGroupXmlid: top['tax_group_id'] || null,
-      fiscalPositionXmlids: splitList(top['fiscal_position_ids'] ?? '', ','),
-      originalTaxXmlids: splitList(top['original_tax_ids'] ?? '', ','),
-      repartitionLines: rec.repartition.map((line) => ({
-        repartitionType: line['repartition_type'] ?? '',
-        documentType: line['document_type'] ?? '',
-        tagNames: splitList(line['tag_ids'] ?? '', '||'),
-        accountXmlid: line['account_id'] || null,
-        factorPercent: line['factor_percent'] ?? '100',
-        useInTaxClosing: boolOf(line['use_in_tax_closing'] ?? ''),
-      })),
-    };
-  });
-
-  const fpById = new Map<
-    string,
-    FiscalPositionRow & { accountMappings: { sourceXmlid: string; destXmlid: string }[] }
-  >();
-  let lastFp = '';
-  for (const r of fpRows) {
-    if (r['id']) {
-      lastFp = r['id'];
-      fpById.set(lastFp, {
-        xmlid: lastFp,
-        name: translations(r, 'name'),
-        countryCode: countryCodeOf(r['country_id'] ?? ''),
-        accountMappings: [],
+  const fiscalPositions: Record<string, unknown>[] = [];
+  {
+    let current: (Record<string, unknown> & { accountMappings: Record<string, string>[] }) | null =
+      null;
+    for (const row of await readCsv('data/template/account.fiscal.position-cl.csv')) {
+      if (row.id) {
+        current = {
+          xmlid: row.id,
+          name: translated(row.name, row['name@es']),
+          countryCode: row.country_id ? row.country_id.split('.')[1]!.toUpperCase() : null,
+          accountMappings: [],
+        };
+        fiscalPositions.push(current);
+      }
+      if (!current) continue;
+      if (row['account_ids/account_src_id'] || row['account_ids/account_dest_id']) {
+        current.accountMappings.push({
+          src: row['account_ids/account_src_id']!,
+          dest: row['account_ids/account_dest_id']!,
+        });
+      }
+    }
+  }
+  const depreciationModels = (await readCsv('data/template/account.depreciation.model-cl.csv')).map(
+    (row) => ({
+      xmlid: row.id!,
+      method: row.method,
+      methodNumber: numberOrNull(row.method_number),
+      methodPeriod: numberOrNull(row.method_period),
+      methodProgressFactor: row.method_progress_factor || null,
+    }),
+  );
+  const tagSources = await Promise.all(
+    (
+      [
+        ['data/l10n_cl_chart_data.xml', null],
+        ['data/account_tax_tags_data.xml', 'CL'],
+      ] as const
+    ).map(async ([file, country]) => ({ country, doc: await readXml(file) })),
+  );
+  const tags: Record<string, unknown>[] = [];
+  for (const { country, doc } of tagSources) {
+    for (const record of findAll(doc, 'record')) {
+      if (record.attrs.model !== 'account.account.tag') continue;
+      const countryRef = refField(record, 'country_id');
+      tags.push({
+        xmlid: record.attrs.id,
+        name: translated(textField(record, 'name'), textField(record, 'name@es_419')),
+        applicability: textField(record, 'applicability') ?? null,
+        countryCode: countryRef ? countryRef.split('.')[1]!.toUpperCase() : country,
       });
     }
-    const source = r['account_ids/account_src_id'];
-    const dest = r['account_ids/account_dest_id'];
-    if ((source || dest) && lastFp) {
-      fpById.get(lastFp)?.accountMappings.push({ sourceXmlid: source, destXmlid: dest });
-    }
   }
-
-  const depreciationModels: DepreciationModelRow[] = depRows.map((r) => ({
-    xmlid: r['id'] as string,
-    method: r['method'] ?? '',
-    methodNumber: intOf(r['method_number'] ?? ''),
-    methodPeriod: intOf(r['method_period'] ?? ''),
-    methodProgressFactor: r['method_progress_factor'] || null,
-  }));
-
-  return {
+  const bundle = {
+    provenance,
+    counts: {
+      accounts: accounts.length,
+      taxGroups: taxGroups.length,
+      taxes: taxes.length,
+      repartitionLines: taxes.reduce(
+        (sum, tax) => sum + (tax.repartitionLines as unknown[]).length,
+        0,
+      ),
+      fiscalPositions: fiscalPositions.length,
+      fiscalPositionAccountMappings: fiscalPositions.reduce(
+        (sum, fp) => sum + (fp.accountMappings as unknown[]).length,
+        0,
+      ),
+      depreciationModels: depreciationModels.length,
+      tags: tags.length,
+    },
     accounts,
     taxGroups,
     taxes,
-    fiscalPositions: [...fpById.values()],
+    fiscalPositions,
     depreciationModels,
+    tags,
   };
+  if (
+    bundle.counts.accounts !== 211 ||
+    bundle.counts.taxGroups !== 5 ||
+    bundle.counts.taxes !== 27 ||
+    bundle.counts.repartitionLines !== 108 ||
+    bundle.counts.fiscalPositions !== 13 ||
+    bundle.counts.fiscalPositionAccountMappings !== 12 ||
+    bundle.counts.depreciationModels !== 4 ||
+    bundle.counts.tags !== 53
+  ) {
+    throw new Error('chart bundle counts drifted: ' + JSON.stringify(bundle.counts));
+  }
+  await writeBundle('chart-bundle.json', bundle);
 }

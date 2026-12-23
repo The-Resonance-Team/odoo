@@ -1,12 +1,18 @@
-/** Minimal RFC4180 CSV parser (quote-aware; the CO template data has no embedded newlines). */
+/**
+ * Minimal RFC4180 CSV parser for the Odoo chart-template files.
+ *
+ * Odoo reads these files with Python's csv module
+ * (account/models/chart_template.py): comma separated, double-quoted fields,
+ * a doubled quote inside a quoted field is one literal quote. The template
+ * files have no embedded newlines; CRLF is accepted.
+ */
 export function parseCsv(text: string): string[][] {
   const rows: string[][] = [];
   let row: string[] = [];
   let field = '';
   let inQuotes = false;
   let i = 0;
-  const n = text.length;
-  while (i < n) {
+  while (i < text.length) {
     const c = text[i] as string;
     if (inQuotes) {
       if (c === '"') {
@@ -56,17 +62,14 @@ export function parseCsv(text: string): string[][] {
   return rows;
 }
 
-/** Header-driven rows; blank trailing rows are dropped like csv.DictReader readers see them. */
+/** First row as header, every other row as a header-keyed object. */
 export function toObjects(rows: string[][]): Record<string, string>[] {
   const header = rows[0] as string[];
-  return rows
-    .slice(1)
-    .filter((r) => r.some((v) => v !== ''))
-    .map((r) => {
-      const o: Record<string, string> = {};
-      header.forEach((h, idx) => {
-        o[h] = r[idx] ?? '';
-      });
-      return o;
+  return rows.slice(1).map((r) => {
+    const o: Record<string, string> = {};
+    header.forEach((h, idx) => {
+      o[h] = r[idx] ?? '';
     });
+    return o;
+  });
 }

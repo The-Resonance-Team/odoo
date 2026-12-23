@@ -1,76 +1,82 @@
-import { ClDataError } from './errors';
+// Pure port of the Chile RUT/RUN tax id validation.
+//
+// Source: odoo-old/addons/l10n_cl/tools/partner_identifiers.py:8-18 uses
+// python-stdnum's `cl_rut.validate` as the CL_RUN validation function; the
+// stdnum implementation itself is an external dependency, not part of the
+// pinned Odoo tree. This port reproduces its documented modulo-11 algorithm
+// (weights 2..7 from the right) and its three failure classes.
 
-/** Result of validating a Chilean RUT (RUN) like stdnum.cl.rut.validate. */
-export type RutValidation =
-  | { readonly valid: true; readonly compact: string }
-  | {
-      readonly valid: false;
-      readonly reason: 'invalid_length' | 'invalid_format' | 'invalid_checksum';
-    };
+const RUT_SEPARATORS = /[\s.-]/g;
+
+/** The check character alphabet: 11 - (sum % 11), where 10 is 'K' and 11 is '0'. */
+const CHECK_CHARS = '0123456789K';
 
 /**
- * Normalize a RUT: drop spaces and hyphens, uppercase, trim, then an optional
- * leading CL country code. Dots of the dotted display form are dropped too.
+ * stdnum's `compact`: strip spaces, dots and dashes, uppercase the check
+ * character. A RUT is therefore '76201224-3', '76.201.224-3' or '762012243'.
  */
 export function compactRut(value: string): string {
-  let number = value.replace(/[\s-]/g, '').replace(/\./g, '').toUpperCase().trim();
-  if (number.startsWith('CL')) number = number.slice(2);
-  return number;
+  return value.replace(RUT_SEPARATORS, '').toUpperCase();
 }
 
 /**
- * Check digit of a RUT body with the mod-11 algorithm (weights 2..7 from the
- * right); 11 becomes 0 and 10 becomes K.
+ * stdnum's `calc_check_digit`: multiply the body's digits from the right by
+ * 2, 3, 4, 5, 6, 7, 2, 3, ... and map 11 - (sum % 11) to '0'-'9'/'K'.
  */
 export function rutCheckDigit(body: string): string {
   let sum = 0;
-  const digits = body.split('').reverse();
-  for (let i = 0; i < digits.length; i += 1) {
-    sum += Number(digits[i]) * (2 + (i % 6));
+  let weight = 2;
+  for (let index = body.length - 1; index >= 0; index -= 1) {
+    sum += Number(body[index]) * weight;
+    weight = weight === 7 ? 2 : weight + 1;
   }
-  const remainder = 11 - (sum % 11);
-  if (remainder === 11) return '0';
-  if (remainder === 10) return 'K';
-  return String(remainder);
+  return CHECK_CHARS[(11 - (sum % 11)) % 11] ?? '';
 }
+
+/** Why a RUT fails, following stdnum's exception classes. */
+export type RutError = 'invalid_length' | 'invalid_format' | 'invalid_checksum';
+
+export type RutValidation =
+  | { readonly valid: true; readonly rut: string }
+  | { readonly valid: false; readonly error: RutError };
 
 /**
- * Validate a Chilean RUT like stdnum.cl.rut.validate: the compact form must be
- * 8 or 9 characters, all but the last a digit, and the last the check digit.
+ * stdnum's `validate`: a valid RUT has a body of at least 7 digits and a
+ * matching check character. Returns the compact number (digits plus the check
+ * character), as stdnum does, or the failure class.
  */
 export function validateRut(value: string): RutValidation {
-  const compact = compactRut(value);
-  if (compact.length < 8 || compact.length > 9) {
-    return { valid: false, reason: 'invalid_length' };
-  }
-  const body = compact.slice(0, -1);
-  if (!/^[0-9]+$/.test(body)) return { valid: false, reason: 'invalid_format' };
-  if (compact.slice(-1) !== rutCheckDigit(body)) {
-    return { valid: false, reason: 'invalid_checksum' };
-  }
-  return { valid: true, compact };
+  const rut = compactRut(value);
+  if (rut.length < 8) return { valid: false, error: 'invalid_length' };
+  const body = rut.slice(0, -1);
+  if (!/^[0-9]+$/.test(body)) return { valid: false, error: 'invalid_format' };
+  if (rut.slice(-1) !== rutCheckDigit(body)) return { valid: false, error: 'invalid_checksum' };
+  return { valid: true, rut };
 }
 
-/** Boolean form of validateRut (stdnum.is_valid). */
+/** stdnum's `is_valid` shorthand. */
 export function isValidRut(value: string): boolean {
   return validateRut(value).valid;
 }
 
 /**
- * res_partner.py:34-38 `_format_dotted_vat_cl`: group the body in thousands
- * with dots and append the check digit. Odoo raises IndexError/ValueError on a
- * malformed VAT; this port raises a typed ClDataError instead.
+ * `_format_dotted_vat_cl` (res_partner.py:34-37): the integer body gets
+ * thousands separators ('.') and the check character follows after a dash.
+ * Odoo splits on '-' and indexes [1], so a value without a dash raises
+ * IndexError there; this port throws a RangeError with a clear message.
  */
 export function formatDottedVatCl(vat: string): string {
   const parts = vat.split('-');
   const body = parts[0];
-  const checkDigit = parts[1];
-  if (body === undefined || checkDigit === undefined) {
-    throw new ClDataError('invalid_vat_format', `invalid_vat_format: ${vat}`);
+  const check = parts[1];
+  if (body === undefined || check === undefined) {
+    throw new RangeError(`formatDottedVatCl: '${vat}' has no check-character separator`);
   }
-  if (!/^-?[0-9]+$/.test(body)) {
-    throw new ClDataError('invalid_vat_format', `invalid_vat_format: ${vat}`);
+  // Python int() accepts an optional sign and digits only; parseInt would
+  // silently truncate '76A01224' to 76.
+  if (!/^[+-]?[0-9]+$/.test(body)) {
+    throw new TypeError(`formatDottedVatCl: '${body}' is not an integer`);
   }
-  const grouped = String(Number.parseInt(body, 10)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  return `${grouped}-${checkDigit}`;
+  const number = Number(body);
+  return `${number.toLocaleString('en-US').replaceAll(',', '.')}-${check}`;
 }

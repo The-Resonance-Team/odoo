@@ -254,6 +254,7 @@ const ADDON_TIERS = [
     'addon-project-mrp-account',
     'addon-project-purchase',
     'addon-project-purchase-stock',
+    'addon-project-sale-expense',
     'addon-project-sms',
     'addon-project-stock',
     'addon-project-stock-account',

@@ -308,6 +308,7 @@ const ADDON_TIERS = [
     'addon-pos-mollie',
     'addon-pos-razorpay',
     'addon-pos-viva-com',
+    'addon-pos-worldline',
     'addon-purchase-repair',
     'addon-sale-stock-product-expiry',
     'addon-mrp-delivery',

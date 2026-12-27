@@ -299,6 +299,7 @@ const ADDON_TIERS = [
     'addon-pos-sms',
     'addon-pos-hr-restaurant',
     'addon-pos-account-tax-python',
+    'addon-pos-self-order-sms',
     'addon-purchase-repair',
     'addon-sale-stock-product-expiry',
     'addon-mrp-delivery',

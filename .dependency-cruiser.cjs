@@ -299,6 +299,7 @@ const ADDON_TIERS = [
     'addon-mrp-subcontracting-purchase',
     'addon-pos-mrp',
     'addon-project-mrp-stock-landed-costs',
+    'addon-project-mrp-sale',
     'addon-project-stock-landed-costs',
     'addon-purchase-mrp',
     'addon-sale-mrp',

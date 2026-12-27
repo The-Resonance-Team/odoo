@@ -306,6 +306,7 @@ const ADDON_TIERS = [
     'addon-pos-adyen',
     'addon-pos-stripe',
     'addon-pos-mollie',
+    'addon-pos-razorpay',
     'addon-purchase-repair',
     'addon-sale-stock-product-expiry',
     'addon-mrp-delivery',

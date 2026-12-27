@@ -302,6 +302,7 @@ const ADDON_TIERS = [
     'addon-pos-self-order-sms',
     'addon-pos-edi-ubl',
     'addon-pos-partner-autocomplete',
+    'addon-pos-online-payment-self-order',
     'addon-purchase-repair',
     'addon-sale-stock-product-expiry',
     'addon-mrp-delivery',

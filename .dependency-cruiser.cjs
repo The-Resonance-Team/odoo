@@ -293,6 +293,7 @@ const ADDON_TIERS = [
     'addon-pos-sale-margin',
     'addon-pos-repair',
     'addon-pos-sale-loyalty',
+    'addon-pos-sale-delivery',
     'addon-purchase-repair',
     'addon-sale-stock-product-expiry',
     'addon-mrp-delivery',

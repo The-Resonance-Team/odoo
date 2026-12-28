@@ -330,6 +330,7 @@ const ADDON_TIERS = [
     'addon-microsoft-calendar',
     'addon-iot-drivers',
     'addon-im-livechat',
+    'addon-hr-livechat',
     'addon-iot-webserial',
     'addon-printer',
     'addon-populate',

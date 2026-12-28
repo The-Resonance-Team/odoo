@@ -319,6 +319,7 @@ const ADDON_TIERS = [
     'addon-pos-imin',
     'addon-pos-mercado-pago',
     'addon-pos-glory-cash',
+    'addon-pos-self-order-qfpay',
     'addon-purchase-repair',
     'addon-sale-stock-product-expiry',
     'addon-mrp-delivery',

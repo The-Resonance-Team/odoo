@@ -29,6 +29,8 @@ const ADDON_TIERS = [
     'addon-api-doc',
     'addon-attachment-indexation',
     'addon-onboarding',
+    'addon-mysubscription',
+    'addon-spreadsheet',
     'addon-auth-passkey-portal',
     'addon-auth-password-policy-portal',
     'addon-auth-password-policy-signup',

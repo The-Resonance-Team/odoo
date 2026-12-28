@@ -668,3 +668,5 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Attachment indexation](attachment-indexation.md) | `attachment_indexation` pure decisions: indexable type detection, text cleaning, CSV escaping and checksum cache-key policy; binary parser/ORM runtime unported |
 | [Onboarding](onboarding.md) | `onboarding` pure decisions: progress states, completion computation, just_done consolidation/setting and panel-state result shaping; ORM/actions/UI runtime unported |
 | [Web-client track addons](web-track.md) | Web/html_builder/web_hierarchy/web_unsplash/theme_default handled via apps/web refactor track; no fake empty packages; parity unknown |
+| [Spreadsheet](spreadsheet.md) | `spreadsheet` pure helpers: column/cell refs, strftime format mapping and date serial conversion; ORM/o_spreadsheet runtime unported |
+| [My Subscription](mysubscription.md) | `mysubscription` pure decisions: subscription-active check, dashboard payload shaping/visibility and IAP-data gate; external services/ORM/UI unported |

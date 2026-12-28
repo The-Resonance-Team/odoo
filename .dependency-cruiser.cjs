@@ -338,6 +338,7 @@ const ADDON_TIERS = [
     'addon-website-hr-recruitment-livechat',
     'addon-website-address-autocomplete',
     'addon-website-event-track-live-quiz',
+    'addon-website-event-booth-sale-exhibitor',
     'addon-iot-webserial',
     'addon-printer',
     'addon-populate',

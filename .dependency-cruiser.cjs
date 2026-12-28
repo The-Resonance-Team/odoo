@@ -331,6 +331,7 @@ const ADDON_TIERS = [
     'addon-iot-drivers',
     'addon-im-livechat',
     'addon-hr-livechat',
+    'addon-website-livechat',
     'addon-iot-webserial',
     'addon-printer',
     'addon-populate',

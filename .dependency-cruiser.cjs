@@ -323,6 +323,7 @@ const ADDON_TIERS = [
     'addon-pos-bancontact-pay',
     'addon-pos-self-order-pine-labs',
     'addon-pos-self-order-razorpay',
+    'addon-portal-discuss',
     'addon-purchase-repair',
     'addon-sale-stock-product-expiry',
     'addon-mrp-delivery',

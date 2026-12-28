@@ -202,8 +202,9 @@ export async function nameCreate(
 }
 
 /**
- * web_save(ids, values, specification): creates when ids is empty, writes
+ * web_save(ids, values, specification, next_id?): creates when ids is empty, writes
  * otherwise, then returns the records as web_read projects them.
+ * next_id is accepted for Odoo client compatibility but not used by the rewrite.
  * Odoo 20: addons/web/models/models.py:192.
  */
 export async function webSave(
@@ -213,6 +214,7 @@ export async function webSave(
   values: unknown,
   specification: unknown,
   sessionUserId?: bigint,
+  _nextId?: unknown,
 ): Promise<OrmRecord[]> {
   const writes = writesOf(descriptor);
   await authorize(prisma, writes, sessionUserId);

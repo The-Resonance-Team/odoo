@@ -74,7 +74,7 @@ color, type, active and is_company to their scalar columns, and country_id
   create/update/link/unlink/set commands are applied.
 - pending attachments in web_save: the `PENDING_ATTACHMENTS_KEY` context
   attachments are neither checked nor bound to the saved record.
-- next_id: `web_save` ignores Odoo's optional `next_id` argument.
+- next_id: `web_save` accepts Odoo's optional `next_id` argument for compatibility and ignores it (no multi-record form flow in the rewrite yet).
 - web_save_multi and web_save_offline are not served.
 - web_unlink's FK pinpointing: a blocked delete surfaces the Prisma error; it
   is not retried record by record to name the blocking model or the blocked

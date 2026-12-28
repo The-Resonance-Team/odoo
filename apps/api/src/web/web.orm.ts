@@ -186,6 +186,7 @@ export async function callModel(
           args[1],
           kwargs.specification ?? args[2],
           sessionUserId,
+          kwargs.next_id ?? args[3],
         );
       default:
         throw new BadRequestException(`${model}.${method} is not served by the rewrite model API`);

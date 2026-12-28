@@ -26,8 +26,7 @@ methods return through is documented in [Web client bootstrap](web-bootstrap.md)
 The other entries of the client's write-method set (`action_archive`,
 `action_unarchive`, `copy`, `toggle_active`, `web_resequence`) stay 400 too.
 A write method on a model without a write surface is a 400 naming the model
-read-only; on `res.partner` the served methods are create, write, unlink,
-web_unlink, web_save and name_create.
+read-only. Served write models: `res.partner` and `res.company` (basic scalar/relation fields; no company computes).
 
 ## Partner mapping
 
@@ -80,8 +79,7 @@ color, type, active and is_company to their scalar columns, and country_id
 - web_unlink's FK pinpointing: a blocked delete surfaces the Prisma error; it
   is not retried record by record to name the blocking model or the blocked
   ids, and no archive suggestion is returned.
-- res.users write: only `res.partner` has a write surface; `res.users` (and
-  every other allow-listed model) stays read-only.
+- res.users and most other models remain read-only; only `res.partner` and `res.company` currently have write surfaces.
 - Access is coarser than Odoo's: ir.model.access checks and record rules are
   not applied, only the session group policy. Multi-company record rules are
   likewise absent.

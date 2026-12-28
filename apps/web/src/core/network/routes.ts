@@ -50,6 +50,17 @@ export const ROUTED_METHODS: readonly string[] = [
   'web_name_search',
 ];
 
+/** Write/model methods served by the rewrite API dispatcher (web.orm.ts). */
+export const ROUTED_WRITE_METHODS: readonly string[] = [
+  'create',
+  'write',
+  'unlink',
+  'web_unlink',
+  'web_save',
+  'name_create',
+  'onchange',
+];
+
 /** A call the API dispatcher answers: one call_kw body with the parsed call. */
 function modelCall(call: RpcCall): ApiRequest {
   return {
@@ -66,6 +77,16 @@ function isModelRead(call: RpcCall): boolean {
     call.method !== undefined &&
     ROUTED_MODELS.includes(call.model) &&
     ROUTED_METHODS.includes(call.method)
+  );
+}
+
+/** Write/onchange surface for allow-listed models; API enforces per-model support. */
+function isModelWrite(call: RpcCall): boolean {
+  return (
+    call.model !== undefined &&
+    call.method !== undefined &&
+    ROUTED_MODELS.includes(call.model) &&
+    ROUTED_WRITE_METHODS.includes(call.method)
   );
 }
 
@@ -182,6 +203,12 @@ export const routes: readonly ApiRoute[] = [
     // The generic model surface: read/search/search_read/search_count/
     // fields_get/name_search/get_views on the allow-listed models.
     test: isModelRead,
+    request: modelCall,
+  },
+  {
+    // Generic write surface for allow-listed models (API enforces per-model support).
+    // Keeps webclient writes off legacy RPC for models the rewrite already serves.
+    test: isModelWrite,
     request: modelCall,
   },
 ];

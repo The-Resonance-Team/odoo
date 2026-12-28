@@ -314,6 +314,7 @@ const ADDON_TIERS = [
     'addon-pos-pine-labs',
     'addon-pos-cashdro',
     'addon-pos-cashmatic',
+    'addon-pos-safaricom',
     'addon-purchase-repair',
     'addon-sale-stock-product-expiry',
     'addon-mrp-delivery',

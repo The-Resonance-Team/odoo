@@ -196,3 +196,4 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Website partnership](website-partnership.md) | website_partnership: partner grade listing/detail decisions, members list and pager, grade metadata and access fields |
 | [Website sale Gelato](website_sale_gelato.md) | \`website_sale_gelato\` pure decisions: cart mixed Gelato guard/warning, publish/print-image removal guards and delivery-address limit bridge; QWeb/controller/ORM runtime unported |
 | [Website mass mailing event](website-mass-mailing-event.md) | \`website_mass_mailing_event\` pure snapshot decisions: field/model/fragment mapping, cover URL fallback, address formatting, register URL and snippet metadata; ORM/QWeb/runtime unported |
+| [Website mass mailing](website-mass-mailing.md) | `website_mass_mailing` pure decisions: subscriber/opt-out/private-list plans and website-form list-id/self-subscribe guards; HTTP/ORM/recaptcha runtime unported |

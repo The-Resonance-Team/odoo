@@ -2,7 +2,7 @@ import { BadRequestException, NotFoundException } from '@nestjs/common';
 import type { PrismaService } from '@odoo/pkg-db';
 
 import { loadAction } from './web.bootstrap';
-import { hasGroup } from './web.groups';
+import { hasGroup, hasGroups } from './web.groups';
 import { fieldsGet, projectFields, validateFields } from './web.fields';
 import { toIdList, UnsupportedDomainError } from './web.mappers';
 import { allCurrencies, installedLanguages, lazySessionInfo } from './web.methods';
@@ -26,6 +26,35 @@ import { create, nameCreate, unlink, webSave, write } from './web.writes';
 
 import type { ModelDescriptor } from './web.models';
 import type { CallKwBody, OrmRecord } from './web.types';
+
+async function userContextGet(
+  prisma: PrismaService,
+  sessionUserId?: bigint,
+): Promise<Record<string, unknown>> {
+  if (sessionUserId === undefined) {
+    return { uid: null, lang: null, tz: null, allowed_company_ids: [] };
+  }
+  const row = await prisma.client.user.findUnique({
+    where: { id: sessionUserId },
+    select: {
+      id: true,
+      defaultCompanyId: true,
+      partner: { select: { language: true, timezone: true } },
+      companies: { select: { companyId: true } },
+    },
+  });
+  if (row === null) return { uid: null, lang: null, tz: null, allowed_company_ids: [] };
+  const companyIds = new Set<bigint>([
+    row.defaultCompanyId,
+    ...row.companies.map((m) => m.companyId),
+  ]);
+  return {
+    uid: Number(row.id),
+    lang: row.partner.language ?? null,
+    tz: row.partner.timezone ?? null,
+    allowed_company_ids: [...companyIds].map(Number),
+  };
+}
 
 /** The read methods the generic surface serves on every allow-listed model. */
 const READ_METHODS: readonly string[] = [
@@ -228,9 +257,20 @@ export async function callModel(
     }
   }
   try {
-    if (model === 'res.users' && method === 'has_group') {
+    if (model === 'res.users' && (method === 'has_group' || method === 'has_groups')) {
       // Odoo rejects reading another user's groups: the session user wins.
-      return await hasGroup(prisma, sessionUserId ?? args[0], args[1]);
+      const groupArg =
+        args.length >= 2
+          ? args[1]
+          : args.length === 1
+            ? args[0]
+            : (kwargs.group_ext_id ?? kwargs.ext_id ?? kwargs.group ?? kwargs.groups ?? null);
+      const userId = sessionUserId ?? (args.length >= 2 ? args[0] : undefined);
+      if (method === 'has_groups') return await hasGroups(prisma, userId, groupArg);
+      return await hasGroup(prisma, userId, groupArg);
+    }
+    if (model === 'res.users' && method === 'context_get') {
+      return await userContextGet(prisma, sessionUserId);
     }
     if (model === 'res.currency' && method === 'get_all_currencies') {
       return await allCurrencies(prisma);

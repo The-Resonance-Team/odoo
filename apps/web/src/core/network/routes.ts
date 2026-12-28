@@ -179,6 +179,14 @@ export const routes: readonly ApiRoute[] = [
     request: modelCall,
   },
   {
+    match: { model: 'res.users', method: 'has_groups' },
+    request: modelCall,
+  },
+  {
+    match: { model: 'res.users', method: 'context_get' },
+    request: modelCall,
+  },
+  {
     // translation.js lists installed languages.
     match: { model: 'res.lang', method: 'get_installed' },
     request: modelCall,

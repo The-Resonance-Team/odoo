@@ -73,6 +73,8 @@ const SERVED_WRITE_METHODS = new Set([
   'web_unlink',
   'web_save',
   'name_create',
+  'action_archive',
+  'action_unarchive',
 ]);
 
 async function readRecords(
@@ -187,6 +189,22 @@ export async function callModel(
           kwargs.specification ?? args[2],
           sessionUserId,
           kwargs.next_id ?? args[3],
+        );
+      case 'action_archive':
+        return await write(
+          prisma,
+          descriptor,
+          args[0] ?? (Array.isArray(kwargs.ids) ? kwargs.ids : []),
+          { active: false },
+          sessionUserId,
+        );
+      case 'action_unarchive':
+        return await write(
+          prisma,
+          descriptor,
+          args[0] ?? (Array.isArray(kwargs.ids) ? kwargs.ids : []),
+          { active: true },
+          sessionUserId,
         );
       default:
         throw new BadRequestException(`${model}.${method} is not served by the rewrite model API`);

@@ -75,6 +75,7 @@ const SERVED_WRITE_METHODS = new Set([
   'name_create',
   'action_archive',
   'action_unarchive',
+  'toggle_active',
 ]);
 
 async function readRecords(
@@ -206,6 +207,18 @@ export async function callModel(
           { active: true },
           sessionUserId,
         );
+      case 'toggle_active': {
+        const ids = toIdList(args[0] ?? (Array.isArray(kwargs.ids) ? kwargs.ids : []));
+        if (ids.length === 0) return true;
+        const records = await descriptor.load(prisma, ids);
+        const activeIds = ids.filter((id) => records.get(id)?.active === true);
+        const inactiveIds = ids.filter((id) => records.get(id)?.active !== true);
+        if (inactiveIds.length > 0)
+          await write(prisma, descriptor, inactiveIds, { active: true }, sessionUserId);
+        if (activeIds.length > 0)
+          await write(prisma, descriptor, activeIds, { active: false }, sessionUserId);
+        return true;
+      }
       default:
         throw new BadRequestException(`${model}.${method} is not served by the rewrite model API`);
     }

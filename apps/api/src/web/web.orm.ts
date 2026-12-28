@@ -30,6 +30,7 @@ import type { CallKwBody, OrmRecord } from './web.types';
 /** The read methods the generic surface serves on every allow-listed model. */
 const READ_METHODS: readonly string[] = [
   'default_get',
+  'name_get',
   'read',
   'search',
   'search_read',
@@ -279,6 +280,17 @@ export async function callModel(
     if (method === 'get_formview_id') {
       // No addon overrides it in the rewrite scope (ir_ui_view.py returns False).
       return false;
+    }
+    if (method === 'name_get') {
+      const ids = toIdList(args[0]);
+      if (ids.length === 0) return [];
+      const records = await descriptor.load(prisma, ids);
+      return ids.flatMap((id) => {
+        const rec = records.get(id);
+        if (!rec) return [];
+        const name = rec.display_name ?? rec.name ?? '';
+        return [[Number(id), typeof name === 'string' ? name : String(name)]];
+      });
     }
     if (method === 'default_get') {
       const names = Array.isArray(args[0])

@@ -22,7 +22,7 @@ import { exposedModelNames, modelDescriptor } from './web.models';
 import { availableModels, displayNameFor } from './web.models.model';
 import { orderRecords, paginate } from './web.records';
 import { getViews } from './web.views';
-import { create, nameCreate, unlink, webSave, write } from './web.writes';
+import { copy, create, nameCreate, unlink, webSave, write } from './web.writes';
 import { sanitizeOnchangeValues } from './web.writes.values';
 
 import type { ModelDescriptor } from './web.models';
@@ -107,6 +107,7 @@ const SERVED_WRITE_METHODS = new Set([
   'web_unlink',
   'web_save',
   'name_create',
+  'copy',
   'action_archive',
   'action_unarchive',
   'toggle_active',
@@ -223,6 +224,8 @@ export async function callModel(
         return await unlink(prisma, descriptor, args[0], sessionUserId);
       case 'name_create':
         return await nameCreate(prisma, descriptor, args[0], sessionUserId);
+      case 'copy':
+        return await copy(prisma, descriptor, args[0], args[1], sessionUserId);
       case 'web_save':
         return await webSave(
           prisma,

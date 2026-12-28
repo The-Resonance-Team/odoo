@@ -201,6 +201,84 @@ export async function nameCreate(
   });
 }
 
+/** Pick source field values that are safe to duplicate through create(). */
+function copyValues(
+  descriptor: ModelDescriptor,
+  writes: ModelWrites,
+  source: Record<string, unknown>,
+  defaults: Record<string, unknown>,
+): Record<string, unknown> {
+  const values: Record<string, unknown> = {};
+  for (const [name, field] of Object.entries(descriptor.fields)) {
+    if (name === 'id' || name === 'display_name') continue;
+    if (field.type === 'one2many' || field.type === 'many2many') continue;
+    if (field.readonly === true) continue;
+    const column = writes.columns[name] ?? writes.many2one[name];
+    if (column === undefined) continue;
+    if (!(name in source)) continue;
+    const value = source[name];
+    if (field.type === 'many2one') {
+      values[name] = value;
+    } else if (field.type === 'boolean') {
+      if (typeof value === 'boolean') values[name] = value;
+    } else if (field.type === 'integer') {
+      if (typeof value === 'number' && Number.isInteger(value)) values[name] = value;
+    } else if (
+      field.type === 'char' ||
+      field.type === 'text' ||
+      field.type === 'html' ||
+      field.type === 'selection'
+    ) {
+      if (typeof value === 'string') values[name] = value;
+    } else {
+      // float/date/datetime etc. are not writable by writeData today; skip.
+    }
+  }
+  for (const [name, value] of Object.entries(defaults)) {
+    values[name] = value;
+  }
+  return values;
+}
+
+/**
+ * copy(ids, default?): duplicates one record by reading it, stripping
+ * non-writable/computed/x2many fields, then creating through the normal path.
+ * Odoo 20: odoo/orm/models.py copy(). Minimal: no x2many duplication, no
+ * copy_data translation/copy flag handling.
+ */
+export async function copy(
+  prisma: PrismaService,
+  descriptor: ModelDescriptor,
+  idsValue: unknown,
+  defaultValue: unknown,
+  sessionUserId?: bigint,
+): Promise<number | number[]> {
+  const writes = writesOf(descriptor);
+  await authorize(prisma, writes, sessionUserId);
+  const ids = idList(idsValue);
+  if (ids.length === 0) {
+    throw new BadRequestException('copy expects at least one id');
+  }
+  const defaults =
+    defaultValue === undefined || defaultValue === null || defaultValue === false
+      ? {}
+      : recordValues(defaultValue);
+  const createdIds: number[] = [];
+  for (const id of ids) {
+    const createdId = await inTransaction(prisma, async (tx) => {
+      const records = await descriptor.load(prismaOver(tx), [id]);
+      const source = records.get(id);
+      if (source === undefined) {
+        throw new BadRequestException(`${descriptor.model} record ${id} not found`);
+      }
+      const values = copyValues(descriptor, writes, source, defaults);
+      return createIn(tx, descriptor, writes, values);
+    });
+    createdIds.push(Number(createdId));
+  }
+  return createdIds.length === 1 ? createdIds[0] : createdIds;
+}
+
 /**
  * web_save(ids, values, specification, next_id?): creates when ids is empty, writes
  * otherwise, then returns the records as web_read projects them.

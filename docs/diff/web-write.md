@@ -18,6 +18,7 @@ methods return through is documented in [Web client bootstrap](web-bootstrap.md)
 | `models.py:unlink` | `web.writes.unlink` | Served on `res.partner`; returns true |
 | `web/models.py:309 web_unlink` | `web.writes.unlink` | Served; Odoo's per-record FK pinpointing is not ported |
 | `models.py:name_create` | `web.writes.nameCreate` | Served: creates `{name}` and returns `[id, display_name]` |
+| `models.py:copy` (minimal) | `web.writes.copy` | Served: duplicates writable scalar/many2one fields, optional defaults; no x2many/copy_data semantics |
 | `web/models.py:192 web_save` | `web.writes.webSave` | Served: creates when ids is empty, writes otherwise, then projects `web_read(specification)` in the same transaction |
 | `web/models.py:2236 onchange` | `web.orm.callModel` | Minimal safe echo: returns `{ value, warning: false }` for known writable scalar/many2one input values; no recomputation |
 | `web/models.py:281 web_save_multi` | - | Not served: 400 |

@@ -62,6 +62,7 @@ export const ROUTED_WRITE_METHODS: readonly string[] = [
   'web_unlink',
   'web_save',
   'name_create',
+  'copy',
   'onchange',
   'action_archive',
   'action_unarchive',

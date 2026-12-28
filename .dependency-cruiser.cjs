@@ -310,6 +310,7 @@ const ADDON_TIERS = [
     'addon-pos-viva-com',
     'addon-pos-worldline',
     'addon-pos-sumup',
+    'addon-pos-qfpay',
     'addon-purchase-repair',
     'addon-sale-stock-product-expiry',
     'addon-mrp-delivery',

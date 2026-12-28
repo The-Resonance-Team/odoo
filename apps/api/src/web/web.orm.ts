@@ -32,6 +32,7 @@ const READ_METHODS: readonly string[] = [
   'default_get',
   'name_get',
   'check_access_rights',
+  'get_metadata',
   'read',
   'search',
   'search_read',
@@ -281,6 +282,16 @@ export async function callModel(
     if (method === 'get_formview_id') {
       // No addon overrides it in the rewrite scope (ir_ui_view.py returns False).
       return false;
+    }
+    if (method === 'get_metadata') {
+      const ids = toIdList(args[0]);
+      return ids.map((id) => ({
+        id: Number(id),
+        create_uid: false,
+        create_date: false,
+        write_uid: false,
+        write_date: false,
+      }));
     }
     if (method === 'check_access_rights') {
       // Coarse access is enforced at write time; detailed ACLs/rules are not ported.

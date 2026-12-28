@@ -2,6 +2,8 @@ import { PrismaService } from '@odoo/pkg-db';
 
 import { resolveTranslatedText } from '../common/translated-text';
 
+import { groupWrites } from './web.writes.group';
+
 import type { ModelDescriptor } from './web.models';
 import type { OrmRecord } from './web.types';
 
@@ -9,6 +11,7 @@ import type { OrmRecord } from './web.types';
 export const groupModel: ModelDescriptor = {
   model: 'res.groups',
   order: 'name, id',
+  writes: groupWrites,
   fields: {
     id: { type: 'integer', string: 'ID' },
     name: { type: 'char', string: 'Name', required: true },

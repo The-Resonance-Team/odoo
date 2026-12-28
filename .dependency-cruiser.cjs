@@ -327,6 +327,7 @@ const ADDON_TIERS = [
     'addon-portal-rating',
     'addon-microsoft-outlook',
     'addon-printer',
+    'addon-populate',
     'addon-purchase-repair',
     'addon-sale-stock-product-expiry',
     'addon-mrp-delivery',

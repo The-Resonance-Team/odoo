@@ -332,6 +332,7 @@ const ADDON_TIERS = [
     'addon-populate',
     'addon-account-test',
     'addon-payment-custom',
+    'addon-payment-ecpay',
     'addon-purchase-repair',
     'addon-sale-stock-product-expiry',
     'addon-mrp-delivery',

@@ -34,6 +34,7 @@ export const ROUTED_MODELS: readonly string[] = [
 
 /** The read methods of the generic surface (apps/api/src/web/web.orm.ts). */
 export const ROUTED_METHODS: readonly string[] = [
+  'default_get',
   'read',
   'search',
   'search_read',

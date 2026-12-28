@@ -29,6 +29,7 @@ import type { CallKwBody, OrmRecord } from './web.types';
 
 /** The read methods the generic surface serves on every allow-listed model. */
 const READ_METHODS: readonly string[] = [
+  'default_get',
   'read',
   'search',
   'search_read',
@@ -278,6 +279,22 @@ export async function callModel(
     if (method === 'get_formview_id') {
       // No addon overrides it in the rewrite scope (ir_ui_view.py returns False).
       return false;
+    }
+    if (method === 'default_get') {
+      const names = Array.isArray(args[0])
+        ? args[0].filter((v): v is string => typeof v === 'string')
+        : [];
+      const out: Record<string, unknown> = {};
+      for (const name of names) {
+        const field = descriptor.fields[name];
+        if (!field) continue;
+        if (field.type === 'boolean') out[name] = false;
+        else if (field.type === 'integer' || field.type === 'float' || field.type === 'monetary')
+          out[name] = 0;
+        else if (field.type === 'one2many' || field.type === 'many2many') out[name] = [];
+        else out[name] = false;
+      }
+      return out;
     }
     if (method === 'get_record_default_action') {
       const ids = toIdList(args[0]);

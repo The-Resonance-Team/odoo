@@ -23,6 +23,7 @@ import { availableModels, displayNameFor } from './web.models.model';
 import { orderRecords, paginate } from './web.records';
 import { getViews } from './web.views';
 import { create, nameCreate, unlink, webSave, write } from './web.writes';
+import { sanitizeOnchangeValues } from './web.writes.values';
 
 import type { ModelDescriptor } from './web.models';
 import type { CallKwBody, OrmRecord } from './web.types';
@@ -189,9 +190,17 @@ export async function callModel(
   const args = Array.isArray(call.args) ? call.args : [];
   const kwargs = call.kwargs ?? {};
   if (method === 'onchange') {
-    // No onchange recomputation yet: Odoo's base onchange with no handler also
-    // returns an empty result. Gap: docs/diff/web-write.md.
-    return {};
+    // Minimal safe echo: return sanitized incoming values for known writable
+    // scalar/many2one fields. No recomputation/defaults/onchange handlers.
+    // Gap: docs/diff/web-write.md.
+    const rawValues = isRecord(args[0])
+      ? args[0]
+      : isRecord(args[1])
+        ? args[1]
+        : isRecord(kwargs.values)
+          ? kwargs.values
+          : {};
+    return { value: sanitizeOnchangeValues(descriptor, rawValues), warning: false };
   }
   if (WRITE_METHODS.has(method)) {
     if (descriptor.writes === undefined) {

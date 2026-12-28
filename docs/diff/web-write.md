@@ -19,14 +19,15 @@ methods return through is documented in [Web client bootstrap](web-bootstrap.md)
 | `web/models.py:309 web_unlink` | `web.writes.unlink` | Served; Odoo's per-record FK pinpointing is not ported |
 | `models.py:name_create` | `web.writes.nameCreate` | Served: creates `{name}` and returns `[id, display_name]` |
 | `web/models.py:192 web_save` | `web.writes.webSave` | Served: creates when ids is empty, writes otherwise, then projects `web_read(specification)` in the same transaction |
-| `web/models.py:2236 onchange` | `web.orm.callModel` | No-op `{}` for every allow-listed model |
+| `web/models.py:2236 onchange` | `web.orm.callModel` | Minimal safe echo: returns `{ value, warning: false }` for known writable scalar/many2one input values; no recomputation |
 | `web/models.py:281 web_save_multi` | - | Not served: 400 |
 | `web/models.py:234 web_save_offline` | - | Not served: 400 |
 
 The other entries of the client's write-method set (`action_archive`,
 `action_unarchive`, `copy`, `toggle_active`, `web_resequence`) stay 400 too.
 A write method on a model without a write surface is a 400 naming the model
-read-only. Served write models: `res.partner` and `res.company` (basic scalar/relation fields; no company computes).
+read-only; on `res.partner` the served methods are create, write, unlink,
+web_unlink, web_save and name_create.
 
 ## Partner mapping
 
@@ -67,18 +68,23 @@ color, type, active and is_company to their scalar columns, and country_id
   replay values; its ids, values and specification are the only inputs.
 
 ## Gaps
-- onchange recomputation: `onchange` always returns `{}`; defaults, computed
-  fields, onchange handlers, warnings and x2many command values are not
-  produced. Odoo's first call also returns the view's field values.
-- x2many commands: command tuples are parsed/validated (`0/1/2/3/4/5/6` shapes). Empty command lists are accepted as no-ops; non-empty commands are rejected with a clear 400 because the generic write path has no relation-table metadata to apply them safely.
+- onchange recomputation: `onchange` echoes sanitized incoming values for known
+  writable scalar/many2one fields as `{ value, warning: false }`; it does not
+  compute defaults, computed fields, onchange handlers, domain/required changes,
+  warnings, or x2many command values. Unknown/x2many/non-writable fields are
+  ignored; invalid scalar/many2one values are rejected with 400. Odoo's first call
+  also returns the view's field values.
+- x2many commands: one2many and many2many values are rejected (400), so no
+  create/update/link/unlink/set commands are applied.
 - pending attachments in web_save: the `PENDING_ATTACHMENTS_KEY` context
   attachments are neither checked nor bound to the saved record.
-- next_id: `web_save` accepts Odoo's optional `next_id` argument for compatibility and ignores it (no multi-record form flow in the rewrite yet).
+- next_id: `web_save` ignores Odoo's optional `next_id` argument.
 - web_save_multi and web_save_offline are not served.
 - web_unlink's FK pinpointing: a blocked delete surfaces the Prisma error; it
   is not retried record by record to name the blocking model or the blocked
   ids, and no archive suggestion is returned.
-- res.users and most other models remain read-only; only `res.partner` and `res.company` currently have write surfaces.
+- res.users write: only `res.partner` has a write surface; `res.users` (and
+  every other allow-listed model) stays read-only.
 - Access is coarser than Odoo's: ir.model.access checks and record rules are
   not applied, only the session group policy. Multi-company record rules are
   likewise absent.

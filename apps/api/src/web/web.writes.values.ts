@@ -1,11 +1,5 @@
 import { BadRequestException } from '@nestjs/common';
 
-import {
-  describeX2ManyCommand,
-  isNoOpX2ManyCommands,
-  parseX2ManyCommands,
-} from './web.x2many';
-
 import type { ModelDescriptor } from './web.models';
 import type { ModelWrites } from './web.writes';
 
@@ -96,23 +90,6 @@ function many2oneValue(descriptor: ModelDescriptor, name: string, value: unknown
   throw new BadRequestException(`${descriptor.model}.${name} expects an id, [id, name] or false`);
 }
 
-/**
- * Validates and normalizes an x2many field value. Commands are parsed for
- * validation, but applying them requires relation-table metadata the generic
- * write path does not have. An empty command list is a no-op and is accepted.
- */
-function x2manyValue(descriptor: ModelDescriptor, name: string, value: unknown): void {
-  const label = `${descriptor.model}.${name}`;
-  const commands = parseX2ManyCommands(value, label);
-  if (isNoOpX2ManyCommands(commands)) {
-    return;
-  }
-  const described = commands.map(describeX2ManyCommand).join(', ');
-  throw new BadRequestException(
-    `${label}: x2many command(s) ${described} are not supported yet (requires relation-table metadata)`,
-  );
-}
-
 /** Validates Odoo values and converts them to Prisma column values. */
 export function writeData(
   descriptor: ModelDescriptor,
@@ -126,8 +103,9 @@ export function writeData(
       throw new BadRequestException(`${descriptor.model} has no field ${name}`);
     }
     if (field.type === 'one2many' || field.type === 'many2many') {
-      x2manyValue(descriptor, name, value);
-      continue;
+      throw new BadRequestException(
+        `${descriptor.model}.${name}: x2many values are not supported yet`,
+      );
     }
     const column = writes.columns[name] ?? writes.many2one[name];
     if (column === undefined) {
@@ -150,4 +128,37 @@ export function checkRequired(descriptor: ModelDescriptor, values: Record<string
       throw new BadRequestException(`${descriptor.model}.${name} is required`);
     }
   }
+}
+
+/**
+ * Sanitizes onchange values: keeps only known writable scalar/many2one fields,
+ * validated/coerced with the same rules as writes. Unknown and x2many fields
+ * are ignored. Returns values in a JSON-safe Odoo-shaped form.
+ */
+export function sanitizeOnchangeValues(
+  descriptor: ModelDescriptor,
+  values: unknown,
+): Record<string, unknown> {
+  if (typeof values !== 'object' || values === null || Array.isArray(values)) {
+    return {};
+  }
+  const writes = descriptor.writes;
+  if (writes === undefined) {
+    return {};
+  }
+  const out: Record<string, unknown> = {};
+  for (const [name, value] of Object.entries(values as Record<string, unknown>)) {
+    const field = descriptor.fields[name];
+    if (field === undefined) continue;
+    if (field.type === 'one2many' || field.type === 'many2many') continue;
+    const column = writes.columns[name] ?? writes.many2one[name];
+    if (column === undefined) continue;
+    if (field.type === 'many2one') {
+      const id = many2oneValue(descriptor, name, value);
+      out[name] = id === null ? false : Number(id);
+    } else {
+      out[name] = scalarValue(descriptor, name, field, value);
+    }
+  }
+  return out;
 }

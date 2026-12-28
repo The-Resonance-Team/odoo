@@ -27,6 +27,7 @@ const ADDON_TIERS = [
   [
     'addon-account-tax-python',
     'addon-api-doc',
+    'addon-attachment-indexation',
     'addon-auth-passkey-portal',
     'addon-auth-password-policy-portal',
     'addon-auth-password-policy-signup',

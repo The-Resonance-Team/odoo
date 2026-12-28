@@ -328,6 +328,7 @@ const ADDON_TIERS = [
     'addon-portal-rating',
     'addon-microsoft-outlook',
     'addon-microsoft-calendar',
+    'addon-iot-drivers',
     'addon-printer',
     'addon-populate',
     'addon-account-test',

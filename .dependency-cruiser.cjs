@@ -315,6 +315,7 @@ const ADDON_TIERS = [
     'addon-pos-cashdro',
     'addon-pos-cashmatic',
     'addon-pos-safaricom',
+    'addon-pos-dpopay',
     'addon-purchase-repair',
     'addon-sale-stock-product-expiry',
     'addon-mrp-delivery',

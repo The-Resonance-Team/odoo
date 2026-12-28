@@ -31,6 +31,7 @@ import type { CallKwBody, OrmRecord } from './web.types';
 const READ_METHODS: readonly string[] = [
   'default_get',
   'name_get',
+  'check_access_rights',
   'read',
   'search',
   'search_read',
@@ -280,6 +281,10 @@ export async function callModel(
     if (method === 'get_formview_id') {
       // No addon overrides it in the rewrite scope (ir_ui_view.py returns False).
       return false;
+    }
+    if (method === 'check_access_rights') {
+      // Coarse access is enforced at write time; detailed ACLs/rules are not ported.
+      return true;
     }
     if (method === 'name_get') {
       const ids = toIdList(args[0]);

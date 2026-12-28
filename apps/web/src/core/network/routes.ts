@@ -36,6 +36,7 @@ export const ROUTED_MODELS: readonly string[] = [
 export const ROUTED_METHODS: readonly string[] = [
   'default_get',
   'name_get',
+  'check_access_rights',
   'read',
   'search',
   'search_read',

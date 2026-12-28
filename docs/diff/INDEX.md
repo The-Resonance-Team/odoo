@@ -667,3 +667,4 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Website mail group](website_mail_group.md) | Odoo 20 `website_mail_group` is the auto-installed bridge between `mail_group` and `website`: it adds a "Go to Website" action on `mail.group`, exposes a public JSON-RPC endpoint t |
 | [Attachment indexation](attachment-indexation.md) | `attachment_indexation` pure decisions: indexable type detection, text cleaning, CSV escaping and checksum cache-key policy; binary parser/ORM runtime unported |
 | [Onboarding](onboarding.md) | `onboarding` pure decisions: progress states, completion computation, just_done consolidation/setting and panel-state result shaping; ORM/actions/UI runtime unported |
+| [Web-client track addons](web-track.md) | Web/html_builder/web_hierarchy/web_unsplash/theme_default handled via apps/web refactor track; no fake empty packages; parity unknown |

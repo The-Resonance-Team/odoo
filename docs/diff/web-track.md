@@ -1,0 +1,1 @@
+# Web-client track addons (Odoo 20)

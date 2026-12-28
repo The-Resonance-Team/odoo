@@ -317,6 +317,7 @@ const ADDON_TIERS = [
     'addon-pos-safaricom',
     'addon-pos-dpopay',
     'addon-pos-imin',
+    'addon-pos-mercado-pago',
     'addon-purchase-repair',
     'addon-sale-stock-product-expiry',
     'addon-mrp-delivery',

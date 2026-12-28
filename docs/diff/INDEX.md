@@ -670,3 +670,5 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Web-client track addons](web-track.md) | Web/html_builder/web_hierarchy/web_unsplash/theme_default handled via apps/web refactor track; no fake empty packages; parity unknown |
 | [Spreadsheet](spreadsheet.md) | `spreadsheet` pure helpers: column/cell refs, strftime format mapping and date serial conversion; ORM/o_spreadsheet runtime unported |
 | [My Subscription](mysubscription.md) | `mysubscription` pure decisions: subscription-active check, dashboard payload shaping/visibility and IAP-data gate; external services/ORM/UI unported |
+| [Spreadsheet dashboard](spreadsheet_dashboard.md) | Spreadsheet dashboard base addon (ORM/file/ACL/runtime coupled); no fake package; unported |
+| [Spreadsheet dashboard child addons](spreadsheet_dashboard_children.md) | Spreadsheet dashboard data-only child addons; no fake packages; unported pending runtime/domain parity |

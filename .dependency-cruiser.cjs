@@ -337,6 +337,7 @@ const ADDON_TIERS = [
     'addon-website-mail-group',
     'addon-website-hr-recruitment-livechat',
     'addon-website-address-autocomplete',
+    'addon-website-event-track-live-quiz',
     'addon-iot-webserial',
     'addon-printer',
     'addon-populate',

@@ -63,6 +63,9 @@ export const ROUTED_WRITE_METHODS: readonly string[] = [
   'web_save',
   'name_create',
   'onchange',
+  'action_archive',
+  'action_unarchive',
+  'toggle_active',
 ];
 
 /** A call the API dispatcher answers: one call_kw body with the parsed call. */

@@ -320,6 +320,7 @@ const ADDON_TIERS = [
     'addon-pos-mercado-pago',
     'addon-pos-glory-cash',
     'addon-pos-self-order-qfpay',
+    'addon-pos-bancontact-pay',
     'addon-purchase-repair',
     'addon-sale-stock-product-expiry',
     'addon-mrp-delivery',

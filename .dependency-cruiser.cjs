@@ -109,6 +109,8 @@ const ADDON_TIERS = [
     'addon-website-crm-partner-assign',
     'addon-website-customer',
     'addon-website-event-booth-sale',
+    'addon-website-sale-gelato',
+    'addon-website-mass-mailing-event',
     'addon-website-event-track-live',
     'addon-website-forum',
     'addon-website-partner',

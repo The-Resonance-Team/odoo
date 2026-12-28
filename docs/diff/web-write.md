@@ -70,8 +70,7 @@ color, type, active and is_company to their scalar columns, and country_id
 - onchange recomputation: `onchange` always returns `{}`; defaults, computed
   fields, onchange handlers, warnings and x2many command values are not
   produced. Odoo's first call also returns the view's field values.
-- x2many commands: one2many and many2many values are rejected (400), so no
-  create/update/link/unlink/set commands are applied.
+- x2many commands: command tuples are parsed/validated (`0/1/2/3/4/5/6` shapes). Empty command lists are accepted as no-ops; non-empty commands are rejected with a clear 400 because the generic write path has no relation-table metadata to apply them safely.
 - pending attachments in web_save: the `PENDING_ATTACHMENTS_KEY` context
   attachments are neither checked nor bound to the saved record.
 - next_id: `web_save` accepts Odoo's optional `next_id` argument for compatibility and ignores it (no multi-record form flow in the rewrite yet).

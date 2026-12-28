@@ -1,5 +1,11 @@
 import { BadRequestException } from '@nestjs/common';
 
+import {
+  describeX2ManyCommand,
+  isNoOpX2ManyCommands,
+  parseX2ManyCommands,
+} from './web.x2many';
+
 import type { ModelDescriptor } from './web.models';
 import type { ModelWrites } from './web.writes';
 
@@ -90,6 +96,23 @@ function many2oneValue(descriptor: ModelDescriptor, name: string, value: unknown
   throw new BadRequestException(`${descriptor.model}.${name} expects an id, [id, name] or false`);
 }
 
+/**
+ * Validates and normalizes an x2many field value. Commands are parsed for
+ * validation, but applying them requires relation-table metadata the generic
+ * write path does not have. An empty command list is a no-op and is accepted.
+ */
+function x2manyValue(descriptor: ModelDescriptor, name: string, value: unknown): void {
+  const label = `${descriptor.model}.${name}`;
+  const commands = parseX2ManyCommands(value, label);
+  if (isNoOpX2ManyCommands(commands)) {
+    return;
+  }
+  const described = commands.map(describeX2ManyCommand).join(', ');
+  throw new BadRequestException(
+    `${label}: x2many command(s) ${described} are not supported yet (requires relation-table metadata)`,
+  );
+}
+
 /** Validates Odoo values and converts them to Prisma column values. */
 export function writeData(
   descriptor: ModelDescriptor,
@@ -103,9 +126,8 @@ export function writeData(
       throw new BadRequestException(`${descriptor.model} has no field ${name}`);
     }
     if (field.type === 'one2many' || field.type === 'many2many') {
-      throw new BadRequestException(
-        `${descriptor.model}.${name}: x2many values are not supported yet`,
-      );
+      x2manyValue(descriptor, name, value);
+      continue;
     }
     const column = writes.columns[name] ?? writes.many2one[name];
     if (column === undefined) {

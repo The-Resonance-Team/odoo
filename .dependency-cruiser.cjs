@@ -313,6 +313,7 @@ const ADDON_TIERS = [
     'addon-pos-qfpay',
     'addon-pos-pine-labs',
     'addon-pos-cashdro',
+    'addon-pos-cashmatic',
     'addon-purchase-repair',
     'addon-sale-stock-product-expiry',
     'addon-mrp-delivery',

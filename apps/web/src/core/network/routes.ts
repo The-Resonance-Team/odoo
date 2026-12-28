@@ -32,6 +32,33 @@ export const ROUTED_MODELS: readonly string[] = [
   'res.users',
 ];
 
+/**
+ * Models with a write surface in the rewrite API (web.models descriptors).
+ * The API still enforces per-model support; this keeps the frontend explicit.
+ */
+export const WRITABLE_MODELS: readonly string[] = [
+  'res.company',
+  'res.currency',
+  'res.groups',
+  'res.lang',
+  'res.partner',
+];
+
+/** The write methods of the generic surface (apps/api/src/web/web.orm.ts). */
+export const ROUTED_WRITE_METHODS: readonly string[] = [
+  'create',
+  'write',
+  'unlink',
+  'web_unlink',
+  'name_create',
+  'web_save',
+  'copy',
+  'onchange',
+  'action_archive',
+  'action_unarchive',
+  'toggle_active',
+];
+
 /** The read methods of the generic surface (apps/api/src/web/web.orm.ts). */
 export const ROUTED_METHODS: readonly string[] = [
   'default_get',
@@ -54,21 +81,6 @@ export const ROUTED_METHODS: readonly string[] = [
   'web_name_search',
 ];
 
-/** Write/model methods served by the rewrite API dispatcher (web.orm.ts). */
-export const ROUTED_WRITE_METHODS: readonly string[] = [
-  'create',
-  'write',
-  'unlink',
-  'web_unlink',
-  'web_save',
-  'name_create',
-  'copy',
-  'onchange',
-  'action_archive',
-  'action_unarchive',
-  'toggle_active',
-];
-
 /** A call the API dispatcher answers: one call_kw body with the parsed call. */
 function modelCall(call: RpcCall): ApiRequest {
   return {
@@ -88,12 +100,19 @@ function isModelRead(call: RpcCall): boolean {
   );
 }
 
-/** Write/onchange surface for allow-listed models; API enforces per-model support. */
+/** onchange: form recompute answered for every allow-listed model (safe echo/minimal). */
+function isModelOnchange(call: RpcCall): boolean {
+  return (
+    call.model !== undefined && call.method === 'onchange' && ROUTED_MODELS.includes(call.model)
+  );
+}
+
+/** The generic write surface: write-mapped model, served write method. */
 function isModelWrite(call: RpcCall): boolean {
   return (
     call.model !== undefined &&
     call.method !== undefined &&
-    ROUTED_MODELS.includes(call.model) &&
+    WRITABLE_MODELS.includes(call.model) &&
     ROUTED_WRITE_METHODS.includes(call.method)
   );
 }
@@ -222,8 +241,12 @@ export const routes: readonly ApiRoute[] = [
     request: modelCall,
   },
   {
-    // Generic write surface for allow-listed models (API enforces per-model support).
-    // Keeps webclient writes off legacy RPC for models the rewrite already serves.
+    // The form view's onchange recompute: answered for allow-listed models.
+    test: isModelOnchange,
+    request: modelCall,
+  },
+  {
+    // The generic write surface: create/write/unlink/web_unlink/name_create/web_save/copy/toggle etc.
     test: isModelWrite,
     request: modelCall,
   },

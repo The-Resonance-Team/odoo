@@ -324,6 +324,7 @@ const ADDON_TIERS = [
     'addon-pos-self-order-pine-labs',
     'addon-pos-self-order-razorpay',
     'addon-portal-discuss',
+    'addon-portal-rating',
     'addon-purchase-repair',
     'addon-sale-stock-product-expiry',
     'addon-mrp-delivery',

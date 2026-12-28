@@ -321,6 +321,7 @@ const ADDON_TIERS = [
     'addon-pos-glory-cash',
     'addon-pos-self-order-qfpay',
     'addon-pos-bancontact-pay',
+    'addon-pos-self-order-pine-labs',
     'addon-purchase-repair',
     'addon-sale-stock-product-expiry',
     'addon-mrp-delivery',

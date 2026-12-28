@@ -340,6 +340,7 @@ const ADDON_TIERS = [
     'addon-website-event-track-live-quiz',
     'addon-website-event-booth-sale-exhibitor',
     'addon-website-crm-iap-reveal',
+    'addon-website-event-booth-exhibitor',
     'addon-iot-webserial',
     'addon-printer',
     'addon-populate',

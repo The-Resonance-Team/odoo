@@ -1,23 +1,23 @@
-// Pure port of the website_event_booth_sale sale order line extension.
+// Pure port of website_event_booth_sale's sale.order.line extension.
 // Source: odoo-old/addons/website_event_booth_sale/models/sale_order_line.py
-// (pinned 67611077d3ee):
-//   _compute_name_short :10-14
-// The ORM compute, its @api.depends trigger and the recordset arithmetic
-// stay in the caller.
+//   sale.order.line._compute_name_short :11-16
+
+export interface NameShortInput {
+  /** `name_short` computed by the super implementation. */
+  readonly superNameShort: string;
+  /** Whether the line has pending booth ids (event_booth_pending_ids). */
+  readonly hasPendingBooths: boolean;
+  /** The event name of the pending booths (event_booth_pending_ids.event_id.name). */
+  readonly eventName: string | null;
+}
 
 /**
- * `_compute_name_short` (:10-14): a line with pending booths is named after
- * their event, every other line keeps the parent compute.
- *
- * Odoo reads `event_booth_pending_ids.event_id.name`, a singleton field
- * access: a line with several pending booths would raise `ensure_one` (see
- * the multi-booth gap in the ledger). The port takes that one event name:
- * undefined means no pending booth, and an empty string is kept (Odoo
- * assigns the field value, it does not fall back on falsiness).
+ * `_compute_name_short` (sale_order_line.py:11-16): a booth line with pending
+ * booths shows the event name; other lines keep the super name.
  */
-export function computeBoothLineNameShort(
-  pendingBoothEventName: string | undefined,
-  parentNameShort: string,
-): string {
-  return pendingBoothEventName ?? parentNameShort;
+export function computeNameShort(input: NameShortInput): string {
+  if (input.hasPendingBooths) {
+    return input.eventName ?? input.superNameShort;
+  }
+  return input.superNameShort;
 }

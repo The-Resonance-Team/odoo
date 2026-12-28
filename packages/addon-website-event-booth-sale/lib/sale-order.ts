@@ -1,172 +1,180 @@
-// Pure ports of the website_event_booth_sale sale order extensions.
+// Pure ports of website_event_booth_sale's sale.order extensions.
 // Source: odoo-old/addons/website_event_booth_sale/models/sale_order.py
-// (pinned 67611077d3ee):
-//   _cart_find_product_line           :11-23
-//   _verify_updated_quantity          :25-30
-//   _prepare_order_line_values        :32-61
-//   _prepare_order_line_update_values :65-88
-// The ORM, the recordsets and the parent methods stay in the caller.
+//   sale.order._cart_find_product_line        :16-30
+//   sale.order._verify_updated_quantity       :32-37
+//   sale.order._prepare_order_line_values     :39-72
+//   sale.order._prepare_order_line_update_values :75-104
+// The cart, ORM writes, product browse and action_confirm stay in the caller.
 
-/** One cart line as the booth filter sees it. */
-export interface CartLineBooths {
-  readonly lineId: number;
-  /** Ids of the booths already pending on the line. */
-  readonly pendingBoothIds: readonly number[];
+/** A cart line, reduced to the pending booth ids the cart lookup reads. */
+export interface CartBoothLine {
+  readonly eventBoothPendingIds: readonly number[];
 }
 
 /**
- * `_cart_find_product_line` (:11-23): the parent already matched the usual
- * product/uom criteria; when booths are requested, keep only the lines that
- * already contain one of them, so the requested booths overwrite the old
- * ones instead of being registered twice. No booth requested leaves the
- * parent lines untouched.
+ * `_cart_find_product_line` (sale_order.py:16-30): the super lines are kept
+ * when no booth ids are requested; otherwise only lines whose pending booths
+ * overlap the requested ids (any booth in common), so one line owns one booth
+ * set. The super product lookup is the caller's.
  */
-export function filterCartLinesByPendingBooths<T extends CartLineBooths>(
+export function filterCartProductLinesByBooth<T extends CartBoothLine>(
   lines: readonly T[],
-  eventBoothPendingIds?: readonly number[] | null,
+  eventBoothPendingIds: readonly number[] | null | undefined,
 ): T[] {
-  if (!eventBoothPendingIds?.length) {
+  if (!eventBoothPendingIds || eventBoothPendingIds.length === 0) {
     return [...lines];
   }
+  const requested = new Set(eventBoothPendingIds);
   return lines.filter((line) =>
-    line.pendingBoothIds.some((boothId) => eventBoothPendingIds.includes(boothId)),
+    line.eventBoothPendingIds.some((boothId) => requested.has(boothId)),
   );
 }
 
-export interface BoothQuantityUpdate {
-  /** `product.service_tracking` of the product being added. */
-  readonly serviceTracking: string | false | null | undefined;
-  readonly newQty: number;
+export const BOOTH_QUANTITY_CHANGE_WARNING =
+  'You cannot manually change the quantity of an Event Booth product.';
+
+export interface VerifyUpdatedQuantityInput {
+  /** `product_id.service_tracking`. */
+  readonly serviceTracking: string | null;
+  /** `new_qty` requested by the cart update. */
+  readonly newQuantity: number;
+  /** The quantity returned by the super implementation. */
+  readonly superQuantity: number;
+  /** The warning returned by the super implementation. */
+  readonly superWarning: string;
 }
 
-export interface BoothQuantityResult {
-  /** Quantity kept on the line. */
+export interface VerifyUpdatedQuantityResult {
   readonly quantity: number;
-  /** Odoo UserError text, shown as a cart warning. */
   readonly warning: string;
 }
 
 /**
- * `_verify_updated_quantity` (:25-30): an event booth product stays at one
- * unit and warns when more is requested. Odoo returns the pair instead of
- * raising, and delegates every other product to the parent: the port returns
- * null when the caller must run its own check.
+ * `_verify_updated_quantity` (sale_order.py:32-37): an event booth product
+ * cannot be raised above 1 manually; the quantity is forced to 1 with a
+ * warning. Every other case keeps the super decision.
  */
-export function verifyBoothQuantityUpdate(input: BoothQuantityUpdate): BoothQuantityResult | null {
-  if (input.serviceTracking === 'event_booth' && input.newQty > 1) {
-    return {
-      quantity: 1,
-      warning: 'You cannot manually change the quantity of an Event Booth product.',
-    };
+export function verifyUpdatedQuantity(
+  input: VerifyUpdatedQuantityInput,
+): VerifyUpdatedQuantityResult {
+  if (input.serviceTracking === 'event_booth' && input.newQuantity > 1) {
+    return { quantity: 1, warning: BOOTH_QUANTITY_CHANGE_WARNING };
   }
-  return null;
+  return { quantity: input.superQuantity, warning: input.superWarning };
 }
 
-/** The fields of one `event.booth` the order line values read. */
-export interface BoothRef {
+export const BOOTH_PRODUCT_MISMATCH = "The booth doesn't match with this product.";
+
+/** One booth, reduced to the values the order line creation reads. */
+export interface BoothForOrderLine {
   readonly id: number;
-  /** `event.booth.product_id`. */
+  readonly productId: number | null;
+  readonly eventId: number | null;
+}
+
+/** The values written on one created event.booth.registration (Command.create). */
+export interface BoothRegistrationCreateValues {
+  readonly event_booth_id: number;
+  readonly [key: string]: unknown;
+}
+
+export interface PrepareOrderLineValuesInput {
+  /** The values built by the super implementation. */
+  readonly values: Readonly<Record<string, unknown>>;
   readonly productId: number;
-  /** `event.booth.event_id`. */
-  readonly eventId: number;
+  readonly eventBoothPendingIds: readonly number[] | null | undefined;
+  /** The booths, in the requested order. */
+  readonly booths: readonly BoothForOrderLine[];
+  /** The registration values posted by the booth form. */
+  readonly registrationValues: Readonly<Record<string, unknown>> | null | undefined;
 }
 
 /**
- * One x2many command. Odoo's `Command.create(values)` is `(0, 0, values)` and
- * `Command.delete(id)` is `(2, id)`; the port keeps the operation and its
- * payload instead of the magic tuple.
+ * `_prepare_order_line_values` (sale_order.py:39-72): without booth ids the
+ * super values are kept. With booths, every booth must sell the added product
+ * (else a UserError), and the line carries the event and one registration
+ * create command per booth, seeded with the posted registration values.
+ */
+export function prepareOrderLineValues(
+  input: PrepareOrderLineValuesInput,
+): Record<string, unknown> {
+  if (!input.eventBoothPendingIds || input.eventBoothPendingIds.length === 0) {
+    return { ...input.values };
+  }
+  if (input.booths.some((booth) => booth.productId !== input.productId)) {
+    throw new Error(BOOTH_PRODUCT_MISMATCH);
+  }
+  const registrationValues = input.registrationValues ?? {};
+  return {
+    ...input.values,
+    event_id: input.booths[0]?.eventId ?? null,
+    event_booth_registration_ids: input.booths.map(
+      (booth): BoothRegistrationCreateValues => ({
+        ...registrationValues,
+        event_booth_id: booth.id,
+      }),
+    ),
+  };
+}
+
+export interface ExistingBoothRegistration {
+  readonly id: number;
+}
+
+export interface OrderLineForBoothUpdate {
+  readonly productId: number | null;
+  readonly eventBoothRegistrationIds: readonly ExistingBoothRegistration[];
+}
+
+export interface PrepareOrderLineUpdateValuesInput {
+  /** The values built by the super implementation. */
+  readonly values: Readonly<Record<string, unknown>>;
+  readonly orderLine: OrderLineForBoothUpdate;
+  readonly eventBoothPendingIds: readonly number[] | null | undefined;
+  /** The booths, in the requested order. */
+  readonly booths: readonly BoothForOrderLine[];
+  /** The registration values posted by the booth form. */
+  readonly registrationValues: Readonly<Record<string, unknown>> | null | undefined;
+}
+
+/**
+ * A registration command: delete an existing registration or create one.
+ * Mirrors Odoo's `Command.delete` / `Command.create` as data.
  */
 export type BoothRegistrationCommand =
-  | { readonly operation: 'create'; readonly values: Record<string, unknown> }
-  | { readonly operation: 'delete'; readonly id: number };
+  | { readonly action: 'delete'; readonly id: number }
+  | { readonly action: 'create'; readonly values: BoothRegistrationCreateValues };
 
-export type BoothLineValuesResult =
-  | { readonly ok: true; readonly values: Record<string, unknown> }
-  | { readonly ok: false; readonly error: string };
-
-export interface BoothOrderLineValuesInput {
-  /** Product being added to the cart. */
-  readonly productId: number;
-  /** Booths browsed from `event_booth_pending_ids`; an empty list means none. */
-  readonly booths: readonly BoothRef[];
-  /** `registration_values` given to `_cart_add`, spread into each registration. */
-  readonly registrationValues?: Record<string, unknown> | null;
-  /** Values the parent `_prepare_order_line_values` returned. */
-  readonly baseValues?: Record<string, unknown>;
+export interface PrepareOrderLineUpdateValuesResult extends Record<string, unknown> {
+  readonly event_booth_registration_ids?: readonly BoothRegistrationCommand[];
 }
 
 /**
- * `_prepare_order_line_values` (:32-61): with booths, every booth must belong
- * to the product being added, the line gets their event and one registration
- * command per booth carrying the registration values.
- *
- * Odoo raises UserError on a product mismatch; the port returns the message
- * as `ok: false` so the caller decides how to raise. `booths.event_id.id` is
- * a singleton access in Odoo; the port takes the first booth's event id and a
- * multi-booth line is recorded as a gap in the ledger.
+ * `_prepare_order_line_update_values` (sale_order.py:75-104): without booth
+ * ids the super values are kept. With booths, every booth must match the
+ * line's product (else a UserError), existing registrations are deleted and
+ * one registration is created per requested booth.
  */
-export function prepareBoothOrderLineValues(
-  input: BoothOrderLineValuesInput,
-): BoothLineValuesResult {
-  const baseValues = input.baseValues ?? {};
-  if (!input.booths.length) {
-    return { ok: true, values: { ...baseValues } };
+export function prepareOrderLineUpdateValues(
+  input: PrepareOrderLineUpdateValuesInput,
+): PrepareOrderLineUpdateValuesResult {
+  if (!input.eventBoothPendingIds || input.eventBoothPendingIds.length === 0) {
+    return { ...input.values };
   }
-  if (input.booths.some((booth) => booth.productId !== input.productId)) {
-    return { ok: false, error: "The booth doesn't match with this product." };
+  if (input.booths.some((booth) => booth.productId !== input.orderLine.productId)) {
+    throw new Error(BOOTH_PRODUCT_MISMATCH);
   }
-  return {
-    ok: true,
-    values: {
-      ...baseValues,
-      event_id: input.booths[0].eventId,
-      event_booth_registration_ids: input.booths.map((booth) => ({
-        operation: 'create' as const,
-        values: { ...(input.registrationValues ?? {}), event_booth_id: booth.id },
-      })),
-    },
-  };
-}
-
-export interface BoothOrderLineUpdateInput {
-  /** `order_line.product_id` of the line being updated. */
-  readonly productId: number;
-  /** Booths browsed from `event_booth_pending_ids`; an empty list means none. */
-  readonly booths: readonly BoothRef[];
-  /** Ids of the registrations already on the order line, deleted first. */
-  readonly existingRegistrationIds: readonly number[];
-  /** `registration_values` given to the cart update, spread into each registration. */
-  readonly registrationValues?: Record<string, unknown> | null;
-  /** Values the parent `_prepare_order_line_update_values` returned. */
-  readonly baseValues?: Record<string, unknown>;
-}
-
-/**
- * `_prepare_order_line_update_values` (:65-88): with booths, every booth must
- * belong to the line's product; the existing registrations are deleted and
- * one registration is created per booth. Odoo notes this branch probably
- * never runs (the FIXME above the method); the mismatch raises UserError and
- * the port returns the message as `ok: false`.
- */
-export function prepareBoothOrderLineUpdateValues(
-  input: BoothOrderLineUpdateInput,
-): BoothLineValuesResult {
-  const baseValues = input.baseValues ?? {};
-  if (!input.booths.length) {
-    return { ok: true, values: { ...baseValues } };
-  }
-  if (input.booths.some((booth) => booth.productId !== input.productId)) {
-    return { ok: false, error: "The booth doesn't match with this product." };
-  }
+  const registrationValues = input.registrationValues ?? {};
   const commands: BoothRegistrationCommand[] = [
-    ...input.existingRegistrationIds.map((id) => ({ operation: 'delete' as const, id })),
-    ...input.booths.map((booth) => ({
-      operation: 'create' as const,
-      values: { ...(input.registrationValues ?? {}), event_booth_id: booth.id },
-    })),
+    ...input.orderLine.eventBoothRegistrationIds.map(
+      (registration): BoothRegistrationCommand => ({ action: 'delete', id: registration.id }),
+    ),
+    ...input.booths.map(
+      (booth): BoothRegistrationCommand => ({
+        action: 'create',
+        values: { ...registrationValues, event_booth_id: booth.id },
+      }),
+    ),
   ];
-  return {
-    ok: true,
-    values: { ...baseValues, event_booth_registration_ids: commands },
-  };
+  return { ...input.values, event_booth_registration_ids: commands };
 }

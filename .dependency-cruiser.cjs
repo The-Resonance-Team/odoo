@@ -328,6 +328,7 @@ const ADDON_TIERS = [
     'addon-microsoft-outlook',
     'addon-printer',
     'addon-populate',
+    'addon-account-test',
     'addon-purchase-repair',
     'addon-sale-stock-product-expiry',
     'addon-mrp-delivery',

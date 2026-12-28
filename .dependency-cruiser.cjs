@@ -329,6 +329,7 @@ const ADDON_TIERS = [
     'addon-microsoft-outlook',
     'addon-microsoft-calendar',
     'addon-iot-drivers',
+    'addon-im-livechat',
     'addon-printer',
     'addon-populate',
     'addon-account-test',

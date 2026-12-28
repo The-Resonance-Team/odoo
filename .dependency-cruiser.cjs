@@ -335,6 +335,8 @@ const ADDON_TIERS = [
     'addon-crm-livechat',
     'addon-website-crm-livechat',
     'addon-website-mail-group',
+    'addon-website-hr-recruitment-livechat',
+    'addon-website-address-autocomplete',
     'addon-iot-webserial',
     'addon-printer',
     'addon-populate',

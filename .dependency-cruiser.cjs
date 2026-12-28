@@ -325,6 +325,7 @@ const ADDON_TIERS = [
     'addon-pos-self-order-razorpay',
     'addon-portal-discuss',
     'addon-portal-rating',
+    'addon-microsoft-outlook',
     'addon-purchase-repair',
     'addon-sale-stock-product-expiry',
     'addon-mrp-delivery',

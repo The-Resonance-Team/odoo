@@ -312,6 +312,7 @@ const ADDON_TIERS = [
     'addon-pos-sumup',
     'addon-pos-qfpay',
     'addon-pos-pine-labs',
+    'addon-pos-cashdro',
     'addon-purchase-repair',
     'addon-sale-stock-product-expiry',
     'addon-mrp-delivery',

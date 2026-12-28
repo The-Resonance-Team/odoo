@@ -329,6 +329,7 @@ const ADDON_TIERS = [
     'addon-printer',
     'addon-populate',
     'addon-account-test',
+    'addon-payment-custom',
     'addon-purchase-repair',
     'addon-sale-stock-product-expiry',
     'addon-mrp-delivery',

@@ -1,5 +1,4 @@
 import { describe, expect, test } from 'bun:test';
-import { BadRequestException } from '@nestjs/common';
 
 import { callModel } from './web.orm';
 import { prismaWith } from './web.spec-support';
@@ -146,13 +145,28 @@ describe('stock.picking adapter', () => {
     expect(fields.state).toMatchObject({ type: 'selection' });
   });
 
-  test('write is rejected because stock.picking is read-only in the web surface', async () => {
+  test('move_line_ids projects the related line ids', async () => {
+    const prisma = prismaWith({
+      stockPicking: {
+        findMany: async () => [pickingRow({ moveLines: [{ id: 21n }, { id: 22n }] })],
+      },
+    });
+    expect(
+      await callModel(prisma, {
+        model: 'stock.picking',
+        method: 'read',
+        args: [[7], ['move_line_ids']],
+      }),
+    ).toEqual([{ id: 7, move_line_ids: [21, 22] }]);
+  });
+
+  test('stock.picking writes require an authenticated session', async () => {
     await expect(
       callModel(prismaWith({}), {
         model: 'stock.picking',
         method: 'write',
         args: [[7], { origin: 'X' }],
       }),
-    ).rejects.toBeInstanceOf(BadRequestException);
+    ).rejects.toThrow('write access requires an authenticated session');
   });
 });

@@ -13,6 +13,11 @@ default), `web.writes.sale-order.ts` (the `sale.order` mapping and
 (the `purchase.order` mapping and `order_line` relation descriptor) and
 `web.writes.purchase-order.totals.ts` (stored purchase line/order total
 recomputation).
+(stored line/order total recomputation) and `web.writes.stock-picking.ts`
+(the `stock.picking` mapping, operation-type defaults and `move_line_ids`
+relation descriptor), `web.writes.stock-move-line.ts` (the `stock.move.line`
+command target and parent-derived defaults) and
+`web.models.stock-move-line.ts` (its minimal comodel read descriptor).
 The Odoo 20 sources are `odoo/orm/models.py` (create, write, unlink,
 name_create, default_get, action_archive/action_unarchive),
 `odoo/orm/commands.py` (Command IntEnum),
@@ -23,6 +28,10 @@ One2many.write_batch), `odoo/addons/base/models/res_partner.py`,
 `addons/purchase/models/purchase_order.py`,
 `addons/purchase/models/purchase_order_line.py` and `addons/web/models/models.py`
 (web_save, web_unlink, onchange); the pinned
+`addons/stock/models/stock_picking.py`,
+`addons/stock/models/stock_picking_type.py`,
+`addons/stock/models/stock_move_line.py`
+and `addons/web/models/models.py` (web_save, web_unlink, onchange); the pinned
 source is `odoo-old` at `67611077d3ee`. The read projection these methods return through is
 documented in [Web client bootstrap](web-bootstrap.md).
 
@@ -39,12 +48,14 @@ documented in [Web client bootstrap](web-bootstrap.md).
 | `models.py:copy` (minimal) | `web.writes.copy` | Served: duplicates writable scalar/many2one fields, optional defaults; no x2many/copy_data semantics |
 | `commands.py:Command` + `fields_relational.py:Many2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.category_id`: commands 0-6 applied in the parent write transaction |
 | `commands.py:Command` + `fields_relational.py:One2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.child_ids`, `sale.order.order_line` and `purchase.order.order_line`: commands 0-6 applied in the parent write transaction |
+| `commands.py:Command` + `fields_relational.py:One2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.child_ids`, `sale.order.order_line` and `stock.picking.move_line_ids`: commands 0-6 applied in the parent write transaction |
 | `sale_order.py:1457 create`, `:1501 write`, `:1477 copy_data`, `:1487 _unlink_except_draft_or_cancel` | `web.writes.ts` + `web.writes.sale-order.ts` | Served through the generic engine (header values and `order_line` commands); sequence generation, confirmed-order pricelist guard, line duplication on copy and the draft/cancel unlink guard are not ported |
 | `purchase_order.py:424 create`, `:499 write`, `:470 copy`, `:472 _unlink_if_cancelled` | `web.writes.ts` + `web.writes.purchase-order.ts` | Served through the generic engine (header values and `order_line` commands); sequence generation, approval checks, line date-planning recomputation on copy and the cancel-before-unlink guard are not ported |
 | `web/models.py:192 web_save` | `web.writes.webSave` | Served: creates when ids is empty, writes otherwise, then projects `web_read(specification)` in the same transaction |
 | `web/models.py:2236 onchange` | `web.onchange.dispatchOnchange` | Served: Odoo-faithful `res.partner` recomputation of the five `@api.onchange` handlers and computed commercial fields; safe echo `{ value, warning: false }` on the other allow-listed models |
 | `web/models.py:281 web_save_multi` | - | Not served: 400 |
 | `web/models.py:234 web_save_offline` | - | Not served: 400 |
+| `stock_picking.py:674 create`, `:703 write`, `:754 unlink` | `web.writes.ts` + `web.writes.stock-picking.ts` | Served through the generic engine (header values and `move_line_ids` commands); operation-type sequence names, `_autoconfirm_picking`, move creation/sync, done/cancel guards and workflow buttons are not ported |
 
 The remaining entries (`web_resequence`) stay 400; `action_archive`,
 `action_unarchive`, `copy` and `toggle_active` are served on writable models
@@ -58,6 +69,13 @@ action_unarchive and toggle_active.
 Odoo 20's assertion `No 'active' field on model <model>`
 (`odoo/orm/models.py:5282-5297`); neither model has an `active` column in the
 Prisma schema.
+`product.template`, `sale.order` and `stock.picking` are create, write,
+unlink, web_unlink, name_create, web_save, copy, action_archive,
+action_unarchive and toggle_active.
+`action_archive`/`action_unarchive`/`toggle_active` on `sale.order` fail with a
+400 naming the missing `active` field, matching Odoo 20's assertion
+`No 'active' field on model sale.order` (`odoo/orm/models.py:5282-5297`);
+`sale.order` has no `active` column in the Prisma schema.
 
 ## Partner mapping
 
@@ -191,6 +209,49 @@ as a list of numeric line ids.
 `amount_total` and `amount_total_cc` on every affected order inside the
 parent transaction; see [purchase order behavior](purchase-order.md) for the
 exact arithmetic and limits.
+## Stock picking mapping
+
+`web.writes.stock-picking.ts` maps the writable header fields of
+`stock.picking` (`stock/models/stock_picking.py`) to the Prisma `StockPicking`
+table: `name`, `origin`, `note`, `move_type`, `priority`, `scheduled_date`,
+`date_deadline`, `date_done` and `is_locked` to their scalar columns, and
+`partner_id`, `company_id`, `user_id`, `picking_type_id`, `location_id`,
+`location_dest_id` and `backorder_id` to their foreign keys. `display_name`
+and the stored computed `state` are read-only and reject explicit writes with
+400; `scheduled_date`, `date_deadline`, `date_done` and `date` take Odoo's
+UTC wire strings or false/null, validated by `web.writes.dates.ts`.
+Odoo 20's `picking_type_id`, `location_id`, `location_dest_id` and `move_type`
+are required (`stock_picking.py:50-53, 88-102`); only `picking_type_id` is
+required from the client, and `pickingDefaultValues` derives the other three
+plus `company_id` from the `StockPickingType` row inside the write transaction
+(`stock_picking.py:113, 228-230, 525-553`; `stock_picking_type.py:60-65, 190,
+218`). When that operation type row is absent, `create` returns 400 naming the
+missing reference instead of inventing an id, and `default_get` returns false
+for those fields. Static defaults follow Odoo: `priority: '0'`
+(`stock_picking.py:71`), `is_locked: true` (`:137`), `show_return: true`
+(`:192`).
+
+Odoo 20 has no `move_ids_without_package` or `move_line_ids_without_package`
+fields: `stock_picking.py:96` defines `move_ids = fields.One2many('stock.move',
+'picking_id', ..., domain=[('is_scrap', '=', False)])` and
+`stock_picking.py:121` defines `move_line_ids = fields.One2many(
+'stock.move.line', 'picking_id', 'Operations')`. The rewrite exposes the
+latter as `move_line_ids`, backed by the exact stored Prisma relation
+`StockPicking.moveLines -> StockMoveLine` through the nullable `pickingId`
+(`packages/pkg-db/prisma/models/stock_movement.prisma`); `move_ids` is not
+exposed. `ModelWrites.one2many.move_line_ids` uses comodel `stockMoveLine`,
+inverse `pickingId` and no `onDeleteCascade` (matching the nullable FK):
+UNLINK(3), CLEAR(5) and SET(6) null the inverse instead of deleting lines
+(`fields_relational.py:1052-1060`). `stockMoveLineFields` is the minimal
+comodel field map shared with the read descriptor
+`web.models.stock-move-line.ts`; command CREATE(0)/UPDATE(1) values may set
+the mapped scalar/many2one columns, cannot clear the four NOT NULL columns
+(`company_id`, `uom_id`, `location_id`, `location_dest_id`) with false/null,
+and cannot write computed `state`. CREATE(0) derives those NOT NULL columns
+from the parent picking and the product's template UoM (or the
+`uom.product_uom_unit` external identifier), returning 400 when a reference
+is missing. `pickingModel.load` projects `move_line_ids` as a list of numeric
+line ids, matching the other x2many read projections.
 
 ## Verified against Odoo 20
 - Values are validated before any SQL: an unknown field, a field that is not
@@ -338,6 +399,24 @@ exact arithmetic and limits.
   `state: false` because `state` is not a writable column); `onchange`
   returns the sanitized safe echo for writable header fields (x2many and
   computed fields ignored), with 400 on invalid scalar/date/many2one values.
+  `sale.order` through the generic dispatcher and reject with 400 naming the
+  missing `active` field, matching Odoo 20's assertion that the model has no
+  active field (`odoo/orm/models.py:5282-5297`).
+- `stock.picking` create/write accept header values together with
+  `move_line_ids` commands 0-6 in one interactive transaction; every command
+  is validated before SQL, related ids are checked inside the transaction and
+  failures roll back the header and earlier commands. CREATE(0) overrides any
+  `picking_id` in the command values with the parent id
+  (`fields_relational.py:1088`); UNLINK(3)/CLEAR(5)/SET(6) null the inverse FK
+  because `StockMoveLine.pickingId` is nullable (`onDelete: SetNull`).
+  `web_save` projects `move_line_ids` from that same transaction.
+- `stock.picking` `default_get` returns `priority: '0'`, `is_locked: true` and
+  `move_line_ids: []` with no invented ids; `copy` duplicates the writable
+  header fields (not the lines) and derives required locations/policy/company
+  from the picking type. `action_archive`, `action_unarchive` and
+  `toggle_active` reject with 400 naming the missing `active` field, matching
+  Odoo 20 (`stock_picking.py` has no `active` field;
+  `odoo/orm/models.py:5282-5297`).
 
 ## Intentional differences (rewrite)
 - Translated `product.template.name` writes always replace the JSON column
@@ -486,6 +565,32 @@ exact arithmetic and limits.
   (`state: false`) rather than the current time or `'draft'`, because those
   create defaults are unmapped columns. `onchange` is the generic safe echo
   rather than Odoo's partner/company/fiscal-position handlers.
+  are rejected with 400. `name_create` on `sale.order` fails with 400 because
+  the required `date_order`, partner and company fields are absent.
+- `stock.picking` writes do not create or synchronise `stock.move` rows
+  (`stock_picking.py:703-751`, `stock_move_line.py:349-435`), reserve quants or
+  update `_compute_state`, `_compute_scheduled_date`, `_compute_date_deadline`,
+  `_compute_location_id`/`_compute_location_dest_id` (including supplier/customer
+  partner overrides), `_autoconfirm_picking`, sequence-based `name` generation
+  (`stock_picking.py:674-700`) or the picking-type-change guard on done/cancel
+  pickings (`stock_picking.py:704-705`). `unlink` does not cancel/unlink moves;
+  Prisma's `onDelete: SetNull` leaves `StockMove.pickingId` and
+  `StockMoveLine.pickingId` null.
+- `stock.move.line` command CREATE(0) derives company, source/destination
+  locations and UoM from the parent picking and product, and does not run
+  Odoo's `_onchange_quantity`, `_onchange_serial_number`,
+  `_onchange_putaway_location`, lot/serial creation, packaging integrity,
+  `quantity_product_uom` UoM conversion, `picked` recomputation,
+  `_check_positive_quantity` or `_unlink_except_done_or_cancel`
+  (`stock_move_line.py:154-189, 191-297, 349-435, 553-585`).
+- `stock.picking.state` is writable only as a plain column in the stored
+  schema, but the rewrite treats it as read-only computed, matching Odoo 20's
+  `compute='_compute_state', readonly=True` (`stock_picking.py:54-68`);
+  `scheduled_date` accepts explicit values but has no `_set_scheduled_date`
+  inverse onto moves (`stock_picking.py:460-467`).
+- `stock.picking` uses the coarse internal-user session policy shared by the
+  other write surfaces rather than Odoo's `stock.group_stock_user` ACLs,
+  `check_company` constraints and multi-company record rules.
 
 ## Gaps
 - onchange beyond the five `res.partner` handlers: no computed/default fields
@@ -495,6 +600,7 @@ exact arithmetic and limits.
 - x2many commands beyond `res.partner.category_id`,
   `res.partner.child_ids`, `sale.order.order_line` and
   `purchase.order.order_line`: other one2many and many2many fields without a
+  `stock.picking.move_line_ids`: other one2many and many2many fields without a
   `ModelWrites.one2many`/`ModelWrites.many2many` descriptor reject non-empty
   command lists with 400; empty lists are no-ops. Odoo also accepts bare id
   lists, recordsets and `false`/`null` as shorthand for SET/CLEAR, while this
@@ -520,6 +626,13 @@ exact arithmetic and limits.
   validation for selections without an exposed value list (lang, tz), and no
   date/datetime writes. `product.template` onchange has no Odoo handlers
   (`_onchange_uom_id`, `product_template.py:698-710`).
+
+- `stock.picking` business effects: no stock reservation, quants, lot/serial
+  tracking, quality checks, packaging, stock valuation or picking workflow
+  button effects (`action_confirm`, `action_assign`, `button_validate`,
+  `action_cancel`, returns/backorders). `stock.move`-based `move_ids` and
+  `stock.picking.type` sequence generation are not served; `name_create` on
+  `stock.picking` fails with 400 because `picking_type_id` is absent.
 
 ## Unknown
 - How Odoo serializes a create recordset over RPC in every client path; the

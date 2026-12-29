@@ -19,6 +19,8 @@ export interface RelationTargetWrites {
   readonly many2one?: Readonly<Record<string, string>>;
   /** Prisma column values applied on CREATE(0), before the command values. */
   readonly defaults?: Readonly<Record<string, unknown>>;
+  /** Prisma columns that cannot be cleared with false/null by command values. */
+  readonly requiredColumns?: readonly string[];
 }
 
 /** Declarative many2many relation: the join table and the comodel to write. */
@@ -47,6 +49,16 @@ export interface One2ManyWrites {
    * (odoo/orm/fields_relational.py:1052-1054, 1056-1060).
    */
   readonly onDeleteCascade?: boolean;
+  /**
+   * Parent-derived Prisma column defaults for CREATE(0), applied after target
+   * defaults and before command values. Throws 400 when a required reference
+   * is absent instead of inventing an id.
+   */
+  readonly createDefaults?: (
+    tx: WriteClient,
+    parentId: bigint,
+    values: Record<string, unknown>,
+  ) => Promise<Record<string, unknown>>;
   /** Refreshes stored computes after every command has run, in the same transaction. */
   readonly afterCommands?: (tx: WriteClient, parentIds: readonly bigint[]) => Promise<void>;
 }

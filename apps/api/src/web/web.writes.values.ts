@@ -133,10 +133,14 @@ export function relatedWriteData(
     if (column === undefined) {
       throw new BadRequestException(`${label}.${name} is not writable by the rewrite model API`);
     }
-    data[column] =
+    const converted =
       field.type === 'many2one'
         ? many2oneValue(label, name, value)
         : scalarValue(label, name, field, value);
+    if (target.requiredColumns?.includes(column) && converted === null) {
+      throw new BadRequestException(`${label}.${name} is required`);
+    }
+    data[column] = converted;
   }
   return data;
 }

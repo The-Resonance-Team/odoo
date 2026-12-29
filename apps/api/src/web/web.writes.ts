@@ -17,7 +17,6 @@ import type { ModelDescriptor } from './web.models';
 import type { OrmRecord } from './web.types';
 import type { Many2ManyWrites, One2ManyWrites } from './web.writes.relations';
 import type { WritePolicy } from './web.writes.policy';
-
 export type { WritePolicy } from './web.writes.policy';
 
 /** A Prisma client or transaction client, addressed by delegate name. */

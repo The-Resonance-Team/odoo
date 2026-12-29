@@ -4,6 +4,7 @@ import { toIdList } from './web.mappers';
 import { isRecord } from './web.read.group';
 
 import type { ModelDescriptor } from './web.models';
+import type { WriteClient } from './web.writes';
 
 export async function userContextGet(
   prisma: PrismaService,
@@ -34,22 +35,32 @@ export async function userContextGet(
   };
 }
 
-/** Odoo's default_get: static defaults from the write surface, else type defaults. */
-export function defaultGet(
+/** Odoo's default_get: static and DB-derived defaults from the write surface, else type defaults. */
+export async function defaultGet(
+  prisma: PrismaService,
   args: readonly unknown[],
   descriptor: ModelDescriptor,
-): Record<string, unknown> {
+): Promise<Record<string, unknown>> {
   const names = Array.isArray(args[0])
     ? args[0].filter((v): v is string => typeof v === 'string')
     : [];
   const out: Record<string, unknown> = {};
   const writes = descriptor.writes;
+  const dynamicDefaults = writes?.defaultValues
+    ? await writes.defaultValues(prisma.client as unknown as WriteClient, {}, 'default_get')
+    : {};
   for (const name of names) {
     const field = descriptor.fields[name];
     if (!field) continue;
-    const column = writes?.columns[name] ?? writes?.many2one[name];
+    const column =
+      writes?.translatedColumns?.[name] ?? writes?.columns[name] ?? writes?.many2one[name];
     if (column !== undefined && writes && Object.hasOwn(writes.defaults, column)) {
       const value = writes.defaults[column];
+      out[name] = typeof value === 'bigint' ? Number(value) : (value ?? false);
+      continue;
+    }
+    if (column !== undefined && Object.hasOwn(dynamicDefaults, column)) {
+      const value = dynamicDefaults[column];
       out[name] = typeof value === 'bigint' ? Number(value) : (value ?? false);
       continue;
     }

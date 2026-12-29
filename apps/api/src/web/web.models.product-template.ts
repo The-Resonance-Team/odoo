@@ -4,6 +4,7 @@ import { resolveTranslatedText } from '../common/translated-text';
 
 import type { ModelDescriptor } from './web.models';
 import type { OrmRecord } from './web.types';
+import { productTemplateWrites } from './web.writes.product-template';
 
 function decimalValue(value: unknown): number | false {
   if (value === null || value === undefined) return false;
@@ -28,7 +29,7 @@ export const productTemplateModel: ModelDescriptor = {
   order: 'name, id',
   fields: {
     id: { type: 'integer', string: 'ID' },
-    name: { type: 'char', string: 'Name' },
+    name: { type: 'char', string: 'Name', required: true },
     display_name: { type: 'char', string: 'Display Name' },
     default_code: { type: 'char', string: 'Internal Reference' },
     barcode: { type: 'char', string: 'Barcode' },
@@ -92,4 +93,5 @@ export const productTemplateModel: ModelDescriptor = {
       }),
     );
   },
+  writes: productTemplateWrites,
 };

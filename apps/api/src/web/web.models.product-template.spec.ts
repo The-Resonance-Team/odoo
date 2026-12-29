@@ -91,13 +91,23 @@ describe('product.template adapter', () => {
     expect(records).toEqual([{ id: 6, name: 'Consulting', type: 'service', purchase_ok: false }]);
   });
 
-  test('product.template is read-only in the rewrite model API', async () => {
+  test('product.template writes reject unknown fields', async () => {
+    const client: Record<string, unknown> = {
+      userRole: { findMany: async () => [] },
+      roleInheritance: { findMany: async () => [] },
+      externalIdentifier: { findMany: async () => [] },
+    };
+    client.$transaction = async (work: (tx: unknown) => Promise<unknown>) => work(client);
     await expect(
-      callModel(prismaWith({}), {
-        model: 'product.template',
-        method: 'write',
-        args: [[5], { default_code: 'X' }],
-      }),
-    ).rejects.toThrow('product.template is read-only in the rewrite model API');
+      callModel(
+        prismaWith(client),
+        {
+          model: 'product.template',
+          method: 'write',
+          args: [[5], { nope: 'X' }],
+        },
+        7n,
+      ),
+    ).rejects.toThrow('product.template has no field nope');
   });
 });

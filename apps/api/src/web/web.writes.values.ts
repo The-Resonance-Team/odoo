@@ -65,6 +65,12 @@ function scalarValue(
         throw new BadRequestException(`${label} expects an integer`);
       }
       return value;
+    case 'float':
+    case 'monetary':
+      if (typeof value !== 'number' || !Number.isFinite(value)) {
+        throw new BadRequestException(`${label} expects a finite number`);
+      }
+      return value;
     case 'selection': {
       if (typeof value !== 'string') throw new BadRequestException(`${label} expects a string`);
       const selection = field.selection;
@@ -160,6 +166,11 @@ function validateRelationCommand(
   }
 }
 
+/** The Prisma column an Odoo writable field maps to, including translated Json columns. */
+export function writableColumnOf(writes: ModelWrites, name: string): string | undefined {
+  return writes.translatedColumns?.[name] ?? writes.columns[name] ?? writes.many2one[name];
+}
+
 /**
  * Validates Odoo values and converts them to Prisma column values plus
  * many2many relation mutations. All validation happens before any SQL.
@@ -169,6 +180,7 @@ export function splitWriteValues(
   writes: ModelWrites,
   values: Record<string, unknown>,
 ): { readonly data: Record<string, unknown>; readonly relations: readonly RelationMutation[] } {
+  writes.validateValues?.(values);
   const data: Record<string, unknown> = {};
   const relations: RelationMutation[] = [];
   for (const [name, value] of Object.entries(values)) {
@@ -192,16 +204,23 @@ export function splitWriteValues(
       relations.push({ field: name, relation, commands });
       continue;
     }
-    const column = writes.columns[name] ?? writes.many2one[name];
+    const translatedColumn = writes.translatedColumns?.[name];
+    const column = writableColumnOf(writes, name);
     if (column === undefined) {
       throw new BadRequestException(
         `${descriptor.model}.${name} is not writable by the rewrite model API`,
       );
     }
-    data[column] =
-      field.type === 'many2one'
-        ? many2oneValue(descriptor.model, name, value)
-        : scalarValue(descriptor.model, name, field, value);
+    if (translatedColumn !== undefined) {
+      // Odoo stores translate=True chars as a JSON dict keyed by language code.
+      // The rewrite writes the source en_US key, which resolveTranslatedText reads.
+      data[translatedColumn] = { en_US: scalarValue(descriptor.model, name, field, value) };
+    } else {
+      data[column] =
+        field.type === 'many2one'
+          ? many2oneValue(descriptor.model, name, value)
+          : scalarValue(descriptor.model, name, field, value);
+    }
   }
   return { data, relations };
 }
@@ -254,7 +273,7 @@ export function sanitizeOnchangeValues(
     const field = descriptor.fields[name];
     if (field === undefined) continue;
     if (field.type === 'one2many' || field.type === 'many2many') continue;
-    const column = writes.columns[name] ?? writes.many2one[name];
+    const column = writableColumnOf(writes, name);
     if (column === undefined) continue;
     if (field.type === 'many2one') {
       const id = many2oneValue(descriptor.model, name, value);

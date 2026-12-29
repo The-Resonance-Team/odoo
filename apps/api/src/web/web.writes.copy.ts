@@ -13,7 +13,8 @@ export function copyValues(
     if (name === 'id' || name === 'display_name') continue;
     if (field.type === 'one2many' || field.type === 'many2many') continue;
     if (field.readonly === true) continue;
-    const column = writes.columns[name] ?? writes.many2one[name];
+    const column =
+      writes.translatedColumns?.[name] ?? writes.columns[name] ?? writes.many2one[name];
     if (column === undefined) continue;
     if (!(name in source)) continue;
     const value = source[name];
@@ -23,6 +24,8 @@ export function copyValues(
       if (typeof value === 'boolean') values[name] = value;
     } else if (field.type === 'integer') {
       if (typeof value === 'number' && Number.isInteger(value)) values[name] = value;
+    } else if (field.type === 'float' || field.type === 'monetary') {
+      if (typeof value === 'number' && Number.isFinite(value)) values[name] = value;
     } else if (
       field.type === 'char' ||
       field.type === 'text' ||

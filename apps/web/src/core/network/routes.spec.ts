@@ -34,6 +34,28 @@ describe('web routes', () => {
     });
   });
 
+  it('routes product.template write methods to call_kw', () => {
+    const call: RpcCall = {
+      url: '/web/dataset/call_kw/product.template/web_save',
+      model: 'product.template',
+      method: 'web_save',
+      args: [[], { name: 'Chair' }],
+      kwargs: { specification: { name: {} } },
+      params: {},
+    };
+    const route = findRoute(call);
+    expect(route?.request(call)).toEqual({
+      path: '/web/dataset/call_kw',
+      method: 'POST',
+      body: {
+        model: 'product.template',
+        method: 'web_save',
+        args: [[], { name: 'Chair' }],
+        kwargs: { specification: { name: {} } },
+      },
+    });
+  });
+
   it('routes onchange to call_kw', () => {
     const call: RpcCall = {
       url: '/web/dataset/call_kw/res.company/onchange',

@@ -34,10 +34,20 @@ export interface ModelWrites {
   readonly prismaModel: string;
   /** Odoo scalar field -> Prisma scalar column. */
   readonly columns: Readonly<Record<string, string>>;
+  /** Odoo translated char/text field -> Prisma Json column, written as { en_US: value }. */
+  readonly translatedColumns?: Readonly<Record<string, string>>;
   /** Odoo many2one field -> Prisma foreign-key column. */
   readonly many2one: Readonly<Record<string, string>>;
   /** Prisma column values applied on create, before the client values. */
   readonly defaults: Readonly<Record<string, unknown>>;
+  /** DB-derived defaults for create and default_get (which tolerates missing refs). */
+  readonly defaultValues?: (
+    tx: WriteClient,
+    values: Record<string, unknown>,
+    mode: 'create' | 'default_get',
+  ) => Promise<Record<string, unknown>>;
+  /** Model-specific value validation, run before any SQL on create and write. */
+  readonly validateValues?: (values: Record<string, unknown>) => void;
   /** Odoo many2many field -> relation descriptor. Fields absent here reject commands. */
   readonly many2many?: Readonly<Record<string, Many2ManyWrites>>;
   /** Odoo one2many field -> inverse-FK relation descriptor. */
@@ -126,9 +136,10 @@ async function createIn(
 ): Promise<bigint> {
   const raw = createValues(values);
   checkRequired(descriptor, raw);
+  const dynamic = writes.defaultValues ? await writes.defaultValues(tx, raw, 'create') : {};
   const { data, relations } = splitWriteValues(descriptor, writes, raw);
   const row = await delegateOf(tx, writes).create({
-    data: { ...writes.defaults, ...data },
+    data: { ...writes.defaults, ...dynamic, ...data },
     select: { id: true },
   });
   if (writes.afterCreate !== undefined) await writes.afterCreate(tx, row.id);
@@ -221,12 +232,7 @@ export async function nameCreate(
   });
 }
 
-/**
- * copy(ids, default?): duplicates one record by reading it, stripping
- * non-writable/computed/x2many fields, then creating through the normal path.
- * Odoo 20: odoo/orm/models.py copy(). Minimal: no x2many duplication, no
- * copy_data translation/copy flag handling.
- */
+/** copy(ids, default?): duplicates writable fields through create (Odoo 20: models.py copy). */
 export async function copy(
   prisma: PrismaService,
   descriptor: ModelDescriptor,

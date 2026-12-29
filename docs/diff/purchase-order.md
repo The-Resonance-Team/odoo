@@ -49,7 +49,7 @@ Odoo.
 | `_compute_document_tax_mode` | `543-551` | none | **Gap**: defaults the document tax mode from the company price-include setting; pkg-tax consumes `documentTaxMode` when the caller sets it. |
 | `_compute_date_calendar_start`, `_compute_display_name`, `_compute_receipt_reminder_email`, `_compute_incoterm_id`, `_compute_incoterm_location`, `_compute_show_comparison`, `_compute_show_receive_button`, `_compute_purchase_warning_text`, `_compute_duplicated_order_ids`, `_fetch_duplicate_orders`, `_compute_access_url` | `223-227`, `240-243`, `271-279`, `281-291`, `293-298`, `328-333`, `335-340`, `342-352`, `354-361`, `363-378`, `380-419` | none | **Out of scope**: calendar/display fields, receipt reminder mail, incoterm master data, comparison and receive-button UI, purchase warnings, duplicate-order detection (raw SQL) and portal access URL. |
 | `_check_order_line_company_id` | `207-221` | none | **Out of scope**: ORM constraint over product company branches. |
-| `create`, `write`, `copy`, `onchange`, `_unlink_if_cancelled`, `_must_delete_date_planned`, `onchange_date_planned`, `onchange_partner_id`, `_compute_tax_id` | `424-553` | none | **Out of scope**: ORM/DML and onchanges. The line tax compute is ported. |
+| `create`, `write`, `copy`, `onchange`, `_unlink_if_cancelled`, `_must_delete_date_planned`, `onchange_date_planned`, `onchange_partner_id`, `_compute_tax_id` | `424-553` | `web.writes.purchase-order.ts` (generic engine) | **Partial**: header values and `order_line` commands 0-6, stored totals and generic `create`/`write`/`copy`/`unlink`/`web_save`/`default_get`/safe-echo `onchange` are served; see [Web write surface](#web-write-surface-purchaseorder-header--order_line). Sequence generation, approval checks, onchange handlers and the cancel-before-unlink guard are not ported. |
 | `action_open_business_doc`, `_search_is_late`, `_get_domain_is_late`, `_get_report_base_filename` | `421-453`, `507-510` | none | **Out of scope**: actions, search domains and report naming. |
 | `message_post`, `_message_mail_after_hook`, `_notify_get_recipients_groups`, `_notify_by_email_prepare_rendering_context`, `_track_log_get_default_subtype`, `action_rfq_send`, `_send_reminder_mail`, `send_reminder_preview`, `_send_reminder_open_composer`, `_get_orders_to_remind` | `553-621`, `623-676`, `1128-1209` | none | **Out of scope**: mail thread, notifications, RFQ mail and reminders. |
 | `action_acknowledge`, `action_purchase_comparison`, `action_receive`, `_mark_rfqs_as_sent`, `button_approve`, `button_draft`, `button_confirm`, `button_cancel`, `button_lock`, `button_unlock`, `button_reset_date_order`, `_confirmation_error_message`, `_approval_allowed`, `_check_approval_allowed` | `678-768`, `1338-1351` | none | **Out of scope**: the order state machine, receipts and approval/authorization (#150). |
@@ -89,6 +89,52 @@ Odoo.
 | `onchange_product_id`, `_product_id_change` | `517-545` | none | **Out of scope**: onchange handlers. |
 | `action_add_from_catalog`, `_get_quantity_field`, `_get_product_uom_field`, `_get_catalog_unit_price`, `_can_be_unlinked_from_catalog`, `_update_catalog_quantity` | `706-734` | none | **Out of scope**: product catalog UI. |
 | `_convert_to_middle_of_day`, `_update_date_planned`, `action_open_order`, `_merge_po_line`, `_get_section_totals`, `_get_section_lines` | `875-880`, `888-889`, `914-952` | none | **Out of scope**: timezone conversion, date updates, actions, RFQ merging and section totals UI. |
+
+## Web write surface: `purchase.order` header + `order_line`
+
+`apps/api/src/web/web.writes.purchase-order.ts` and
+`apps/api/src/web/web.writes.purchase-order.totals.ts` serve the `purchase.order`
+write surface through the generic engine (`web.writes.ts`), with `order_line`
+declared as a `One2ManyWrites` relation over `PurchaseOrderLine.orderId` and a
+minimal `purchase.order.line` read descriptor
+(`web.models.purchase-order-line.ts`). See also
+[Web write surface](web-write.md). Status: **verified by fake-delegate unit
+tests** (`apps/api/src/web/web.writes.purchase-order*.spec.ts`), not a
+differential against a running Odoo 20.
+
+- **Line totals** (`purchase_order_line.py:152-165`, `_compute_amount`): on any
+  header create/write and after any `order_line` command list,
+  `syncPurchaseOrderTotals` builds one `@odoo/pkg-tax` base line per
+  `PurchaseOrderLine` from `price_unit`, `product_qty`, `discount`,
+  `document_tax_mode` and `PurchaseOrderLineTax -> AccountTax`, then calls
+  `computePurchaseLineAmount` to store `price_subtotal`, `price_total` and
+  `price_tax = price_total - price_subtotal`.
+- **Order totals** (`purchase_order.py:32-48`, `_amount_all`):
+  `computePurchaseOrderAmounts` sums the non-display lines through the pkg-tax
+  summary and stores `amount_untaxed`, `amount_tax`, `amount_total` and
+  `amount_total_cc` on `PurchaseOrder`. `_compute_tax_totals`
+  (`purchase_order.py:300-318`) is the same summary and is not projected as a
+  `tax_totals` field here.
+- **Exact tax limits (intentional)**: only `AccountTax.amountType = 'percent'`
+  rows joined through `PurchaseOrderLineTax` are supplied; `fixed`,
+  `division`, `code` and `group` taxes are skipped rather than guessed.
+  Fiscal positions, repartition lines, rate versions, `non_deductible_tax`
+  (`purchase_order_line.py:161-165`), cash rounding, document-tax-mode
+  derivation (`purchase_order.py:543-551`), currency conversion
+  (`_compute_currency_rate`, :245-253), `date_planned`/`uom_id` derivation,
+  seller/vendor pricelists and `round_globally` are not modelled (`rate: 1`,
+  document currency only). `company.taxCalculationRoundingMethod` has no
+  column in the schema, so `'round_per_line'` is used; currency
+  rounding/decimal places come from `PurchaseOrder.currency` or
+  `PurchaseOrder.company.currency` with a `0.01` / `2` fallback. Tax groups
+  come from `AccountTaxGroup` (`name`, `sequence`, `preceding_subtotal`,
+  `pos_receipt_label`), with a synthetic group when a tax has no group row.
+  `document_tax_mode` is stored on `PurchaseOrder` (NOT NULL, defaulted to
+  `'tax_excluded'` on create); it is not writable through the header write.
+- **Unknown**: differential amounts against a live Odoo 20 for multi-currency,
+  cash rounding, `round_globally`, tax groups with preceding subtotals and
+  locale-specific rounding; the ORM recompute dependency graph
+  (`@api.depends`) is replaced by the synchronous transaction hooks.
 
 ## Intentional differences
 

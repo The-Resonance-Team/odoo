@@ -8,16 +8,21 @@ The webclient's write methods on the allow-listed models, served through
 mapping, its relation descriptors and stored computes),
 `web.writes.product-template.ts` (the `product.template` mapping and UoM
 default), `web.writes.sale-order.ts` (the `sale.order` mapping and
-`order_line` relation descriptor) and `web.writes.sale-order.totals.ts`
-(stored line/order total recomputation).
+`order_line` relation descriptor), `web.writes.sale-order.totals.ts`
+(stored line/order total recomputation), `web.writes.purchase-order.ts`
+(the `purchase.order` mapping and `order_line` relation descriptor) and
+`web.writes.purchase-order.totals.ts` (stored purchase line/order total
+recomputation).
 The Odoo 20 sources are `odoo/orm/models.py` (create, write, unlink,
 name_create, default_get, action_archive/action_unarchive),
 `odoo/orm/commands.py` (Command IntEnum),
 `odoo/orm/fields_relational.py` (Many2many.write_batch and
 One2many.write_batch), `odoo/addons/base/models/res_partner.py`,
 `addons/product/models/product_template.py`,
-`addons/sale/models/sale_order.py`, `addons/sale/models/sale_order_line.py`
-and `addons/web/models/models.py` (web_save, web_unlink, onchange); the pinned
+`addons/sale/models/sale_order.py`, `addons/sale/models/sale_order_line.py`,
+`addons/purchase/models/purchase_order.py`,
+`addons/purchase/models/purchase_order_line.py` and `addons/web/models/models.py`
+(web_save, web_unlink, onchange); the pinned
 source is `odoo-old` at `67611077d3ee`. The read projection these methods return through is
 documented in [Web client bootstrap](web-bootstrap.md).
 
@@ -33,8 +38,9 @@ documented in [Web client bootstrap](web-bootstrap.md).
 | `models.py:name_create` | `web.writes.nameCreate` | Served: creates `{name}` and returns `[id, display_name]` |
 | `models.py:copy` (minimal) | `web.writes.copy` | Served: duplicates writable scalar/many2one fields, optional defaults; no x2many/copy_data semantics |
 | `commands.py:Command` + `fields_relational.py:Many2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.category_id`: commands 0-6 applied in the parent write transaction |
-| `commands.py:Command` + `fields_relational.py:One2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.child_ids` and `sale.order.order_line`: commands 0-6 applied in the parent write transaction |
+| `commands.py:Command` + `fields_relational.py:One2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.child_ids`, `sale.order.order_line` and `purchase.order.order_line`: commands 0-6 applied in the parent write transaction |
 | `sale_order.py:1457 create`, `:1501 write`, `:1477 copy_data`, `:1487 _unlink_except_draft_or_cancel` | `web.writes.ts` + `web.writes.sale-order.ts` | Served through the generic engine (header values and `order_line` commands); sequence generation, confirmed-order pricelist guard, line duplication on copy and the draft/cancel unlink guard are not ported |
+| `purchase_order.py:424 create`, `:499 write`, `:470 copy`, `:472 _unlink_if_cancelled` | `web.writes.ts` + `web.writes.purchase-order.ts` | Served through the generic engine (header values and `order_line` commands); sequence generation, approval checks, line date-planning recomputation on copy and the cancel-before-unlink guard are not ported |
 | `web/models.py:192 web_save` | `web.writes.webSave` | Served: creates when ids is empty, writes otherwise, then projects `web_read(specification)` in the same transaction |
 | `web/models.py:2236 onchange` | `web.onchange.dispatchOnchange` | Served: Odoo-faithful `res.partner` recomputation of the five `@api.onchange` handlers and computed commercial fields; safe echo `{ value, warning: false }` on the other allow-listed models |
 | `web/models.py:281 web_save_multi` | - | Not served: 400 |
@@ -43,13 +49,15 @@ documented in [Web client bootstrap](web-bootstrap.md).
 The remaining entries (`web_resequence`) stay 400; `action_archive`,
 `action_unarchive`, `copy` and `toggle_active` are served on writable models
 by `web.orm.dispatch.ts`. A write method on a model without a write surface
-is a 400 naming the model read-only; the served methods on `res.partner` and
-`product.template` and `sale.order` are create, write, unlink, web_unlink,
-name_create, web_save, copy, action_archive, action_unarchive and toggle_active.
-`action_archive`/`action_unarchive`/`toggle_active` on `sale.order` fail with a
-400 naming the missing `active` field, matching Odoo 20's assertion
-`No 'active' field on model sale.order` (`odoo/orm/models.py:5282-5297`);
-`sale.order` has no `active` column in the Prisma schema.
+is a 400 naming the model read-only; the served methods on `res.partner`,
+`product.template`, `sale.order` and `purchase.order` are create, write,
+unlink, web_unlink, name_create, web_save, copy, action_archive,
+action_unarchive and toggle_active.
+`action_archive`/`action_unarchive`/`toggle_active` on `sale.order` and
+`purchase.order` fail with a 400 naming the missing `active` field, matching
+Odoo 20's assertion `No 'active' field on model <model>`
+(`odoo/orm/models.py:5282-5297`); neither model has an `active` column in the
+Prisma schema.
 
 ## Partner mapping
 
@@ -139,6 +147,50 @@ as a list of numeric line ids, matching `category_id` and `child_ids`.
 `price_tax` on every affected line and `amount_untaxed`, `amount_tax` and
 `amount_total` on every affected order inside the parent transaction; see
 [sale order behavior](sale-order.md) for the exact arithmetic and limits.
+
+## Purchase order mapping
+
+`web.writes.purchase-order.ts` maps the writable header fields of
+`purchase.order` (purchase/models/purchase_order.py) to the Prisma
+`PurchaseOrder` table: `name`, `priority`, `partner_ref`,
+`date_order`, `date_planned`, `origin`, `note` and `locked` to their
+scalar columns, and `partner_id`, `company_id`, `currency_id` and
+`user_id` to their foreign keys. Date/datetime fields take Odoo's wire
+strings (`YYYY-MM-DD HH:MM:SS` in UTC) or false/null to clear an optional
+value, validated in `web.writes.dates.ts`. Create fills Odoo's
+`priority: '0'` (purchase_order.py:82), `state: 'draft'` (:114),
+`invoice_status: 'no'` (:135), `locked: false` (:118) and
+`documentTaxMode: 'tax_excluded'` (:543-551, NOT NULL in the PurchaseOrder
+table with no company tax-mode column to derive from); `state`,
+`invoice_status`, `date_approve`, `amount_untaxed`, `amount_tax`,
+`amount_total`, `currency_id` (on write) and the other computed/readonly
+header fields reject explicit writes with 400. `date_planned` is accepted as
+an explicit write, but Odoo's `_compute_date_planned` from the earliest line
+date (purchase_order.py:260-269) is not ported.
+
+`order_line` is declared in `ModelWrites.one2many` with comodel
+`PurchaseOrderLine`, inverse `orderId`, `onDeleteCascade: true` and
+`afterCommands: syncPurchaseOrderTotals`. Odoo 20:
+`purchase_order.py:121` (`order_line = fields.One2many(
+'purchase.order.line', 'order_id', string='Order Lines', copy=True)`) and
+`purchase_order_line.py:66` (`order_id = fields.Many2one('purchase.order',
+required=True, ondelete='cascade')`). The comodel's writable fields are the
+minimal read descriptor in `web.models.purchase-order-line.ts`: `name`,
+`product_qty`, `price_unit`, `discount`, `sequence`, `display_type`,
+`order_id` and `product_id`. `product_qty` and `price_unit` are
+required on CREATE(0), as in Odoo (`purchase_order_line.py:28, 52`).
+CREATE(0) fills the Prisma NOT NULL defaults `priceUnit: 0`,
+`productQty: 0`, `discount: 0` and `sequence: 10`
+(purchase_order_line.py:27, 34). Because the inverse has
+`ondelete='cascade'`, UNLINK(3), CLEAR(5) and SET(6) delete the line rows
+instead of clearing the non-nullable `orderId`
+(`fields_relational.py:1052-1060`). The read surface projects `order_line`
+as a list of numeric line ids.
+`syncPurchaseOrderTotals` recomputes `price_subtotal`, `price_total` and
+`price_tax` on every affected line and `amount_untaxed`, `amount_tax`,
+`amount_total` and `amount_total_cc` on every affected order inside the
+parent transaction; see [purchase order behavior](purchase-order.md) for the
+exact arithmetic and limits.
 
 ## Verified against Odoo 20
 - Values are validated before any SQL: an unknown field, a field that is not
@@ -257,9 +309,35 @@ as a list of numeric line ids, matching `category_id` and `child_ids`.
   fields (x2many and computed fields ignored), with 400 on invalid
   scalar/date/many2one values.
 - `action_archive`, `action_unarchive` and `toggle_active` are served on
-  `sale.order` through the generic dispatcher and reject with 400 naming the
-  missing `active` field, matching Odoo 20's assertion that the model has no
-  active field (`odoo/orm/models.py:5282-5297`).
+  `sale.order` and `purchase.order` through the generic dispatcher and reject
+  with 400 naming the missing `active` field, matching Odoo 20's assertion
+  that neither model has an active field (`odoo/orm/models.py:5282-5297`).
+
+- `purchase.order` create/write accept header values together with
+  `order_line` commands 0-6 in one interactive transaction; every command is
+  validated (tuple shape, opcode, required comodel fields, comodel
+  fields/types, related ids) before SQL and failures roll back the header and
+  earlier commands. CREATE(0) overrides any `order_id` in the command values
+  with the parent id (`fields_relational.py:1088`); UNLINK(3)/CLEAR(5)/SET(6)
+  delete the line rows because `order_id` is `ondelete='cascade'`
+  (`fields_relational.py:1052-1060`). CREATE(0) creates one line per target
+  parent id on a multi-id write; LINK/SET end on the last parent id as in
+  Odoo's `recs[-1]` (`fields_relational.py:1098, 1116`).
+- `purchase.order` total recomputation
+  (`web.writes.purchase-order.totals.ts`) uses `@odoo/addon-purchase`'s
+  `computePurchaseLineAmount` and `computePurchaseOrderAmounts` over
+  `@odoo/pkg-tax`, from the stored line `price_unit`, `product_qty`,
+  `discount`, `display_type`, stored percent taxes
+  (`PurchaseOrderLineTax`, `AccountTax`, `AccountTaxGroup`) and order
+  `documentTaxMode`. Display lines are excluded from order totals
+  (`purchase_order.py:33`). The hooks run both for header-only writes and
+  after the `order_line` command list, and `web_save` reads the projected
+  specification from that same transaction.
+- `default_get` returns mapped column defaults and type defaults for
+  `purchase.order` (`priority: '0'`, `locked: false`, `order_line: []`,
+  `state: false` because `state` is not a writable column); `onchange`
+  returns the sanitized safe echo for writable header fields (x2many and
+  computed fields ignored), with 400 on invalid scalar/date/many2one values.
 
 ## Intentional differences (rewrite)
 - Translated `product.template.name` writes always replace the JSON column
@@ -379,8 +457,35 @@ as a list of numeric line ids, matching `category_id` and `child_ids`.
   `'draft'`, because those create defaults are unmapped columns.
 - `date`/`datetime` writes accept only Odoo wire UTC strings and false/null;
   timezone offsets, JS `Date` instances and `false` to clear a selection field
-  are rejected with 400. `name_create` on `sale.order` fails with 400 because
-  the required `date_order`, partner and company fields are absent.
+  are rejected with 400. `name_create` on `sale.order` and `purchase.order`
+  fails with 400 because their required header fields are absent.
+
+- `purchase.order.line` command values accept only the minimal descriptor
+  fields; `price_subtotal`/`price_total` (computed in Odoo,
+  `purchase_order_line.py:152-165`) and `tax_ids` are not writable through
+  commands. Odoo's DB CHECK constraints on `purchase_order_line`
+  (`_accountable_required_fields`, `_non_accountable_null_fields`,
+  `purchase_order_line.py:131-138`) are enforced by PostgreSQL, not by the
+  rewrite's value validation; CREATE(0) does not derive `uom_id`,
+  `date_planned` or `company_id` from the product/seller/order, so a
+  non-display line created through commands may fail those CHECK constraints
+  on a real database.
+- `purchase.order.order_line` writes execute sequentially in the transaction,
+  whereas Odoo's `One2many.write_batch` defers comodel `create`/`delete`/link
+  writes until `flush()` and skips CLEAR(5)/SET(6) unlinking in creation mode
+  (`allow_full_delete = not create`, `fields_relational.py:1049-1118`).
+  Comodel domains, access rights and onchange recomputation are absent.
+- `purchase.order` `name` sequence generation (`purchase_order.py:440-445`),
+  `date_order` default `fields.Datetime.now` (:91), currency/partner defaults
+  (`_compute_currency_id`, :527-534), `document_tax_mode` derivation from the
+  company (:543-551), approval checks (`_check_approval_allowed`), date-planned
+  recomputation from lines (:260-269), `write`'s state guard (:499-502),
+  `_unlink_if_cancelled` (:472-476) and `copy`'s line duplication (:470-477)
+  are not ported. `copy` duplicates only writable header scalars/many2ones and
+  recomputes zero totals for the new order. `default_get` returns type defaults
+  (`state: false`) rather than the current time or `'draft'`, because those
+  create defaults are unmapped columns. `onchange` is the generic safe echo
+  rather than Odoo's partner/company/fiscal-position handlers.
 
 ## Gaps
 - onchange beyond the five `res.partner` handlers: no computed/default fields
@@ -388,7 +493,8 @@ as a list of numeric line ids, matching `category_id` and `child_ids`.
   recomputation (`child_ids`, `category_id`), no required/domain/warning
   changes, and no onchange handlers on other models.
 - x2many commands beyond `res.partner.category_id`,
-  `res.partner.child_ids` and `sale.order.order_line`: other one2many and many2many fields without a
+  `res.partner.child_ids`, `sale.order.order_line` and
+  `purchase.order.order_line`: other one2many and many2many fields without a
   `ModelWrites.one2many`/`ModelWrites.many2many` descriptor reject non-empty
   command lists with 400; empty lists are no-ops. Odoo also accepts bare id
   lists, recordsets and `false`/`null` as shorthand for SET/CLEAR, while this

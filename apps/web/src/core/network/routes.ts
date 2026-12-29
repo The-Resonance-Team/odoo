@@ -45,6 +45,7 @@ export const ROUTED_MODELS: readonly string[] = [
   'project.project',
   'project.task',
   'purchase.order',
+  'purchase.order.line',
   'res.company',
   'res.currency',
   'res.groups',
@@ -74,6 +75,7 @@ export const WRITABLE_MODELS: readonly string[] = [
   'res.partner',
   'res.partner.bank',
   'res.partner.industry',
+  'purchase.order',
   'sale.order',
 ];
 

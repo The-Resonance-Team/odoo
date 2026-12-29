@@ -3,6 +3,7 @@ import { PrismaService } from '@odoo/pkg-db';
 import { resolveTranslatedText } from '../common/translated-text';
 
 import { formatDate } from './web.records';
+import { projectTaskWrites } from './web.writes.project-task';
 
 import type { ModelDescriptor } from './web.models';
 import type { OrmRecord } from './web.types';
@@ -113,6 +114,7 @@ export const projectModel: ModelDescriptor = {
 export const taskModel: ModelDescriptor = {
   model: 'project.task',
   order: 'priority desc, sequence, date_deadline asc, id desc',
+  writes: projectTaskWrites,
   fields: {
     id: { type: 'integer', string: 'ID' },
     name: { type: 'char', string: 'Title', required: true },
@@ -123,13 +125,14 @@ export const taskModel: ModelDescriptor = {
       type: 'selection',
       string: 'Priority',
       selection: [
-        ['0', 'Low'],
-        ['1', 'Medium'],
-        ['2', 'High'],
+        ['0', 'Low priority'],
+        ['1', 'Medium priority'],
+        ['2', 'High priority'],
         ['3', 'Urgent'],
       ],
     },
     description: { type: 'html', string: 'Description' },
+    allocated_hours: { type: 'float', string: 'Allocated Time' },
     project_id: { type: 'many2one', string: 'Project', relation: 'project.project' },
     partner_id: { type: 'many2one', string: 'Customer', relation: 'res.partner' },
     company_id: { type: 'many2one', string: 'Company', relation: 'res.company' },
@@ -138,10 +141,21 @@ export const taskModel: ModelDescriptor = {
     parent_id: { type: 'many2one', string: 'Parent Task', relation: 'project.task' },
     user_ids: { type: 'many2many', string: 'Assignees', relation: 'res.users' },
     tag_ids: { type: 'many2many', string: 'Tags', relation: 'project.tags' },
-    state: { type: 'selection', string: 'State' },
+    state: {
+      type: 'selection',
+      string: 'State',
+      selection: [
+        ['01_in_progress', 'In Progress'],
+        ['02_changes_requested', 'Changes Requested'],
+        ['03_approved', 'Approved'],
+        ['1_done', 'Done'],
+        ['1_canceled', 'Cancelled'],
+        ['04_waiting_normal', 'Waiting'],
+      ],
+    },
     date_deadline: { type: 'datetime', string: 'Deadline' },
-    date_assign: { type: 'datetime', string: 'Assigning Date' },
-    date_last_stage_update: { type: 'datetime', string: 'Last Stage Update' },
+    date_assign: { type: 'datetime', string: 'Assigning Date', readonly: true },
+    date_last_stage_update: { type: 'datetime', string: 'Last Stage Update', readonly: true },
     create_date: { type: 'datetime', string: 'Created On', readonly: true },
     write_date: { type: 'datetime', string: 'Last Updated On', readonly: true },
     color: { type: 'integer', string: 'Color Index' },

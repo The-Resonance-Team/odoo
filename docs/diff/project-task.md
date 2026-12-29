@@ -82,6 +82,59 @@ transcribed from the Odoo source.
 - The `project.task.stage.personal` model and its access rules are not
   ported; only the assignment projection is.
 
+## Web write surface (apps/api)
+
+`apps/api/src/web/web.writes.project-task.ts` supplies `ModelWrites` for
+`project.task`, wired into `taskModel` in
+`apps/api/src/web/web.models.project.ts`, and `'project.task'` is listed in
+`WRITABLE_MODELS` in `apps/web/src/core/network/routes.ts`. The generic engine
+(`web.writes.ts`, `web.writes.values.ts`, `web.writes.relations.ts`,
+`web.writes.relations.shared.ts`) serves `create`, `write`, `unlink`,
+`web_unlink`, `web_save`, `name_create`, `copy`, `action_archive`,
+`action_unarchive` and `toggle_active` with strict 400 validation and the
+internal-user session policy; `default_get` uses the mapped static defaults.
+See [Web write surface](web-write.md) for the field map, command semantics and
+intentional differences.
+
+Mapped stored columns: `name`, `description`, `active`, `priority`, `state`,
+`date_deadline`, `allocated_hours`, `color`, `sequence`, `stage_id`,
+`project_id`, `partner_id`, `parent_id`, `milestone_id` and `company_id`
+(`project_task.py:151-235`). `tag_ids` (`project_task.py:165`) is a
+`Many2ManyWrites` relation over `ProjectTagsProjectTask`
+(`projectTagsId`, `projectTaskId`; Odoo `project_tags_project_task_rel`) with
+comodel `project.tags` (`project_tags.py:12-24`); commands 0-6 run in the
+parent transaction and `web.models.project.ts` projects `tag_ids` as numeric
+ids.
+
+Stored-data-backed defaults only: `active: true`, `priority: '0'`,
+`sequence: 10`, `state: '01_in_progress'` (`project_task.py:151, 154-167`);
+default `stage_id` from the first `project.task.type` linked to `ProjectProject`
+ordered `fold, sequence, id` (`project_project.py:1178-1185`,
+`_get_default_task_stage`); `company_id` from `ProjectProject.companyId`
+(`project_task.py:1228-1231`, `_default_company_id`); and folded stage
+(`ProjectTaskType.fold`) derives `state: '1_done'` on create/write when no
+explicit `state` is supplied (`CLOSED_STATES` at `project_task.py:83-85`,
+`update_date_end` at `:1496-1501`). No stage id is invented and no explicit
+state is overridden.
+
+**Out of scope / documented limits** (`project_task.py` pinned at
+`67611077d3ee`): recurrence creation and `_inverse_state` next occurrences
+(`:455-458, 1248-1253, 1366-1374`); dependency-driven state recompute and
+`is_closed` (`:398-416`); `_compute_stage_id`, `_compute_company_id`,
+`_compute_project_id`, `_compute_partner_id` and `_compute_milestone_id`
+recomputation on related writes (`:365-386, 680-716`); sub-task computes,
+`_get_all_subtasks`, `display_in_project` and `copy_data` dependency remapping
+(`:870-1015, 1338-1342`); milestone validation/propagation (`:1301-1342`);
+`date_end` and `date_last_stage_update` timestamps, rating mail and chatter
+tracking (`:1244-1248, 1430-1483`); `user_ids`, personal stages and
+`date_assign` (`:1428-1433`); timesheets (`account.analytic.line`); mail
+followers/subscriptions and notifications (`:1288-1483`); quick-creation
+`#tag`/`!` title parsing (`:810-820`); and portal/project-sharing ACLs,
+record rules and the `parent_id` self-parent guard (`:1106-1118, 1338`).
+Odoo's `project.tags.name` unique constraint is enforced by the database, and
+`project.tags` CREATE(0) omits Odoo's random default `color`
+(`project_tags.py:13-19`).
+
 ## Intentional differences
 
 - Odoo's `False` recordset or many2one is `null`; ids are opaque numbers.

@@ -76,6 +76,7 @@ export const WRITABLE_MODELS: readonly string[] = [
   'res.partner',
   'res.partner.bank',
   'res.partner.industry',
+  'project.task',
   'purchase.order',
   'sale.order',
   'stock.picking',

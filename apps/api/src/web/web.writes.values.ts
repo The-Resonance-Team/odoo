@@ -129,14 +129,17 @@ export function relatedWriteData(
         `${label}.${name}: ${field.type} values are not supported in relation commands`,
       );
     }
-    const column = target.columns[name] ?? target.many2one?.[name];
+    const translatedColumn = target.translatedColumns?.[name];
+    const column = translatedColumn ?? target.columns[name] ?? target.many2one?.[name];
     if (column === undefined) {
       throw new BadRequestException(`${label}.${name} is not writable by the rewrite model API`);
     }
     const converted =
-      field.type === 'many2one'
-        ? many2oneValue(label, name, value)
-        : scalarValue(label, name, field, value);
+      translatedColumn !== undefined
+        ? { en_US: scalarValue(label, name, field, value) }
+        : field.type === 'many2one'
+          ? many2oneValue(label, name, value)
+          : scalarValue(label, name, field, value);
     if (target.requiredColumns?.includes(column) && converted === null) {
       throw new BadRequestException(`${label}.${name} is required`);
     }

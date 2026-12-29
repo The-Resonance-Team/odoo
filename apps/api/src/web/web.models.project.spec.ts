@@ -163,13 +163,18 @@ describe('project.task adapter', () => {
     expect(records).toEqual([{ id: 11, name: 'B' }]);
   });
 
-  test('write is not served for read-only project.task', async () => {
-    await expect(
-      callModel(prismaWith({}), {
-        model: 'project.task',
-        method: 'write',
-        args: [[10], { name: 'X' }],
-      }),
-    ).rejects.toBeInstanceOf(BadRequestException);
+  test('fields_get describes tag_ids and the Odoo 20 state selection', async () => {
+    const fields = (await callModel(prismaWith({}), {
+      model: 'project.task',
+      method: 'fields_get',
+      args: [['tag_ids', 'state', 'allocated_hours']],
+    })) as Record<string, Record<string, unknown>>;
+    expect(fields.tag_ids).toMatchObject({
+      type: 'many2many',
+      string: 'Tags',
+      relation: 'project.tags',
+    });
+    expect(fields.state.selection).toContainEqual(['1_done', 'Done']);
+    expect(fields.allocated_hours).toMatchObject({ type: 'float', string: 'Allocated Time' });
   });
 });

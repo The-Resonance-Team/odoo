@@ -15,6 +15,8 @@ export interface RelationTargetWrites {
   readonly fields: FieldMap;
   /** Odoo scalar field -> Prisma scalar column. */
   readonly columns: Readonly<Record<string, string>>;
+  /** Odoo translated char/text field -> Prisma Json column, written as { en_US: value }. */
+  readonly translatedColumns?: Readonly<Record<string, string>>;
   /** Odoo many2one field -> Prisma foreign-key column. */
   readonly many2one?: Readonly<Record<string, string>>;
   /** Prisma column values applied on CREATE(0), before the command values. */

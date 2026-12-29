@@ -24,11 +24,7 @@ export type WriteClient = Record<string, unknown>;
 /** Who may write a model: any internal user, an admin, or a system user. */
 export type WritePolicy = 'internal' | 'admin' | 'system';
 
-/**
- * The write surface of one Odoo model: the Odoo field to Prisma column maps,
- * the declarative x2many relations, and the hooks that keep stored computed
- * columns in sync.
- */
+/** One Odoo model's column maps, declarative x2many relations and stored-compute hooks. */
 export interface ModelWrites {
   /** The Prisma delegate name, e.g. 'partner'. */
   readonly prismaModel: string;
@@ -55,7 +51,11 @@ export interface ModelWrites {
   /** Maintains the stored computes of a created record, in its transaction. */
   readonly afterCreate?: (tx: WriteClient, id: bigint) => Promise<void>;
   /** Maintains the stored computes of written records, in their transaction. */
-  readonly afterWrite?: (tx: WriteClient, ids: readonly bigint[]) => Promise<void>;
+  readonly afterWrite?: (
+    tx: WriteClient,
+    ids: readonly bigint[],
+    values?: Record<string, unknown>,
+  ) => Promise<void>;
   /** The group the writer needs; defaults to any authenticated non-public user. */
   readonly policy?: WritePolicy;
 }
@@ -103,10 +103,7 @@ function prismaOver(tx: WriteClient): PrismaService {
   return { client: tx } as unknown as PrismaService;
 }
 
-/**
- * Odoo's write access: a session is required, the public user is refused, and
- * the model policy may additionally require the admin or system group.
- */
+/** Odoo's write access: authenticated non-public session plus the model's group policy. */
 async function authorize(
   prisma: PrismaService,
   writes: ModelWrites,
@@ -154,11 +151,12 @@ async function writeIn(
   ids: readonly bigint[],
   values: unknown,
 ): Promise<void> {
-  const { data, relations } = splitWriteValues(descriptor, writes, recordValues(values));
+  const raw = recordValues(values);
+  const { data, relations } = splitWriteValues(descriptor, writes, raw);
   const hasData = Object.keys(data).length > 0;
   if (!hasData && relations.length === 0) return;
   if (hasData) await delegateOf(tx, writes).updateMany({ where: { id: { in: [...ids] } }, data });
-  if (writes.afterWrite !== undefined) await writes.afterWrite(tx, ids);
+  if (writes.afterWrite !== undefined) await writes.afterWrite(tx, ids, raw);
   await applyWriteRelations(tx, ids, descriptor.model, relations);
 }
 

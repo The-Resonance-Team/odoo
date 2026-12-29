@@ -18,6 +18,8 @@ recomputation).
 relation descriptor), `web.writes.stock-move-line.ts` (the `stock.move.line`
 command target and parent-derived defaults) and
 `web.models.stock-move-line.ts` (its minimal comodel read descriptor).
+recomputation) and `web.writes.project-task.ts` (the `project.task` mapping,
+`tag_ids` relation descriptor and stored stage/state defaults).
 The Odoo 20 sources are `odoo/orm/models.py` (create, write, unlink,
 name_create, default_get, action_archive/action_unarchive),
 `odoo/orm/commands.py` (Command IntEnum),
@@ -26,7 +28,11 @@ One2many.write_batch), `odoo/addons/base/models/res_partner.py`,
 `addons/product/models/product_template.py`,
 `addons/sale/models/sale_order.py`, `addons/sale/models/sale_order_line.py`,
 `addons/purchase/models/purchase_order.py`,
-`addons/purchase/models/purchase_order_line.py` and `addons/web/models/models.py`
+`addons/purchase/models/purchase_order_line.py`,
+`addons/project/models/project_task.py`,
+`addons/project/models/project_tags.py`,
+`addons/project/models/project_task_type.py`,
+`addons/project/models/project_project.py` and `addons/web/models/models.py`
 (web_save, web_unlink, onchange); the pinned
 `addons/stock/models/stock_picking.py`,
 `addons/stock/models/stock_picking_type.py`,
@@ -46,13 +52,14 @@ documented in [Web client bootstrap](web-bootstrap.md).
 | `web/models.py:309 web_unlink` | `web.writes.unlink` | Served; Odoo's per-record FK pinpointing is not ported |
 | `models.py:name_create` | `web.writes.nameCreate` | Served: creates `{name}` and returns `[id, display_name]` |
 | `models.py:copy` (minimal) | `web.writes.copy` | Served: duplicates writable scalar/many2one fields, optional defaults; no x2many/copy_data semantics |
-| `commands.py:Command` + `fields_relational.py:Many2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.category_id`: commands 0-6 applied in the parent write transaction |
+| `commands.py:Command` + `fields_relational.py:Many2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.category_id` and `project.task.tag_ids`: commands 0-6 applied in the parent write transaction |
 | `commands.py:Command` + `fields_relational.py:One2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.child_ids`, `sale.order.order_line` and `purchase.order.order_line`: commands 0-6 applied in the parent write transaction |
 | `commands.py:Command` + `fields_relational.py:One2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.child_ids`, `sale.order.order_line` and `stock.picking.move_line_ids`: commands 0-6 applied in the parent write transaction |
 | `sale_order.py:1457 create`, `:1501 write`, `:1477 copy_data`, `:1487 _unlink_except_draft_or_cancel` | `web.writes.ts` + `web.writes.sale-order.ts` | Served through the generic engine (header values and `order_line` commands); sequence generation, confirmed-order pricelist guard, line duplication on copy and the draft/cancel unlink guard are not ported |
 | `purchase_order.py:424 create`, `:499 write`, `:470 copy`, `:472 _unlink_if_cancelled` | `web.writes.ts` + `web.writes.purchase-order.ts` | Served through the generic engine (header values and `order_line` commands); sequence generation, approval checks, line date-planning recomputation on copy and the cancel-before-unlink guard are not ported |
 | `web/models.py:192 web_save` | `web.writes.webSave` | Served: creates when ids is empty, writes otherwise, then projects `web_read(specification)` in the same transaction |
 | `web/models.py:2236 onchange` | `web.onchange.dispatchOnchange` | Served: Odoo-faithful `res.partner` recomputation of the five `@api.onchange` handlers and computed commercial fields; safe echo `{ value, warning: false }` on the other allow-listed models |
+| `project_task.py:1182 create`, `:1288 write`, `:1485 unlink`, `:870 copy_data`, `:1005 copy` | `web.writes.ts` + `web.writes.project-task.ts` | Served through the generic engine (header values and `tag_ids` commands, stored stage/state defaults); recurrence creation, date_end/date_last_stage_update, sub-task computes, milestone propagation, timesheets, mail followers and ACLs are not ported |
 | `web/models.py:281 web_save_multi` | - | Not served: 400 |
 | `web/models.py:234 web_save_offline` | - | Not served: 400 |
 | `stock_picking.py:674 create`, `:703 write`, `:754 unlink` | `web.writes.ts` + `web.writes.stock-picking.ts` | Served through the generic engine (header values and `move_line_ids` commands); operation-type sequence names, `_autoconfirm_picking`, move creation/sync, done/cancel guards and workflow buttons are not ported |
@@ -76,6 +83,8 @@ action_unarchive and toggle_active.
 400 naming the missing `active` field, matching Odoo 20's assertion
 `No 'active' field on model sale.order` (`odoo/orm/models.py:5282-5297`);
 `sale.order` has no `active` column in the Prisma schema.
+The served methods on `project.task` are create, write, unlink, web_unlink,
+name_create, web_save, copy, action_archive, action_unarchive and toggle_active.
 
 ## Partner mapping
 
@@ -253,6 +262,46 @@ from the parent picking and the product's template UoM (or the
 is missing. `pickingModel.load` projects `move_line_ids` as a list of numeric
 line ids, matching the other x2many read projections.
 
+## Project task mapping
+
+`web.writes.project-task.ts` maps the writable fields of `project.task`
+(addons/project/models/project_task.py) to the Prisma `ProjectTask` table:
+`name`, `description`, `active`, `priority`, `state`, `date_deadline`,
+`allocated_hours`, `color` and `sequence` to their scalar columns, and
+`stage_id`, `project_id`, `partner_id`, `parent_id`, `milestone_id` and
+`company_id` to their foreign keys. `state` carries Odoo's six selection values
+(`01_in_progress`, `02_changes_requested`, `03_approved`, `1_done`,
+`1_canceled`, `04_waiting_normal`; `project_task.py:167-175`, `CLOSED_STATES`
+at `:83-85`). `date_assign` and `date_last_stage_update` are marked readonly in
+the descriptor (`project_task.py:183, 193`), and `create_date`/`write_date`
+remain readonly as before.
+
+Create fills Odoo's `active: true` (:151), `priority: '0'` (:154-160),
+`sequence: 10` (:161) and `state: '01_in_progress'` (:167). `defaultValues`
+derives only stored-data-backed defaults: when `project_id` is set and
+`stage_id` is not, the default stage is the first `project.task.type` linked to
+that project in `ProjectTaskTypeLink` ordered by `fold, sequence, id`
+(`project_project.py:1178-1185`, `_get_default_task_stage`); `company_id`
+defaults to the project's `companyId` (`project_task.py:1228-1231`,
+`_default_company_id` + `create`); and when the effective stage's
+`ProjectTaskType.fold` is true, `state` becomes `'1_done'` (Odoo's closed
+state for folded stages, `project_task.py:83-85`). No stage id is invented when
+the project has no linked stages, and no explicit `state` is overridden. On
+`write`, moving to a folded stage derives `state: '1_done'` unless the caller
+provided `state` explicitly. `default_get` returns the mapped static defaults
+without DB-derived ids.
+
+`tag_ids` is declared in `ModelWrites.many2many` over the
+`ProjectTagsProjectTask` join table (`project_task_id` -> `projectTaskId`,
+`project_tags_id` -> `projectTagsId`), with comodel `ProjectTags`
+(`project.tags`, `project_tags.py`). Its CREATE(0)/UPDATE(1) values accept
+`name` (required, translated, stored as `{ en_US: value }` in the Json column),
+`color` and `id`, plus `display_name` and `task_ids` in field metadata for
+`fields_get` (x2many values inside commands are rejected). The read surface in
+`web.models.project.ts` projects `tag_ids` as a list of numeric tag ids
+(`project_task.py:165`, `fields.Many2many('project.tags', string='Tags')`;
+Odoo's implicit relation table `project_tags_project_task_rel`).
+
 ## Verified against Odoo 20
 - Values are validated before any SQL: an unknown field, a field that is not
   writable, a wrong scalar type (char/text string, boolean boolean, integer
@@ -417,6 +466,19 @@ line ids, matching the other x2many read projections.
   `toggle_active` reject with 400 naming the missing `active` field, matching
   Odoo 20 (`stock_picking.py` has no `active` field;
   `odoo/orm/models.py:5282-5297`).
+
+- `project.task` create/write accept header values together with `tag_ids`
+  commands 0-6 in one interactive transaction; every command is validated
+  (tuple shape, opcode, required comodel `name`, comodel fields/types, related
+  ids) before relation SQL and failures roll back the header and earlier
+  commands. `ProjectTagsProjectTask.projectTagsId` has `onDelete: Cascade`,
+  so DELETE(2) removes join rows for all tasks referencing the deleted tag,
+  while UNLINK(3), CLEAR(5) and SET(6) only affect the written parent ids
+  (`fields_relational.py:1456-1585`). `create`, `write` and `web_save` share
+  this path and `web_save` reads `tag_ids` from that same transaction.
+- Default stage, company and folded-stage `state` derivation on `project.task`
+  read only stored `ProjectTaskTypeLink`, `ProjectProject.companyId` and
+  `ProjectTaskType.fold` rows; no stage id or state transition is invented.
 
 ## Intentional differences (rewrite)
 - Translated `product.template.name` writes always replace the JSON column
@@ -592,13 +654,48 @@ line ids, matching the other x2many read projections.
   other write surfaces rather than Odoo's `stock.group_stock_user` ACLs,
   `check_company` constraints and multi-company record rules.
 
+- `project.tags` CREATE(0) stores `name` as `{ en_US: value }` in the Prisma
+  Json column (as the read surface's `resolveTranslatedText` expects) and does
+  not generate Odoo's random `color` default `_get_default_color`
+  (`project_tags.py:13-14, 17-19`), nor maintain `project.tags.name` uniqueness
+  as a 400 (`project_tags__name_uniq` is enforced by the database).
+- `project.task` folded-stage `state: '1_done'` derivation is limited to the
+  stored `ProjectTaskType.fold` flag; Odoo's `write` also sets
+  `date_end` (`update_date_end`, `project_task.py:1496-1501`) and
+  `date_last_stage_update`, sends stage rating mail, triggers recurrence
+  `_inverse_state` (`project_task.py:455-458`) and recomputes dependency-driven
+  `state`/`is_closed` (`project_task.py:398-416`). None of those workflow side
+  effects, nor `_compute_stage_id`, `_compute_company_id`, `_compute_project_id`,
+  `_compute_partner_id` and `_compute_milestone_id` recomputation on related
+  field changes, are ported.
+- The `project.task` write surface does not port recurrence creation/next occurrences
+  (`project_task.py:1248-1253, 1366-1374`), sub-task propagation and
+  `display_in_project` computes (`:365-379, 1338-1342`), milestone validation
+  and sub-task propagation (`:1301-1342`), quick-creation `#tag`/`!` title
+  parsing (`:810-820`), `user_ids`/personal stages and `date_assign`
+  (`:1428-1433`), timesheets, mail followers/subscriptions and tracking
+  (`:1288-1483`), or portal/project-sharing ACLs, record rules and
+  `parent_id` self-parent guard (`:1106-1118, 1338`). Writes use the coarse
+  internal-user session policy shared by the other writable models.
+- `project.task.copy` duplicates only writable header scalars/many2ones;
+  Odoo's `copy_data` dependency reset, tag/user/child copying and
+  `_resolve_copied_dependencies` (`project_task.py:870-1015`) are not ported.
+- Relation commands are pre-validated for referenced related ids before any
+  command SQL (`checkRelatedIds`), so a CREATE(0) id cannot be referenced by a
+  later LINK/UPDATE/DELETE/SET command in the same list; Odoo's
+  `Many2many.write_batch` defers comodel create/delete until `flush()` and
+  allows such interleaving. It also skips CLEAR(5)/SET(6) unlinking in creation
+  mode (`allow_full_delete = not create`, `fields_relational.py:1053,
+  1100-1110`), whereas the rewrite executes commands sequentially in creation
+  mode too.
+
 ## Gaps
 - onchange beyond the five `res.partner` handlers: no computed/default fields
   other than `commercial_partner_id` and `is_company`, no x2many command
-  recomputation (`child_ids`, `category_id`), no required/domain/warning
+  recomputation (`child_ids`, `category_id`, `tag_ids`), no required/domain/warning
   changes, and no onchange handlers on other models.
 - x2many commands beyond `res.partner.category_id`,
-  `res.partner.child_ids`, `sale.order.order_line` and
+  `project.task.tag_ids`, `res.partner.child_ids`, `sale.order.order_line` and
   `purchase.order.order_line`: other one2many and many2many fields without a
   `stock.picking.move_line_ids`: other one2many and many2many fields without a
   `ModelWrites.one2many`/`ModelWrites.many2many` descriptor reject non-empty

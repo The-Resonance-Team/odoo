@@ -34,10 +34,10 @@ describe('callModel guards', () => {
     },
   );
 
-  test('onchange is served for every allow-listed model as an empty result', async () => {
+  test('onchange is served for every allow-listed model as a safe echo', async () => {
     expect(
       await callModel(prisma, { model: 'ir.ui.menu', method: 'onchange', args: [{}, [], {}] }),
-    ).toEqual({});
+    ).toEqual({ value: {}, warning: false });
   });
 
   const servedWriteArgs: Record<string, unknown[]> = {

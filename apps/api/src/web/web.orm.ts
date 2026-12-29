@@ -365,9 +365,16 @@ export async function callModel(
         ? args[0].filter((v): v is string => typeof v === 'string')
         : [];
       const out: Record<string, unknown> = {};
+      const writes = descriptor.writes;
       for (const name of names) {
         const field = descriptor.fields[name];
         if (!field) continue;
+        const column = writes?.columns[name] ?? writes?.many2one[name];
+        if (column !== undefined && writes && Object.hasOwn(writes.defaults, column)) {
+          const value = writes.defaults[column];
+          out[name] = typeof value === 'bigint' ? Number(value) : (value ?? false);
+          continue;
+        }
         if (field.type === 'boolean') out[name] = false;
         else if (field.type === 'integer' || field.type === 'float' || field.type === 'monetary')
           out[name] = 0;

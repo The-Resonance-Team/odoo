@@ -2,6 +2,8 @@ import { PrismaService } from '@odoo/pkg-db';
 
 import { resolveTranslatedText } from '../common/translated-text';
 
+import { pickingFields, pickingWrites } from './web.writes.stock-picking';
+
 import type { ModelDescriptor } from './web.models';
 import type { OrmRecord } from './web.types';
 
@@ -13,73 +15,16 @@ function odooDateTime(date: Date | null | undefined): string | false {
 }
 
 /**
- * stock.picking (stock/models/stock_picking.py), minimal read surface served
- * from the StockPicking table. The field set is the header fields the webclient
- * reads for list/form views; writes and computed business methods are out of scope.
+ * stock.picking (stock/models/stock_picking.py), served from the StockPicking
+ * table. The header fields and the move_line_ids relation are the fields the
+ * webclient reads for list/form views; workflow buttons, reservations and
+ * quant/lot effects are out of scope.
  */
 export const pickingModel: ModelDescriptor = {
   model: 'stock.picking',
   order: 'priority desc, scheduled_date asc, id desc',
-  fields: {
-    id: { type: 'integer', string: 'ID' },
-    name: { type: 'char', string: 'Reference' },
-    display_name: { type: 'char', string: 'Display Name' },
-    origin: { type: 'char', string: 'Source Document' },
-    state: {
-      type: 'selection',
-      string: 'Status',
-      selection: [
-        ['draft', 'Draft'],
-        ['waiting', 'Waiting Another Operation'],
-        ['confirmed', 'Waiting'],
-        ['assigned', 'Ready'],
-        ['done', 'Done'],
-        ['cancel', 'Cancelled'],
-      ],
-    },
-    move_type: {
-      type: 'selection',
-      string: 'Shipping Policy',
-      selection: [
-        ['direct', 'As soon as possible, with back orders'],
-        ['one', 'When all products are ready'],
-      ],
-    },
-    priority: {
-      type: 'selection',
-      string: 'Priority',
-      selection: [
-        ['0', 'Normal'],
-        ['1', 'Urgent'],
-      ],
-    },
-    scheduled_date: { type: 'datetime', string: 'Scheduled Date' },
-    date_deadline: { type: 'datetime', string: 'Deadline' },
-    date_done: { type: 'datetime', string: 'Date of Transfer' },
-    partner_id: { type: 'many2one', string: 'Contact', relation: 'res.partner' },
-    company_id: { type: 'many2one', string: 'Company', relation: 'res.company' },
-    user_id: { type: 'many2one', string: 'Responsible', relation: 'res.users' },
-    picking_type_id: {
-      type: 'many2one',
-      string: 'Operation Type',
-      relation: 'stock.picking.type',
-      required: true,
-    },
-    location_id: {
-      type: 'many2one',
-      string: 'Source Location',
-      relation: 'stock.location',
-      required: true,
-    },
-    location_dest_id: {
-      type: 'many2one',
-      string: 'Destination Location',
-      relation: 'stock.location',
-      required: true,
-    },
-    backorder_id: { type: 'many2one', string: 'Back Order of', relation: 'stock.picking' },
-    is_locked: { type: 'boolean', string: 'Is Locked' },
-  },
+  fields: pickingFields,
+  writes: pickingWrites,
   async load(prisma: PrismaService, ids?: readonly bigint[]): Promise<Map<bigint, OrmRecord>> {
     const rows = await prisma.client.stockPicking.findMany({
       where: ids === undefined ? {} : { id: { in: [...ids] } },
@@ -87,6 +32,7 @@ export const pickingModel: ModelDescriptor = {
         id: true,
         name: true,
         origin: true,
+        note: true,
         state: true,
         moveType: true,
         priority: true,
@@ -101,6 +47,10 @@ export const pickingModel: ModelDescriptor = {
         location: { select: { id: true, name: true, completeName: true } },
         locationDest: { select: { id: true, name: true, completeName: true } },
         backorder: { select: { id: true, name: true } },
+        moveLines: {
+          select: { id: true },
+          orderBy: [{ id: 'asc' }],
+        },
       },
       orderBy: [{ priority: 'desc' }, { scheduledDate: 'asc' }, { id: 'desc' }],
     });
@@ -115,6 +65,7 @@ export const pickingModel: ModelDescriptor = {
           name: row.name ?? '',
           display_name: row.name ?? '',
           origin: row.origin ?? false,
+          note: row.note ?? false,
           state: row.state ?? false,
           move_type: row.moveType,
           priority: row.priority ?? '0',
@@ -131,6 +82,7 @@ export const pickingModel: ModelDescriptor = {
             ? [Number(row.backorder.id), row.backorder.name ?? '']
             : false,
           is_locked: row.isLocked ?? false,
+          move_line_ids: (row.moveLines ?? []).map((line) => Number(line.id)),
         };
         return [row.id, record] as const;
       }),

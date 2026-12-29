@@ -57,6 +57,7 @@ export const ROUTED_MODELS: readonly string[] = [
   'resource.calendar',
   'sale.order',
   'sale.order.line',
+  'stock.move.line',
   'stock.picking',
   'uom.uom',
 ];
@@ -77,6 +78,7 @@ export const WRITABLE_MODELS: readonly string[] = [
   'res.partner.industry',
   'purchase.order',
   'sale.order',
+  'stock.picking',
 ];
 
 /** The write methods of the generic surface (apps/api/src/web/web.orm.ts). */

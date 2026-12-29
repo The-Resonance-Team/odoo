@@ -51,9 +51,13 @@ export async function applyOne2ManyCommands(
         for (const parentId of parentIds) {
           // Odoo's CREATE(0) sets the inverse field to the parent, overriding
           // any inverse value supplied in the command's values dict.
+          const derived = relation.createDefaults
+            ? // eslint-disable-next-line no-await-in-loop -- created rows depend on command order
+              await relation.createDefaults(tx, parentId, values)
+            : {};
           // eslint-disable-next-line no-await-in-loop -- created rows depend on command order
           await target.create({
-            data: { ...relation.target.defaults, ...values, [inverse]: parentId },
+            data: { ...relation.target.defaults, ...derived, ...values, [inverse]: parentId },
             select: { id: true },
           });
         }

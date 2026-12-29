@@ -55,6 +55,7 @@ export const partnerModel: ModelDescriptor = {
     lang: { type: 'selection', string: 'Language' },
     tz: { type: 'selection', string: 'Timezone' },
     color: { type: 'integer', string: 'Color Index' },
+    category_id: { type: 'many2many', string: 'Tags', relation: 'res.partner.category' },
   },
   async load(prisma: PrismaService, ids?: readonly bigint[]): Promise<Map<bigint, OrmRecord>> {
     const rows = await prisma.client.partner.findMany({
@@ -84,6 +85,12 @@ export const partnerModel: ModelDescriptor = {
         language: true,
         timezone: true,
         color: true,
+        categories: {
+          select: {
+            categoryId: true,
+            category: { select: { id: true } },
+          },
+        },
       },
       orderBy: [{ completeName: 'asc' }, { id: 'asc' }],
     });
@@ -134,6 +141,9 @@ export const partnerModel: ModelDescriptor = {
           lang: row.language ?? false,
           tz: row.timezone ?? false,
           color: row.color ?? false,
+          category_id: (row.categories ?? []).map((edge) =>
+            Number(edge.category?.id ?? edge.categoryId),
+          ),
         };
         return [row.id, record] as const;
       }),

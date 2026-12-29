@@ -67,8 +67,32 @@ export async function syncPartnerComputes(tx: WriteClient, ids: readonly bigint[
 }
 
 /**
+ * res.partner.category (res_partner.py): the comodel of res.partner.category_id.
+ * Its values are used by many2many CREATE(0) and UPDATE(1) commands.
+ * Odoo 20: ResPartnerCategory.name (translated, required), color, active,
+ * parent_id; active defaults to true.
+ */
+const partnerCategoryTarget = {
+  prismaModel: 'partnerCategory',
+  fields: {
+    id: { type: 'integer', string: 'ID' },
+    name: { type: 'char', string: 'Name', required: true },
+    display_name: { type: 'char', string: 'Display Name' },
+    color: { type: 'integer', string: 'Color Index' },
+    active: { type: 'boolean', string: 'Active' },
+    parent_id: { type: 'many2one', string: 'Category', relation: 'res.partner.category' },
+  },
+  columns: { name: 'name', color: 'color', active: 'active' },
+  many2one: { parent_id: 'parentId' },
+  defaults: { active: true },
+};
+
+/**
  * res.partner (res_partner.py) writes: the columns the read surface projects,
- * plus the stored complete_name and commercial_partner_id computes.
+ * the category_id many2many relation, and the stored complete_name and
+ * commercial_partner_id computes.
+ * Odoo 20: category_id = fields.Many2many('res.partner.category',
+ * column1='partner_id', column2='category_id', string='Tags').
  */
 export const partnerWrites: ModelWrites = {
   prismaModel: 'partner',
@@ -97,6 +121,14 @@ export const partnerWrites: ModelWrites = {
     company_id: 'companyId',
   },
   defaults: { type: 'contact', active: true, isCompany: false, color: 0 },
+  many2many: {
+    category_id: {
+      joinModel: 'partnerCategoryMember',
+      joinParentColumn: 'partnerId',
+      joinRelatedColumn: 'categoryId',
+      target: partnerCategoryTarget,
+    },
+  },
   afterCreate: (tx, id) => syncPartnerComputes(tx, [id]),
   afterWrite: syncPartnerComputes,
 };

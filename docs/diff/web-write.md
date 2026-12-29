@@ -2,12 +2,16 @@
 
 The webclient's write methods on the allow-listed models, served through
 `/web/dataset/call_kw` by `apps/api/src/web/web.writes.ts` (engine),
-`web.writes.values.ts` (value validation and conversion) and
-`web.writes.partner.ts` (the `res.partner` mapping and stored computes).
+`web.writes.values.ts` (value validation and conversion),
+`web.x2many.ts` (x2many command parser), `web.writes.relations.ts`
+(relation command execution) and `web.writes.partner.ts` (the `res.partner`
+mapping, `category_id` relation descriptor and stored computes).
 The Odoo 20 sources are `odoo/orm/models.py` (create, write, unlink,
-name_create) and `addons/web/models/models.py` (web_save, web_unlink,
-onchange); the pinned source is `odoo-old`. The read projection these
-methods return through is documented in [Web client bootstrap](web-bootstrap.md).
+name_create), `odoo/orm/commands.py` (Command IntEnum),
+`odoo/orm/fields_relational.py` (Many2many.write_batch) and
+`addons/web/models/models.py` (web_save, web_unlink, onchange); the pinned
+source is `odoo-old`. The read projection these methods return through is
+documented in [Web client bootstrap](web-bootstrap.md).
 
 ## Method mapping
 
@@ -19,6 +23,7 @@ methods return through is documented in [Web client bootstrap](web-bootstrap.md)
 | `web/models.py:309 web_unlink` | `web.writes.unlink` | Served; Odoo's per-record FK pinpointing is not ported |
 | `models.py:name_create` | `web.writes.nameCreate` | Served: creates `{name}` and returns `[id, display_name]` |
 | `models.py:copy` (minimal) | `web.writes.copy` | Served: duplicates writable scalar/many2one fields, optional defaults; no x2many/copy_data semantics |
+| `commands.py:Command` + `fields_relational.py:Many2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.category_id`: commands 0-6 applied in the parent write transaction |
 | `web/models.py:192 web_save` | `web.writes.webSave` | Served: creates when ids is empty, writes otherwise, then projects `web_read(specification)` in the same transaction |
 | `web/models.py:2236 onchange` | `web.orm.callModel` | Minimal safe echo: returns `{ value, warning: false }` for known writable scalar/many2one input values; no recomputation |
 | `web/models.py:281 web_save_multi` | - | Not served: 400 |
@@ -37,15 +42,23 @@ name, email, phone, street, street2, zip (postalCode), city, vat
 (taxIdentifier), website, function (jobTitle), lang (language), tz (timezone),
 color, type, active and is_company to their scalar columns, and country_id
 (countryId), state_id (regionId), parent_id (parentId) and company_id
-(companyId) to their foreign keys.
+(companyId) to their foreign keys. `category_id` is declared in
+`ModelWrites.many2many` as a relation over `PartnerCategoryMember`
+(partnerId, categoryId) and `PartnerCategory`. The read surface in
+`web.models.partner.ts` exposes `category_id` as a many2many list of ids,
+projected from `Partner.categories -> PartnerCategoryMember ->
+PartnerCategory` (Odoo 20: `odoo/addons/base/models/res_partner.py:343`,
+`fields.Many2many('res.partner.category', column1='partner_id',
+column2='category_id', string='Tags')`).
 
 ## Verified against Odoo 20
 - Values are validated before any SQL: an unknown field, a field that is not
   writable, a wrong scalar type (char/text string, boolean boolean, integer
   integer, selection one of its values) or a bad many2one (false/null clears,
   a number id or `[id, name]` sets, anything else fails) is a 400, never a
-  silent drop. x2many values are a 400. Required fields (field metadata
-  `required`) must be present on create.
+  silent drop. Required fields (field metadata `required`) must be present on
+  create. Unsupported x2many commands and fields without relation metadata are
+  explicit 400s (see below).
 - Access follows the session access flags: a missing session or the public
   user is a 403; a `policy: 'admin'` model also needs `is_admin` and a
   `policy: 'system'` model needs `is_system` (`session.access.ts`).
@@ -56,6 +69,23 @@ color, type, active and is_company to their scalar columns, and country_id
   its result from that same transaction.
 - `name_create` returns the `display_name` the read surface computes, not the
   raw name.
+- `res.partner.category_id` accepts Odoo's 3-element command tuples
+  (`odoo/orm/commands.py:Command`): `0` create one `res.partner.category`
+  and link it, `1` update the comodel record, `2` delete the comodel record
+  and remove its relation, `3` unlink the relation, `4` link an existing
+  category, `5` clear all relations, `6` replace all relations with the given
+  ids. Validation uses `web.x2many.ts` and the comodel field map, rejects
+  malformed tuples, bad ids, unknown fields/values and missing related ids with
+  400, and runs all commands in the same interactive transaction as the parent
+  create/write (`web.writes.ts:inTransaction`). `create`, `write` and
+  `web_save` share this path; `web_save` projects `category_id` from that
+  same transaction. Commands on `write` apply to every target partner id,
+  matching `Many2many.write_batch` in
+  `odoo/orm/fields_relational.py:1456-1585`.
+- `fields_get` describes `category_id` as
+  `{type: 'many2many', string: 'Tags', relation: 'res.partner.category'}`;
+  reads project a list of numeric category ids, the same convention as the
+  other many2many fields in `apps/api/src/web/web.models.*.ts`.
 
 ## Intentional differences (rewrite)
 - The complete-name formula is the simplified parent-complete-name path
@@ -67,6 +97,22 @@ color, type, active and is_company to their scalar columns, and country_id
   only refresh the records written.
 - `web_save` does not process pending attachments, `next_id` or the offline
   replay values; its ids, values and specification are the only inputs.
+- Many2many commands are applied sequentially inside the transaction, whereas
+  Odoo's `Many2many.write_batch` defers comodel `create` and `delete`
+  until after the relation mutations of the command list. Command sequences
+  that interleave CREATE(0)/DELETE(2) with CLEAR(5)/SET(6) can therefore order
+  their side effects differently.
+- Command 2 (DELETE) removes the join rows for the written parent ids and then
+  deletes the `PartnerCategory` row. Odoo may refuse to delete a category
+  that is still linked to other partners; here `PartnerCategoryMember` has
+  `onDelete: Cascade`, so deleting a category removes every partner's link to
+  it. Command 1 (UPDATE) writes comodel values without changing the relation,
+  as in Odoo's `Many2many.write_batch`.
+- CREATE(0) on `res.partner.category` applies `name`, `color`, `active`
+  (default true) and `parent_id`, storing the translated `name` as a plain
+  string in the JSON column; Odoo also generates a random default `color`,
+  maintains `parent_path`, and computes `display_name` from the parent
+  chain. `copy` still skips x2many fields (no relation duplication).
 
 ## Gaps
 - onchange recomputation: `onchange` echoes sanitized incoming values for known
@@ -75,8 +121,13 @@ color, type, active and is_company to their scalar columns, and country_id
   warnings, or x2many command values. Unknown/x2many/non-writable fields are
   ignored; invalid scalar/many2one values are rejected with 400. Odoo's first call
   also returns the view's field values.
-- x2many commands: one2many and many2many values are rejected (400), so no
-  create/update/link/unlink/set commands are applied.
+- x2many commands beyond `res.partner.category_id`: one2many fields and
+  many2many fields without a `ModelWrites.many2many` descriptor reject
+  non-empty command lists with 400; empty lists are no-ops. Odoo also accepts
+  bare id lists, recordsets and `false`/`null` as shorthand for SET/CLEAR,
+  while this parser requires explicit 3-element tuples. Comodel access rights,
+  record rules, comodel domains, onchange command recomputation and Odoo's
+  category `display_name` are not applied to command values.
 - pending attachments in web_save: the `PENDING_ATTACHMENTS_KEY` context
   attachments are neither checked nor bound to the saved record.
 - next_id: `web_save` ignores Odoo's optional `next_id` argument.

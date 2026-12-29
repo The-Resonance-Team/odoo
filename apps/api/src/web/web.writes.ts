@@ -4,10 +4,19 @@ import type { PrismaService } from '@odoo/pkg-db';
 import { accessFlagsOf } from '../session/session.access';
 
 import { webRead } from './web.orm.reads';
-import { checkRequired, createValues, idList, recordValues, writeData } from './web.writes.values';
+import { copyValues } from './web.writes.copy';
+import { applyWriteRelations } from './web.writes.relations';
+import {
+  checkRequired,
+  createValues,
+  idList,
+  recordValues,
+  splitWriteValues,
+} from './web.writes.values';
 
 import type { ModelDescriptor } from './web.models';
 import type { OrmRecord } from './web.types';
+import type { Many2ManyWrites } from './web.writes.relations';
 
 /** A Prisma client or transaction client, addressed by delegate name. */
 export type WriteClient = Record<string, unknown>;
@@ -16,8 +25,9 @@ export type WriteClient = Record<string, unknown>;
 export type WritePolicy = 'internal' | 'admin' | 'system';
 
 /**
- * The write surface of one Odoo model: the Odoo field to Prisma column maps
- * and the hooks that keep stored computed columns in sync.
+ * The write surface of one Odoo model: the Odoo field to Prisma column maps,
+ * the declarative x2many relations, and the hooks that keep stored computed
+ * columns in sync.
  */
 export interface ModelWrites {
   /** The Prisma delegate name, e.g. 'partner'. */
@@ -28,6 +38,8 @@ export interface ModelWrites {
   readonly many2one: Readonly<Record<string, string>>;
   /** Prisma column values applied on create, before the client values. */
   readonly defaults: Readonly<Record<string, unknown>>;
+  /** Odoo many2many field -> relation descriptor. Fields absent here reject commands. */
+  readonly many2many?: Readonly<Record<string, Many2ManyWrites>>;
   /** Maintains the stored computes of a created record, in its transaction. */
   readonly afterCreate?: (tx: WriteClient, id: bigint) => Promise<void>;
   /** Maintains the stored computes of written records, in their transaction. */
@@ -112,9 +124,13 @@ async function createIn(
 ): Promise<bigint> {
   const raw = createValues(values);
   checkRequired(descriptor, raw);
-  const data = { ...writes.defaults, ...writeData(descriptor, writes, raw) };
-  const row = await delegateOf(tx, writes).create({ data, select: { id: true } });
+  const { data, relations } = splitWriteValues(descriptor, writes, raw);
+  const row = await delegateOf(tx, writes).create({
+    data: { ...writes.defaults, ...data },
+    select: { id: true },
+  });
   if (writes.afterCreate !== undefined) await writes.afterCreate(tx, row.id);
+  await applyWriteRelations(tx, [row.id], descriptor.model, relations);
   return row.id;
 }
 
@@ -125,10 +141,12 @@ async function writeIn(
   ids: readonly bigint[],
   values: unknown,
 ): Promise<void> {
-  const data = writeData(descriptor, writes, recordValues(values));
-  if (Object.keys(data).length === 0) return;
-  await delegateOf(tx, writes).updateMany({ where: { id: { in: [...ids] } }, data });
+  const { data, relations } = splitWriteValues(descriptor, writes, recordValues(values));
+  const hasData = Object.keys(data).length > 0;
+  if (!hasData && relations.length === 0) return;
+  if (hasData) await delegateOf(tx, writes).updateMany({ where: { id: { in: [...ids] } }, data });
   if (writes.afterWrite !== undefined) await writes.afterWrite(tx, ids);
+  await applyWriteRelations(tx, ids, descriptor.model, relations);
 }
 
 /**
@@ -199,45 +217,6 @@ export async function nameCreate(
     const displayName = records.get(id)?.display_name;
     return [Number(id), typeof displayName === 'string' ? displayName : name];
   });
-}
-
-/** Pick source field values that are safe to duplicate through create(). */
-function copyValues(
-  descriptor: ModelDescriptor,
-  writes: ModelWrites,
-  source: Record<string, unknown>,
-  defaults: Record<string, unknown>,
-): Record<string, unknown> {
-  const values: Record<string, unknown> = {};
-  for (const [name, field] of Object.entries(descriptor.fields)) {
-    if (name === 'id' || name === 'display_name') continue;
-    if (field.type === 'one2many' || field.type === 'many2many') continue;
-    if (field.readonly === true) continue;
-    const column = writes.columns[name] ?? writes.many2one[name];
-    if (column === undefined) continue;
-    if (!(name in source)) continue;
-    const value = source[name];
-    if (field.type === 'many2one') {
-      values[name] = value;
-    } else if (field.type === 'boolean') {
-      if (typeof value === 'boolean') values[name] = value;
-    } else if (field.type === 'integer') {
-      if (typeof value === 'number' && Number.isInteger(value)) values[name] = value;
-    } else if (
-      field.type === 'char' ||
-      field.type === 'text' ||
-      field.type === 'html' ||
-      field.type === 'selection'
-    ) {
-      if (typeof value === 'string') values[name] = value;
-    } else {
-      // float/date/datetime etc. are not writable by writeData today; skip.
-    }
-  }
-  for (const [name, value] of Object.entries(defaults)) {
-    values[name] = value;
-  }
-  return values;
 }
 
 /**

@@ -2,8 +2,11 @@ import { BadRequestException } from '@nestjs/common';
 
 import { describeX2ManyCommand, isNoOpX2ManyCommands, parseX2ManyCommands } from './web.x2many';
 
+import type { FieldMap } from './web.fields';
 import type { ModelDescriptor } from './web.models';
 import type { ModelWrites } from './web.writes';
+import type { Many2ManyWrites, RelationTargetWrites } from './web.writes.relations';
+import type { X2ManyCommand } from './web.x2many';
 
 /** An id list argument: positive integer ids only, deduplicated. */
 export function idList(value: unknown): bigint[] {
@@ -39,7 +42,7 @@ export function createValues(value: unknown): Record<string, unknown> {
 
 /** One scalar field value, checked against the Odoo field metadata. */
 function scalarValue(
-  descriptor: ModelDescriptor,
+  model: string,
   name: string,
   field: {
     readonly type: string;
@@ -47,7 +50,7 @@ function scalarValue(
   },
   value: unknown,
 ): unknown {
-  const label = `${descriptor.model}.${name}`;
+  const label = `${model}.${name}`;
   switch (field.type) {
     case 'char':
     case 'text':
@@ -78,7 +81,7 @@ function scalarValue(
 }
 
 /** many2one values: false/null clears, an id or [id, name] sets the FK. */
-function many2oneValue(descriptor: ModelDescriptor, name: string, value: unknown): bigint | null {
+function many2oneValue(model: string, name: string, value: unknown): bigint | null {
   if (value === false || value === null || value === undefined) return null;
   if (typeof value === 'number' && Number.isSafeInteger(value) && value > 0) return BigInt(value);
   if (
@@ -89,38 +92,103 @@ function many2oneValue(descriptor: ModelDescriptor, name: string, value: unknown
   ) {
     return BigInt(value[0]);
   }
-  throw new BadRequestException(`${descriptor.model}.${name} expects an id, [id, name] or false`);
+  throw new BadRequestException(`${model}.${name} expects an id, [id, name] or false`);
+}
+
+/** One validated relation mutation, ready to apply inside the write transaction. */
+export interface RelationMutation {
+  readonly field: string;
+  readonly relation: Many2ManyWrites;
+  readonly commands: readonly X2ManyCommand[];
+}
+
+/** Validates command values against the comodel's field/column maps. */
+export function relatedWriteData(
+  target: RelationTargetWrites,
+  values: Record<string, unknown>,
+  label: string,
+): Record<string, unknown> {
+  const data: Record<string, unknown> = {};
+  for (const [name, value] of Object.entries(values)) {
+    const field = target.fields[name];
+    if (field === undefined) {
+      throw new BadRequestException(`${label} has no field ${name}`);
+    }
+    if (field.type === 'one2many' || field.type === 'many2many') {
+      throw new BadRequestException(
+        `${label}.${name}: ${field.type} values are not supported in relation commands`,
+      );
+    }
+    const column = target.columns[name] ?? target.many2one?.[name];
+    if (column === undefined) {
+      throw new BadRequestException(`${label}.${name} is not writable by the rewrite model API`);
+    }
+    data[column] =
+      field.type === 'many2one'
+        ? many2oneValue(label, name, value)
+        : scalarValue(label, name, field, value);
+  }
+  return data;
+}
+
+/** Validates one parsed command before any SQL is executed. */
+function validateRelationCommand(
+  command: X2ManyCommand,
+  relation: Many2ManyWrites,
+  label: string,
+): void {
+  const target = relation.target;
+  const targetLabel = `${target.prismaModel} values for ${label}`;
+  switch (command.type) {
+    case 'create':
+      checkRequiredFields(target.fields, command.values, targetLabel);
+      relatedWriteData(target, command.values, targetLabel);
+      return;
+    case 'update':
+      relatedWriteData(target, command.values, targetLabel);
+      return;
+    case 'delete':
+    case 'unlink':
+    case 'link':
+    case 'clear':
+    case 'set':
+      return;
+    default: {
+      const neverCommand: never = command;
+      throw new BadRequestException(`${label}: unsupported command ${String(neverCommand)}`);
+    }
+  }
 }
 
 /**
- * Validates and normalizes an x2many field value. Commands are parsed for
- * validation, but applying them requires relation-table metadata the generic
- * write path does not have. An empty command list is a no-op and is accepted.
+ * Validates Odoo values and converts them to Prisma column values plus
+ * many2many relation mutations. All validation happens before any SQL.
  */
-function x2manyValue(descriptor: ModelDescriptor, name: string, value: unknown): void {
-  const label = `${descriptor.model}.${name}`;
-  const commands = parseX2ManyCommands(value, label);
-  if (isNoOpX2ManyCommands(commands)) return;
-  const described = commands.map(describeX2ManyCommand).join(', ');
-  throw new BadRequestException(
-    `${label}: x2many command(s) ${described} are not supported yet (requires relation-table metadata)`,
-  );
-}
-
-/** Validates Odoo values and converts them to Prisma column values. */
-export function writeData(
+export function splitWriteValues(
   descriptor: ModelDescriptor,
   writes: ModelWrites,
   values: Record<string, unknown>,
-): Record<string, unknown> {
+): { readonly data: Record<string, unknown>; readonly relations: readonly RelationMutation[] } {
   const data: Record<string, unknown> = {};
+  const relations: RelationMutation[] = [];
   for (const [name, value] of Object.entries(values)) {
     const field = descriptor.fields[name];
     if (field === undefined) {
       throw new BadRequestException(`${descriptor.model} has no field ${name}`);
     }
     if (field.type === 'one2many' || field.type === 'many2many') {
-      x2manyValue(descriptor, name, value);
+      const label = `${descriptor.model}.${name}`;
+      const commands = parseX2ManyCommands(value, label);
+      if (isNoOpX2ManyCommands(commands)) continue;
+      const relation = field.type === 'many2many' ? writes.many2many?.[name] : undefined;
+      if (relation === undefined) {
+        const described = commands.map(describeX2ManyCommand).join(', ');
+        throw new BadRequestException(
+          `${label}: x2many command(s) ${described} are not supported yet (requires relation-table metadata)`,
+        );
+      }
+      for (const command of commands) validateRelationCommand(command, relation, label);
+      relations.push({ field: name, relation, commands });
       continue;
     }
     const column = writes.columns[name] ?? writes.many2one[name];
@@ -131,19 +199,37 @@ export function writeData(
     }
     data[column] =
       field.type === 'many2one'
-        ? many2oneValue(descriptor, name, value)
-        : scalarValue(descriptor, name, field, value);
+        ? many2oneValue(descriptor.model, name, value)
+        : scalarValue(descriptor.model, name, field, value);
   }
-  return data;
+  return { data, relations };
+}
+
+/** Validates Odoo values and converts them to Prisma column values. */
+export function writeData(
+  descriptor: ModelDescriptor,
+  writes: ModelWrites,
+  values: Record<string, unknown>,
+): Record<string, unknown> {
+  return splitWriteValues(descriptor, writes, values).data;
+}
+
+/** Odoo's required fields: the client must send them on create. */
+export function checkRequiredFields(
+  fields: FieldMap,
+  values: Record<string, unknown>,
+  model: string,
+): void {
+  for (const [name, field] of Object.entries(fields)) {
+    if (field.required === true && !(name in values)) {
+      throw new BadRequestException(`${model}.${name} is required`);
+    }
+  }
 }
 
 /** Odoo's required fields: the client must send them on create. */
 export function checkRequired(descriptor: ModelDescriptor, values: Record<string, unknown>): void {
-  for (const [name, field] of Object.entries(descriptor.fields)) {
-    if (field.required === true && !(name in values)) {
-      throw new BadRequestException(`${descriptor.model}.${name} is required`);
-    }
-  }
+  checkRequiredFields(descriptor.fields, values, descriptor.model);
 }
 
 /**
@@ -170,10 +256,10 @@ export function sanitizeOnchangeValues(
     const column = writes.columns[name] ?? writes.many2one[name];
     if (column === undefined) continue;
     if (field.type === 'many2one') {
-      const id = many2oneValue(descriptor, name, value);
+      const id = many2oneValue(descriptor.model, name, value);
       out[name] = id === null ? false : Number(id);
     } else {
-      out[name] = scalarValue(descriptor, name, field, value);
+      out[name] = scalarValue(descriptor.model, name, field, value);
     }
   }
   return out;

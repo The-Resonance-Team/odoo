@@ -1,9 +1,13 @@
-import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Query, Res } from '@nestjs/common';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { Authenticate, CurrentUser, Public } from '@nestjs/authentication';
 import { Can } from '@nestjs/authorization';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 
 import { WebService } from './web.service';
+
+import type { NodeResponse } from '@nestjs/platform-node';
 
 import type { BreadcrumbAction, CallKwBody } from './web.types';
 
@@ -29,6 +33,19 @@ function userIdOf(user: Record<string, unknown> | null): bigint | undefined {
 @Controller('web')
 export class WebController {
   constructor(private readonly web: WebService) {}
+
+  // Odoo 20: addons/web/controllers/webmanifest.py:87 service_worker().
+  // The backend registers /web/service-worker.js with scope /odoo on boot.
+  @Public()
+  @Can.Anyone()
+  @Get('service-worker.js')
+  @ApiOperation({ summary: "Odoo's backend PWA service worker" })
+  serviceWorker(@Res() response: NodeResponse): void {
+    const source = readFileSync(resolve(process.cwd(), '../web/web/service_worker.js'));
+    response.setHeader('Content-Type', 'text/javascript');
+    response.setHeader('Service-Worker-Allowed', '/odoo');
+    response.end(source);
+  }
 
   // Optional authentication: the menu tree is filtered by the session user's
   // roles when a cookie is present, and stays the anonymous tree otherwise.

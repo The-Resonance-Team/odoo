@@ -57,6 +57,35 @@ function classicScripts(appRoot: string): Plugin {
  * and the vendored OWL bundle. Vite resolves both; everything else is native
  * ESM. The XML templates are registered at runtime by src/templates-registry.js.
  */
+
+/**
+ * Odoo's copied CSS references static assets at /web/static/src/... while this
+ * checkout serves the same files under apps/web/web/. Map the legacy paths in
+ * dev so fonts and images resolve to real bytes instead of the SPA fallback.
+ */
+function odooStaticPaths(appRoot: string): Plugin {
+  return {
+    name: 'odoo-static-paths',
+    configureServer(server) {
+      server.middlewares.use('/web/static/src', (request, response, next) => {
+        const url = (request.url ?? '').split('?')[0];
+        const relative = decodeURIComponent(url).replace(/^\/+/, '');
+        const file = resolve(appRoot, relative);
+        if (!file.startsWith(resolve(appRoot) + '/')) return next();
+        try {
+          const bytes = readFileSync(file);
+          if (file.endsWith('.woff2')) response.setHeader('Content-Type', 'font/woff2');
+          else if (file.endsWith('.woff')) response.setHeader('Content-Type', 'font/woff');
+          else if (file.endsWith('.css')) response.setHeader('Content-Type', 'text/css');
+          response.end(bytes);
+        } catch {
+          next();
+        }
+      });
+    },
+  };
+}
+
 export default defineConfig({
   root,
   publicDir: false,
@@ -66,7 +95,7 @@ export default defineConfig({
       { find: '@odoo/owl', replacement: resolve(root, 'vendor/owl/index.js') },
     ],
   },
-  plugins: [classicScripts(root)],
+  plugins: [odooStaticPaths(resolve(root, 'web')), classicScripts(root)],
   css: {
     preprocessorOptions: {
       scss: {
@@ -115,6 +144,7 @@ export default defineConfig({
       '/web/dataset/call_kw': 'http://127.0.0.1:3000',
       // <img> sources are loaded by the browser, not by the route registry.
       '/web/image': 'http://127.0.0.1:3000',
+      '/web/service-worker.js': 'http://127.0.0.1:3000',
       '/web/session/authenticate': 'http://127.0.0.1:3000',
       '/web/session/logout': 'http://127.0.0.1:3000',
       '/web/session/get_session_info': 'http://127.0.0.1:3000',

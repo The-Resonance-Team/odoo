@@ -72,3 +72,36 @@ case): `tax-totals-012` (excluded taxes, several lines), `tax-totals-019`
 `repartition-041` (included refund tax line), `tags-000` (tags) and
 `fpos-map-tax-001` (fiscal position). `bun check`, `bun lint` and
 `bun run lint:boundaries` are green.
+
+## Minimal web read surface
+
+Source: Odoo 20 at `67611077d3ee`,
+`addons/account/models/account_move_line.py:23-180,280-292,386-404,448-454,2403-2425`,
+and `account_move.py:138-150`. The schema source is
+`packages/pkg-db/prisma/models/account/account.prisma`, model `AccountMoveLine`.
+The adapter is `apps/api/src/web/web.models.account-move-line.ts`.
+
+| Surface | Status | Evidence and limits |
+| --- | --- | --- |
+| Stored read fields | Partial | Exposes `id`, `name`, `display_name`, `move_id`, `move_name`, `journal_id`, `company_id`, `company_currency_id`, `currency_id`, `account_id`, `partner_id`, `date`, `invoice_date`, `date_maturity`, `ref`, `sequence`, `parent_state`, `display_type`, `debit`, `credit`, `balance`, `amount_currency`, `amount_residual`, `amount_residual_currency` and `reconciled`. No accounting computes run; stored amounts and states are returned as-is. |
+| Default order | Source-verified | `date desc, move_name desc, id`, from `_order`; tested through `search_read`, including the ascending ID tie-break and pagination. |
+| Wire values | Source-mapped | BigInt IDs become numbers; many2one fields return `[id, label]` or `false`; dates return `YYYY-MM-DD` or `false`; Decimal amounts become numbers with zero for SQL NULL. This does not establish precision parity for arbitrary Decimal values or IDs outside JavaScript's safe-integer range. |
+| `display_name` | Partial | Uses `_format_aml_name` for the stored description, reference and move name, including duplicate/slash suppression and the English `Draft Entry` fallback. The product-display-name fallback and translated fallback text are not served. |
+| Relation labels | Intentional difference | Uses stored move, company and partner names, translated journal/account names through the existing English-first resolver, and currency codes. Odoo's account-code/company context, partner commercial formatting and other co-model display-name overrides are not applied. |
+| Metadata | Partial | Source field types, core state/display-type selections and required flags are exposed through `fields_get`; inherited fields, addon selections and full monetary metadata are not covered. |
+| Generic web methods | Partial | The existing read/search/field/specification/group engines serve this descriptor. The focused tests cover `read`, `fields_get`, `search_read` and nested `web_read`; they do not verify every generic method against a running Odoo instance. |
+| Writes | Intentionally not served | No `writes` descriptor. Direct generic writes fail as read-only; frontend write calls stay on the legacy transport. |
+
+`apps/web/src/core/network/routes.ts` adds only this model to `ROUTED_MODELS`;
+it does not expose `account.move`, `account.account` or `account.journal` as
+independent read models. The frontend's generic no-op `onchange` route is
+inherited, as documented in [Web write surface](web-write.md).
+
+The existing web read limits still apply: domains and pagination are handled
+in memory after loading rows; there are no Odoo ACL or multi-company record
+rules here. Complete account views, product/tax/x2many fields and accounting
+actions are out of scope. Full runtime and authorization parity remain unknown.
+
+Focused evidence: `apps/api/src/web/web.models.account-move-line.spec.ts`
+and `apps/web/tests/routes.test.ts`. These tests use a fake Prisma delegate;
+they do not claim a database-backed or browser-level accounting workflow.

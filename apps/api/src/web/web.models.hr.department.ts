@@ -44,6 +44,7 @@ async function loadAncestorLookup(
   const queued = new Set<bigint>(frontier);
 
   while (frontier.length > 0) {
+    // eslint-disable-next-line no-await-in-loop -- each batch depends on the previous frontier
     const ancestors = await prisma.client.hrDepartment.findMany({
       where: { id: { in: frontier } },
       select: { id: true, name: true, parentId: true },

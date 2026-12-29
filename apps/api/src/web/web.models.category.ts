@@ -30,9 +30,7 @@ function completeNameOf(
   }
   const name = categoryName(row);
   const complete =
-    row.parentId === null
-      ? name
-      : `${completeNameOf(row.parentId, byId, cache)} / ${name}`;
+    row.parentId === null ? name : `${completeNameOf(row.parentId, byId, cache)} / ${name}`;
   cache.set(id, complete);
   return complete;
 }

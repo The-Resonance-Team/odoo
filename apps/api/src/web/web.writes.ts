@@ -244,6 +244,7 @@ export async function copy(
       : recordValues(defaultValue);
   const createdIds: number[] = [];
   for (const id of ids) {
+    // eslint-disable-next-line no-await-in-loop -- copy records serially to preserve id order
     const createdId = await inTransaction(prisma, async (tx) => {
       const records = await descriptor.load(prismaOver(tx), [id]);
       const source = records.get(id);

@@ -88,7 +88,13 @@ describe('mail.alias adapter', () => {
       method: 'search_read',
       args: [[['alias_name', '=', 'info']]],
       kwargs: {
-        fields: ['alias_name', 'alias_domain_id', 'alias_parent_model_id', 'alias_force_thread_id', 'alias_status'],
+        fields: [
+          'alias_name',
+          'alias_domain_id',
+          'alias_parent_model_id',
+          'alias_force_thread_id',
+          'alias_status',
+        ],
       },
     })) as Record<string, unknown>[];
 

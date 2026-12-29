@@ -18,7 +18,12 @@ describe('web onchange', () => {
         {
           model: 'res.partner',
           method: 'onchange',
-          args: [[], { name: 'Alice', email: 'a@example.com', is_company: true, color: 2, parent_id: 5 }, [], { name: {} }],
+          args: [
+            [],
+            { name: 'Alice', email: 'a@example.com', is_company: true, color: 2, parent_id: 5 },
+            [],
+            { name: {} },
+          ],
           kwargs: {},
         },
         1n,
@@ -96,7 +101,11 @@ describe('web onchange', () => {
 
   test('returns empty value for missing/non-object values or read-only model', async () => {
     expect(
-      await callModel(prisma, { model: 'res.partner', method: 'onchange', args: [], kwargs: {} }, 1n),
+      await callModel(
+        prisma,
+        { model: 'res.partner', method: 'onchange', args: [], kwargs: {} },
+        1n,
+      ),
     ).toEqual({ value: {}, warning: false });
 
     expect(

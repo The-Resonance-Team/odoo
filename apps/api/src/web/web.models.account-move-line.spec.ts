@@ -164,16 +164,20 @@ describe('account.move.line read adapter', () => {
   });
 
   test('display_name omits duplicate names and the slash placeholder', async () => {
-    for (const name of ['/', 'INV/2026/001', 'PO42', 'PO42 - INV/2026/001']) {
-      const prisma = prismaWith({ accountMoveLine: { findMany: async () => [lineRow({ name })] } });
-      expect(
-        await callModel(prisma, {
-          model: 'account.move.line',
-          method: 'read',
-          args: [[41], ['display_name']],
-        }),
-      ).toEqual([{ id: 41, display_name: 'INV/2026/001 (PO42)' }]);
-    }
+    await Promise.all(
+      ['/', 'INV/2026/001', 'PO42', 'PO42 - INV/2026/001'].map(async (name) => {
+        const prisma = prismaWith({
+          accountMoveLine: { findMany: async () => [lineRow({ name })] },
+        });
+        expect(
+          await callModel(prisma, {
+            model: 'account.move.line',
+            method: 'read',
+            args: [[41], ['display_name']],
+          }),
+        ).toEqual([{ id: 41, display_name: 'INV/2026/001 (PO42)' }]);
+      }),
+    );
   });
 
   test('read preserves requested ID order and omits records that do not exist', async () => {
@@ -254,14 +258,16 @@ describe('account.move.line read adapter', () => {
   });
 
   test('every generic write remains rejected without touching the database', async () => {
-    for (const method of ['create', 'write', 'unlink', 'web_unlink', 'name_create', 'web_save']) {
-      await expect(
-        callModel(prismaWith({}), {
-          model: 'account.move.line',
-          method,
-          args: [[41], { name: 'Changed' }],
-        }),
-      ).rejects.toThrow('account.move.line is read-only');
-    }
+    await Promise.all(
+      ['create', 'write', 'unlink', 'web_unlink', 'name_create', 'web_save'].map(async (method) => {
+        await expect(
+          callModel(prismaWith({}), {
+            model: 'account.move.line',
+            method,
+            args: [[41], { name: 'Changed' }],
+          }),
+        ).rejects.toThrow('account.move.line is read-only');
+      }),
+    );
   });
 });

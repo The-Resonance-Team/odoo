@@ -90,7 +90,9 @@ export function parseX2ManyCommand(value: unknown, label: string): X2ManyCommand
     default: {
       // unreachable: expectOpcode guards 0-6
       const neverOp: never = op as never;
-      throw new BadRequestException(`${label} has unknown x2many command opcode ${String(neverOp)}`);
+      throw new BadRequestException(
+        `${label} has unknown x2many command opcode ${String(neverOp)}`,
+      );
     }
   }
 }

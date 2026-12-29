@@ -79,7 +79,8 @@ export const productModel: ModelDescriptor = {
         const displayName =
           typeof code === 'string' && code !== '' ? `[${code}] ${templateName}` : templateName;
         const variantListPrice = decimalValue(row.listPrice);
-        const listPrice = variantListPrice !== false ? variantListPrice : decimalValue(row.template.listPrice);
+        const listPrice =
+          variantListPrice !== false ? variantListPrice : decimalValue(row.template.listPrice);
         const record: OrmRecord = {
           id: Number(row.id),
           name: templateName,

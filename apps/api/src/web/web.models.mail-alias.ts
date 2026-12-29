@@ -23,7 +23,12 @@ export const mailAliasModel: ModelDescriptor = {
     alias_full_name: { type: 'char', string: 'Alias Email' },
     alias_domain_id: { type: 'many2one', string: 'Alias Domain', relation: 'mail.alias.domain' },
     alias_domain: { type: 'char', string: 'Alias domain name' },
-    alias_model_id: { type: 'many2one', string: 'Aliased Model', relation: 'ir.model', required: true },
+    alias_model_id: {
+      type: 'many2one',
+      string: 'Aliased Model',
+      relation: 'ir.model',
+      required: true,
+    },
     alias_defaults: { type: 'text', string: 'Default Values', required: true },
     alias_force_thread_id: { type: 'integer', string: 'Record Thread ID' },
     alias_parent_model_id: { type: 'many2one', string: 'Parent Model', relation: 'ir.model' },

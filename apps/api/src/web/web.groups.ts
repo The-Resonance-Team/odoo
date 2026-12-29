@@ -102,15 +102,14 @@ export async function hasGroups(
   }
 
   // Negatives first, matching Odoo: any negative membership rejects.
-  for (const extId of negatives) {
-    if (await hasGroupXmlid(prisma, userId, extId)) return false;
-  }
+  const negativeMatches = await Promise.all(
+    negatives.map((extId) => hasGroupXmlid(prisma, userId, extId)),
+  );
+  if (negativeMatches.some(Boolean)) return false;
 
-  let sawPositive = false;
-  for (const extId of positives) {
-    sawPositive = true;
-    if (await hasGroupXmlid(prisma, userId, extId)) return true;
-  }
+  const positiveMatches = await Promise.all(
+    positives.map((extId) => hasGroupXmlid(prisma, userId, extId)),
+  );
   // Only negatives given: true when no negative matched.
-  return !sawPositive;
+  return positives.length === 0 || positiveMatches.some(Boolean);
 }

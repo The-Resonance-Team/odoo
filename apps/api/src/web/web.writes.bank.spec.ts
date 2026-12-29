@@ -162,7 +162,9 @@ describe('res.partner.bank writes', () => {
     const prisma = writePrisma({
       partnerBankAccount: {
         updateMany: async () => ({ count: 1 }),
-        findMany: async () => [bankComputeRow({ accountNumber: 'FR76 3000 6000 0112 3456 7890 189', bankBic: null })],
+        findMany: async () => [
+          bankComputeRow({ accountNumber: 'FR76 3000 6000 0112 3456 7890 189', bankBic: null }),
+        ],
         update: async (args: unknown) => {
           updates.push(args);
           return {};
@@ -203,12 +205,23 @@ describe('res.partner.bank writes', () => {
         {
           model: 'res.partner.bank',
           method: 'web_save',
-          args: [[], { account_number: 'BE68 5390 0754 7034', partner_id: 5, clearing_label_id: 1 }],
-          kwargs: { specification: { account_number: {}, partner_id: { fields: { display_name: {} } } } },
+          args: [
+            [],
+            { account_number: 'BE68 5390 0754 7034', partner_id: 5, clearing_label_id: 1 },
+          ],
+          kwargs: {
+            specification: { account_number: {}, partner_id: { fields: { display_name: {} } } },
+          },
         },
         sessionUser,
       ),
-    ).toEqual([{ id: 10, account_number: 'BE68 5390 0754 7034', partner_id: { id: 5, display_name: 'Alice' } }]);
+    ).toEqual([
+      {
+        id: 10,
+        account_number: 'BE68 5390 0754 7034',
+        partner_id: { id: 5, display_name: 'Alice' },
+      },
+    ]);
   });
 
   test('a write without a session is forbidden', async () => {

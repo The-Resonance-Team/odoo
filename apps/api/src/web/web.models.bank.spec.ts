@@ -57,7 +57,9 @@ describe('clearing.label adapter', () => {
 
   test('name_search finds a label by name', async () => {
     const prisma = prismaWith({
-      clearingLabel: { findMany: async () => [clearingRow(), clearingRow({ id: 2n, name: 'IBAN' })] },
+      clearingLabel: {
+        findMany: async () => [clearingRow(), clearingRow({ id: 2n, name: 'IBAN' })],
+      },
     });
     expect(
       await callModel(prisma, {

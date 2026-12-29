@@ -2,13 +2,22 @@ import { BadRequestException, NotFoundException } from '@nestjs/common';
 import type { PrismaService } from '@odoo/pkg-db';
 
 import { loadAction } from './web.bootstrap';
+import { dispatchWrite, WRITE_METHODS } from './web.orm.dispatch';
+import {
+  checkAccessRights,
+  defaultGet,
+  getFormviewId,
+  getMetadata,
+  getRecordDefaultAction,
+  nameGet,
+  userContextGet,
+} from './web.orm.methods';
 import { hasGroup, hasGroups } from './web.groups';
 import { fieldsGet, projectFields, validateFields } from './web.fields';
 import { toIdList, UnsupportedDomainError } from './web.mappers';
 import { allCurrencies, installedLanguages, lazySessionInfo } from './web.methods';
 import { formattedReadGroup, formattedReadGroupingSets } from './web.formatted.group';
 import { readProgressBar } from './web.progress';
-import { isRecord } from './web.read.group';
 import { webReadGroup } from './web.read.group.open';
 import {
   domainOf,
@@ -22,40 +31,9 @@ import { exposedModelNames, modelDescriptor } from './web.models';
 import { availableModels, displayNameFor } from './web.models.model';
 import { orderRecords, paginate } from './web.records';
 import { getViews } from './web.views';
-import { copy, create, nameCreate, unlink, webSave, write } from './web.writes';
-import { sanitizeOnchangeValues } from './web.writes.values';
 
 import type { ModelDescriptor } from './web.models';
 import type { CallKwBody, OrmRecord } from './web.types';
-
-async function userContextGet(
-  prisma: PrismaService,
-  sessionUserId?: bigint,
-): Promise<Record<string, unknown>> {
-  if (sessionUserId === undefined) {
-    return { uid: null, lang: null, tz: null, allowed_company_ids: [] };
-  }
-  const row = await prisma.client.user.findUnique({
-    where: { id: sessionUserId },
-    select: {
-      id: true,
-      defaultCompanyId: true,
-      partner: { select: { language: true, timezone: true } },
-      companies: { select: { companyId: true } },
-    },
-  });
-  if (row === null) return { uid: null, lang: null, tz: null, allowed_company_ids: [] };
-  const companyIds = new Set<bigint>([
-    row.defaultCompanyId,
-    ...row.companies.map((m) => m.companyId),
-  ]);
-  return {
-    uid: Number(row.id),
-    lang: row.partner.language ?? null,
-    tz: row.partner.timezone ?? null,
-    allowed_company_ids: [...companyIds].map(Number),
-  };
-}
 
 /** The read methods the generic surface serves on every allow-listed model. */
 const READ_METHODS: readonly string[] = [
@@ -81,37 +59,6 @@ const READ_METHODS: readonly string[] = [
   'get_record_default_action',
   'web_name_search',
 ];
-
-/** Odoo's orm_plugin UPDATE_METHODS plus the other model methods that write. */
-const WRITE_METHODS = new Set([
-  'create',
-  'write',
-  'unlink',
-  'web_unlink',
-  'web_save',
-  'web_save_offline',
-  'web_save_multi',
-  'action_archive',
-  'action_unarchive',
-  'copy',
-  'name_create',
-  'toggle_active',
-  'web_resequence',
-]);
-
-/** The write methods served on a model whose descriptor has a write surface. */
-const SERVED_WRITE_METHODS = new Set([
-  'create',
-  'write',
-  'unlink',
-  'web_unlink',
-  'web_save',
-  'name_create',
-  'copy',
-  'action_archive',
-  'action_unarchive',
-  'toggle_active',
-]);
 
 async function readRecords(
   prisma: PrismaService,
@@ -190,83 +137,8 @@ export async function callModel(
   }
   const args = Array.isArray(call.args) ? call.args : [];
   const kwargs = call.kwargs ?? {};
-  if (method === 'onchange') {
-    // Minimal safe echo: return sanitized incoming values for known writable
-    // scalar/many2one fields. No recomputation/defaults/onchange handlers.
-    // Gap: docs/diff/web-write.md.
-    const rawValues = isRecord(args[0])
-      ? args[0]
-      : isRecord(args[1])
-        ? args[1]
-        : isRecord(kwargs.values)
-          ? kwargs.values
-          : {};
-    return { value: sanitizeOnchangeValues(descriptor, rawValues), warning: false };
-  }
-  if (WRITE_METHODS.has(method)) {
-    if (descriptor.writes === undefined) {
-      throw new BadRequestException(
-        `${model}.${method} writes data; ${model} is read-only in the rewrite model API`,
-      );
-    }
-    if (!SERVED_WRITE_METHODS.has(method)) {
-      throw new BadRequestException(
-        `${model}.${method} is not served by the rewrite model API; write methods: ${[...SERVED_WRITE_METHODS].join(', ')}`,
-      );
-    }
-    switch (method) {
-      case 'create':
-        return await create(prisma, descriptor, args[0], sessionUserId);
-      case 'write':
-        return await write(prisma, descriptor, args[0], args[1], sessionUserId);
-      case 'unlink':
-      case 'web_unlink':
-        return await unlink(prisma, descriptor, args[0], sessionUserId);
-      case 'name_create':
-        return await nameCreate(prisma, descriptor, args[0], sessionUserId);
-      case 'copy':
-        return await copy(prisma, descriptor, args[0], args[1], sessionUserId);
-      case 'web_save':
-        return await webSave(
-          prisma,
-          descriptor,
-          args[0],
-          args[1],
-          kwargs.specification ?? args[2],
-          sessionUserId,
-          kwargs.next_id ?? args[3],
-        );
-      case 'action_archive':
-        return await write(
-          prisma,
-          descriptor,
-          args[0] ?? (Array.isArray(kwargs.ids) ? kwargs.ids : []),
-          { active: false },
-          sessionUserId,
-        );
-      case 'action_unarchive':
-        return await write(
-          prisma,
-          descriptor,
-          args[0] ?? (Array.isArray(kwargs.ids) ? kwargs.ids : []),
-          { active: true },
-          sessionUserId,
-        );
-      case 'toggle_active': {
-        const ids = toIdList(args[0] ?? (Array.isArray(kwargs.ids) ? kwargs.ids : []));
-        if (ids.length === 0) return true;
-        const records = await descriptor.load(prisma, ids);
-        const activeIds = ids.filter((id) => records.get(id)?.active === true);
-        const inactiveIds = ids.filter((id) => records.get(id)?.active !== true);
-        if (inactiveIds.length > 0)
-          await write(prisma, descriptor, inactiveIds, { active: true }, sessionUserId);
-        if (activeIds.length > 0)
-          await write(prisma, descriptor, activeIds, { active: false }, sessionUserId);
-        return true;
-      }
-      default:
-        throw new BadRequestException(`${model}.${method} is not served by the rewrite model API`);
-    }
+  if (method === 'onchange' || WRITE_METHODS.has(method)) {
+    return await dispatchWrite(prisma, descriptor, model, method, args, kwargs, sessionUserId);
   }
   try {
     if (model === 'res.users' && (method === 'has_group' || method === 'has_groups')) {
@@ -331,69 +203,12 @@ export async function callModel(
       // res_users.py action_get: the user menu's preferences action.
       return await loadAction(prisma, 'base.action_res_users_my');
     }
-    if (method === 'get_formview_id') {
-      // No addon overrides it in the rewrite scope (ir_ui_view.py returns False).
-      return false;
-    }
-    if (method === 'get_metadata') {
-      const ids = toIdList(args[0]);
-      return ids.map((id) => ({
-        id: Number(id),
-        create_uid: false,
-        create_date: false,
-        write_uid: false,
-        write_date: false,
-      }));
-    }
-    if (method === 'check_access_rights') {
-      // Coarse access is enforced at write time; detailed ACLs/rules are not ported.
-      return true;
-    }
-    if (method === 'name_get') {
-      const ids = toIdList(args[0]);
-      if (ids.length === 0) return [];
-      const records = await descriptor.load(prisma, ids);
-      return ids.flatMap((id) => {
-        const rec = records.get(id);
-        if (!rec) return [];
-        const name = rec.display_name ?? rec.name ?? '';
-        return [[Number(id), typeof name === 'string' ? name : String(name)]];
-      });
-    }
-    if (method === 'default_get') {
-      const names = Array.isArray(args[0])
-        ? args[0].filter((v): v is string => typeof v === 'string')
-        : [];
-      const out: Record<string, unknown> = {};
-      const writes = descriptor.writes;
-      for (const name of names) {
-        const field = descriptor.fields[name];
-        if (!field) continue;
-        const column = writes?.columns[name] ?? writes?.many2one[name];
-        if (column !== undefined && writes && Object.hasOwn(writes.defaults, column)) {
-          const value = writes.defaults[column];
-          out[name] = typeof value === 'bigint' ? Number(value) : (value ?? false);
-          continue;
-        }
-        if (field.type === 'boolean') out[name] = false;
-        else if (field.type === 'integer' || field.type === 'float' || field.type === 'monetary')
-          out[name] = 0;
-        else if (field.type === 'one2many' || field.type === 'many2many') out[name] = [];
-        else out[name] = false;
-      }
-      return out;
-    }
-    if (method === 'get_record_default_action') {
-      const ids = toIdList(args[0]);
-      return {
-        type: 'ir.actions.act_window',
-        res_model: model,
-        views: [[false, 'form']],
-        target: 'current',
-        res_id: ids.length > 0 ? Number(ids[0]) : false,
-        context: isRecord(kwargs.context) ? kwargs.context : {},
-      };
-    }
+    if (method === 'get_formview_id') return getFormviewId();
+    if (method === 'get_metadata') return getMetadata(args);
+    if (method === 'check_access_rights') return checkAccessRights();
+    if (method === 'name_get') return await nameGet(prisma, descriptor, args);
+    if (method === 'default_get') return defaultGet(args, descriptor);
+    if (method === 'get_record_default_action') return getRecordDefaultAction(model, args, kwargs);
     switch (method) {
       case 'fields_get':
         return fieldsGet(

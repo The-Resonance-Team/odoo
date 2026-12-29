@@ -105,7 +105,9 @@ describe('parseX2ManyCommand', () => {
   });
 
   test('rejects non-integer opcode', () => {
-    expect(() => parseX2ManyCommand(['6', 0, []], 'f')).toThrow('command opcode must be an integer');
+    expect(() => parseX2ManyCommand(['6', 0, []], 'f')).toThrow(
+      'command opcode must be an integer',
+    );
   });
 
   test('rejects LINK/UNLINK/DELETE/UPDATE with bad id', () => {
@@ -182,18 +184,14 @@ describe('writeData x2many handling', () => {
   });
 
   test('CLEAR command is parsed but rejected without relation-table metadata', () => {
-    expect(() => writeData(descriptor, writes, { tag_ids: [[5, 0, 0]] })).toThrow(
-      'CLEAR(5)',
-    );
+    expect(() => writeData(descriptor, writes, { tag_ids: [[5, 0, 0]] })).toThrow('CLEAR(5)');
     expect(() => writeData(descriptor, writes, { tag_ids: [[5, 0, 0]] })).toThrow(
       'requires relation-table metadata',
     );
   });
 
   test('LINK and UNLINK commands are parsed but rejected without relation-table metadata', () => {
-    expect(() => writeData(descriptor, writes, { tag_ids: [[4, 10, 0]] })).toThrow(
-      'LINK(4,id=10)',
-    );
+    expect(() => writeData(descriptor, writes, { tag_ids: [[4, 10, 0]] })).toThrow('LINK(4,id=10)');
     expect(() => writeData(descriptor, writes, { tag_ids: [[3, 10, 0]] })).toThrow(
       'UNLINK(3,id=10)',
     );

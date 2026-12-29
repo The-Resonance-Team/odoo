@@ -65,7 +65,11 @@ export interface ModelWrites {
     values: Record<string, unknown>,
   ) => Promise<void>;
   /** Maintains the stored computes of written records, in their transaction. */
-  readonly afterWrite?: (tx: WriteClient, ids: readonly bigint[]) => Promise<void>;
+  readonly afterWrite?: (
+    tx: WriteClient,
+    ids: readonly bigint[],
+    values?: Record<string, unknown>,
+  ) => Promise<void>;
   /** The group the writer needs; defaults to any authenticated non-public user. */
   readonly policy?: WritePolicy;
 }

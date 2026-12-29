@@ -68,6 +68,7 @@ export const ROUTED_MODELS: readonly string[] = [
  */
 export const WRITABLE_MODELS: readonly string[] = [
   'clearing.label',
+  'crm.lead',
   'product.template',
   'res.company',
   'res.currency',

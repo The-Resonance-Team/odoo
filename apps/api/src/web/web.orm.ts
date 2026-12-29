@@ -207,7 +207,7 @@ export async function callModel(
     if (method === 'get_metadata') return getMetadata(args);
     if (method === 'check_access_rights') return checkAccessRights();
     if (method === 'name_get') return await nameGet(prisma, descriptor, args);
-    if (method === 'default_get') return await defaultGet(prisma, args, descriptor);
+    if (method === 'default_get') return await defaultGet(prisma, args, descriptor, sessionUserId);
     if (method === 'get_record_default_action') return getRecordDefaultAction(model, args, kwargs);
     switch (method) {
       case 'fields_get':

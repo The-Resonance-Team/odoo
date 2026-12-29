@@ -143,7 +143,10 @@ export function relatedWriteData(
     if (target.requiredColumns?.includes(column) && converted === null) {
       throw new BadRequestException(`${label}.${name} is required`);
     }
-    data[column] = converted;
+    data[column] =
+      translatedColumn !== undefined
+        ? { en_US: scalarValue(label, name, field, value) }
+        : converted;
   }
   return data;
 }

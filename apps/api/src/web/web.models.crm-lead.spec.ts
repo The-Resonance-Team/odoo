@@ -1,5 +1,4 @@
 import { describe, expect, test } from 'bun:test';
-import { BadRequestException } from '@nestjs/common';
 
 import { callModel } from './web.orm';
 import { prismaWith } from './web.spec-support';
@@ -19,6 +18,9 @@ const leadRow = (overrides: Record<string, unknown> = {}) => ({
   partnerName: 'Acme Corp',
   emailFrom: 'bob@acme.test',
   phone: '+123456789',
+  city: 'Metropolis',
+  state: { id: 8n, name: 'California' },
+  country: { id: 9n, name: { en_US: 'United States' } },
   expectedRevenue: 1500.5,
   probability: 30,
   dateDeadline: new Date('2026-04-01T00:00:00Z'),
@@ -30,6 +32,9 @@ const leadRow = (overrides: Record<string, unknown> = {}) => ({
   lostReason: null,
   color: 1,
   crmLeadTags: [{ tagId: 10n }, { tagId: 11n }],
+  campaign: { id: 12n, name: 'Spring' },
+  medium: { id: 13n, name: 'Email' },
+  source: { id: 14n, name: 'Web' },
   wonStatus: 'pending',
   ...overrides,
 });
@@ -51,10 +56,16 @@ describe('crm.lead adapter', () => {
             'user_id',
             'team_id',
             'partner_id',
+            'city',
+            'state_id',
+            'country_id',
             'expected_revenue',
             'probability',
             'date_deadline',
             'tag_ids',
+            'campaign_id',
+            'medium_id',
+            'source_id',
             'won_status',
           ],
         ],
@@ -69,10 +80,16 @@ describe('crm.lead adapter', () => {
         user_id: [2, 'Alice'],
         team_id: [4, 'Sales'],
         partner_id: [5, 'Acme'],
+        city: 'Metropolis',
+        state_id: [8, 'California'],
+        country_id: [9, 'United States'],
         expected_revenue: 1500.5,
         probability: 30,
         date_deadline: '2026-04-01',
         tag_ids: [10, 11],
+        campaign_id: [12, 'Spring'],
+        medium_id: [13, 'Email'],
+        source_id: [14, 'Web'],
         won_status: 'pending',
       },
     ]);
@@ -96,13 +113,25 @@ describe('crm.lead adapter', () => {
     expect(records).toEqual([{ id: 2, name: 'Beta', type: 'opportunity', partner_id: false }]);
   });
 
-  test('write is not served for read-only crm.lead', async () => {
-    await expect(
-      callModel(prismaWith({}), {
+  test('fields_get describes the new address and UTM relations', async () => {
+    const prisma = prismaWith({ crmLead: { findMany: async () => [] } });
+    expect(
+      await callModel(prisma, {
         model: 'crm.lead',
-        method: 'write',
-        args: [[1], { name: 'X' }],
+        method: 'fields_get',
+        args: [
+          ['city', 'state_id', 'country_id', 'campaign_id', 'medium_id', 'source_id', 'tag_ids'],
+          ['type', 'string', 'relation'],
+        ],
       }),
-    ).rejects.toBeInstanceOf(BadRequestException);
+    ).toEqual({
+      city: { type: 'char', string: 'City' },
+      state_id: { type: 'many2one', string: 'State', relation: 'res.country.state' },
+      country_id: { type: 'many2one', string: 'Country', relation: 'res.country' },
+      campaign_id: { type: 'many2one', string: 'Campaign', relation: 'utm.campaign' },
+      medium_id: { type: 'many2one', string: 'Medium', relation: 'utm.medium' },
+      source_id: { type: 'many2one', string: 'Source', relation: 'utm.source' },
+      tag_ids: { type: 'many2many', string: 'Tags', relation: 'crm.tag' },
+    });
   });
 });

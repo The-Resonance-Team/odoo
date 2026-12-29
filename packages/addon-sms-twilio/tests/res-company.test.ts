@@ -36,7 +36,8 @@ describe('getSmsApiProviderForCompany (_get_sms_api_class, :24-28)', () => {
 });
 
 describe('validateTwilioAccountSid (_assert_twilio_sid, :30-36)', () => {
-  const valid = 'AC' + '12345678987654321234567898765432';
+  const prefix = 'AC';
+  const valid = `${prefix}12345678987654321234567898765432`;
 
   test('a 34 character AC + 32 alphanumeric SID is valid', () => {
     expect(valid).toHaveLength(34);

@@ -1,0 +1,64 @@
+import { PrismaService } from '@odoo/pkg-db';
+
+import { resolveTranslatedText } from '../common/translated-text';
+
+import { saleOrderLineFields } from './web.writes.sale-order';
+
+import type { ModelDescriptor } from './web.models';
+import type { OrmRecord } from './web.types';
+
+function toNumber(value: unknown): number | false {
+  if (value === null || value === undefined) return false;
+  return Number(value);
+}
+
+/**
+ * sale.order.line (sale/models/sale_order_line.py), minimal read descriptor for
+ * the comodel of sale.order.order_line, served from the SaleOrderLine table.
+ * Only the fields needed by the order-line command surface are projected; tax
+ * ids and the other stored computes are not exposed here.
+ */
+export const saleOrderLineModel: ModelDescriptor = {
+  model: 'sale.order.line',
+  order: 'sequence, id',
+  fields: saleOrderLineFields,
+  async load(prisma: PrismaService, ids?: readonly bigint[]): Promise<Map<bigint, OrmRecord>> {
+    const rows = await prisma.client.saleOrderLine.findMany({
+      where: ids === undefined ? {} : { id: { in: [...ids] } },
+      select: {
+        id: true,
+        order: { select: { id: true, name: true } },
+        product: { select: { id: true, template: { select: { name: true } } } },
+        name: true,
+        productUomQty: true,
+        priceUnit: true,
+        discount: true,
+        priceSubtotal: true,
+        priceTotal: true,
+        sequence: true,
+        displayType: true,
+      },
+      orderBy: [{ sequence: 'asc' }, { id: 'asc' }],
+    });
+    return new Map(
+      rows.map((row: (typeof rows)[number]) => {
+        const record: OrmRecord = {
+          id: Number(row.id),
+          order_id: [Number(row.order.id), row.order.name],
+          product_id: row.product
+            ? [Number(row.product.id), resolveTranslatedText(row.product.template.name) ?? '']
+            : false,
+          name: row.name ?? false,
+          product_uom_qty: toNumber(row.productUomQty),
+          price_unit: toNumber(row.priceUnit),
+          discount: toNumber(row.discount),
+          price_subtotal: toNumber(row.priceSubtotal),
+          price_total: toNumber(row.priceTotal),
+          sequence: toNumber(row.sequence),
+          display_type: row.displayType ?? false,
+        };
+        return [row.id, record] as const;
+      }),
+    );
+  },
+};

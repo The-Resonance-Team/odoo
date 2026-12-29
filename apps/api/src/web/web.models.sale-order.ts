@@ -3,6 +3,7 @@ import { PrismaService } from '@odoo/pkg-db';
 import { resolveTranslatedText } from '../common/translated-text';
 
 import { formatDate, formatDatetime } from './web.records';
+import { saleOrderFields, saleOrderWrites } from './web.writes.sale-order';
 
 import type { ModelDescriptor } from './web.models';
 import type { OrmRecord } from './web.types';
@@ -27,77 +28,8 @@ function dateOrFalse(value: Date | null | undefined): string | false {
 export const saleOrderModel: ModelDescriptor = {
   model: 'sale.order',
   order: 'date_order desc, id desc',
-  fields: {
-    id: { type: 'integer', string: 'ID' },
-    name: { type: 'char', string: 'Order Reference', required: true },
-    display_name: { type: 'char', string: 'Display Name' },
-    state: {
-      type: 'selection',
-      string: 'Status',
-      selection: [
-        ['draft', 'Quotation'],
-        ['sent', 'Quotation Sent'],
-        ['sale', 'Sales Order'],
-        ['cancel', 'Cancelled'],
-      ],
-    },
-    date_order: { type: 'datetime', string: 'Order Date', required: true },
-    commitment_date: { type: 'datetime', string: 'Promised Delivery' },
-    validity_date: { type: 'date', string: 'Expiration' },
-    create_date: { type: 'datetime', string: 'Creation Date', readonly: true },
-    client_order_ref: { type: 'char', string: 'Customer Reference' },
-    origin: { type: 'char', string: 'Source Document' },
-    reference: { type: 'char', string: 'Payment Ref.' },
-    note: { type: 'html', string: 'Terms and conditions' },
-    partner_id: { type: 'many2one', string: 'Customer', relation: 'res.partner', required: true },
-    partner_invoice_id: {
-      type: 'many2one',
-      string: 'Invoice Address',
-      relation: 'res.partner',
-      required: true,
-    },
-    partner_shipping_id: {
-      type: 'many2one',
-      string: 'Delivery Address',
-      relation: 'res.partner',
-      required: true,
-    },
-    company_id: { type: 'many2one', string: 'Company', relation: 'res.company', required: true },
-    currency_id: { type: 'many2one', string: 'Currency', relation: 'res.currency' },
-    currency_rate: { type: 'float', string: 'Currency Rate' },
-    pricelist_id: { type: 'many2one', string: 'Pricelist', relation: 'product.pricelist' },
-    user_id: { type: 'many2one', string: 'Salesperson', relation: 'res.users' },
-    team_id: { type: 'many2one', string: 'Sales Team', relation: 'crm.team' },
-    payment_term_id: {
-      type: 'many2one',
-      string: 'Payment Terms',
-      relation: 'account.payment.term',
-    },
-    fiscal_position_id: {
-      type: 'many2one',
-      string: 'Fiscal Position',
-      relation: 'account.fiscal.position',
-    },
-    incoterm: { type: 'many2one', string: 'Incoterm', relation: 'account.incoterms' },
-    incoterm_location: { type: 'char', string: 'Incoterm Location' },
-    invoice_status: {
-      type: 'selection',
-      string: 'Invoice Status',
-      selection: [
-        ['upselling', 'Upselling Opportunity'],
-        ['invoiced', 'Fully Invoiced'],
-        ['to invoice', 'To Invoice'],
-        ['no', 'Nothing to Invoice'],
-      ],
-    },
-    amount_untaxed: { type: 'monetary', string: 'Untaxed Amount' },
-    amount_tax: { type: 'monetary', string: 'Taxes' },
-    amount_total: { type: 'monetary', string: 'Total' },
-    locked: { type: 'boolean', string: 'Locked' },
-    require_signature: { type: 'boolean', string: 'Online signature' },
-    signed_by: { type: 'char', string: 'Signed By' },
-    signed_on: { type: 'datetime', string: 'Signed On' },
-  },
+  writes: saleOrderWrites,
+  fields: saleOrderFields,
   async load(prisma: PrismaService, ids?: readonly bigint[]): Promise<Map<bigint, OrmRecord>> {
     const rows = await prisma.client.saleOrder.findMany({
       where: ids === undefined ? {} : { id: { in: [...ids] } },
@@ -134,6 +66,10 @@ export const saleOrderModel: ModelDescriptor = {
         requireSignature: true,
         signedBy: true,
         signedOn: true,
+        saleOrderLines: {
+          select: { id: true },
+          orderBy: [{ sequence: 'asc' }, { id: 'asc' }],
+        },
       },
       orderBy: [{ dateOrder: 'desc' }, { id: 'desc' }],
     });
@@ -184,6 +120,7 @@ export const saleOrderModel: ModelDescriptor = {
           require_signature: row.requireSignature ?? false,
           signed_by: row.signedBy ?? false,
           signed_on: datetimeOrFalse(row.signedOn),
+          order_line: (row.saleOrderLines ?? []).map((line) => Number(line.id)),
         };
         return [row.id, record] as const;
       }),

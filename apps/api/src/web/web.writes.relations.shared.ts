@@ -41,6 +41,14 @@ export interface One2ManyWrites {
   readonly inverseColumn: string;
   /** The comodel table and the fields its commands may write. */
   readonly target: RelationTargetWrites;
+  /**
+   * Odoo's inverse with ondelete='cascade': UNLINK(3), CLEAR(5) and SET(6)
+   * delete the comodel rows instead of clearing the non-nullable inverse FK
+   * (odoo/orm/fields_relational.py:1052-1054, 1056-1060).
+   */
+  readonly onDeleteCascade?: boolean;
+  /** Refreshes stored computes after every command has run, in the same transaction. */
+  readonly afterCommands?: (tx: WriteClient, parentIds: readonly bigint[]) => Promise<void>;
 }
 
 /** Either x2many relation shape supported by the declarative engine. */

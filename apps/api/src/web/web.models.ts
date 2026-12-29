@@ -8,6 +8,7 @@ import { crmLeadModel } from './web.models.crm-lead';
 import { projectModel, taskModel } from './web.models.project';
 import { pickingModel } from './web.models.picking';
 import { purchaseOrderModel } from './web.models.purchase';
+import { saleOrderLineModel } from './web.models.sale-order-line';
 import { saleOrderModel } from './web.models.sale-order';
 import { accountMoveModel } from './web.models.account-move';
 import { accountJournalModel } from './web.models.account-journal';
@@ -83,6 +84,7 @@ const DESCRIPTORS: readonly ModelDescriptor[] = [
   pickingModel,
   purchaseOrderModel,
   saleOrderModel,
+  saleOrderLineModel,
   accountMoveModel,
   accountJournalModel,
   accountTaxModel,

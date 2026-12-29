@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { BadRequestException } from '@nestjs/common';
+import { ForbiddenException } from '@nestjs/common';
 
 import { callModel } from './web.orm';
 import { prismaWith } from './web.spec-support';
@@ -131,13 +131,37 @@ describe('purchase.order adapter', () => {
     expect(fields.amount_total).toMatchObject({ type: 'monetary' });
   });
 
-  test('write is rejected because purchase.order is read-only in the web surface', async () => {
+  test('write requires an authenticated session', async () => {
     await expect(
       callModel(prismaWith({}), {
         model: 'purchase.order',
         method: 'write',
         args: [[8], { name: 'X' }],
       }),
-    ).rejects.toBeInstanceOf(BadRequestException);
+    ).rejects.toBeInstanceOf(ForbiddenException);
+  });
+
+  test('order_line projects its id list from purchaseOrderLines', async () => {
+    const prisma = prismaWith({
+      purchaseOrder: {
+        findMany: async () => [orderRow({ purchaseOrderLines: [{ id: 21n }, { id: 22n }] })],
+      },
+    });
+    expect(
+      await callModel(prisma, {
+        model: 'purchase.order',
+        method: 'fields_get',
+        args: [['order_line'], ['type', 'string', 'relation']],
+      }),
+    ).toEqual({
+      order_line: { type: 'one2many', string: 'Order Lines', relation: 'purchase.order.line' },
+    });
+    expect(
+      await callModel(prisma, {
+        model: 'purchase.order',
+        method: 'read',
+        args: [[8], ['order_line']],
+      }),
+    ).toEqual([{ id: 8, order_line: [21, 22] }]);
   });
 });

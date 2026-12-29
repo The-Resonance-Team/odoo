@@ -1,10 +1,9 @@
 import { BadRequestException } from '@nestjs/common';
 import type { PrismaService } from '@odoo/pkg-db';
 
+import { dispatchOnchange } from './web.onchange';
 import { toIdList } from './web.mappers';
-import { isRecord } from './web.read.group';
 import { copy, create, nameCreate, unlink, webSave, write } from './web.writes';
-import { sanitizeOnchangeValues } from './web.writes.values';
 
 import type { ModelDescriptor } from './web.models';
 
@@ -53,17 +52,7 @@ export async function dispatchWrite(
   sessionUserId?: bigint,
 ): Promise<unknown> {
   if (method === 'onchange') {
-    // Minimal safe echo: return sanitized incoming values for known writable
-    // scalar/many2one fields. No recomputation/defaults/onchange handlers.
-    // Gap: docs/diff/web-write.md.
-    const rawValues = isRecord(args[0])
-      ? args[0]
-      : isRecord(args[1])
-        ? args[1]
-        : isRecord(kwargs.values)
-          ? kwargs.values
-          : {};
-    return { value: sanitizeOnchangeValues(descriptor, rawValues), warning: false };
+    return await dispatchOnchange(prisma, descriptor, args, kwargs);
   }
   if (descriptor.writes === undefined) {
     throw new BadRequestException(

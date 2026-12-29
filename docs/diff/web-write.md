@@ -27,7 +27,7 @@ documented in [Web client bootstrap](web-bootstrap.md).
 | `commands.py:Command` + `fields_relational.py:Many2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.category_id`: commands 0-6 applied in the parent write transaction |
 | `commands.py:Command` + `fields_relational.py:One2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.child_ids`: commands 0-6 applied in the parent write transaction |
 | `web/models.py:192 web_save` | `web.writes.webSave` | Served: creates when ids is empty, writes otherwise, then projects `web_read(specification)` in the same transaction |
-| `web/models.py:2236 onchange` | `web.orm.callModel` | Minimal safe echo: returns `{ value, warning: false }` for known writable scalar/many2one input values; no recomputation |
+| `web/models.py:2236 onchange` | `web.onchange.dispatchOnchange` | Served: Odoo-faithful `res.partner` recomputation of the five `@api.onchange` handlers and computed commercial fields; safe echo `{ value, warning: false }` on the other allow-listed models |
 | `web/models.py:281 web_save_multi` | - | Not served: 400 |
 | `web/models.py:234 web_save_offline` | - | Not served: 400 |
 
@@ -115,6 +115,36 @@ domain=[('active', '=', True)], context={'active_test': False})`).
   end with the inverse FK on the last parent id, matching Odoo's `recs[-1]`
   (`fields_relational.py:1098, 1116`).
 
+- `res.partner` onchange honors the webclient's `[ids, values, field_names, fields_spec]` args
+  and `kwargs.context`, with `first_call = not field_names` (`addons/web/models/models.py:2236-2415`).
+  An unknown `field_names` entry returns `{}` (line 2262). The result is
+  `{ value, warning: false }`: Odoo returns only `value` and an optional
+  `warning` dictionary (no `domain` key in Odoo 20; domains are evaluated
+  client-side), so no domain changes are produced. Values are diffed against a
+  snapshot taken with changed fields cleared, then recomputed with the changed
+  values applied, and only requested fields (`fields_spec`) that changed are
+  returned; on `first_call` all requested simple fields are returned (forced
+  diff, line 2403). Recursive onchange passes follow `snapshot0.has_changed`
+  (lines 2389-2400).
+- `onchange_parent_id` (`res_partner.py:628-641`) copies all six
+  `ADDRESS_FIELDS` (`street`, `street2`, `zip`, `city`, `state_id`,
+  `country_id`, line 46) from the parent's stored row when at least one is set
+  (`_get_address_values`, lines 713-719) and `(self._origin.type or self.type) == 'contact'`.
+  `_onchange_company_id` (`res_partner.py:653-656`) mirrors the parent's
+  `company_id.id` on both `parent_id` and `company_id` changes;
+  `_onchange_country_id` (lines 643-646) clears `state_id` when its country
+  differs; `_onchange_state` (lines 648-651) aligns `country_id` with the
+  state's country (read from `CountryRegion.countryId`); `_onchange_vat`
+  (lines 1405-1407) calls `_check_vat(validation=False)` using the commercial
+  partner's country and `_run_vat_checks`/`_format_vat_number`
+  (lines 1421-1507, 1575-1582), with `EU`/`EU_PREFIX` membership read from
+  `CountryGroup`/`CountryGroupMember`/`Country`. None of the five handlers
+  changes `child_ids` or emits a warning.
+- The computed fields `commercial_partner_id` (`res_partner.py:603-608`) and
+  `is_company` (`res_partner.py:955-961`) are recomputed from the parent chain
+  and `has_vat` (lines 942-945) and returned when they change, matching Odoo's
+  `record.modified` recomputation in `onchange`.
+
 ## Intentional differences (rewrite)
 - The complete-name formula is the simplified parent-complete-name path
   instead of Odoo's `_get_complete_name` (which prefers the commercial
@@ -161,14 +191,37 @@ domain=[('active', '=', True)], context={'active_test': False})`).
   (`res_partner.py:_compute_complete_name`, `_compute_commercial_partner`).
   A `DELETE(2)` on a child deletes the `Partner` row directly without Odoo's
   ORM unlink cleanup cascade.
+- `res.partner` onchange returns bare ids and `false` for many2one fields,
+  whereas Odoo's `web_read` serialization formats them as `[id, display_name]`
+  pairs (`fields_relational.py:363-375`). `warning: false` is always returned
+  when no warning occurred; Odoo omits the `warning` key. Other allow-listed
+  models keep the sanitized safe echo instead of their Odoo onchange handlers.
+- `_onchange_vat` ports only the deterministic `validation=False` formatting
+  path: `split_vat`/`_format_vat_number` use separator cleaning and uppercase
+  rather than python-stdnum's per-country `compact`, localization
+  `format_vat_*` overrides are absent, and `_check_vat_number`/stdnum
+  `is_valid` plus the company-country cross-border fallback
+  (`_run_vat_checks(..., validation='setnull')`, lines 1471-1479) are not
+  ported. `EU`/`EU_PREFIX` group codes come from the stored country group
+  tables; if those rows are unavailable the group sets are empty and the
+  EU-prefix branches do not apply.
+- `res.partner` onchange applies only `type: 'contact'`, `active: true` and
+  `color: 0` defaults on `first_call`; Odoo's `default_get` can also derive
+  defaults from context/session (lang, tz, country, company), and other computed
+  fields (`display_name`, `complete_name`, `email_formatted`, ...) are not
+  recomputed. A new record's self-reference `commercial_partner_id` is
+  represented as `false`; on an existing record with no parent it is the
+  record's id. `self.check_access` (line 2248) is not run by onchange.
+- When `fields_spec` is omitted or empty, all simple `res.partner` fields are
+  treated as requested (Odoo returns an empty `value` for an empty spec).
+  Unknown/x2many/non-writable input fields are ignored as in the safe echo;
+  invalid scalar/many2one values are rejected with 400.
 
 ## Gaps
-- onchange recomputation: `onchange` echoes sanitized incoming values for known
-  writable scalar/many2one fields as `{ value, warning: false }`; it does not
-  compute defaults, computed fields, onchange handlers, domain/required changes,
-  warnings, or x2many command values. Unknown/x2many/non-writable fields are
-  ignored; invalid scalar/many2one values are rejected with 400. Odoo's first call
-  also returns the view's field values.
+- onchange beyond the five `res.partner` handlers: no computed/default fields
+  other than `commercial_partner_id` and `is_company`, no x2many command
+  recomputation (`child_ids`, `category_id`), no required/domain/warning
+  changes, and no onchange handlers on other models.
 - x2many commands beyond `res.partner.category_id` and
   `res.partner.child_ids`: other one2many and many2many fields without a
   `ModelWrites.one2many`/`ModelWrites.many2many` descriptor reject non-empty

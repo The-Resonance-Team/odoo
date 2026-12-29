@@ -10,17 +10,19 @@ function prismaWith(client: Record<string, unknown>): PrismaService {
 
 const prisma = prismaWith({}) as unknown as PrismaService;
 
-describe('web onchange', () => {
+// Other allow-listed models keep the sanitized safe echo; res.partner has its
+// own Odoo-faithful onchange (see web.onchange.partner.spec.ts).
+describe('web onchange safe echo', () => {
   test('echoes sanitized writable scalar/many2one values (Odoo ids, values, field_names, spec shape)', async () => {
     expect(
       await callModel(
         prisma,
         {
-          model: 'res.partner',
+          model: 'res.company',
           method: 'onchange',
           args: [
             [],
-            { name: 'Alice', email: 'a@example.com', is_company: true, color: 2, parent_id: 5 },
+            { name: 'Alice', email: 'a@example.com', active: true, sequence: 2, parent_id: 5 },
             [],
             { name: {} },
           ],
@@ -29,7 +31,7 @@ describe('web onchange', () => {
         1n,
       ),
     ).toEqual({
-      value: { name: 'Alice', email: 'a@example.com', is_company: true, color: 2, parent_id: 5 },
+      value: { name: 'Alice', email: 'a@example.com', active: true, sequence: 2, parent_id: 5 },
       warning: false,
     });
   });
@@ -39,15 +41,15 @@ describe('web onchange', () => {
       await callModel(
         prisma,
         {
-          model: 'res.partner',
+          model: 'res.company',
           method: 'onchange',
-          args: [{ country_id: [3, 'VN'], state_id: 4, parent_id: false, company_id: null }],
+          args: [{ currency_id: [3, 'USD'], parent_id: false, partner_id: null }],
           kwargs: {},
         },
         1n,
       ),
     ).toEqual({
-      value: { country_id: 3, state_id: 4, parent_id: false, company_id: false },
+      value: { currency_id: 3, parent_id: false, partner_id: false },
       warning: false,
     });
   });
@@ -57,9 +59,9 @@ describe('web onchange', () => {
       await callModel(
         prisma,
         {
-          model: 'res.partner',
+          model: 'res.company',
           method: 'onchange',
-          args: [{ name: 'A', nope: 'x', child_ids: [[6, 0, [1, 2]]], category_id: [1] }],
+          args: [{ name: 'A', nope: 'x', child_ids: [[6, 0, [1, 2]]] }],
           kwargs: {},
         },
         1n,
@@ -72,9 +74,9 @@ describe('web onchange', () => {
       await callModel(
         prisma,
         {
-          model: 'res.partner',
+          model: 'res.company',
           method: 'onchange',
-          args: [{ display_name: 'X', complete_name: 'Y', name: 'A' }],
+          args: [{ display_name: 'X', country_id: 2, name: 'A' }],
           kwargs: {},
         },
         1n,
@@ -86,14 +88,14 @@ describe('web onchange', () => {
     await expect(
       callModel(
         prisma,
-        { model: 'res.partner', method: 'onchange', args: [{ color: 'red' }], kwargs: {} },
+        { model: 'res.company', method: 'onchange', args: [{ sequence: 'ten' }], kwargs: {} },
         1n,
       ),
     ).rejects.toBeInstanceOf(BadRequestException);
     await expect(
       callModel(
         prisma,
-        { model: 'res.partner', method: 'onchange', args: [{ parent_id: 'bad' }], kwargs: {} },
+        { model: 'res.company', method: 'onchange', args: [{ parent_id: 'bad' }], kwargs: {} },
         1n,
       ),
     ).rejects.toBeInstanceOf(BadRequestException);
@@ -103,7 +105,7 @@ describe('web onchange', () => {
     expect(
       await callModel(
         prisma,
-        { model: 'res.partner', method: 'onchange', args: [], kwargs: {} },
+        { model: 'res.company', method: 'onchange', args: [], kwargs: {} },
         1n,
       ),
     ).toEqual({ value: {}, warning: false });

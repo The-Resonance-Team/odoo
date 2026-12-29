@@ -130,7 +130,7 @@ function isModelRead(call: RpcCall): boolean {
   );
 }
 
-/** onchange: form recompute answered for every allow-listed model (safe echo/minimal). */
+/** onchange: form recompute answered for every allow-listed model (res.partner handlers, safe echo elsewhere). */
 function isModelOnchange(call: RpcCall): boolean {
   return (
     call.model !== undefined && call.method === 'onchange' && ROUTED_MODELS.includes(call.model)

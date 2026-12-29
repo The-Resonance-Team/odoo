@@ -5,7 +5,7 @@ import { describeX2ManyCommand, isNoOpX2ManyCommands, parseX2ManyCommands } from
 import type { FieldMap } from './web.fields';
 import type { ModelDescriptor } from './web.models';
 import type { ModelWrites } from './web.writes';
-import type { Many2ManyWrites, RelationTargetWrites } from './web.writes.relations';
+import type { RelationTargetWrites, RelationWrites } from './web.writes.relations';
 import type { X2ManyCommand } from './web.x2many';
 
 /** An id list argument: positive integer ids only, deduplicated. */
@@ -98,7 +98,7 @@ function many2oneValue(model: string, name: string, value: unknown): bigint | nu
 /** One validated relation mutation, ready to apply inside the write transaction. */
 export interface RelationMutation {
   readonly field: string;
-  readonly relation: Many2ManyWrites;
+  readonly relation: RelationWrites;
   readonly commands: readonly X2ManyCommand[];
 }
 
@@ -134,7 +134,7 @@ export function relatedWriteData(
 /** Validates one parsed command before any SQL is executed. */
 function validateRelationCommand(
   command: X2ManyCommand,
-  relation: Many2ManyWrites,
+  relation: RelationWrites,
   label: string,
 ): void {
   const target = relation.target;
@@ -180,7 +180,8 @@ export function splitWriteValues(
       const label = `${descriptor.model}.${name}`;
       const commands = parseX2ManyCommands(value, label);
       if (isNoOpX2ManyCommands(commands)) continue;
-      const relation = field.type === 'many2many' ? writes.many2many?.[name] : undefined;
+      const relation =
+        field.type === 'many2many' ? writes.many2many?.[name] : writes.one2many?.[name];
       if (relation === undefined) {
         const described = commands.map(describeX2ManyCommand).join(', ');
         throw new BadRequestException(

@@ -10,6 +10,9 @@ function fakeDelegate(rows: Record<string, unknown>[], nextId: { value: number }
       if (condition !== null && typeof condition === 'object' && 'in' in condition) {
         return (condition as { in: unknown[] }).in.includes(value);
       }
+      if (condition !== null && typeof condition === 'object' && 'notIn' in condition) {
+        return !(condition as { notIn: unknown[] }).notIn.includes(value);
+      }
       return value === condition;
     });
   return {
@@ -60,6 +63,7 @@ export function writePrisma(seed: {
   partnerCategory?: Record<string, unknown>[];
   partnerCategoryMember?: Record<string, unknown>[];
   onCreateCategory?: () => void;
+  onCreatePartner?: () => void;
 }) {
   const state = {
     partner: [...(seed.partner ?? [])],
@@ -74,10 +78,12 @@ export function writePrisma(seed: {
     externalIdentifier: { findMany: async () => [] },
     partner: {
       ...fakeDelegate(draft.partner, nextId),
-      create: async (args: { data: Record<string, unknown> }) =>
-        fakeDelegate(draft.partner, nextId).create({
+      create: async (args: { data: Record<string, unknown> }) => {
+        seed.onCreatePartner?.();
+        return fakeDelegate(draft.partner, nextId).create({
           data: { parentId: null, parent: null, completeName: args.data.name ?? '', ...args.data },
-        }),
+        });
+      },
       findMany: async (args: {
         where?: Record<string, unknown>;
         select?: Record<string, unknown>;
@@ -97,6 +103,9 @@ export function writePrisma(seed: {
               categoryId: edge.categoryId,
               category: { id: edge.categoryId },
             })),
+          children: draft.partner
+            .filter((child) => child.parentId === row.id)
+            .map((child) => ({ id: child.id })),
         }));
       },
     },
@@ -122,7 +131,11 @@ export function writePrisma(seed: {
   return { prisma: prismaWith(client), state };
 }
 
-export const partnerRow = (id: bigint, categories: bigint[] = []): Record<string, unknown> => ({
+export const partnerRow = (
+  id: bigint,
+  categories: bigint[] = [],
+  children?: bigint[],
+): Record<string, unknown> => ({
   id,
   name: 'Alice',
   completeName: 'Alice',
@@ -151,6 +164,40 @@ export const partnerRow = (id: bigint, categories: bigint[] = []): Record<string
     categoryId,
     category: { id: categoryId },
   })),
+  ...(children === undefined ? {} : { children: children.map((childId) => ({ id: childId })) }),
+});
+
+/** A row as stored for a partner child, with its inverse parentId set. */
+export const childRow = (
+  id: bigint,
+  parentId: bigint | null,
+  overrides: Record<string, unknown> = {},
+): Record<string, unknown> => ({
+  id,
+  name: `Child ${id}`,
+  completeName: `Child ${id}`,
+  type: 'contact',
+  isCompany: false,
+  active: true,
+  parentId,
+  parent: null,
+  commercialPartner: null,
+  company: null,
+  email: null,
+  phone: null,
+  street: null,
+  street2: null,
+  postalCode: null,
+  city: null,
+  country: null,
+  region: null,
+  taxIdentifier: null,
+  website: null,
+  jobTitle: null,
+  language: null,
+  timezone: null,
+  color: 0,
+  ...overrides,
 });
 
 export const seedCategories = () => [

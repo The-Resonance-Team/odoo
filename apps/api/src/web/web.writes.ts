@@ -16,7 +16,7 @@ import {
 
 import type { ModelDescriptor } from './web.models';
 import type { OrmRecord } from './web.types';
-import type { Many2ManyWrites } from './web.writes.relations';
+import type { Many2ManyWrites, One2ManyWrites } from './web.writes.relations';
 
 /** A Prisma client or transaction client, addressed by delegate name. */
 export type WriteClient = Record<string, unknown>;
@@ -40,6 +40,8 @@ export interface ModelWrites {
   readonly defaults: Readonly<Record<string, unknown>>;
   /** Odoo many2many field -> relation descriptor. Fields absent here reject commands. */
   readonly many2many?: Readonly<Record<string, Many2ManyWrites>>;
+  /** Odoo one2many field -> inverse-FK relation descriptor. */
+  readonly one2many?: Readonly<Record<string, One2ManyWrites>>;
   /** Maintains the stored computes of a created record, in its transaction. */
   readonly afterCreate?: (tx: WriteClient, id: bigint) => Promise<void>;
   /** Maintains the stored computes of written records, in their transaction. */

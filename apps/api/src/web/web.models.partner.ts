@@ -3,7 +3,7 @@ import { PrismaService } from '@odoo/pkg-db';
 
 import { resolveTranslatedText } from '../common/translated-text';
 
-import { partnerWrites } from './web.writes.partner';
+import { partnerFields, partnerWrites } from './web.writes.partner';
 
 import type { ModelDescriptor } from './web.models';
 import type { OrmRecord } from './web.types';
@@ -17,46 +17,7 @@ export const partnerModel: ModelDescriptor = {
   model: 'res.partner',
   order: 'complete_name, id',
   writes: partnerWrites,
-  fields: {
-    id: { type: 'integer', string: 'ID' },
-    name: { type: 'char', string: 'Name' },
-    display_name: { type: 'char', string: 'Display Name' },
-    complete_name: { type: 'char', string: 'Complete Name' },
-    type: {
-      type: 'selection',
-      string: 'Address Type',
-      selection: [
-        ['contact', 'Contact'],
-        ['invoice', 'Invoice Address'],
-        ['delivery', 'Delivery Address'],
-        ['other', 'Other Address'],
-      ],
-    },
-    active: { type: 'boolean', string: 'Active' },
-    is_company: { type: 'boolean', string: 'Is a Company' },
-    parent_id: { type: 'many2one', string: 'Related Company', relation: 'res.partner' },
-    commercial_partner_id: {
-      type: 'many2one',
-      string: 'Commercial Entity',
-      relation: 'res.partner',
-    },
-    company_id: { type: 'many2one', string: 'Company', relation: 'res.company' },
-    email: { type: 'char', string: 'Email' },
-    phone: { type: 'char', string: 'Phone' },
-    street: { type: 'char', string: 'Street' },
-    street2: { type: 'char', string: 'Street2' },
-    zip: { type: 'char', string: 'Zip' },
-    city: { type: 'char', string: 'City' },
-    state_id: { type: 'many2one', string: 'State', relation: 'res.country.state' },
-    country_id: { type: 'many2one', string: 'Country', relation: 'res.country' },
-    vat: { type: 'char', string: 'Tax ID' },
-    website: { type: 'char', string: 'Website Link' },
-    function: { type: 'char', string: 'Job Position' },
-    lang: { type: 'selection', string: 'Language' },
-    tz: { type: 'selection', string: 'Timezone' },
-    color: { type: 'integer', string: 'Color Index' },
-    category_id: { type: 'many2many', string: 'Tags', relation: 'res.partner.category' },
-  },
+  fields: partnerFields,
   async load(prisma: PrismaService, ids?: readonly bigint[]): Promise<Map<bigint, OrmRecord>> {
     const rows = await prisma.client.partner.findMany({
       where: ids === undefined ? {} : { id: { in: [...ids] } },
@@ -91,6 +52,7 @@ export const partnerModel: ModelDescriptor = {
             category: { select: { id: true } },
           },
         },
+        children: { select: { id: true }, orderBy: { id: 'asc' } },
       },
       orderBy: [{ completeName: 'asc' }, { id: 'asc' }],
     });
@@ -144,6 +106,7 @@ export const partnerModel: ModelDescriptor = {
           category_id: (row.categories ?? []).map((edge) =>
             Number(edge.category?.id ?? edge.categoryId),
           ),
+          child_ids: (row.children ?? []).map((child) => Number(child.id)),
         };
         return [row.id, record] as const;
       }),

@@ -25,7 +25,7 @@ export interface PrepareStatisticsInput {
 }
 
 const LEADS_TIP_TEXT =
-  'Looking to turn your mailings into leads? Use your sales team\'s email as the reply-to address.';
+  "Looking to turn your mailings into leads? Use your sales team's email as the reply-to address.";
 const LEADS_DOC_URL =
   'https://www.odoo.com/documentation/latest/applications/sales/crm/acquire_leads/email_manual.html';
 const LEADS_DOC_URL_TEXT = 'Learn More';
@@ -34,9 +34,7 @@ const LEADS_DOC_URL_TEXT = 'Learn More';
  * Adjust the statistics email values with the lead KPI when the user and
  * access conditions hold. Returns a new values object; inputs are not mutated.
  */
-export function prepareStatisticsEmailValues(
-  input: PrepareStatisticsInput,
-): StatisticsEmailValues {
+export function prepareStatisticsEmailValues(input: PrepareStatisticsInput): StatisticsEmailValues {
   const values = { ...input.values, kpi_data: [...input.values.kpi_data] };
   if (!input.hasUserId) return values;
   if (!input.hasCrmLeadReadAccess) return values;
@@ -50,12 +48,7 @@ export function prepareStatisticsEmailValues(
   kpi.kpi_name = 'lead';
   if (!input.crmLeadCount) {
     kpi.kpi_tip =
-      LEADS_TIP_TEXT +
-      " <a href='" +
-      LEADS_DOC_URL +
-      "'>" +
-      LEADS_DOC_URL_TEXT +
-      '</a>';
+      LEADS_TIP_TEXT + " <a href='" + LEADS_DOC_URL + "'>" + LEADS_DOC_URL_TEXT + '</a>';
   }
   values.kpi_data[1] = kpi;
   return values;

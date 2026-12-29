@@ -2,7 +2,7 @@
 // Pure decision ports of POS frontend behavior. OWL/UI/notification wiring is
 // out of scope; these functions capture the decisions.
 
-export type BancontactPosUsage = "display" | "sticker" | string;
+export type BancontactPosUsage = 'display' | 'sticker' | string;
 
 export type PosPaymentLineLike = {
   uuid: string;
@@ -21,7 +21,7 @@ export type PosOrderLike = {
 };
 
 export function isBancontactPaymentLine(line: { paymentProvider: string }): boolean {
-  return line.paymentProvider === "bancontact_pay";
+  return line.paymentProvider === 'bancontact_pay';
 }
 
 export function shouldCreateBancontactPayment(line: {
@@ -32,12 +32,12 @@ export function shouldCreateBancontactPayment(line: {
   return (
     !line.bancontactId ||
     !line.qrCode ||
-    !["waiting", "waitingScan", "waitingCancel"].includes(line.paymentStatus ?? "")
+    !['waiting', 'waitingScan', 'waitingCancel'].includes(line.paymentStatus ?? '')
   );
 }
 
 export function shouldDisplayQrForUsage(usage: BancontactPosUsage | null | undefined): boolean {
-  return usage === "display";
+  return usage === 'display';
 }
 
 export type CheckOrderResult = { status: boolean; message: string };
@@ -56,14 +56,14 @@ export function checkBancontactOrderPayment(args: {
   paymentMethodId: number;
 }): CheckOrderResult {
   if (args.amount <= 0) {
-    return { status: false, message: "The amount must be positive to use this payment method." };
+    return { status: false, message: 'The amount must be positive to use this payment method.' };
   }
 
-  if (args.usage === "display") {
-    return { status: true, message: "" };
+  if (args.usage === 'display') {
+    return { status: true, message: '' };
   }
 
-  if (args.usage === "sticker") {
+  if (args.usage === 'sticker') {
     const hasProcessingSameSticker = args.orderPaymentLines.some(
       (pl) =>
         pl.paymentMethodId === args.paymentMethodId &&
@@ -71,27 +71,29 @@ export function checkBancontactOrderPayment(args: {
         pl.isProcessing,
     );
     if (hasProcessingSameSticker) {
-      return { status: false, message: "This sticker is already processing another payment." };
+      return { status: false, message: 'This sticker is already processing another payment.' };
     }
-    return { status: true, message: "" };
+    return { status: true, message: '' };
   }
 
   // Unknown usage: caller should delegate to super.
-  return { status: true, message: "" };
+  return { status: true, message: '' };
 }
 
 export function bancontactHandlePaymentResponse(isPaymentSuccessful: boolean): {
-  nextStatus: "waitingScan" | "retry";
+  nextStatus: 'waitingScan' | 'retry';
   shouldMarkDone: false;
 } {
   return {
-    nextStatus: isPaymentSuccessful ? "waitingScan" : "retry",
+    nextStatus: isPaymentSuccessful ? 'waitingScan' : 'retry',
     // Odoo returns false to avoid auto-validating the order.
     shouldMarkDone: false,
   };
 }
 
-export function bancontactForceDonePatch(line: { paymentProvider: string }): { qrCode: null } | null {
+export function bancontactForceDonePatch(line: {
+  paymentProvider: string;
+}): { qrCode: null } | null {
   if (!isBancontactPaymentLine(line)) return null;
   return { qrCode: null };
 }
@@ -110,19 +112,19 @@ export type BancontactNotification = {
 };
 
 export type NotificationDecision =
-  | { kind: "ignore" }
+  | { kind: 'ignore' }
   | {
-      kind: "succeeded";
+      kind: 'succeeded';
       closeQr: boolean;
       notify: string | null;
       shouldAutoValidate: boolean;
-      paymentPatch: { paymentStatus: "done"; qrCode: null };
+      paymentPatch: { paymentStatus: 'done'; qrCode: null };
     }
   | {
-      kind: "failed";
+      kind: 'failed';
       closeQr: boolean;
       notify: string;
-      paymentPatch: { paymentStatus: "retry"; bancontactId: null; qrCode: null };
+      paymentPatch: { paymentStatus: 'retry'; bancontactId: null; qrCode: null };
     };
 
 export function getBancontactErrorMessage(
@@ -130,19 +132,13 @@ export function getBancontactErrorMessage(
   isCurrentOrder: boolean,
   orderName: string,
 ): string {
-  if (status === "EXPIRED") {
-    return isCurrentOrder
-      ? "Payment expired"
-      : `A payment for order ${orderName} has expired.`;
+  if (status === 'EXPIRED') {
+    return isCurrentOrder ? 'Payment expired' : `A payment for order ${orderName} has expired.`;
   }
-  if (status === "CANCELLED") {
-    return isCurrentOrder
-      ? "Payment cancelled"
-      : `A payment for order ${orderName} was cancelled.`;
+  if (status === 'CANCELLED') {
+    return isCurrentOrder ? 'Payment cancelled' : `A payment for order ${orderName} was cancelled.`;
   }
-  return isCurrentOrder
-    ? "Payment failed"
-    : `A payment for order ${orderName} has failed.`;
+  return isCurrentOrder ? 'Payment failed' : `A payment for order ${orderName} has failed.`;
 }
 
 export function decideBancontactNotification(input: {
@@ -160,10 +156,10 @@ export function decideBancontactNotification(input: {
   } | null;
 }): NotificationDecision {
   const line = input.paymentLine;
-  if (!line || line.isDone || line.orderIsFinalized) return { kind: "ignore" };
+  if (!line || line.isDone || line.orderIsFinalized) return { kind: 'ignore' };
 
   const { bancontactStatus } = input.notification;
-  if (bancontactStatus === "SUCCEEDED") {
+  if (bancontactStatus === 'SUCCEEDED') {
     const closeQr = line.uuid === line.qrCodePaymentLineUuid;
     let notify: string | null = null;
     if (!line.orderIsCurrent) {
@@ -171,30 +167,30 @@ export function decideBancontactNotification(input: {
         ? `The order ${line.orderName} has been fully paid.\nYou just need to validate it.`
         : `The order ${line.orderName} has been partially paid.`;
     } else if (line.uuid !== (line.selectedPaymentLineUuid ?? null)) {
-      notify = "Payment received";
+      notify = 'Payment received';
     }
     return {
-      kind: "succeeded",
+      kind: 'succeeded',
       closeQr,
       notify,
       shouldAutoValidate: line.orderIsCurrent,
-      paymentPatch: { paymentStatus: "done", qrCode: null },
+      paymentPatch: { paymentStatus: 'done', qrCode: null },
     };
   }
 
   if (
-    line.paymentStatus !== "retry" &&
-    ["AUTHORIZATION_FAILED", "FAILED", "EXPIRED", "CANCELLED"].includes(bancontactStatus)
+    line.paymentStatus !== 'retry' &&
+    ['AUTHORIZATION_FAILED', 'FAILED', 'EXPIRED', 'CANCELLED'].includes(bancontactStatus)
   ) {
     return {
-      kind: "failed",
+      kind: 'failed',
       closeQr: line.uuid === line.qrCodePaymentLineUuid,
       notify: getBancontactErrorMessage(bancontactStatus, line.orderIsCurrent, line.orderName),
-      paymentPatch: { paymentStatus: "retry", bancontactId: null, qrCode: null },
+      paymentPatch: { paymentStatus: 'retry', bancontactId: null, qrCode: null },
     };
   }
 
-  return { kind: "ignore" };
+  return { kind: 'ignore' };
 }
 
 export function getBancontactCancelForceDecision(errorMessage: string): {
@@ -209,14 +205,14 @@ export function getBancontactCancelForceDecision(errorMessage: string): {
       knownBlockingError: true,
       askForceCancel: true,
       confirmationMessage:
-        "The customer is currently completing the payment, so it cannot be cancelled at this time.\n" +
-        "If you need to cancel it, please ask the customer to do so on their device or force the cancellation.",
+        'The customer is currently completing the payment, so it cannot be cancelled at this time.\n' +
+        'If you need to cancel it, please ask the customer to do so on their device or force the cancellation.',
     };
   }
   return {
     knownBlockingError: false,
     askForceCancel: false,
     confirmationMessage:
-      "The cancellation could not be completed. Do you want to force the cancellation?",
+      'The cancellation could not be completed. Do you want to force the cancellation?',
   };
 }

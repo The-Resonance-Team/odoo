@@ -1,16 +1,17 @@
 // Odoo 20 source: models/pos_payment_method.py proxy_adyen_request
 import {
-  UNPREDICTABLE_ADYEN_DATA,
-  getExpectedAdjustData,
-  getExpectedCancelData,
-  getExpectedCaptureData,
   getExpectedPaymentRequest,
-  getExpectedPaymentStatusData,
   getExpectedReversalRequest,
   isValidAcquirerData,
   isValidAdyenRequestData,
   parseAcquirerData,
 } from './request';
+import {
+  getExpectedAdjustData,
+  getExpectedCancelData,
+  getExpectedCaptureData,
+  getExpectedPaymentStatusData,
+} from './request.extra';
 
 export type ProxyOperation = 'terminal_request' | 'payment_status' | 'adjust' | 'capture';
 
@@ -88,8 +89,10 @@ export function classifyProxyAdyenRequest(input: ProxyValidationInput): ProxyReq
     operation === 'terminal_request' &&
     isValidAdyenRequestData(data, getExpectedPaymentRequest(true, adyenTerminalIdentifier));
   if (isPaymentRequestWithAcquirerData) {
-    const root = data as any;
-    const acquirerData = root.SaleToPOIRequest.PaymentRequest.SaleData.SaleToAcquirerData as string;
+    const root = data as {
+      SaleToPOIRequest: { PaymentRequest: { SaleData: { SaleToAcquirerData: string } } };
+    };
+    const acquirerData = root.SaleToPOIRequest.PaymentRequest.SaleData.SaleToAcquirerData;
     const parsed = parseAcquirerData(acquirerData);
     isPaymentRequestWithAcquirerData = isValidAcquirerData(parsed);
   }
@@ -121,8 +124,11 @@ export function requestKindNeedsHmacMetadata(kind: ProxyRequestKind): boolean {
 }
 
 /** The request name key (PaymentRequest/ReversalRequest) for HMAC injection. */
-export function requestNameForKind(kind: ProxyRequestKind): 'PaymentRequest' | 'ReversalRequest' | null {
+export function requestNameForKind(
+  kind: ProxyRequestKind,
+): 'PaymentRequest' | 'ReversalRequest' | null {
   if (kind === 'reversal') return 'ReversalRequest';
-  if (kind === 'payment_with_acquirer_data' || kind === 'payment_without_acquirer_data') return 'PaymentRequest';
+  if (kind === 'payment_with_acquirer_data' || kind === 'payment_without_acquirer_data')
+    return 'PaymentRequest';
   return null;
 }

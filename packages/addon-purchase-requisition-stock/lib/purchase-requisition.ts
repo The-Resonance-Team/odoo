@@ -24,7 +24,8 @@ export function selectDefaultPickingTypeId(input: {
   readonly candidates: readonly PickingTypeCandidate[];
 }): bigint | null {
   const match = input.candidates.find(
-    (candidate) => candidate.warehouseCompanyId === input.companyId && candidate.code === 'incoming',
+    (candidate) =>
+      candidate.warehouseCompanyId === input.companyId && candidate.code === 'incoming',
   );
   return match?.id ?? null;
 }
@@ -42,8 +43,6 @@ export function needsWarehouseRedirectWarning(pickingTypeId: bigint | null): boo
  * line linked to a downstream move propagates that move to the created purchase
  * order line. Returns the move ids to link (the caller builds the ORM command).
  */
-export function prepareRequisitionLineMoveDestIds(
-  moveDestId: bigint | null,
-): readonly bigint[] {
+export function prepareRequisitionLineMoveDestIds(moveDestId: bigint | null): readonly bigint[] {
   return moveDestId !== null ? [moveDestId] : [];
 }

@@ -7,7 +7,7 @@ export type IndexableFileType = (typeof INDEXABLE_FILE_TYPES)[number];
 /** _clean_text_content: remove NUL/CR, normalize tabs and whitespace. */
 export function cleanTextContent(buf: string | null | undefined): string {
   if (!buf) return '';
-  const normalized = buf.replace(/\x00/g, '').replace(/\r/g, '').replace(/\t/g, ' ');
+  const normalized = buf.replaceAll('\0', '').replace(/\r/g, '').replace(/\t/g, ' ');
 
   const compact = normalized.replace(/\s{2,}/g, (chunk) => {
     const newlineCount = (chunk.match(/\n/g) ?? []).length;

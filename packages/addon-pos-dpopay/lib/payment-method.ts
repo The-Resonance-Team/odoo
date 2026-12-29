@@ -79,7 +79,10 @@ export function buildDpopayTokenUrl(config: Pick<DpopayMethodConfig, 'testMode'>
  * Odoo 20 `PosPaymentMethod._dpopay_headers`.
  * The bearer token and Chain-ID are sent on every terminal request.
  */
-export function buildDpopayHeaders(config: Pick<DpopayMethodConfig, 'chainId'>, token: string): Record<string, string> {
+export function buildDpopayHeaders(
+  config: Pick<DpopayMethodConfig, 'chainId'>,
+  token: string,
+): Record<string, string> {
   return {
     Authorization: `Bearer ${token}`,
     'Chain-ID': config.chainId,
@@ -113,7 +116,10 @@ export function buildDpopayRequestPayload(
  * Odoo 20 retry decision: on HTTP 401, refresh the token and retry when the
  * DPO Pay error code indicates an expired (999912) or invalid (999913) token.
  */
-export function shouldRefreshDpopayToken(status: number, response: DpopayResponse | null | undefined): boolean {
+export function shouldRefreshDpopayToken(
+  status: number,
+  response: DpopayResponse | null | undefined,
+): boolean {
   if (status !== 401) {
     return false;
   }
@@ -125,7 +131,9 @@ export function shouldRefreshDpopayToken(status: number, response: DpopayRespons
  * Extract a DPO Pay error code from a response body. Odoo 20 checks
  * `error_code` then `resultCode` (and also `errorCode` on HTTP errors).
  */
-export function getDpopayErrorCode(response: DpopayResponse | null | undefined): string | undefined {
+export function getDpopayErrorCode(
+  response: DpopayResponse | null | undefined,
+): string | undefined {
   if (!response || typeof response !== 'object') {
     return undefined;
   }
@@ -143,9 +151,10 @@ export function getDpopayErrorCode(response: DpopayResponse | null | undefined):
  */
 export function extractDpopayErrorMessage(response: DpopayResponse | null | undefined): string {
   const code = getDpopayErrorCode(response);
-  let message = readString(response, 'errorMessage')
-    ?? readString(response, 'error_description')
-    ?? readString(response, 'resultDescription');
+  let message =
+    readString(response, 'errorMessage') ??
+    readString(response, 'error_description') ??
+    readString(response, 'resultDescription');
 
   if (!message) {
     message = safeStringify(response);

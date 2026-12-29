@@ -22,9 +22,15 @@ test('default favorite user ids', () => {
 });
 
 test('team company members check', () => {
-  expect(checkTeamCompanyMembers({ companyId: null, members: [{ userCompanyIds: [] }] })).toBeNull();
-  expect(checkTeamCompanyMembers({ companyId: 2n, members: [{ userCompanyIds: [1n, 2n] }] })).toBeNull();
-  expect(checkTeamCompanyMembers({ companyId: 2n, members: [{ userCompanyIds: [1n] }] })).not.toBeNull();
+  expect(
+    checkTeamCompanyMembers({ companyId: null, members: [{ userCompanyIds: [] }] }),
+  ).toBeNull();
+  expect(
+    checkTeamCompanyMembers({ companyId: 2n, members: [{ userCompanyIds: [1n, 2n] }] }),
+  ).toBeNull();
+  expect(
+    checkTeamCompanyMembers({ companyId: 2n, members: [{ userCompanyIds: [1n] }] }),
+  ).not.toBeNull();
 });
 
 test('is favorite', () => {
@@ -51,8 +57,18 @@ test('membership multi', () => {
 });
 
 test('default team id heuristic', () => {
-  const cand = (id: number, active = true, company: bigint | null = null, isMem = false, match = true) => ({
-    id: BigInt(id), active, companyId: company, isMemberOrResponsible: isMem, matchesDomain: match,
+  const cand = (
+    id: number,
+    active = true,
+    company: bigint | null = null,
+    isMem = false,
+    match = true,
+  ) => ({
+    id: BigInt(id),
+    active,
+    companyId: company,
+    isMemberOrResponsible: isMem,
+    matchesDomain: match,
   });
   const input = {
     userId: 1n,

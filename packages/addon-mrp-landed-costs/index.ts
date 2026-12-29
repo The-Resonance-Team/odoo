@@ -5,7 +5,11 @@
 // docs/diff/mrp_landed_costs.md maps every method to a status: ported, out of
 // scope or unknown.
 
-export type { MrpLandedCostMove, MrpLandedCostTargetModel, TargetedMoveIdsInput } from './lib/stock-landed-cost';
+export type {
+  MrpLandedCostMove,
+  MrpLandedCostTargetModel,
+  TargetedMoveIdsInput,
+} from './lib/stock-landed-cost';
 export {
   MRP_LANDED_COST_TARGET_MANUFACTURING,
   computeMrpProductionsCount,

@@ -3,16 +3,16 @@
 export class BancontactSignatureValidationError extends Error {
   constructor(message: string) {
     super(message);
-    this.name = "BancontactSignatureValidationError";
+    this.name = 'BancontactSignatureValidationError';
   }
 }
 
 export type BancontactHttpErrorKind =
-  | "MissingError"
-  | "AccessDenied"
-  | "AccessError"
-  | "UserError"
-  | "ValidationError";
+  | 'MissingError'
+  | 'AccessDenied'
+  | 'AccessError'
+  | 'UserError'
+  | 'ValidationError';
 
 export type BancontactHttpError = {
   status: number;
@@ -23,38 +23,37 @@ export type BancontactHttpError = {
 
 export const HTTP_ERRORS: Record<number, { message: string; kind: BancontactHttpErrorKind }> = {
   400: {
-    message: "The action could not be completed. Please try again or contact support.",
-    kind: "MissingError",
+    message: 'The action could not be completed. Please try again or contact support.',
+    kind: 'MissingError',
   },
   401: {
-    message: "Authentication with Bancontact failed. Please verify your API key.",
-    kind: "AccessDenied",
+    message: 'Authentication with Bancontact failed. Please verify your API key.',
+    kind: 'AccessDenied',
   },
   403: {
-    message: "Access denied. Please check your Bancontact permissions.",
-    kind: "AccessDenied",
+    message: 'Access denied. Please check your Bancontact permissions.',
+    kind: 'AccessDenied',
   },
   404: {
     message:
-      "Merchant profile not found on Bancontact. Please check your Payment Profile ID (ppid).",
-    kind: "UserError",
+      'Merchant profile not found on Bancontact. Please check your Payment Profile ID (ppid).',
+    kind: 'UserError',
   },
   422: {
-    message:
-      "Unable to process the request. Please verify your configuration or try again later.",
-    kind: "ValidationError",
+    message: 'Unable to process the request. Please verify your configuration or try again later.',
+    kind: 'ValidationError',
   },
   429: {
-    message: "Rate limit reached with Bancontact. Please wait and try again.",
-    kind: "AccessDenied",
+    message: 'Rate limit reached with Bancontact. Please wait and try again.',
+    kind: 'AccessDenied',
   },
   500: {
-    message: "Bancontact is currently unavailable. Please try again later.",
-    kind: "AccessError",
+    message: 'Bancontact is currently unavailable. Please try again later.',
+    kind: 'AccessError',
   },
   503: {
-    message: "Bancontact is currently unavailable. Please try again later.",
-    kind: "AccessError",
+    message: 'Bancontact is currently unavailable. Please try again later.',
+    kind: 'AccessError',
   },
 };
 
@@ -67,7 +66,7 @@ export function formatBancontactHttpError(
   if (code) {
     msg += ` - ${code}`;
   }
-  msg += ")";
+  msg += ')';
   return msg;
 }
 
@@ -80,7 +79,10 @@ export function resolveBancontactHttpError(
   const mapped = errors[status];
   if (!mapped) return null;
   const code =
-    body && typeof body === "object" && "code" in body && typeof (body as { code: unknown }).code === "string"
+    body &&
+    typeof body === 'object' &&
+    'code' in body &&
+    typeof (body as { code: unknown }).code === 'string'
       ? ((body as { code: string }).code as string)
       : null;
   return {

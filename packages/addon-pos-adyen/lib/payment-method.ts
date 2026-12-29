@@ -1,4 +1,9 @@
-import { ADYEN_ENDPOINT_TEMPLATES, type AdyenEndpoints, type AdyenEnvironment, type AdyenOperation } from './const';
+import {
+  ADYEN_ENDPOINT_TEMPLATES,
+  type AdyenEndpoints,
+  type AdyenEnvironment,
+  type AdyenOperation,
+} from './const';
 
 // Odoo 20 source: odoo-old/addons/pos_adyen/models/pos_payment_method.py
 

@@ -1,8 +1,8 @@
 // Odoo 20 source: odoo-old/addons/printer/models/ir_actions_report.py
 //   get_print_jobs :40-87
 
-import { type PrinterType } from './printer';
-import { thermalPrinterFormat } from './thermal';
+import type { PrinterType } from './printer';
+import { thermalPrinterFormat } from './thermal.image';
 
 /** A print job as returned by Odoo `get_print_jobs`. */
 export type PrintJob = {
@@ -20,10 +20,7 @@ export type ReportPrintInput = {
   printerTypes: readonly PrinterType[];
 };
 
-export function hasPrinterType(
-  printerTypes: readonly PrinterType[],
-  type: PrinterType,
-): boolean {
+export function hasPrinterType(printerTypes: readonly PrinterType[], type: PrinterType): boolean {
   return printerTypes.includes(type);
 }
 

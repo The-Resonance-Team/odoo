@@ -89,7 +89,11 @@ describe('selectMatchingChannelRule (im_livechat_channel.py:689-734)', () => {
   });
 
   test('falls back to a global rule when no country-specific rule matches', () => {
-    const countryRule: LivechatChannelRule = { ...baseRule, countryIds: ['be'], regexUrl: '/other$' };
+    const countryRule: LivechatChannelRule = {
+      ...baseRule,
+      countryIds: ['be'],
+      regexUrl: '/other$',
+    };
     const globalRule: LivechatChannelRule = { ...baseRule, countryIds: [] };
     expect(selectMatchingChannelRule([countryRule, globalRule], ctx({ countryId: 'be' }))).toEqual(
       globalRule,
@@ -99,10 +103,16 @@ describe('selectMatchingChannelRule (im_livechat_channel.py:689-734)', () => {
   test('skips a rule whose chatbot is missing, inactive, or has no steps', () => {
     expect(selectMatchingChannelRule([baseRule], ctx({ getChatbotScript: () => null }))).toBeNull();
     expect(
-      selectMatchingChannelRule([baseRule], ctx({ getChatbotScript: () => ({ ...jobsBot, active: false }) })),
+      selectMatchingChannelRule(
+        [baseRule],
+        ctx({ getChatbotScript: () => ({ ...jobsBot, active: false }) }),
+      ),
     ).toBeNull();
     expect(
-      selectMatchingChannelRule([baseRule], ctx({ getChatbotScript: () => ({ ...jobsBot, stepCount: 0 }) })),
+      selectMatchingChannelRule(
+        [baseRule],
+        ctx({ getChatbotScript: () => ({ ...jobsBot, stepCount: 0 }) }),
+      ),
     ).toBeNull();
   });
 
@@ -115,19 +125,25 @@ describe('selectMatchingChannelRule (im_livechat_channel.py:689-734)', () => {
       ...baseRule,
       chatbotEnabledCondition: 'only_if_operator',
     };
-    expect(selectMatchingChannelRule([onlyIfNoOperator], ctx({ hasAvailableOperator: true }))).toBeNull();
-    expect(selectMatchingChannelRule([onlyIfNoOperator], ctx({ hasAvailableOperator: false }))).toEqual(
-      onlyIfNoOperator,
-    );
-    expect(selectMatchingChannelRule([onlyIfOperator], ctx({ hasAvailableOperator: false }))).toBeNull();
-    expect(selectMatchingChannelRule([onlyIfOperator], ctx({ hasAvailableOperator: true }))).toEqual(
-      onlyIfOperator,
-    );
+    expect(
+      selectMatchingChannelRule([onlyIfNoOperator], ctx({ hasAvailableOperator: true })),
+    ).toBeNull();
+    expect(
+      selectMatchingChannelRule([onlyIfNoOperator], ctx({ hasAvailableOperator: false })),
+    ).toEqual(onlyIfNoOperator);
+    expect(
+      selectMatchingChannelRule([onlyIfOperator], ctx({ hasAvailableOperator: false })),
+    ).toBeNull();
+    expect(
+      selectMatchingChannelRule([onlyIfOperator], ctx({ hasAvailableOperator: true })),
+    ).toEqual(onlyIfOperator);
   });
 
   test('a rule with no chatbot is not gated by chatbot state', () => {
     const noBot: LivechatChannelRule = { ...baseRule, chatbotScriptId: null };
-    expect(selectMatchingChannelRule([noBot], ctx({ getChatbotScript: () => null }))).toEqual(noBot);
+    expect(selectMatchingChannelRule([noBot], ctx({ getChatbotScript: () => null }))).toEqual(
+      noBot,
+    );
   });
 });
 
@@ -155,7 +171,10 @@ describe('RECRUITMENT_JOBS_LIVECHAT_RULE (demo data, demo.xml)', () => {
       RECRUITMENT_JOBS_LIVECHAT_RULE,
     );
     expect(
-      selectMatchingChannelRule([RECRUITMENT_JOBS_LIVECHAT_RULE], { ...ctx, url: '/jobs/developer-1' }),
+      selectMatchingChannelRule([RECRUITMENT_JOBS_LIVECHAT_RULE], {
+        ...ctx,
+        url: '/jobs/developer-1',
+      }),
     ).toBeNull();
   });
 });

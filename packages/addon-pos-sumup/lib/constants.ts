@@ -6,16 +6,16 @@
 //   route / payload / bus  :13-58
 
 /** SumUp public REST API base URL. */
-export const SUMUP_API_URL = "https://api.sumup.com";
+export const SUMUP_API_URL = 'https://api.sumup.com';
 
 /** Webhook route registered by the addon (relative to the Odoo base URL). */
-export const SUMUP_NOTIFICATION_ROUTE = "/pos_sumup/notification";
+export const SUMUP_NOTIFICATION_ROUTE = '/pos_sumup/notification';
 
 /** hash_sign / verify_hash_signed scope for the notification token. */
-export const SUMUP_HASH_SCOPE = "pos_sumup";
+export const SUMUP_HASH_SCOPE = 'pos_sumup';
 
 /** Bus notification sent to the POS config channels on a webhook. */
-export const SUMUP_BUS_CHANNEL = "SUMUP_LATEST_RESPONSE";
+export const SUMUP_BUS_CHANNEL = 'SUMUP_LATEST_RESPONSE';
 
 /** HTTP timeout (seconds) used by every SumUp request in Odoo. */
 export const SUMUP_REQUEST_TIMEOUT_SECONDS = 10;

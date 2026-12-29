@@ -26,8 +26,8 @@ export function floatRoundDown(value: number, precisionDigits: number): number {
     scale = 1 / roundingFactor;
     invert = true;
   }
-  const normalize = (value: number): number => (invert ? value * scale : value / scale);
-  const denormalize = (value: number): number => (invert ? value / scale : value * scale);
+  const normalize = (amount: number): number => (invert ? amount * scale : amount / scale);
+  const denormalize = (amount: number): number => (invert ? amount / scale : amount * scale);
 
   const normalizedValue = normalize(value);
   // A tiny epsilon, scaled to the magnitude of the value, tips values that sit just below a

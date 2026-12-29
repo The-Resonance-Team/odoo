@@ -35,19 +35,25 @@ describe('isIminPrinter', () => {
 
 describe('validateIminPrinterConfig', () => {
   test('accepts an imin receipt printer', () => {
-    expect(() => validateIminPrinterConfig({ printerType: 'imin', useType: 'receipt' })).not.toThrow();
+    expect(() =>
+      validateIminPrinterConfig({ printerType: 'imin', useType: 'receipt' }),
+    ).not.toThrow();
   });
 
   test('accepts non-imin printers regardless of use type', () => {
-    expect(() => validateIminPrinterConfig({ printerType: 'epson_epos', useType: 'preparation' })).not.toThrow();
-    expect(() => validateIminPrinterConfig({ printerType: 'epson_epos', useType: 'receipt' })).not.toThrow();
+    expect(() =>
+      validateIminPrinterConfig({ printerType: 'epson_epos', useType: 'preparation' }),
+    ).not.toThrow();
+    expect(() =>
+      validateIminPrinterConfig({ printerType: 'epson_epos', useType: 'receipt' }),
+    ).not.toThrow();
   });
 
   test('rejects an imin printer configured for preparation', () => {
     // _constrains_imin_printer: imin + non-receipt => ValidationError.
-    expect(() => validateIminPrinterConfig({ printerType: 'imin', useType: 'preparation' })).toThrow(
-      PosIminError,
-    );
+    expect(() =>
+      validateIminPrinterConfig({ printerType: 'imin', useType: 'preparation' }),
+    ).toThrow(PosIminError);
     try {
       validateIminPrinterConfig({ printerType: 'imin', useType: 'preparation' });
     } catch (error) {

@@ -20,7 +20,7 @@ describe('getRelatedPostIds (_get_related_posts)', () => {
   const now = new Date('2024-01-01T00:00:00Z');
   const posts = Array.from({ length: 11 }, (_, index) => ({
     id: 100 + index,
-    tagIds: Array.from({ length: index }, (_, tag) => tag + 1),
+    tagIds: Array.from({ length: index }, (_unused, tag) => tag + 1),
     lastActivityDate: new Date(now.getTime() - index * 86_400_000),
   }));
 

@@ -40,9 +40,11 @@ describe('computeCrmLeadCounts', () => {
 
 describe('buildUtmReferences', () => {
   test('builds list', () => {
-    expect(buildUtmReferences([{ model: 'mailing.mailing', id: 1 }, { model: 'mailing.mailing', id: 2 }])).toEqual([
-      'mailing.mailing,1',
-      'mailing.mailing,2',
-    ]);
+    expect(
+      buildUtmReferences([
+        { model: 'mailing.mailing', id: 1 },
+        { model: 'mailing.mailing', id: 2 },
+      ]),
+    ).toEqual(['mailing.mailing,1', 'mailing.mailing,2']);
   });
 });

@@ -18,10 +18,7 @@ export type {
 
 export type { DpopayPaymentField, DpopayPaymentMethodField } from './lib/fields';
 
-export {
-  DPOPAY_PAYMENT_FIELDS,
-  DPOPAY_PAYMENT_METHOD_FIELDS,
-} from './lib/fields';
+export { DPOPAY_PAYMENT_FIELDS, DPOPAY_PAYMENT_METHOD_FIELDS } from './lib/fields';
 
 export {
   DPOPAY_CANCEL_TIMEOUT_MS,

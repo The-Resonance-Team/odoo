@@ -1,6 +1,10 @@
 import { describe, expect, test } from 'bun:test';
 
-import { GROUP_PAGE_PREFIX, groupPageUrl, planGoToWebsiteAction } from '@odoo/addon-website-mail-group';
+import {
+  GROUP_PAGE_PREFIX,
+  groupPageUrl,
+  planGoToWebsiteAction,
+} from '@odoo/addon-website-mail-group';
 
 // Odoo 20 source: odoo-old/addons/website_mail_group/models/mail_group.py:11-17.
 // website_mail_group has no Python unit test for this action; the expected

@@ -12,9 +12,7 @@
  * selection as Odoo returns it (`[model, name]` tuples) or a plain list of
  * model names.
  */
-export function getAllowedEventModelNames(
-  selection: readonly unknown[],
-): readonly string[] {
+export function getAllowedEventModelNames(selection: readonly unknown[]): readonly string[] {
   const result: string[] = [];
   for (const item of selection) {
     let modelName: unknown = item;
@@ -58,10 +56,8 @@ export interface TargetUrlPlaceholderInput {
  * otherwise the base placeholder (home page, or the published record) applies.
  */
 export function computeTargetUrlPlaceholder(input: TargetUrlPlaceholderInput): string {
-  const resModel =
-    input.resModel ?? input.res_model ?? input.model ?? input.modelName ?? null;
-  const hasEventIdField =
-    input.hasEventIdField ?? input.has_event_id ?? input.hasEventId ?? false;
+  const resModel = input.resModel ?? input.res_model ?? input.model ?? input.modelName ?? null;
+  const hasEventIdField = input.hasEventIdField ?? input.has_event_id ?? input.hasEventId ?? false;
   const isPublishedMixin =
     input.isPublishedMixin ??
     input.is_published_mixin ??
@@ -69,8 +65,7 @@ export function computeTargetUrlPlaceholder(input: TargetUrlPlaceholderInput): s
     input.is_website_published_mixin ??
     false;
 
-  let isAllowedEventModel =
-    input.isAllowedEventModel ?? input.is_allowed_event_model ?? false;
+  let isAllowedEventModel = input.isAllowedEventModel ?? input.is_allowed_event_model ?? false;
   const allowed =
     input.allowedEventModelNames ??
     input.allowed_event_model_names ??
@@ -81,13 +76,9 @@ export function computeTargetUrlPlaceholder(input: TargetUrlPlaceholderInput): s
   }
 
   if (resModel && hasEventIdField && isAllowedEventModel) {
-    return isPublishedMixin
-      ? 'Target record (if published) or Event page'
-      : 'Event page';
+    return isPublishedMixin ? 'Target record (if published) or Event page' : 'Event page';
   }
-  return isPublishedMixin
-    ? 'Target record (if published) or Home page'
-    : 'Home page';
+  return isPublishedMixin ? 'Target record (if published) or Home page' : 'Home page';
 }
 
 export interface RecordUrlInput {
@@ -114,8 +105,7 @@ export interface RecordUrlInput {
  * allowed event models carrying an `event_id`.
  */
 function getRecordUrlImpl(input: RecordUrlInput): string {
-  const recordUrl =
-    input.recordUrl ?? input.record_url ?? input.superRecordUrl ?? null;
+  const recordUrl = input.recordUrl ?? input.record_url ?? input.superRecordUrl ?? null;
   const hasEventId = input.hasEventId ?? input.has_event_id ?? false;
   const recordModel =
     input.recordModel ?? input.record_model ?? input.model ?? input.modelName ?? '';
@@ -156,7 +146,6 @@ export function getRecordUrlPositional(...args: unknown[]): string {
   }
   return getRecordUrl((args[0] ?? {}) as RecordUrlInput);
 }
-
 
 export function getRecordUrl(...args: unknown[]): string {
   if (args.length >= 2 && (typeof args[0] === 'string' || args[0] === null)) {

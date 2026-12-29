@@ -67,7 +67,12 @@ export function prepareStatisticsEmailValues(
   const formattedAmount = formatDecimalizedAmount(input.saleInvoicedAmount, input.currency ?? null);
 
   const kpiData = (values as { kpi_data?: unknown[] }).kpi_data;
-  if (Array.isArray(kpiData) && kpiData.length > 1 && typeof kpiData[1] === 'object' && kpiData[1] !== null) {
+  if (
+    Array.isArray(kpiData) &&
+    kpiData.length > 1 &&
+    typeof kpiData[1] === 'object' &&
+    kpiData[1] !== null
+  ) {
     const entry = kpiData[1] as Record<string, unknown>;
     entry.kpi_col2 = { value: input.saleQuotationCount, col_subtitle: 'QUOTATIONS' };
     entry.kpi_col3 = { value: formattedAmount, col_subtitle: 'INVOICED' };
@@ -76,11 +81,15 @@ export function prepareStatisticsEmailValues(
   return values;
 }
 
-export function computeStatisticsEmailValues(input: PrepareStatisticsEmailValuesInput): StatisticsEmailValues {
+export function computeStatisticsEmailValues(
+  input: PrepareStatisticsEmailValuesInput,
+): StatisticsEmailValues {
   return prepareStatisticsEmailValues(input);
 }
 
-export function prepareStatisticsEmail(input: PrepareStatisticsEmailValuesInput): StatisticsEmailValues {
+export function prepareStatisticsEmail(
+  input: PrepareStatisticsEmailValuesInput,
+): StatisticsEmailValues {
   return prepareStatisticsEmailValues(input);
 }
 

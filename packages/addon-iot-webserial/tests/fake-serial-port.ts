@@ -1,4 +1,4 @@
-import { expect } from "bun:test";
+import { expect } from 'bun:test';
 
 export class FakeSerialPort {
   isOpen = false;
@@ -6,7 +6,7 @@ export class FakeSerialPort {
   dataPending: PromiseWithResolvers<string> = Promise.withResolvers<string>();
   readable: ReadableStream<Uint8Array>;
   writable: WritableStream<Uint8Array>;
-  writeBuffer = "";
+  writeBuffer = '';
   connected = true;
 
   constructor() {

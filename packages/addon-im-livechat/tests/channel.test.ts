@@ -143,7 +143,9 @@ describe('rule matching (match_rule predicate)', () => {
       channelHasAvailableOperators: false,
     };
     expect(ruleMatches({ rule, url: '/' })).toBe(false);
-    expect(ruleMatches({ rule: { ...rule, channelHasAvailableOperators: true }, url: '/' })).toBe(true);
+    expect(ruleMatches({ rule: { ...rule, channelHasAvailableOperators: true }, url: '/' })).toBe(
+      true,
+    );
   });
 
   test('matchRule prefers country-specific rule then fallback', () => {
@@ -208,7 +210,11 @@ describe('digest livechat settings', () => {
         kpi_livechat_conversations: 'im_livechat.im_livechat_report_channel_action',
         kpi_livechat_response: 'im_livechat.im_livechat_report_channel_time_to_answer_action',
       },
-      isCrossCompany: ['kpi_livechat_rating', 'kpi_livechat_conversations', 'kpi_livechat_response'],
+      isCrossCompany: [
+        'kpi_livechat_rating',
+        'kpi_livechat_conversations',
+        'kpi_livechat_response',
+      ],
       kpiSequence: {
         kpi_livechat_rating: 9500,
         kpi_livechat_conversations: 9505,

@@ -1,9 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import {
-  AB_TESTING_SMS_WINNER_CRM_LEAD_COUNT,
-  extendAbTestingSmsWinnerSelection,
-} from '../index';
+import { AB_TESTING_SMS_WINNER_CRM_LEAD_COUNT, extendAbTestingSmsWinnerSelection } from '../index';
 import type { SmsWinnerSelection } from '../index';
 
 // Odoo 20 source: odoo-old/addons/mass_mailing_crm_sms/models/utm.py
@@ -43,10 +40,7 @@ describe('extendAbTestingSmsWinnerSelection (selection_add, utm.py:12)', () => {
   });
 
   test('does not duplicate an already-present crm_lead_count option', () => {
-    const alreadyExtended = [
-      ...SMS_BASE,
-      ['crm_lead_count', 'Leads'] as SmsWinnerSelection,
-    ];
+    const alreadyExtended = [...SMS_BASE, ['crm_lead_count', 'Leads'] as SmsWinnerSelection];
     expect(extendAbTestingSmsWinnerSelection(alreadyExtended)).toEqual([
       ['manual', 'Manual'],
       ['clicks_ratio', 'Highest Click Rate'],

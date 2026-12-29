@@ -26,7 +26,6 @@ export {
 
 export type {
   InvoicedMove,
-  MailingActionPlan,
   RateRowLike,
   SaleInvoicedAmountInput,
   SaleOrderForMailingCount,
@@ -34,10 +33,6 @@ export type {
 } from './lib/mailing-mailing';
 export {
   INVOICED_MOVE_TYPES,
-  actionRedirectToInvoiced,
-  actionRedirectToQuotations,
-  buildInvoicedAction,
-  buildQuotationsAction,
   buildUtmReference,
   computeCurrencyId,
   computeSaleInvoicedAmount,
@@ -56,14 +51,9 @@ export {
   isInvoicedMoveState,
   isInvoicedMoveType,
   isCountedQuotationState,
-  mailingKeys,
   mailingUtmReference,
   mapSaleQuotationCount,
-  planInvoicedAction,
-  planQuotationsAction,
   readSaleQuotationCount,
-  redirectToInvoiced,
-  redirectToQuotations,
   selectRateBefore,
   utmReference,
 } from './lib/mailing-mailing';
@@ -85,10 +75,21 @@ export type {
   ProductSnapshotRecord,
   ProductSnapshotRenderingContext,
 } from './lib/product-snapshot';
-export {
-  PRODUCT_SNAPSHOT_SNIPPET_INFO,
-  productSnapshotSnippetInfo,
-} from './lib/product-snapshot';
+export { PRODUCT_SNAPSHOT_SNIPPET_INFO, productSnapshotSnippetInfo } from './lib/product-snapshot';
 
 // Convenience re-exports under Odoo method names.
 export { computeCurrencyId as _computeCurrencyId } from './lib/mailing-mailing';
+
+export {
+  actionRedirectToInvoiced,
+  actionRedirectToQuotations,
+  buildInvoicedAction,
+  buildQuotationsAction,
+  mailingKeys,
+  planInvoicedAction,
+  planQuotationsAction,
+  redirectToInvoiced,
+  redirectToQuotations,
+} from './lib/mailing-actions';
+
+export type { MailingActionPlan } from './lib/mailing-actions';

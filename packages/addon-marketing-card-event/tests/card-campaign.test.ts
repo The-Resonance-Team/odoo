@@ -79,8 +79,8 @@ describe('getRecordUrl', () => {
   });
 
   test('supports positional arguments', () => {
-    expect(getRecordUrl('', true, 'event.registration', ['event.registration'], 'https://event/share')).toBe(
-      'https://event/share',
-    );
+    expect(
+      getRecordUrl('', true, 'event.registration', ['event.registration'], 'https://event/share'),
+    ).toBe('https://event/share');
   });
 });

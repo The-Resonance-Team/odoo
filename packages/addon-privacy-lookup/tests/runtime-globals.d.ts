@@ -8,7 +8,7 @@ declare module 'bun:test' {
   interface Matchers {
     toBe(expected: unknown): void;
     toEqual(expected: unknown): void;
-    toThrow(expected?: string | RegExp | Error | (new (...args: any[]) => Error)): void;
+    toThrow(expected?: string | RegExp | Error | (new (...args: never[]) => Error)): void;
     readonly not: Matchers;
   }
 

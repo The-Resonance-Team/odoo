@@ -52,7 +52,7 @@ export function shouldBlockOrganizerUpdate(input: OrganizerUpdateRuleInput): boo
 }
 
 export const ORGANIZER_UPDATE_RULE_ERROR =
-  "It is not allowed to update the organizer when the Outlook synchronization is active. Please deactivate the synchronization first.";
+  'It is not allowed to update the organizer when the Outlook synchronization is active. Please deactivate the synchronization first.';
 
 export interface OrganizerSyncStoppedInput {
   readonly hasUniversalId: boolean;
@@ -140,7 +140,7 @@ export function hasRecurrenceOverlapping(input: {
 }
 
 export const RECURRENCE_OVERLAP_ERROR =
-  "An Outlook recurrent event cannot be in the past nor overlapping with another recurrence. Please update or delete the existing recurrence in Outlook Calendar before creating a new one.";
+  'An Outlook recurrent event cannot be in the past nor overlapping with another recurrence. Please update or delete the existing recurrence in Outlook Calendar before creating a new one.';
 
 /**
  * _is_microsoft_insertion_blocked (microsoft_sync.py:712-716): a record with a
@@ -151,7 +151,11 @@ export function isMicrosoftInsertionBlocked(input: {
   readonly baseEventUserId: number | null;
   readonly senderUserId: number;
 }): boolean {
-  return input.hasBaseEvent && input.baseEventUserId !== null && input.baseEventUserId !== input.senderUserId;
+  return (
+    input.hasBaseEvent &&
+    input.baseEventUserId !== null &&
+    input.baseEventUserId !== input.senderUserId
+  );
 }
 
 export type MicrosoftUpdateOrder = 'first' | 'last';
@@ -177,7 +181,10 @@ export function getMicrosoftUpdateItemOrder<T extends EventUpdateOrderInput>(
   }
   const hasSyncedOrganizer = events.some(
     (other) =>
-      other.microsoftSyncActive && other.isOrganizer && other.userId !== null && other.userId === event.userId,
+      other.microsoftSyncActive &&
+      other.isOrganizer &&
+      other.userId !== null &&
+      other.userId === event.userId,
   );
   if (!hasSyncedOrganizer && event.microsoftSyncActive) {
     return 'first';
@@ -189,8 +196,8 @@ export function getMicrosoftUpdateItemOrder<T extends EventUpdateOrderInput>(
  * _forbid_recurrence_creation: Odoo blocks creating recurrences from Odoo.
  */
 export const RECURRENCE_CREATION_FORBIDDEN_ERROR =
-  "Due to an Outlook Calendar limitation, Odoo cannot create recurrent events in Outlook. Please create your recurrent event in Outlook Calendar and sync it with Odoo.";
+  'Due to an Outlook Calendar limitation, Odoo cannot create recurrent events in Outlook. Please create your recurrent event in Outlook Calendar and sync it with Odoo.';
 
 /** _forbid_recurrence_update: Odoo blocks updating recurrences from Odoo. */
 export const RECURRENCE_UPDATE_FORBIDDEN_ERROR =
-  "For having a different organizer in your event, it is necessary that the organizer have its Odoo Calendar synced with Outlook Calendar.";
+  'For having a different organizer in your event, it is necessary that the organizer have its Odoo Calendar synced with Outlook Calendar.';

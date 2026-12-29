@@ -21,8 +21,7 @@ export const RAZORPAY_DEFAULT_CANCEL_ERROR =
   'Razorpay POS payment cancel request expected errorCode not found in the response';
 export const RAZORPAY_DEFAULT_REFUND_ERROR =
   'The Razorpay POS refund request has encountered an unexpected error code.';
-export const RAZORPAY_CANCEL_SUCCESS_MESSAGE =
-  'Razorpay POS transaction canceled successfully';
+export const RAZORPAY_CANCEL_SUCCESS_MESSAGE = 'Razorpay POS transaction canceled successfully';
 export const RAZORPAY_TXN_FAILED_MESSAGE = 'Razorpay POS transaction failed';
 export const RAZORPAY_DECODE_ERROR_MESSAGE = 'Cannot decode Razorpay POS response';
 

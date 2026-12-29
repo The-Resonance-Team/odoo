@@ -52,6 +52,8 @@ export function planCrmTeamIdsSearch(
 }
 
 /** action_archive (:48-50): archive memberships for these users. */
-export function planArchiveUserMemberships(userIds: readonly bigint[]): { readonly userIds: readonly bigint[] } {
+export function planArchiveUserMemberships(userIds: readonly bigint[]): {
+  readonly userIds: readonly bigint[];
+} {
   return { userIds };
 }

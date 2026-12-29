@@ -38,28 +38,8 @@ export {
   parseResponseError,
 } from './lib/provider';
 
-export type {
-  AmountData,
-  ApplyUpdatesPlan,
-  BasketItem,
-  BillingAddress,
-  Buyer,
-  CfInitializeInput,
-  CfInitializePayload,
-  PartnerSnapshot,
-  PaymentData,
-  PaymentStatusOutcome,
-  RenderingValues,
-} from './lib/transaction';
-export {
-  buildRenderingValues,
-  extractAmountData,
-  paymentStatusOutcome,
-  planApplyUpdates,
-  prepareCfInitializePayload,
-  resolvePaymentMethodCode,
-  splitPartnerName,
-} from './lib/transaction';
+export type { CfInitializeInput, PartnerSnapshot, PaymentData } from './lib/transaction';
+export { splitPartnerName } from './lib/transaction';
 
 export type { NotificationPlan, PaymentDetailPayload } from './lib/notification';
 export {
@@ -69,3 +49,23 @@ export {
   planRedirectNotification,
   planWebhookNotification,
 } from './lib/notification';
+
+export {
+  buildRenderingValues,
+  extractAmountData,
+  paymentStatusOutcome,
+  planApplyUpdates,
+  prepareCfInitializePayload,
+  resolvePaymentMethodCode,
+} from './lib/transaction.payload';
+
+export type {
+  AmountData,
+  ApplyUpdatesPlan,
+  BasketItem,
+  BillingAddress,
+  Buyer,
+  CfInitializePayload,
+  PaymentStatusOutcome,
+  RenderingValues,
+} from './lib/transaction.payload';

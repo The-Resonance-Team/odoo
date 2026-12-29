@@ -102,9 +102,15 @@ describe('timeslot matching', () => {
 
 describe('insertion and ordering', () => {
   it('blocks insertion when sender is not the base event owner', () => {
-    expect(isMicrosoftInsertionBlocked({ hasBaseEvent: true, baseEventUserId: 2, senderUserId: 1 })).toBe(true);
-    expect(isMicrosoftInsertionBlocked({ hasBaseEvent: true, baseEventUserId: 1, senderUserId: 1 })).toBe(false);
-    expect(isMicrosoftInsertionBlocked({ hasBaseEvent: false, baseEventUserId: null, senderUserId: 1 })).toBe(false);
+    expect(
+      isMicrosoftInsertionBlocked({ hasBaseEvent: true, baseEventUserId: 2, senderUserId: 1 }),
+    ).toBe(true);
+    expect(
+      isMicrosoftInsertionBlocked({ hasBaseEvent: true, baseEventUserId: 1, senderUserId: 1 }),
+    ).toBe(false);
+    expect(
+      isMicrosoftInsertionBlocked({ hasBaseEvent: false, baseEventUserId: null, senderUserId: 1 }),
+    ).toBe(false);
   });
 
   it('orders organizer synced event first', () => {
@@ -114,7 +120,12 @@ describe('insertion and ordering', () => {
     ];
     expect(getMicrosoftUpdateItemOrder(events[0]!, events)).toBe('first');
     expect(getMicrosoftUpdateItemOrder(events[1]!, events)).toBe('first');
-    expect(getMicrosoftUpdateItemOrder({ id: 3, userId: 3, microsoftSyncActive: false, isOrganizer: false }, events)).toBe('last');
+    expect(
+      getMicrosoftUpdateItemOrder(
+        { id: 3, userId: 3, microsoftSyncActive: false, isOrganizer: false },
+        events,
+      ),
+    ).toBe('last');
   });
 });
 

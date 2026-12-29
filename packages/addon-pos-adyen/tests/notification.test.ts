@@ -49,7 +49,9 @@ describe('pos_adyen notification', () => {
 
   test('logs failed capture/authorisation adjustment webhooks', () => {
     expect(shouldLogAdyenWebhookFailure({ eventCode: 'CAPTURE', success: 'false' })).toBe(true);
-    expect(shouldLogAdyenWebhookFailure({ eventCode: 'AUTHORISATION_ADJUSTMENT', success: 'false' })).toBe(true);
+    expect(
+      shouldLogAdyenWebhookFailure({ eventCode: 'AUTHORISATION_ADJUSTMENT', success: 'false' }),
+    ).toBe(true);
     expect(shouldLogAdyenWebhookFailure({ eventCode: 'CAPTURE', success: 'true' })).toBe(false);
     expect(shouldLogAdyenWebhookFailure({ eventCode: 'OTHER', success: 'false' })).toBe(false);
   });

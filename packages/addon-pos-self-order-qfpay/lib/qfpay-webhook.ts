@@ -65,17 +65,15 @@ export type QfpayPaymentValues = {
  *   this decision alone (see `sourceOrderLookupMissing`).
  */
 export type QfpayWebhookDecision =
-  | { kind: "delegate_to_base" }
-  | { kind: "ignored" }
-  | { kind: "mark_paid"; orderId: number; payment: QfpayPaymentValues; notify: "Success" }
-  | { kind: "order_not_found" }
-  | { kind: "notify_failure"; notify: "fail"; sourceOrderLookupMissing: true };
+  | { kind: 'delegate_to_base' }
+  | { kind: 'ignored' }
+  | { kind: 'mark_paid'; orderId: number; payment: QfpayPaymentValues; notify: 'Success' }
+  | { kind: 'order_not_found' }
+  | { kind: 'notify_failure'; notify: 'fail'; sourceOrderLookupMissing: true };
 
 /** True when the config is in kiosk self-ordering mode. */
-export function isKioskSelfOrderingMode(
-  mode: string | null | undefined,
-): boolean {
-  return mode === "kiosk";
+export function isKioskSelfOrderingMode(mode: string | null | undefined): boolean {
+  return mode === 'kiosk';
 }
 
 /** Build the `add_payment` payload used by the successful kiosk webhook path. */
@@ -104,23 +102,21 @@ export function buildQfpayPaymentValues(input: {
  * notifications; on status `"1"` record payment + mark paid + notify success
  * when the order exists; otherwise notify failure.
  */
-export function decideQfpayWebhook(
-  input: QfpayWebhookInput,
-): QfpayWebhookDecision {
+export function decideQfpayWebhook(input: QfpayWebhookInput): QfpayWebhookDecision {
   if (!isKioskSelfOrderingMode(input.selfOrderingMode)) {
-    return { kind: "delegate_to_base" };
+    return { kind: 'delegate_to_base' };
   }
 
-  if (input.notifyType !== "payment") {
-    return { kind: "ignored" };
+  if (input.notifyType !== 'payment') {
+    return { kind: 'ignored' };
   }
 
-  if (input.status === "1") {
+  if (input.status === '1') {
     if (!input.order) {
-      return { kind: "order_not_found" };
+      return { kind: 'order_not_found' };
     }
     return {
-      kind: "mark_paid",
+      kind: 'mark_paid',
       orderId: input.order.id,
       payment: buildQfpayPaymentValues({
         order: input.order,
@@ -129,13 +125,13 @@ export function decideQfpayWebhook(
         channelSerialNumber: input.channelSerialNumber,
         systemSerialNumber: input.systemSerialNumber,
       }),
-      notify: "Success",
+      notify: 'Success',
     };
   }
 
   return {
-    kind: "notify_failure",
-    notify: "fail",
+    kind: 'notify_failure',
+    notify: 'fail',
     sourceOrderLookupMissing: true,
   };
 }

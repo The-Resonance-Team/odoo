@@ -14,12 +14,9 @@ import {
 describe('computePortalRatingFormatPropertiesNames (mail_message.py:12-24)', () => {
   test('adds rating and rating_value when ratingInclude is true', () => {
     const base = new Set(['id', 'body']);
-    expect([...computePortalRatingFormatPropertiesNames(base, { ratingInclude: true })].sort()).toEqual([
-      'body',
-      'id',
-      'rating',
-      'rating_value',
-    ]);
+    expect(
+      [...computePortalRatingFormatPropertiesNames(base, { ratingInclude: true })].sort(),
+    ).toEqual(['body', 'id', 'rating', 'rating_value']);
     // does not mutate the base
     expect([...base].sort()).toEqual(['body', 'id']);
   });
@@ -92,7 +89,7 @@ describe('applyPortalRatingToMessageValues (mail_message.py:26-60)', () => {
   };
   const ratingsByMessageId = new Map([[10, rating]]);
   const stats = { avg: 4, total: 2, percent: { 1: 0, 2: 0, 3: 0, 4: 50, 5: 50 } };
-  const ratingStatsByRecord = new Map([["product.template:1", stats]]);
+  const ratingStatsByRecord = new Map([['product.template:1', stats]]);
 
   test('attaches rating_id and rating_stats when rating is requested', () => {
     const out = applyPortalRatingToMessageValues(
@@ -109,13 +106,25 @@ describe('applyPortalRatingToMessageValues (mail_message.py:26-60)', () => {
   });
 
   test('omits rating_stats when the record has no rating stats', () => {
-    const out = applyPortalRatingToMessageValues(messages, valuesList, new Set(['rating']), ratingsByMessageId, new Map());
+    const out = applyPortalRatingToMessageValues(
+      messages,
+      valuesList,
+      new Set(['rating']),
+      ratingsByMessageId,
+      new Map(),
+    );
     expect(out[0]).toEqual({ body: 'a', rating_id: rating });
     expect('rating_stats' in out[0]).toBe(false);
   });
 
   test('returns a copy unchanged when rating is not in properties', () => {
-    const out = applyPortalRatingToMessageValues(messages, valuesList, new Set(['body']), ratingsByMessageId, ratingStatsByRecord);
+    const out = applyPortalRatingToMessageValues(
+      messages,
+      valuesList,
+      new Set(['body']),
+      ratingsByMessageId,
+      ratingStatsByRecord,
+    );
     expect(out).toEqual(valuesList);
     expect(out).not.toBe(valuesList);
   });

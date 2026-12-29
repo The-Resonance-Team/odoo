@@ -27,9 +27,7 @@ export function findMembershipDuplicates(
   for (const membership of self) {
     const potential = existing.filter(
       (m) =>
-        m.userId === membership.userId &&
-        m.teamId === membership.teamId &&
-        m.id !== membership.id,
+        m.userId === membership.userId && m.teamId === membership.teamId && m.id !== membership.id,
     );
     if (potential.length === 0 || potential.length > 1) {
       duplicates.push(...potential);

@@ -14,12 +14,7 @@
 export type BancontactUsage = 'display' | 'sticker' | (string & {});
 
 /** POS config self-ordering mode (pos_self_order). */
-export type SelfOrderingMode =
-  | 'nothing'
-  | 'consultation'
-  | 'mobile'
-  | 'kiosk'
-  | (string & {});
+export type SelfOrderingMode = 'nothing' | 'consultation' | 'mobile' | 'kiosk' | (string & {});
 
 /** Provider code of the Bancontact Pay terminal. */
 export const BANCONTACT_PROVIDER = 'bancontact_pay';
@@ -46,9 +41,7 @@ export interface PosConfigRef {
  * == "sticker".
  */
 export function isBancontactSticker(method: PaymentMethodRef): boolean {
-  return (
-    method.paymentProvider === BANCONTACT_PROVIDER && method.bancontactUsage === 'sticker'
-  );
+  return method.paymentProvider === BANCONTACT_PROVIDER && method.bancontactUsage === 'sticker';
 }
 
 /**
@@ -57,10 +50,7 @@ export function isBancontactSticker(method: PaymentMethodRef): boolean {
  * sticker method. The same decision is enforced from both sides of the
  * relation; this helper is the shared pure check.
  */
-export function isKioskStickerUnsupported(
-  config: PosConfigRef,
-  method: PaymentMethodRef,
-): boolean {
+export function isKioskStickerUnsupported(config: PosConfigRef, method: PaymentMethodRef): boolean {
   return config.selfOrderingMode === 'kiosk' && isBancontactSticker(method);
 }
 

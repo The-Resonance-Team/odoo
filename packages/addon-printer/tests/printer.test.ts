@@ -32,16 +32,18 @@ describe('printer defaults', () => {
 describe('computePrinterDisplayName', () => {
   test('returns raw name without formatted_display_name context', () => {
     expect(computePrinterDisplayName({ name: 'Zebra ZD421', type: 'zpl' })).toBe('Zebra ZD421');
-    expect(computePrinterDisplayName({ name: 'TM-m30', type: 'epos', formattedDisplayName: false })).toBe('TM-m30');
+    expect(
+      computePrinterDisplayName({ name: 'TM-m30', type: 'epos', formattedDisplayName: false }),
+    ).toBe('TM-m30');
   });
 
   test('prefixes type label with formatted_display_name context', () => {
-    expect(computePrinterDisplayName({ name: 'Zebra ZD421', type: 'zpl', formattedDisplayName: true })).toBe(
-      'ZPL - Zebra ZD421',
-    );
-    expect(computePrinterDisplayName({ name: 'TM-m30', type: 'epos', formattedDisplayName: true })).toBe(
-      'ePOS - TM-m30',
-    );
+    expect(
+      computePrinterDisplayName({ name: 'Zebra ZD421', type: 'zpl', formattedDisplayName: true }),
+    ).toBe('ZPL - Zebra ZD421');
+    expect(
+      computePrinterDisplayName({ name: 'TM-m30', type: 'epos', formattedDisplayName: true }),
+    ).toBe('ePOS - TM-m30');
   });
 });
 
@@ -60,7 +62,9 @@ describe('filterCachedPrinterIds', () => {
   });
 
   test('ignores malformed cache entries', () => {
-    const cached = { selectedPrinters: [{ id: 2 }, { id: undefined as unknown as number }, {} as { id: number }] };
+    const cached = {
+      selectedPrinters: [{ id: 2 }, { id: undefined as unknown as number }, {} as { id: number }],
+    };
     expect(filterCachedPrinterIds(cached, [1, 2])).toEqual([2]);
   });
 });

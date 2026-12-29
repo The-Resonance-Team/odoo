@@ -3,8 +3,6 @@
 // discuss_channel.py (pinned 67611077d3ee). ORM searches, HTTP controllers,
 // bus notifications, QWeb rendering and DML stay in the caller.
 
-import type { ChatbotStepType } from './chatbot';
-
 /** Time in seconds between two sessions assigned to the same operator. */
 export const OPERATOR_BUFFER_TIME_SECONDS = 120;
 
@@ -55,7 +53,9 @@ export function areYouInside(currentUserId: number, operatorUserIds: readonly nu
  * im_livechat.channel.member.history. Odoo returns False for a falsy rating;
  * the port returns null.
  */
-export function ratingSelectionToPercentage(rating: string | number | null | false | undefined): number | null {
+export function ratingSelectionToPercentage(
+  rating: string | number | null | false | undefined,
+): number | null {
   if (!rating) {
     return null;
   }
@@ -187,16 +187,10 @@ export function ruleMatches(input: {
     // Odoo: "if rule.chatbot_script_id and (not active or not script_step_ids): continue"
     return false;
   }
-  if (
-    rule.chatbotEnabledCondition === 'only_if_operator' &&
-    !rule.channelHasAvailableOperators
-  ) {
+  if (rule.chatbotEnabledCondition === 'only_if_operator' && !rule.channelHasAvailableOperators) {
     return false;
   }
-  if (
-    rule.chatbotEnabledCondition === 'only_if_no_operator' &&
-    rule.channelHasAvailableOperators
-  ) {
+  if (rule.chatbotEnabledCondition === 'only_if_no_operator' && rule.channelHasAvailableOperators) {
     return false;
   }
   return true;

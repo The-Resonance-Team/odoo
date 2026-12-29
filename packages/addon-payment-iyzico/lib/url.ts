@@ -53,8 +53,16 @@ function urlunsplit(parts: UrlParts): string {
   return `${scheme}${netloc}${parts.path}${query}${fragment}`;
 }
 
-/** The characters urls.py strips from the start of a joined path. */
-const LEADING_UNSAFE = /^[\\/\u0000-\u0020]+/;
+/** Strip leading '/', '\\' and C0 control/space characters (urls.py lstrip set). */
+function stripLeadingUnsafe(value: string): string {
+  let index = 0;
+  while (index < value.length) {
+    const code = value.charCodeAt(index);
+    if (code > 0x20 && value[index] !== '/' && value[index] !== '\\') break;
+    index += 1;
+  }
+  return value.slice(index);
+}
 
 /** odoo/tools/urls.py _contains_dot_segments: decoded '.' or '..' segments. */
 function containsDotSegments(path: string): boolean {
@@ -98,7 +106,7 @@ export function joinUrl(base: string, extra: string): string {
     extraPath = extraPath.slice(path.length);
   }
   if (extraPath) {
-    extraPath = extraPath.replace(LEADING_UNSAFE, '');
+    extraPath = stripLeadingUnsafe(extraPath);
     path = `${path}/${extraPath}`;
   }
   path = path.replace(/\/+/g, '/');

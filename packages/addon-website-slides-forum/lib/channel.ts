@@ -65,15 +65,12 @@ export type ForumPrivacyWrite =
  * the old forum is made private and restricted to slides officers. A null id
  * represents an empty recordset (no-op in Odoo); such writes are omitted.
  */
-export function planChannelForumWrites(
-  input: ChannelForumWritePlanInput,
-): ForumPrivacyWrite[] {
+export function planChannelForumWrites(input: ChannelForumWritePlanInput): ForumPrivacyWrite[] {
   const writes: ForumPrivacyWrite[] = [];
   if (input.newForumId != null) {
     writes.push({ forumId: input.newForumId, privacy: FORUM_PRIVACY_ON_CHANNEL_CREATE });
   }
-  const changed =
-    (input.oldForumId ?? null) !== (input.newForumId ?? null);
+  const changed = (input.oldForumId ?? null) !== (input.newForumId ?? null);
   if (changed && input.oldForumId != null) {
     writes.push({
       forumId: input.oldForumId,

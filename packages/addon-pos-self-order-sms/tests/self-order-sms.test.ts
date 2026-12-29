@@ -110,7 +110,11 @@ describe('pos.preset extension (pos_preset.py:11-19)', () => {
 
   test('extendPosSelfDataFields appends the SMS template field', () => {
     // _load_pos_self_data_fields: super() + ['sms_receipt_template_id']
-    expect(extendPosSelfDataFields(['name', 'id'])).toEqual(['name', 'id', 'sms_receipt_template_id']);
+    expect(extendPosSelfDataFields(['name', 'id'])).toEqual([
+      'name',
+      'id',
+      'sms_receipt_template_id',
+    ]);
   });
 
   test('extendPosSelfDataFields does not mutate the input', () => {

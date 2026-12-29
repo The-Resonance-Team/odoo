@@ -25,7 +25,11 @@ describe('computeFrontendTranslationModules (ir_http.py:9-15)', () => {
 
   test('keeps the given order and does not mutate the input', () => {
     const modules = ['first', 'second'];
-    expect(computeFrontendTranslationModules(modules)).toEqual(['first', 'second', 'portal_rating']);
+    expect(computeFrontendTranslationModules(modules)).toEqual([
+      'first',
+      'second',
+      'portal_rating',
+    ]);
     expect(modules).toEqual(['first', 'second']);
   });
 });

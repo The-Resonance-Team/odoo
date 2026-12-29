@@ -10,9 +10,7 @@ export const SOURCE_SMS_TEMPLATE_FIELD = 'source_sms_template_id' as const;
  * source field is accepted when creating a message, in addition to whatever
  * the base (mail, mail_tracking) already allows.
  */
-export function getMessageCreateValidFieldNames(
-  base: ReadonlySet<string>,
-): ReadonlySet<string> {
+export function getMessageCreateValidFieldNames(base: ReadonlySet<string>): ReadonlySet<string> {
   return new Set([...base, SOURCE_SMS_TEMPLATE_FIELD]);
 }
 

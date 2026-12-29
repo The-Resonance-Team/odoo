@@ -27,7 +27,10 @@ describe('synchronizePublisherValues (rating_rating.py:48-58)', () => {
   const ctx = { now: '2026-01-02 03:04:05', currentPartnerId: 7 };
 
   test('fills missing datetime and partner when a comment is set', () => {
-    const result = synchronizePublisherValues({ publisherComment: 'Nice' } as PublisherSyncValues, ctx);
+    const result = synchronizePublisherValues(
+      { publisherComment: 'Nice' } as PublisherSyncValues,
+      ctx,
+    );
     expect(result).toEqual({
       publisherComment: 'Nice',
       publisherDatetime: '2026-01-02 03:04:05',
@@ -64,9 +67,15 @@ describe('synchronizePublisherValues (rating_rating.py:48-58)', () => {
 
 describe('publisherAccessAllowedByEditorGroup (rating_rating.py:33-36)', () => {
   test('allowed only when the editor group exists and the user is a member', () => {
-    expect(publisherAccessAllowedByEditorGroup({ editorGroupExists: true, hasEditorGroup: true })).toBe(true);
-    expect(publisherAccessAllowedByEditorGroup({ editorGroupExists: true, hasEditorGroup: false })).toBe(false);
-    expect(publisherAccessAllowedByEditorGroup({ editorGroupExists: false, hasEditorGroup: true })).toBe(false);
+    expect(
+      publisherAccessAllowedByEditorGroup({ editorGroupExists: true, hasEditorGroup: true }),
+    ).toBe(true);
+    expect(
+      publisherAccessAllowedByEditorGroup({ editorGroupExists: true, hasEditorGroup: false }),
+    ).toBe(false);
+    expect(
+      publisherAccessAllowedByEditorGroup({ editorGroupExists: false, hasEditorGroup: true }),
+    ).toBe(false);
   });
 });
 
@@ -109,7 +118,11 @@ describe('decidePublisherAccess (rating_rating.py:33-46)', () => {
 
   test('allows when there is no related model to check', () => {
     expect(
-      decidePublisherAccess({ editorGroupExists: false, hasEditorGroup: false, writeAccessByModel: [] }),
+      decidePublisherAccess({
+        editorGroupExists: false,
+        hasEditorGroup: false,
+        writeAccessByModel: [],
+      }),
     ).toEqual({ allowed: true });
   });
 });

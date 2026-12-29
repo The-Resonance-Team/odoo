@@ -51,7 +51,9 @@ export interface PrepareMassSmsTraceResult {
  * Returns trace values and the (possibly augmented) body. The caller creates
  * the trace and the SMS record.
  */
-export function prepareMassSmsTraceValues(input: PrepareMassSmsTraceInput): PrepareMassSmsTraceResult {
+export function prepareMassSmsTraceValues(
+  input: PrepareMassSmsTraceInput,
+): PrepareMassSmsTraceResult {
   const traceValues: {
     massMailingId: number;
     model: string;
@@ -84,7 +86,11 @@ export function prepareMassSmsTraceValues(input: PrepareMassSmsTraceInput): Prep
     }
     traceValues.traceStatus = 'cancel';
   } else if (input.massSmsAllowUnsubscribe) {
-    const unsubscribeUrl = getUnsubscribeUrl(input.unsubscribeBaseUrl, input.mailingId, input.traceCode);
+    const unsubscribeUrl = getUnsubscribeUrl(
+      input.unsubscribeBaseUrl,
+      input.mailingId,
+      input.traceCode,
+    );
     const stopSms = getUnsubscribeInfo(unsubscribeUrl);
     body = `${body ?? ''}\n${stopSms}`;
   }

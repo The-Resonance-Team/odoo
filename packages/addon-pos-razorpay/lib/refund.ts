@@ -7,7 +7,10 @@ import type { OpaqueId } from './types';
 export type RazorpayRefundAction =
   | { readonly kind: 'refund' }
   | { readonly kind: 'void' }
-  | { readonly kind: 'error'; readonly code: 'partial_pending' | 'already_voided' | 'already_refunded' | 'unknown' };
+  | {
+      readonly kind: 'error';
+      readonly code: 'partial_pending' | 'already_voided' | 'already_refunded' | 'unknown';
+    };
 
 export const RAZORPAY_PARTIAL_REFUND_PENDING_ERROR =
   'A partial refund is not allowed because the transaction has not yet been settled.';
@@ -88,7 +91,10 @@ export function selectRazorpayRefundOriginalLine<T extends RazorpayRefundCandida
  * Payment screen addNewPaymentLine (payment_screen.js:64-73): the new refund
  * line amount is the negative of min(abs(new line amount), original amount).
  */
-export function computeRazorpayRefundLineAmount(lineAmount: number, originalAmount: number): number {
+export function computeRazorpayRefundLineAmount(
+  lineAmount: number,
+  originalAmount: number,
+): number {
   return -Math.min(Math.abs(lineAmount), originalAmount);
 }
 

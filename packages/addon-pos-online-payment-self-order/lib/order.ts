@@ -1,4 +1,4 @@
-import type { DomainExpr, OpaqueId } from './common';
+import type { OpaqueId } from './common';
 
 export type PosOrderState = 'draft' | 'paid' | 'done' | 'invoiced' | 'cancel' | string;
 

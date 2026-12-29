@@ -131,7 +131,7 @@ describe('prepareLeadDescription (survey_user_input.py:96-215)', () => {
     ]);
 
     expect(result.description).toBe(
-      '<div>Answers:</div><ul>' + '<li>Your story<br/>&emsp;line 1<br/>&emsp;line 2</li>' + '</ul>',
+      '<div>Answers:</div><ul><li>Your story<br/>&emsp;line 1<br/>&emsp;line 2</li></ul>',
     );
   });
 

@@ -26,16 +26,21 @@ export {
   SUB_KEY,
   SUPPORTED_CURRENCIES,
   WEBHOOK_FINAL_STATUSES,
-} from "./lib/const";
-export type { BancontactApiTarget, BancontactEnvironment, BancontactUsage, BancontactWebhookStatus } from "./lib/const";
+} from './lib/const';
+export type {
+  BancontactApiTarget,
+  BancontactEnvironment,
+  BancontactUsage,
+  BancontactWebhookStatus,
+} from './lib/const';
 
 export {
   BancontactSignatureValidationError,
   HTTP_ERRORS,
   formatBancontactHttpError,
   resolveBancontactHttpError,
-} from "./lib/errors";
-export type { BancontactHttpError, BancontactHttpErrorKind } from "./lib/errors";
+} from './lib/errors';
+export type { BancontactHttpError, BancontactHttpErrorKind } from './lib/errors';
 
 export {
   assertJwkUsableForSignature,
@@ -44,16 +49,20 @@ export {
   buildJwkCache,
   extractJwsParts,
   isJwkCacheFresh,
-  normalizeHttps,
-  parseIat,
   resolveJwkAfterRefresh,
   resolveJwkFromCache,
   selectJwkByKid,
+} from './lib/signature';
+export type { ExtractedJws, Jwk, JwkCache, ProtectedHeader } from './lib/signature';
+
+export {
+  normalizeHttps,
+  parseIat,
   validateCriticalHeaders,
   verifyBancontactSignature,
   verifyJwsSignature,
-} from "./lib/signature";
-export type { ExtractedJws, Jwk, JwkCache, ProtectedHeader, VerifySignatureInput } from "./lib/signature";
+} from './lib/signature.verify';
+export type { VerifySignatureInput } from './lib/signature.verify';
 
 export {
   decideBancontactWebhook,
@@ -63,14 +72,14 @@ export {
   isPaymentMethodConfiguredOnPos,
   isSupportedBancontactPaymentMethod,
   parsePositiveInt,
-} from "./lib/webhook";
+} from './lib/webhook';
 export type {
   BancontactWebhookPayload,
   PaymentMethodRef,
   PaymentRef,
   PosConfigRef,
   WebhookDecision,
-} from "./lib/webhook";
+} from './lib/webhook';
 
 export {
   BANCONTACT_DEFAULT_USAGE,
@@ -96,8 +105,8 @@ export {
   normalizeBancontactReference,
   prepareBancontactPaymentRequest,
   toBancontactAmountCents,
-} from "./lib/payment-method";
-export type { BancontactPaymentCreateInput, BancontactPaymentMethod } from "./lib/payment-method";
+} from './lib/payment-method';
+export type { BancontactPaymentCreateInput, BancontactPaymentMethod } from './lib/payment-method';
 
 export {
   checkCompanyCurrencyForBancontact,
@@ -105,8 +114,8 @@ export {
   checkBancontactStickerConfigAssignment,
   filterDefaultPaymentMethods,
   getAdditionalPaymentFields,
-} from "./lib/config";
-export type { PaymentMethodLike, PosConfigLike } from "./lib/config";
+} from './lib/config';
+export type { PaymentMethodLike, PosConfigLike } from './lib/config';
 
 export {
   bancontactForceCancelPatch,
@@ -119,7 +128,7 @@ export {
   isBancontactPaymentLine,
   shouldCreateBancontactPayment,
   shouldDisplayQrForUsage,
-} from "./lib/pos";
+} from './lib/pos';
 export type {
   BancontactNotification,
   BancontactPosUsage,
@@ -127,4 +136,4 @@ export type {
   NotificationDecision,
   PosOrderLike,
   PosPaymentLineLike,
-} from "./lib/pos";
+} from './lib/pos';

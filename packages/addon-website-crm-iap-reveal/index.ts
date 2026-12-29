@@ -26,14 +26,10 @@ export type {
   LeadType,
   Priority,
   RevealIapPayload,
-  RevealLeadCreateDecision,
-  RevealLeadValues,
-  RevealResponse,
   RevealRulePayload,
   RevealRulePayloadSource,
   RevealRuleRecord,
   RevealRuleSource,
-  RevealServiceOutcome,
 } from './lib/rule';
 export {
   DEFAULT_ENDPOINT,
@@ -45,13 +41,23 @@ export {
   REVEAL_LEAD_MONTH_VALID_PARAM,
   REVEAL_VIEW_WEEKS_VALID_PARAM,
   buildActiveRevealRules,
-  buildRevealLeadVals,
   buildRevealRulePayload,
-  classifyRevealServiceResult,
-  computeRevealLeadMonthCutoff,
-  decideRevealLeadCreate,
   isRevealRegexValid,
   matchRevealRules,
   normalizeRevealRegex,
   prepareIapPayload,
 } from './lib/rule';
+
+export {
+  buildRevealLeadVals,
+  classifyRevealServiceResult,
+  computeRevealLeadMonthCutoff,
+  decideRevealLeadCreate,
+} from './lib/rule.leads';
+
+export type {
+  RevealLeadCreateDecision,
+  RevealLeadValues,
+  RevealResponse,
+  RevealServiceOutcome,
+} from './lib/rule.leads';

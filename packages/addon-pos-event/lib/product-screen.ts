@@ -25,9 +25,7 @@ export function buildEventProductImageUrl(event: EventProductImage): string | fa
   if (!event.image1024) {
     return false;
   }
-  return (
-    `/web/image?model=event.event&id=${event.id}&field=image_1024` + `&unique=${event.writeDate}`
-  );
+  return `/web/image?model=event.event&id=${event.id}&field=image_1024&unique=${event.writeDate}`;
 }
 
 export interface EventRegistrationRef {

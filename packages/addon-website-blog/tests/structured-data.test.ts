@@ -36,7 +36,7 @@ describe('blog structured data', () => {
       publishedDate: naive(2024, 1, 1),
       writeDate: naive(2024, 2, 2),
       tagNames: ['a', 'b'],
-      coverProperties: `{"background-image": "url(\'/1.webp\')"}`,
+      coverProperties: `{"background-image": "url('/1.webp')"}`,
       name: 'Post',
     });
     expect(meta.defaultMetaDescription).toBe('Sub');

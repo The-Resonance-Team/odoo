@@ -61,7 +61,9 @@ export function computeVivaComWebhookEndpoint(input: {
 }
 
 // Odoo 20: pos.payment.method._check_viva_com_credentials
-export function hasVivaComCredentials(values: Partial<Record<VivaComCredential, unknown>>): boolean {
+export function hasVivaComCredentials(
+  values: Partial<Record<VivaComCredential, unknown>>,
+): boolean {
   return VIVA_COM_REQUIRED_CREDENTIALS.every((field) => Boolean(values[field]));
 }
 
@@ -73,7 +75,9 @@ export type ParsedMerchantTrns = {
 // Odoo 20: pos.payment.method._retrieve_session_id splits MerchantTrns as
 // "<sessionId>/<pos_session_id>"; pos.payment._viva_com_verify_transactions
 // takes the first segment as the transaction's session id.
-export function parseMerchantTrns(merchantTrns: string | null | undefined): ParsedMerchantTrns | null {
+export function parseMerchantTrns(
+  merchantTrns: string | null | undefined,
+): ParsedMerchantTrns | null {
   if (!merchantTrns) {
     return null;
   }

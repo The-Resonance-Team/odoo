@@ -7,7 +7,7 @@ import {
   MERCADO_PAGO_PROVIDER_SELECTION,
   MERCADO_PAGO_SELF_ORDER_ACTIONS,
   MERCADO_PAGO_WEBHOOK_ROUTE,
-} from "./constants";
+} from './constants';
 
 export type MercadoPagoProviderSelection = readonly [string, string];
 
@@ -36,12 +36,12 @@ export function computeMercadoPagoWebhookEndpoint(baseUrl: string): string {
 }
 
 export type ForcePdvPayload = {
-  terminals: { id: string; operating_mode: "PDV" }[];
+  terminals: { id: string; operating_mode: 'PDV' }[];
 };
 
 /** Builds the payload that forces a terminal into PDV mode. */
 export function buildForcePdvPayload(terminalId: string): ForcePdvPayload {
-  return { terminals: [{ id: terminalId, operating_mode: "PDV" }] };
+  return { terminals: [{ id: terminalId, operating_mode: 'PDV' }] };
 }
 
 /**
@@ -49,7 +49,7 @@ export function buildForcePdvPayload(terminalId: string): ForcePdvPayload {
  * Odoo raises when this is false.
  */
 export function isForcePdvSuccess(response: unknown): boolean {
-  if (typeof response !== "object" || response === null) {
+  if (typeof response !== 'object' || response === null) {
     return false;
   }
   const terminals = (response as { terminals?: unknown }).terminals;
@@ -57,7 +57,7 @@ export function isForcePdvSuccess(response: unknown): boolean {
     return false;
   }
   const first = terminals[0] as { operating_mode?: unknown };
-  return first.operating_mode === "PDV";
+  return first.operating_mode === 'PDV';
 }
 
 export type MercadoPagoOrderCreateInput = Record<string, unknown> & {
@@ -69,7 +69,7 @@ export type MercadoPagoOrderCreateInput = Record<string, unknown> & {
 export type MercadoPagoOrderCreatePayload = MercadoPagoOrderCreateInput & {
   config: { point: { terminal_id: string } };
   integration_data: { platform_id: string };
-  expiration_time: "PT30M";
+  expiration_time: 'PT30M';
 };
 
 /**
@@ -93,7 +93,7 @@ export function buildMercadoPagoOrderPayload(
     integration_data: {
       platform_id: MERCADO_PAGO_PLATFORM_ID,
     },
-    expiration_time: "PT30M",
+    expiration_time: 'PT30M',
   };
 }
 
@@ -104,24 +104,22 @@ export type MercadoPagoOrder = {
 };
 
 /** Extracts the first payment id from an order, or null when absent. */
-export function extractMercadoPagoPaymentId(
-  order: MercadoPagoOrder,
-): string | null {
+export function extractMercadoPagoPaymentId(order: MercadoPagoOrder): string | null {
   const payments = order.transactions?.payments;
   if (!payments || payments.length === 0) {
     return null;
   }
   const id = payments[0]?.id;
-  return typeof id === "string" && id.length > 0 ? id : null;
+  return typeof id === 'string' && id.length > 0 ? id : null;
 }
 
 export type MercadoPagoRefundPlan =
-  | { kind: "total"; body: Record<never, never> }
+  | { kind: 'total'; body: Record<never, never> }
   | {
-      kind: "partial";
+      kind: 'partial';
       body: { transactions: [{ id: string; amount: string | number }] };
     }
-  | { kind: "missing-payment"; errorMessage: string };
+  | { kind: 'missing-payment'; errorMessage: string };
 
 /**
  * Plans a Mercado Pago refund. A total refund (no amount) sends an empty body.
@@ -134,17 +132,17 @@ export function planMercadoPagoRefund(input: {
   order?: MercadoPagoOrder | null;
 }): MercadoPagoRefundPlan {
   if (input.amount === undefined || input.amount === null) {
-    return { kind: "total", body: {} };
+    return { kind: 'total', body: {} };
   }
   const paymentId = input.order ? extractMercadoPagoPaymentId(input.order) : null;
   if (paymentId === null) {
     return {
-      kind: "missing-payment",
+      kind: 'missing-payment',
       errorMessage: `Original Mercado Pago payment not found on order ${input.orderId}`,
     };
   }
   return {
-    kind: "partial",
+    kind: 'partial',
     body: { transactions: [{ id: paymentId, amount: input.amount }] },
   };
 }
@@ -153,7 +151,7 @@ export type MercadoPagoTerminal = { id?: string; [key: string]: unknown };
 
 export type FindMercadoPagoTerminalResult =
   | { ok: true; terminalId: string }
-  | { ok: false; reason: "token-rejected" | "terminal-not-registered" };
+  | { ok: false; reason: 'token-rejected' | 'terminal-not-registered' };
 
 /**
  * Finds a terminal whose id contains the serial number entered by the user.
@@ -165,18 +163,18 @@ export function findMercadoPagoTerminal(
   serialNumber: string,
 ): FindMercadoPagoTerminalResult {
   const data =
-    typeof response === "object" && response !== null
+    typeof response === 'object' && response !== null
       ? ((response as { data?: unknown }).data as Record<string, unknown> | undefined)
       : undefined;
   const terminals = data?.terminals;
   if (!Array.isArray(terminals)) {
-    return { ok: false, reason: "token-rejected" };
+    return { ok: false, reason: 'token-rejected' };
   }
   const found = (terminals as MercadoPagoTerminal[]).find(
-    (terminal) => typeof terminal.id === "string" && terminal.id.includes(serialNumber),
+    (terminal) => typeof terminal.id === 'string' && terminal.id.includes(serialNumber),
   );
-  if (!found || typeof found.id !== "string") {
-    return { ok: false, reason: "terminal-not-registered" };
+  if (!found || typeof found.id !== 'string') {
+    return { ok: false, reason: 'terminal-not-registered' };
   }
   return { ok: true, terminalId: found.id };
 }
@@ -185,8 +183,6 @@ export function findMercadoPagoTerminal(
  * Whether a write should resolve the terminal (Odoo does this when the serial
  * number or the bearer token changes).
  */
-export function shouldResolveTerminalOnWrite(
-  vals: Record<string, unknown>,
-): boolean {
-  return "mp_id_point_smart" in vals || "mp_bearer_token" in vals;
+export function shouldResolveTerminalOnWrite(vals: Record<string, unknown>): boolean {
+  return 'mp_id_point_smart' in vals || 'mp_bearer_token' in vals;
 }

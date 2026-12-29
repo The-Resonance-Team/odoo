@@ -63,7 +63,11 @@ describe('channelGrantsForumAccess (_compute_can_access predicate)', () => {
 });
 
 describe('canAccessForumFromSlideChannels (_compute_can_access)', () => {
-  const publishedPublic = { websitePublished: true, visibility: 'public' as const, isMember: false };
+  const publishedPublic = {
+    websitePublished: true,
+    visibility: 'public' as const,
+    isMember: false,
+  };
   const publishedConnected = {
     websitePublished: true,
     visibility: 'connected' as const,
@@ -71,14 +75,17 @@ describe('canAccessForumFromSlideChannels (_compute_can_access)', () => {
   };
 
   test('slides officers always have access', () => {
-    expect(
-      canAccessForumFromSlideChannels([], { isSlidesOfficer: true, isPublic: false }),
-    ).toBe(true);
+    expect(canAccessForumFromSlideChannels([], { isSlidesOfficer: true, isPublic: false })).toBe(
+      true,
+    );
   });
 
   test('public user gains access through a published public channel (test_public_published_channel_private_forum)', () => {
     expect(
-      canAccessForumFromSlideChannels([publishedPublic], { isSlidesOfficer: false, isPublic: true }),
+      canAccessForumFromSlideChannels([publishedPublic], {
+        isSlidesOfficer: false,
+        isPublic: true,
+      }),
     ).toBe(true);
   });
 
@@ -109,18 +116,15 @@ describe('canAccessForumFromSlideChannels (_compute_can_access)', () => {
 
   test('members-only unpublished channel defers to super (test_members_channel)', () => {
     const channel = { websitePublished: false, visibility: 'members' as const, isMember: false };
-    expect(canAccessForumFromSlideChannels([channel], { isSlidesOfficer: false, isPublic: false })).toBe(
-      false,
-    );
+    expect(
+      canAccessForumFromSlideChannels([channel], { isSlidesOfficer: false, isPublic: false }),
+    ).toBe(false);
   });
 
   test('any qualifying channel grants access', () => {
     expect(
       canAccessForumFromSlideChannels(
-        [
-          { websitePublished: false, visibility: 'public', isMember: false },
-          publishedPublic,
-        ],
+        [{ websitePublished: false, visibility: 'public', isMember: false }, publishedPublic],
         { isSlidesOfficer: false, isPublic: true },
       ),
     ).toBe(true);

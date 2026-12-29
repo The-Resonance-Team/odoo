@@ -18,15 +18,49 @@ import {
 
 describe('pos_adyen config/order/frontend decisions', () => {
   test('tip config constraint requires tip product and iface_tipproduct', () => {
-    expect(checkAdyenAskCustomerForTip({ adyenAskCustomerForTip: false, ifaceTipProduct: false, tipProductId: null })).toBe(true);
-    expect(checkAdyenAskCustomerForTip({ adyenAskCustomerForTip: true, ifaceTipProduct: true, tipProductId: 1 })).toBe(true);
-    expect(checkAdyenAskCustomerForTip({ adyenAskCustomerForTip: true, ifaceTipProduct: false, tipProductId: 1 })).toBe(false);
-    expect(checkAdyenAskCustomerForTip({ adyenAskCustomerForTip: true, ifaceTipProduct: true, tipProductId: null })).toBe(false);
+    expect(
+      checkAdyenAskCustomerForTip({
+        adyenAskCustomerForTip: false,
+        ifaceTipProduct: false,
+        tipProductId: null,
+      }),
+    ).toBe(true);
+    expect(
+      checkAdyenAskCustomerForTip({
+        adyenAskCustomerForTip: true,
+        ifaceTipProduct: true,
+        tipProductId: 1,
+      }),
+    ).toBe(true);
+    expect(
+      checkAdyenAskCustomerForTip({
+        adyenAskCustomerForTip: true,
+        ifaceTipProduct: false,
+        tipProductId: 1,
+      }),
+    ).toBe(false);
+    expect(
+      checkAdyenAskCustomerForTip({
+        adyenAskCustomerForTip: true,
+        ifaceTipProduct: true,
+        tipProductId: null,
+      }),
+    ).toBe(false);
   });
 
   test('settings compute mirrors config only when iface_tipproduct is on', () => {
-    expect(computePosAdyenAskCustomerForTip({ posIfaceTipProduct: true, posConfigAdyenAskCustomerForTip: true })).toBe(true);
-    expect(computePosAdyenAskCustomerForTip({ posIfaceTipProduct: false, posConfigAdyenAskCustomerForTip: true })).toBe(false);
+    expect(
+      computePosAdyenAskCustomerForTip({
+        posIfaceTipProduct: true,
+        posConfigAdyenAskCustomerForTip: true,
+      }),
+    ).toBe(true);
+    expect(
+      computePosAdyenAskCustomerForTip({
+        posIfaceTipProduct: false,
+        posConfigAdyenAskCustomerForTip: true,
+      }),
+    ).toBe(false);
   });
 
   test('builds sale id like JS', () => {
@@ -39,13 +73,19 @@ describe('pos_adyen config/order/frontend decisions', () => {
       { id: 2, paymentProvider: 'stripe' },
       { id: 3, paymentProvider: 'adyen' },
     ];
-    expect(selectAdyenPaymentsToCapture({ setTipAfterPayment: true, paymentLines: lines })).toEqual([]);
-    expect(selectAdyenPaymentsToCapture({ setTipAfterPayment: false, paymentLines: lines })).toEqual([lines[0], lines[2]]);
+    expect(selectAdyenPaymentsToCapture({ setTipAfterPayment: true, paymentLines: lines })).toEqual(
+      [],
+    );
+    expect(
+      selectAdyenPaymentsToCapture({ setTipAfterPayment: false, paymentLines: lines }),
+    ).toEqual([lines[0], lines[2]]);
   });
 
   test('builds sale-to-acquirer-data with optional gratuity', () => {
     expect(buildSaleToAcquirerData({ askCustomerForTip: false })).toBe('authorisationType=PreAuth');
-    expect(buildSaleToAcquirerData({ askCustomerForTip: true })).toBe('tenderOption=AskGratuity&authorisationType=PreAuth');
+    expect(buildSaleToAcquirerData({ askCustomerForTip: true })).toBe(
+      'tenderOption=AskGratuity&authorisationType=PreAuth',
+    );
   });
 
   test('builds payment request data', () => {
@@ -61,8 +101,13 @@ describe('pos_adyen config/order/frontend decisions', () => {
       askCustomerForTip: false,
     }) as any;
     expect(data.SaleToPOIRequest.MessageHeader.MessageCategory).toBe('Payment');
-    expect(data.SaleToPOIRequest.PaymentRequest.SaleData.SaleTransactionID.TransactionID).toBe('uuid1--7');
-    expect(data.SaleToPOIRequest.PaymentRequest.PaymentTransaction.AmountsReq).toEqual({ Currency: 'USD', RequestedAmount: 1.98 });
+    expect(data.SaleToPOIRequest.PaymentRequest.SaleData.SaleTransactionID.TransactionID).toBe(
+      'uuid1--7',
+    );
+    expect(data.SaleToPOIRequest.PaymentRequest.PaymentTransaction.AmountsReq).toEqual({
+      Currency: 'USD',
+      RequestedAmount: 1.98,
+    });
   });
 
   test('builds reversal request data', () => {
@@ -80,28 +125,79 @@ describe('pos_adyen config/order/frontend decisions', () => {
     }) as any;
     expect(data.SaleToPOIRequest.MessageHeader.MessageCategory).toBe('Reversal');
     expect(data.SaleToPOIRequest.ReversalRequest.ReversedAmount).toBe(1.98);
-    expect(data.SaleToPOIRequest.ReversalRequest.OriginalPOITransaction.POITransactionID.TransactionID).toBe('orig-tx');
+    expect(
+      data.SaleToPOIRequest.ReversalRequest.OriginalPOITransaction.POITransactionID.TransactionID,
+    ).toBe('orig-tx');
     expect(data.SaleToPOIRequest.ReversalRequest.SaleData.SaleToAcquirerData).toBe('currency=USD');
   });
 
   test('builds cancel and status request data', () => {
-    const cancel = buildCancelRequestData({ saleId: 'S', serviceId: '2', poiid: 'P', previousServiceId: '1' }) as any;
+    const cancel = buildCancelRequestData({
+      saleId: 'S',
+      serviceId: '2',
+      poiid: 'P',
+      previousServiceId: '1',
+    }) as any;
     expect(cancel.SaleToPOIRequest.MessageHeader.MessageCategory).toBe('Abort');
     expect(cancel.SaleToPOIRequest.AbortRequest.MessageReference.ServiceID).toBe('1');
 
-    const status = buildPaymentStatusRequestData({ saleId: 'S', serviceId: '2', poiid: 'P', paymentServiceId: '1', isRefund: true }) as any;
+    const status = buildPaymentStatusRequestData({
+      saleId: 'S',
+      serviceId: '2',
+      poiid: 'P',
+      paymentServiceId: '1',
+      isRefund: true,
+    }) as any;
     expect(status.SaleToPOIRequest.MessageHeader.MessageCategory).toBe('TransactionStatus');
-    expect(status.SaleToPOIRequest.TransactionStatusRequest.MessageReference.MessageCategory).toBe('Reversal');
+    expect(status.SaleToPOIRequest.TransactionStatusRequest.MessageReference.MessageCategory).toBe(
+      'Reversal',
+    );
   });
 
   test('payment success and line matching decisions', () => {
-    expect(isPaymentSuccessful({ headerServiceId: '1', lineTerminalServiceId: '1', responseResult: 'Success' })).toBe(true);
-    expect(isPaymentSuccessful({ headerServiceId: '1', lineTerminalServiceId: '2', responseResult: 'Success' })).toBe(false);
-    expect(isPaymentSuccessful({ headerServiceId: '1', lineTerminalServiceId: '1', responseResult: 'Failure' })).toBe(false);
+    expect(
+      isPaymentSuccessful({
+        headerServiceId: '1',
+        lineTerminalServiceId: '1',
+        responseResult: 'Success',
+      }),
+    ).toBe(true);
+    expect(
+      isPaymentSuccessful({
+        headerServiceId: '1',
+        lineTerminalServiceId: '2',
+        responseResult: 'Success',
+      }),
+    ).toBe(false);
+    expect(
+      isPaymentSuccessful({
+        headerServiceId: '1',
+        lineTerminalServiceId: '1',
+        responseResult: 'Failure',
+      }),
+    ).toBe(false);
 
-    expect(canMatchAdyenPaymentLine({ headerPoiid: 'P1', terminalIdentifier: 'P1', transactionId: 'uuid--9' })).toEqual({ orderUuid: 'uuid' });
-    expect(canMatchAdyenPaymentLine({ headerPoiid: 'P2', terminalIdentifier: 'P1', transactionId: 'uuid--9' })).toBeNull();
-    expect(canMatchAdyenPaymentLine({ headerPoiid: 'P1', terminalIdentifier: 'P1', transactionId: 'bad' })).toBeNull();
+    expect(
+      canMatchAdyenPaymentLine({
+        headerPoiid: 'P1',
+        terminalIdentifier: 'P1',
+        transactionId: 'uuid--9',
+      }),
+    ).toEqual({ orderUuid: 'uuid' });
+    expect(
+      canMatchAdyenPaymentLine({
+        headerPoiid: 'P2',
+        terminalIdentifier: 'P1',
+        transactionId: 'uuid--9',
+      }),
+    ).toBeNull();
+    expect(
+      canMatchAdyenPaymentLine({
+        headerPoiid: 'P1',
+        terminalIdentifier: 'P1',
+        transactionId: 'bad',
+      }),
+    ).toBeNull();
   });
 
   test('response field and deterministic service id', () => {

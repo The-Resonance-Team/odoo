@@ -31,6 +31,9 @@ export function computePosAdyenAskCustomerForTip(input: {
 }
 
 /** JS _adyenGetSaleId(config): "<name> (ID: <id>)" */
-export function getAdyenSaleId(config: { readonly name: string; readonly id: number | string }): string {
+export function getAdyenSaleId(config: {
+  readonly name: string;
+  readonly id: number | string;
+}): string {
   return `${config.name} (ID: ${config.id})`;
 }

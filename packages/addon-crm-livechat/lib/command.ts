@@ -24,7 +24,7 @@ export function parseLeadCommand(body: string): LeadCommandOutcome {
 
 /** The transient help message content (discuss_channel.py:41-49). */
 export function buildLeadCommandHelpMessage(): string {
-  return 'Create a new lead with: ' + '<pre>/lead <i>lead title</i></pre>';
+  return 'Create a new lead with: <pre>/lead <i>lead title</i></pre>';
 }
 
 /**

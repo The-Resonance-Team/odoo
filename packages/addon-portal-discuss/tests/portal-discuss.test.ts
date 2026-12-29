@@ -207,15 +207,9 @@ describe('portal routes and history patch', () => {
   });
 
   test('does not rewrite non-portal conversation paths', () => {
-    expect(
-      discussPortalHistoryPath({ pathname: '/my/conversations', threadId: 1 }),
-    ).toBeNull();
-    expect(
-      discussPortalHistoryPath({ pathname: '/discuss/channel/1', threadId: 1 }),
-    ).toBeNull();
-    expect(
-      discussPortalHistoryPath({ pathname: '/my/orders/1', threadId: 1 }),
-    ).toBeNull();
+    expect(discussPortalHistoryPath({ pathname: '/my/conversations', threadId: 1 })).toBeNull();
+    expect(discussPortalHistoryPath({ pathname: '/discuss/channel/1', threadId: 1 })).toBeNull();
+    expect(discussPortalHistoryPath({ pathname: '/my/orders/1', threadId: 1 })).toBeNull();
   });
 });
 

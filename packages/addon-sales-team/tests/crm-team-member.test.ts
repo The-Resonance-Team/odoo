@@ -40,21 +40,99 @@ test('member is membership multi', () => {
 });
 
 test('user in teams ids', () => {
-  expect(computeUserInTeamsIds({ isMembershipMulti: true, otherMembershipUserIds: [1n], currentTeamMemberIds: [], defaultTeamMemberIds: [], allUserIds: [], hasCurrentTeam: false, hasDefaultTeam: false })).toEqual([]);
-  expect(computeUserInTeamsIds({ isMembershipMulti: false, otherMembershipUserIds: [5n], currentTeamMemberIds: [], defaultTeamMemberIds: [], allUserIds: [], hasCurrentTeam: false, hasDefaultTeam: false })).toEqual([5n]);
-  expect(computeUserInTeamsIds({ isMembershipMulti: false, otherMembershipUserIds: null, currentTeamMemberIds: [7n], defaultTeamMemberIds: [], allUserIds: [], hasCurrentTeam: true, hasDefaultTeam: false })).toEqual([7n]);
-  expect(computeUserInTeamsIds({ isMembershipMulti: false, otherMembershipUserIds: null, currentTeamMemberIds: [], defaultTeamMemberIds: [], allUserIds: [9n], hasCurrentTeam: false, hasDefaultTeam: false })).toEqual([9n]);
+  expect(
+    computeUserInTeamsIds({
+      isMembershipMulti: true,
+      otherMembershipUserIds: [1n],
+      currentTeamMemberIds: [],
+      defaultTeamMemberIds: [],
+      allUserIds: [],
+      hasCurrentTeam: false,
+      hasDefaultTeam: false,
+    }),
+  ).toEqual([]);
+  expect(
+    computeUserInTeamsIds({
+      isMembershipMulti: false,
+      otherMembershipUserIds: [5n],
+      currentTeamMemberIds: [],
+      defaultTeamMemberIds: [],
+      allUserIds: [],
+      hasCurrentTeam: false,
+      hasDefaultTeam: false,
+    }),
+  ).toEqual([5n]);
+  expect(
+    computeUserInTeamsIds({
+      isMembershipMulti: false,
+      otherMembershipUserIds: null,
+      currentTeamMemberIds: [7n],
+      defaultTeamMemberIds: [],
+      allUserIds: [],
+      hasCurrentTeam: true,
+      hasDefaultTeam: false,
+    }),
+  ).toEqual([7n]);
+  expect(
+    computeUserInTeamsIds({
+      isMembershipMulti: false,
+      otherMembershipUserIds: null,
+      currentTeamMemberIds: [],
+      defaultTeamMemberIds: [],
+      allUserIds: [9n],
+      hasCurrentTeam: false,
+      hasDefaultTeam: false,
+    }),
+  ).toEqual([9n]);
 });
 
 test('member warning', () => {
-  expect(computeMemberWarning({ isMembershipMulti: true, active: true, otherTeamIds: [1n], otherTeamNames: ['T'], userName: 'U' })).toBeNull();
-  expect(computeMemberWarning({ isMembershipMulti: false, active: false, otherTeamIds: [1n], otherTeamNames: ['T'], userName: 'U' })).toBeNull();
-  expect(computeMemberWarning({ isMembershipMulti: false, active: true, otherTeamIds: [], otherTeamNames: [], userName: 'U' })).toBeNull();
-  expect(computeMemberWarning({ isMembershipMulti: false, active: true, otherTeamIds: [1n], otherTeamNames: ['T'], userName: 'U' })).toContain('U');
+  expect(
+    computeMemberWarning({
+      isMembershipMulti: true,
+      active: true,
+      otherTeamIds: [1n],
+      otherTeamNames: ['T'],
+      userName: 'U',
+    }),
+  ).toBeNull();
+  expect(
+    computeMemberWarning({
+      isMembershipMulti: false,
+      active: false,
+      otherTeamIds: [1n],
+      otherTeamNames: ['T'],
+      userName: 'U',
+    }),
+  ).toBeNull();
+  expect(
+    computeMemberWarning({
+      isMembershipMulti: false,
+      active: true,
+      otherTeamIds: [],
+      otherTeamNames: [],
+      userName: 'U',
+    }),
+  ).toBeNull();
+  expect(
+    computeMemberWarning({
+      isMembershipMulti: false,
+      active: true,
+      otherTeamIds: [1n],
+      otherTeamNames: ['T'],
+      userName: 'U',
+    }),
+  ).toContain('U');
 });
 
 test('team member warning', () => {
-  expect(computeTeamMemberWarning({ isMembershipMulti: false, teamMemberUserIds: [], otherMemberships: [{ userId: 1n, teamName: 'T2' }] })).toContain('T2');
+  expect(
+    computeTeamMemberWarning({
+      isMembershipMulti: false,
+      teamMemberUserIds: [],
+      otherMemberships: [{ userId: 1n, teamName: 'T2' }],
+    }),
+  ).toContain('T2');
 });
 
 test('synchronize memberships', () => {
@@ -62,6 +140,9 @@ test('synchronize memberships', () => {
     { id: 1n, userId: 10n, teamId: 1n, active: true },
     { id: 2n, userId: 10n, teamId: 2n, active: true },
   ];
-  const toArchive = computeMembershipsToArchive({ newPairs: [{ userId: 10n, teamId: 2n }], existing });
+  const toArchive = computeMembershipsToArchive({
+    newPairs: [{ userId: 10n, teamId: 2n }],
+    existing,
+  });
   expect(toArchive).toEqual([1n]);
 });

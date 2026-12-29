@@ -245,4 +245,3 @@ export function rejectEmailRecipients(
       references: message.messageId ?? false,
     }));
 }
-

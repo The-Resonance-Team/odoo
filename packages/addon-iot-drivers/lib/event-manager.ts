@@ -71,7 +71,7 @@ export function addListenerSession<T>(
   };
 }
 
-export interface DeviceChangedInput<T extends Record<string, unknown> = Record<string, unknown>> {
+export interface DeviceChangedInput {
   readonly device: {
     readonly device_identifier: string;
     readonly device_type: string;

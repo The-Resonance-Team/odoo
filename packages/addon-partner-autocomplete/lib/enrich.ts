@@ -74,12 +74,13 @@ export function processEnrichedResponse(
   formatDataCompany: (d: unknown) => unknown = (d) => d,
 ): EnrichedResponse {
   let result: EnrichedResponse = {};
-  if (response && (response as any).data) {
-    result = { ...(formatDataCompany((response as any).data) as object) } as EnrichedResponse;
+  const payload = response as Record<string, unknown> | null | undefined;
+  if (payload?.data) {
+    result = { ...(formatDataCompany(payload.data) as object) } as EnrichedResponse;
   }
-  if (response && (response as any).credit_error) {
+  if (payload?.credit_error) {
     result = { ...result, error: true, error_message: 'Insufficient Credit' };
-  } else if (response && (response as any).error) {
+  } else if (payload?.error) {
     result = {
       ...result,
       error: true,

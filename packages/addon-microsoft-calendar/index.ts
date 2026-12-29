@@ -2,7 +2,11 @@
 // Pure ports of the Odoo 20 microsoft_calendar addon. Source: odoo-old/addons/microsoft_calendar
 // (pinned 67611077d3ee); docs/diff/microsoft-calendar.md maps every method.
 
-export type { MicrosoftEventData, MicrosoftRecurrenceValues, MicrosoftEventOwnerInput } from './lib/microsoft-event';
+export type {
+  MicrosoftEventData,
+  MicrosoftRecurrenceValues,
+  MicrosoftEventOwnerInput,
+} from './lib/microsoft-event';
 export {
   filterCancelledEvents,
   getMicrosoftEventIcalUid,
@@ -20,7 +24,12 @@ export {
   resolveOwnerId,
 } from './lib/microsoft-event';
 
-export type { OdooValues, SyncRecordState, Odoo2MicrosoftPlan, MicrosoftSyncStatus } from './lib/sync';
+export type {
+  OdooValues,
+  SyncRecordState,
+  Odoo2MicrosoftPlan,
+  MicrosoftSyncStatus,
+} from './lib/sync';
 export {
   MICROSOFT_EVENT_SYNCED_FIELDS,
   MICROSOFT_RECURRENCE_SYNCED_FIELDS,
@@ -41,7 +50,13 @@ export {
   isMicrosoftCalendarConnected,
 } from './lib/sync';
 
-export type { OrganizerValidationInput, OrganizerUpdateRuleInput, OrganizerSyncStoppedInput, EventUpdateOrderInput, MicrosoftUpdateOrder } from './lib/permissions';
+export type {
+  OrganizerValidationInput,
+  OrganizerUpdateRuleInput,
+  OrganizerSyncStoppedInput,
+  EventUpdateOrderInput,
+  MicrosoftUpdateOrder,
+} from './lib/permissions';
 export {
   ORGANIZER_SYNC_STOPPED_ERROR,
   ORGANIZER_UPDATE_ERROR,
@@ -59,25 +74,16 @@ export {
 } from './lib/permissions';
 
 export type {
-  AttendeeCommand,
   MicrosoftEventPayload,
   MicrosoftRecurrencePayload,
-  MicrosoftToOdooValuesInput,
   MicrosoftValuesInput,
-  OdooAttendeeCommandResult,
-  OdooEventValues,
-  ReminderCommandInput,
 } from './lib/values';
 export {
   ATTENDEE_CONVERTER_M2O,
   ATTENDEE_CONVERTER_O2M,
   VIDEOCALL_URL_PATTERNS,
-  computeAttendeeCommandsFromMicrosoft,
   computeMicrosoftEventValues,
-  computeOdooEventValuesFromMicrosoft,
-  computeReminderCommandsFromMicrosoft,
   isTeamsVideocallLocation,
-  reminderSpec,
 } from './lib/values';
 
 export {
@@ -91,4 +97,23 @@ export {
 } from './lib/service';
 export type { MicrosoftAnswerAction } from './lib/service';
 
-export { MAX_RECURRENT_EVENT, RECURRENCE_DEFAULT_NEED_SYNC_M, computeOdooRecurrenceValuesFromMicrosoft } from './lib/recurrence';
+export {
+  MAX_RECURRENT_EVENT,
+  RECURRENCE_DEFAULT_NEED_SYNC_M,
+  computeOdooRecurrenceValuesFromMicrosoft,
+} from './lib/recurrence';
+
+export {
+  computeAttendeeCommandsFromMicrosoft,
+  computeOdooEventValuesFromMicrosoft,
+  computeReminderCommandsFromMicrosoft,
+  reminderSpec,
+} from './lib/values.convert';
+
+export type {
+  AttendeeCommand,
+  MicrosoftToOdooValuesInput,
+  OdooAttendeeCommandResult,
+  OdooEventValues,
+  ReminderCommandInput,
+} from './lib/values.convert';

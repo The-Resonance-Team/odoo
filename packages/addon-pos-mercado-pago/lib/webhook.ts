@@ -2,7 +2,7 @@
 // controller (controllers/main.py). HTTP transport, DB lookups and the bus
 // notification are the caller's responsibility.
 
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac, timingSafeEqual } from 'node:crypto';
 
 export type MercadoPagoExternalReference = {
   sessionId: number;
@@ -11,11 +11,11 @@ export type MercadoPagoExternalReference = {
 };
 
 export type MercadoPagoWebhookParseErrorReason =
-  | "missing-x-request-id"
-  | "missing-x-signature"
-  | "bad-signature-format"
-  | "missing-or-malformed-data"
-  | "missing-or-malformed-external-reference";
+  | 'missing-x-request-id'
+  | 'missing-x-signature'
+  | 'bad-signature-format'
+  | 'missing-or-malformed-data'
+  | 'missing-or-malformed-external-reference';
 
 export type MercadoPagoWebhookParseResult =
   | { ok: false; status: 400; reason: MercadoPagoWebhookParseErrorReason }
@@ -44,9 +44,7 @@ const EXTERNAL_REFERENCE_RE =
   /^(\d+)_(\d+)_([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/;
 
 /** Parses the `ts` and `v1` fields from an X-Signature header. */
-export function parseMercadoPagoSignature(
-  xSignature: string,
-): { ts: string; v1: string } | null {
+export function parseMercadoPagoSignature(xSignature: string): { ts: string; v1: string } | null {
   const tsMatch = /ts=(\d+)/.exec(xSignature);
   const v1Match = /v1=([a-f0-9]+)/.exec(xSignature);
   const ts = tsMatch?.[1] ?? null;
@@ -73,7 +71,7 @@ export function parseMercadoPagoExternalReference(
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 /**
@@ -86,36 +84,34 @@ export function parseMercadoPagoWebhook(
 ): MercadoPagoWebhookParseResult {
   const xRequestId = request.headers.xRequestId;
   if (!xRequestId) {
-    return { ok: false, status: 400, reason: "missing-x-request-id" };
+    return { ok: false, status: 400, reason: 'missing-x-request-id' };
   }
 
   const xSignature = request.headers.xSignature;
   if (!xSignature) {
-    return { ok: false, status: 400, reason: "missing-x-signature" };
+    return { ok: false, status: 400, reason: 'missing-x-signature' };
   }
 
   const sig = parseMercadoPagoSignature(xSignature);
   if (!sig) {
-    return { ok: false, status: 400, reason: "bad-signature-format" };
+    return { ok: false, status: 400, reason: 'bad-signature-format' };
   }
 
   const body = request.body;
-  if (!isRecord(body) || body.type !== "order") {
-    return { ok: false, status: 400, reason: "missing-or-malformed-data" };
+  if (!isRecord(body) || body.type !== 'order') {
+    return { ok: false, status: 400, reason: 'missing-or-malformed-data' };
   }
 
   const data = isRecord(body.data) ? body.data : undefined;
   const externalReference =
-    typeof data?.external_reference === "string" ? data.external_reference : null;
+    typeof data?.external_reference === 'string' ? data.external_reference : null;
   const parsedRef =
-    externalReference === null
-      ? null
-      : parseMercadoPagoExternalReference(externalReference);
+    externalReference === null ? null : parseMercadoPagoExternalReference(externalReference);
   if (!parsedRef) {
     return {
       ok: false,
       status: 400,
-      reason: "missing-or-malformed-external-reference",
+      reason: 'missing-or-malformed-external-reference',
     };
   }
 
@@ -124,7 +120,7 @@ export function parseMercadoPagoWebhook(
     xRequestId,
     ts: sig.ts,
     v1: sig.v1,
-    dataId: request.queryDataId ?? "",
+    dataId: request.queryDataId ?? '',
     externalReference: parsedRef,
   };
 }
@@ -142,11 +138,8 @@ export function buildMercadoPagoWebhookSignatureTemplate(input: {
 }
 
 /** Computes the HMAC-SHA256 hex digest for a webhook manifest. */
-export function computeMercadoPagoWebhookSignature(
-  secretKey: string,
-  template: string,
-): string {
-  return createHmac("sha256", secretKey).update(template).digest("hex");
+export function computeMercadoPagoWebhookSignature(secretKey: string, template: string): string {
+  return createHmac('sha256', secretKey).update(template).digest('hex');
 }
 
 /**
@@ -163,8 +156,8 @@ export function verifyMercadoPagoWebhookSignature(input: {
 }): boolean {
   const template = buildMercadoPagoWebhookSignatureTemplate(input);
   const expected = computeMercadoPagoWebhookSignature(input.secretKey, template);
-  const expectedBuf = Buffer.from(expected, "hex");
-  const receivedBuf = Buffer.from(input.v1, "hex");
+  const expectedBuf = Buffer.from(expected, 'hex');
+  const receivedBuf = Buffer.from(input.v1, 'hex');
   if (expectedBuf.length !== receivedBuf.length) {
     return false;
   }
@@ -172,7 +165,7 @@ export function verifyMercadoPagoWebhookSignature(input: {
 }
 
 export type MercadoPagoWebhookRouteResult =
-  | { ok: false; status: 200; reason: "invalid-session" | "invalid-payment-method" }
+  | { ok: false; status: 200; reason: 'invalid-session' | 'invalid-payment-method' }
   | { ok: true; sessionConfigId: number; paymentMethodId: number };
 
 /**
@@ -200,17 +193,15 @@ export function resolveMercadoPagoWebhookRoute(input: {
     | undefined;
 }): MercadoPagoWebhookRouteResult {
   const session = input.session;
-  if (!session || !session.exists || session.state === "closed") {
-    return { ok: false, status: 200, reason: "invalid-session" };
+  if (!session || !session.exists || session.state === 'closed') {
+    return { ok: false, status: 200, reason: 'invalid-session' };
   }
 
   const method = input.paymentMethod;
   const inConfig =
-    method !== null &&
-    method !== undefined &&
-    session.paymentMethodIds.includes(method.id);
-  if (!inConfig || method.paymentProvider !== "mercado_pago") {
-    return { ok: false, status: 200, reason: "invalid-payment-method" };
+    method !== null && method !== undefined && session.paymentMethodIds.includes(method.id);
+  if (!inConfig || method.paymentProvider !== 'mercado_pago') {
+    return { ok: false, status: 200, reason: 'invalid-payment-method' };
   }
 
   return {

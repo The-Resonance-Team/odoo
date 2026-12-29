@@ -32,16 +32,18 @@ describe('pos_dpopay payment method (Odoo 20 pos_dpopay)', () => {
 
   test('builds base URLs for production/test and token/payment endpoints', () => {
     const prod = { testMode: false, tid: 'T1', mid: 'M1' };
-    const test = { testMode: true, tid: 'T1', mid: 'M1' };
+    const testConfig = { testMode: true, tid: 'T1', mid: 'M1' };
 
     expect(getDpopayBaseUrl(prod)).toBe(
       'https://api.network.global/ngenius-webapi/payments/push/v1/tid:T1/mid:M1',
     );
-    expect(getDpopayBaseUrl(test)).toBe(
+    expect(getDpopayBaseUrl(testConfig)).toBe(
       'https://api-dev.network.global/ngenius-webapi/payments/push/v1/tid:T1/mid:M1',
     );
     expect(getDpopayBaseUrl(prod, { isToken: true })).toBe('https://api.network.global/v1');
-    expect(getDpopayBaseUrl(test, { isToken: true })).toBe('https://api-dev.network.global/v1');
+    expect(getDpopayBaseUrl(testConfig, { isToken: true })).toBe(
+      'https://api-dev.network.global/v1',
+    );
   });
 
   test('builds token and payment endpoint URLs', () => {
@@ -103,15 +105,18 @@ describe('pos_dpopay payment method (Odoo 20 pos_dpopay)', () => {
     ).toBe(
       'Terminal not ready. Please ensure the device is online and confirm that the Merchant ID (MID) and Terminal ID (TID) are correct.',
     );
-    expect(extractDpopayErrorMessage({ resultCode: '999911', resultDescription: 'bad chain' })).toBe(
-      'Invalid Chain ID. Please verify the configuration. bad chain',
-    );
+    expect(
+      extractDpopayErrorMessage({ resultCode: '999911', resultDescription: 'bad chain' }),
+    ).toBe('Invalid Chain ID. Please verify the configuration. bad chain');
     expect(extractDpopayErrorMessage({ error_description: 'denied' })).toBe('denied');
     expect(extractDpopayErrorMessage({ something: 'else' })).toBe('{"something":"else"}');
   });
 
   test('resolves access token or returns the Odoo error message', () => {
-    expect(resolveDpopayAccessToken({ access_token: 'tok' })).toEqual({ ok: true, accessToken: 'tok' });
+    expect(resolveDpopayAccessToken({ access_token: 'tok' })).toEqual({
+      ok: true,
+      accessToken: 'tok',
+    });
     expect(resolveDpopayAccessToken({})).toEqual({
       ok: false,
       error: 'Unable to retrieve DPO Pay bearer token: check Client ID and Client Secret.',

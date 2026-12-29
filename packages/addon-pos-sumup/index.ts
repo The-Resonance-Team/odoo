@@ -29,9 +29,6 @@ export type {
   ExistingTerminalOwner,
   PairingValues,
   SumupAccessInput,
-  PayRequestInput,
-  RefundGuardInput,
-  RefundGuardResult,
 } from './lib/sumup';
 export {
   SUMUP_PROVIDER,
@@ -49,16 +46,6 @@ export {
   resolveWritePairingInput,
   hasPairingCode,
   canAccessSumup,
-  buildCheckoutStatusRequest,
-  buildResolveTransactionUrl,
-  buildResolveTransactionRequest,
-  readResolvedTransactionId,
-  buildPayRequest,
-  checkRefundGuard,
-  buildRefundRequest,
-  buildCancelRequest,
-  buildNotificationUrl,
-  buildNotificationTokenPayload,
 } from './lib/sumup';
 
 export type {
@@ -72,3 +59,18 @@ export {
   readNotificationToken,
   routeWebhookNotification,
 } from './lib/webhook';
+
+export {
+  buildCheckoutStatusRequest,
+  buildResolveTransactionUrl,
+  buildResolveTransactionRequest,
+  readResolvedTransactionId,
+  buildPayRequest,
+  checkRefundGuard,
+  buildRefundRequest,
+  buildCancelRequest,
+  buildNotificationUrl,
+  buildNotificationTokenPayload,
+} from './lib/sumup.requests';
+
+export type { PayRequestInput, RefundGuardInput, RefundGuardResult } from './lib/sumup.requests';

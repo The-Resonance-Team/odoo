@@ -37,18 +37,18 @@ describe('planChannelForumWrites (create/write privacy side effects)', () => {
   });
 
   test('writing a new forum opens it and locks the previous forum for officers', () => {
-    expect(
-      planChannelForumWrites({ oldForumId: 1n, newForumId: 2n, officerGroupId: 99n }),
-    ).toEqual([
-      { forumId: 2n, privacy: false },
-      { forumId: 1n, privacy: 'private', authorizedGroupId: 99n },
-    ]);
+    expect(planChannelForumWrites({ oldForumId: 1n, newForumId: 2n, officerGroupId: 99n })).toEqual(
+      [
+        { forumId: 2n, privacy: false },
+        { forumId: 1n, privacy: 'private', authorizedGroupId: 99n },
+      ],
+    );
   });
 
   test('writing the same forum only re-applies the public privacy', () => {
-    expect(
-      planChannelForumWrites({ oldForumId: 2n, newForumId: 2n, officerGroupId: 99n }),
-    ).toEqual([{ forumId: 2n, privacy: false }]);
+    expect(planChannelForumWrites({ oldForumId: 2n, newForumId: 2n, officerGroupId: 99n })).toEqual(
+      [{ forumId: 2n, privacy: false }],
+    );
   });
 
   test('linking a forum when there was none only opens the new forum', () => {

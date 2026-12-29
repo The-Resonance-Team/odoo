@@ -67,7 +67,9 @@ describe('applyCopyDataValues (copy_data)', () => {
 
   test('leaves values unchanged for non-wire-transfer modes', () => {
     const original = [{ name: 'POI', is_live: false }];
-    expect(applyCopyDataValues('pay_on_invoice', original)).toEqual([{ name: 'POI', is_live: false }]);
+    expect(applyCopyDataValues('pay_on_invoice', original)).toEqual([
+      { name: 'POI', is_live: false },
+    ]);
     expect(applyCopyDataValues(null, original)).toEqual([{ name: 'POI', is_live: false }]);
   });
 });

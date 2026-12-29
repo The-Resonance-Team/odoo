@@ -55,7 +55,11 @@ export function verifyVivaComTransactions(input: VivaComVerifyInput): VivaComTra
       continue;
     }
     if (!currencyMatches) {
-      results.push({ status: 'mismatch', currency: transaction.CurrencyCode ?? null, amount: null });
+      results.push({
+        status: 'mismatch',
+        currency: transaction.CurrencyCode ?? null,
+        amount: null,
+      });
       continue;
     }
     if (!amountMatches) {
@@ -74,7 +78,12 @@ export function hasValidVivaComTransaction(statuses: readonly VivaComTransaction
 export function findVivaComMismatch(
   statuses: readonly VivaComTransactionStatus[],
 ): Extract<VivaComTransactionStatus, { status: 'mismatch' }> | null {
-  return statuses.find((status): status is Extract<VivaComTransactionStatus, { status: 'mismatch' }> => status.status === 'mismatch') ?? null;
+  return (
+    statuses.find(
+      (status): status is Extract<VivaComTransactionStatus, { status: 'mismatch' }> =>
+        status.status === 'mismatch',
+    ) ?? null
+  );
 }
 
 export type VivaComMismatchNotification = {

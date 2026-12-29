@@ -51,7 +51,11 @@ export {
 export type { PartnerLike } from './lib/contact';
 export { fromPartnersGetCreateVals, fromPartnersGetMatchUniqueFieldNames } from './lib/contact';
 
-export type { MassSmsTraceValues, PrepareMassSmsTraceInput, PrepareMassSmsTraceResult } from './lib/composer';
+export type {
+  MassSmsTraceValues,
+  PrepareMassSmsTraceInput,
+  PrepareMassSmsTraceResult,
+} from './lib/composer';
 export { getUnsubscribeInfo, getUnsubscribeUrl, prepareMassSmsTraceValues } from './lib/composer';
 
 export type { SmsLinkUpdateInput } from './lib/sms-sms';

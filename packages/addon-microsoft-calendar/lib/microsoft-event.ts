@@ -149,7 +149,8 @@ export function getRecurrence(event: MicrosoftEventData): Partial<MicrosoftRecur
   const patternType = asString(pattern.type) ?? '';
   const rangeType = asString(range.type) ?? '';
   const rruleType = TYPE_DICT[patternType] ?? patternType;
-  const interval = typeof pattern.interval === 'number' ? pattern.interval : Number(pattern.interval ?? 1);
+  const interval =
+    typeof pattern.interval === 'number' ? pattern.interval : Number(pattern.interval ?? 1);
   const index = asString(pattern.index) ?? '';
   const endType = END_TYPE_DICT[rangeType] ?? false;
 

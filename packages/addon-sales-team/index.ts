@@ -4,11 +4,7 @@
 // not ported; docs/diff/sales_team.md maps every method to ported, gap or
 // out of scope.
 
-export {
-  CRM_TAG_COLOR_MIN,
-  CRM_TAG_COLOR_MAX,
-  computeTagDefaultColor,
-} from './lib/tag';
+export { CRM_TAG_COLOR_MIN, CRM_TAG_COLOR_MAX, computeTagDefaultColor } from './lib/tag';
 
 export {
   CRM_TEAM_COLOR_MIN,
@@ -59,10 +55,7 @@ export {
   planArchiveUserMemberships,
 } from './lib/res-users';
 
-export type {
-  UserMembership,
-  CrmTeamIdsSearchPlan,
-} from './lib/res-users';
+export type { UserMembership, CrmTeamIdsSearchPlan } from './lib/res-users';
 
 export {
   canExecuteActivateMultiMembership,

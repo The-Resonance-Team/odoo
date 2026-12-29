@@ -1,7 +1,7 @@
 export type SerialPortOptions = {
   baudRate: number;
   dataBits?: 7 | 8;
-  parity?: "none" | "even" | "odd";
+  parity?: 'none' | 'even' | 'odd';
   stopBits?: 1 | 2;
 };
 
@@ -41,7 +41,7 @@ export type SerialNavigatorLike = {
 };
 
 export const READ_TIMEOUT_MS = 1000;
-const DISCONNECTED_MESSAGE = "The device has been disconnected";
+const DISCONNECTED_MESSAGE = 'The device has been disconnected';
 
 /**
  * Port of Odoo 20 iot_webserial WebSerialDevice.
@@ -54,14 +54,14 @@ export class WebSerialDevice {
   protected _encoder = new TextEncoder();
   protected _decoder = new TextDecoder();
   protected _serialPort: SerialPortLike;
-  protected _readBuffer = "";
+  protected _readBuffer = '';
 
   constructor(serialPort: SerialPortLike) {
     this._serialPort = serialPort;
   }
 
   get serialPortOptions(): SerialPortOptions {
-    throw new Error("Not implemented");
+    throw new Error('Not implemented');
   }
 
   async open(): Promise<boolean> {
@@ -97,7 +97,7 @@ export class WebSerialDevice {
 
     const reader = this._serialPort.readable.getReader();
     let result = this._readBuffer;
-    this._readBuffer = "";
+    this._readBuffer = '';
     const timer = setTimeout(() => {
       try {
         reader.releaseLock();
@@ -107,6 +107,7 @@ export class WebSerialDevice {
     }, READ_TIMEOUT_MS);
     try {
       while (!result.includes(terminator)) {
+        // oxlint-disable-next-line no-await-in-loop -- serial reads must complete in order
         const { value, done } = await reader.read();
         if (done) {
           break;
@@ -137,8 +138,9 @@ export class WebSerialDevice {
   }
 }
 
-export type WebSerialDeviceConstructor<T extends WebSerialDevice = WebSerialDevice> =
-  new (serialPort: SerialPortLike) => T;
+export type WebSerialDeviceConstructor<T extends WebSerialDevice = WebSerialDevice> = new (
+  serialPort: SerialPortLike,
+) => T;
 
 /**
  * Port of Odoo 20 openWebSerialDevice.
@@ -160,6 +162,7 @@ export const openWebSerialDevice = async <T extends WebSerialDevice>(
   const connectedPorts = allowedPorts.filter((port) => port.connected);
   for (const port of connectedPorts) {
     const device = new deviceClass(port);
+    // oxlint-disable-next-line no-await-in-loop -- stop at the first port that opens
     if (await device.open()) {
       return device;
     }

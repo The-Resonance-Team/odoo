@@ -83,8 +83,7 @@ export function findMissingMandatoryPlanNames(
 ): string[] {
   return plans
     .filter(
-      (plan) =>
-        plan.applicability === 'mandatory' && !projectPlanValueByColumn[plan.columnName],
+      (plan) => plan.applicability === 'mandatory' && !projectPlanValueByColumn[plan.columnName],
     )
     .map((plan) => plan.name);
 }

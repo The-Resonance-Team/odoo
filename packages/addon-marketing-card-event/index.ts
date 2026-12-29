@@ -13,10 +13,8 @@ export {
   getRecordUrl,
 } from './lib/card-campaign';
 
-export {
-  getMailingDomainEventId,
-  transformMailingDomain,
-  computeMailingDomain,
-} from './lib/mailing';
+export { getMailingDomainEventId, transformMailingDomain } from './lib/mailing';
 
-export type { MailingDomainInput } from './lib/mailing';
+export { computeMailingDomain } from './lib/mailing.domain';
+
+export type { MailingDomainInput } from './lib/mailing.domain';

@@ -1,36 +1,12 @@
 import { describe, expect, test } from 'bun:test';
 
 import {
-  addListenerSession,
-  buildAccessPointSsid,
-  buildBaseResponse,
   buildDevicesPayload,
-  buildServerConf,
-  classifyNetworkQuality,
-  clearedServerConf,
   computeIotBoxDomain,
-  computeIotHandlersAddonName,
-  decideAddDevice,
   detectIotBoxChanges,
   executeDriverAction,
-  getIdentifierString,
-  getLastStableOdooVersion,
-  getQrDataForWifi,
-  getUpdateDay,
   isDuplicateAction,
-  isProtectedRequestAuthorized,
-  isUrlValid,
-  parseIoTUrl,
-  parseTokenLegacyOrUrl,
-  planDeviceChanged,
-  planInterfaceUpdate,
-  planMessageHandling,
-  popExpiredEvents,
-  pruneExpiredSessions,
-  selectSupportedDriver,
   shouldEmitDeviceChanged,
-  sortDriversByPriority,
-  unsupportedDeviceRecord,
 } from '../index';
 
 describe('box domain and change detection', () => {

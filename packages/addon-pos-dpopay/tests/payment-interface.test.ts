@@ -89,7 +89,9 @@ describe('pos_dpopay frontend payment interface decisions (Odoo 20 JS)', () => {
     expect(interpretDpopayPaymentStatus({ complete: true, success: false })).toEqual({
       kind: 'unsuccessful',
     });
-    expect(interpretDpopayPaymentStatus({ complete: true, success: true, sourceid: 'src-1' })).toEqual({
+    expect(
+      interpretDpopayPaymentStatus({ complete: true, success: true, sourceid: 'src-1' }),
+    ).toEqual({
       kind: 'complete',
       sourceId: 'src-1',
     });

@@ -41,43 +41,41 @@ describe('computeEmployeePermissions (access_right_plugin getters)', () => {
   test('every role getter follows its allowed role list', () => {
     const cashierOrManager = ['cashier', 'manager'];
     const privileged = ['restrictive', 'cashier', 'manager'];
-    const getters: Array<[
-      keyof ReturnType<typeof computeEmployeePermissions>,
-      readonly string[],
-    ]> = [
-      ['canOpenRegister', cashierOrManager],
-      ['canCloseSession', ['manager']],
-      ['canPrintReport', ['manager']],
-      ['canSelectPrinter', privileged],
-      ['canAccessCustomerDisplay', privileged],
-      ['canInstallApp', cashierOrManager],
-      ['canEditDetails', cashierOrManager],
-      ['canSplitOrder', cashierOrManager],
-      ['canAccessButton', privileged],
-      ['canAccessProductFinancials', cashierOrManager],
-      ['canAccessQuotation', cashierOrManager],
-      ['canAccessPricelist', cashierOrManager],
-      ['canAccessFiscalPosition', cashierOrManager],
-      ['canApplyDiscount', cashierOrManager],
-      ['canApplyPromoCode', cashierOrManager],
-      ['canApplyRewards', cashierOrManager],
-      ['canCashMove', cashierOrManager],
-      ['allowProductEdition', ['manager']],
-      ['canSortProducts', cashierOrManager],
-      ['canCancelOrder', cashierOrManager],
-      ['canDeleteOrder', cashierOrManager],
-      ['canShowPads', cashierOrManager],
-      ['canCreateBooking', cashierOrManager],
-      ['canEditBooking', cashierOrManager],
-      ['canDeleteBooking', cashierOrManager],
-      ['canAccessPaymentMethod', cashierOrManager],
-      ['canNegateQuantity', cashierOrManager],
-      ['canSnooze', privileged],
-      ['canClickOrderLine', cashierOrManager],
-      ['canAccessDebugMode', cashierOrManager],
-      ['canAccessTotalDue', privileged],
-      ['canSwitchSelfAvailability', cashierOrManager],
-    ];
+    const getters: Array<[keyof ReturnType<typeof computeEmployeePermissions>, readonly string[]]> =
+      [
+        ['canOpenRegister', cashierOrManager],
+        ['canCloseSession', ['manager']],
+        ['canPrintReport', ['manager']],
+        ['canSelectPrinter', privileged],
+        ['canAccessCustomerDisplay', privileged],
+        ['canInstallApp', cashierOrManager],
+        ['canEditDetails', cashierOrManager],
+        ['canSplitOrder', cashierOrManager],
+        ['canAccessButton', privileged],
+        ['canAccessProductFinancials', cashierOrManager],
+        ['canAccessQuotation', cashierOrManager],
+        ['canAccessPricelist', cashierOrManager],
+        ['canAccessFiscalPosition', cashierOrManager],
+        ['canApplyDiscount', cashierOrManager],
+        ['canApplyPromoCode', cashierOrManager],
+        ['canApplyRewards', cashierOrManager],
+        ['canCashMove', cashierOrManager],
+        ['allowProductEdition', ['manager']],
+        ['canSortProducts', cashierOrManager],
+        ['canCancelOrder', cashierOrManager],
+        ['canDeleteOrder', cashierOrManager],
+        ['canShowPads', cashierOrManager],
+        ['canCreateBooking', cashierOrManager],
+        ['canEditBooking', cashierOrManager],
+        ['canDeleteBooking', cashierOrManager],
+        ['canAccessPaymentMethod', cashierOrManager],
+        ['canNegateQuantity', cashierOrManager],
+        ['canSnooze', privileged],
+        ['canClickOrderLine', cashierOrManager],
+        ['canAccessDebugMode', cashierOrManager],
+        ['canAccessTotalDue', privileged],
+        ['canSwitchSelfAvailability', cashierOrManager],
+      ];
     for (const [getter, allowed] of getters) {
       for (const role of EMPLOYEE_ROLES) {
         expect(roleAccess(role, getter)).toBe(allowed.includes(role));
@@ -88,11 +86,9 @@ describe('computeEmployeePermissions (access_right_plugin getters)', () => {
   test('every disable* getter follows the denied role and parent flag', () => {
     const privileged = ['restrictive', 'cashier', 'manager'];
     const cashierOrManager = ['cashier', 'manager'];
-    const getters: Array<[
-      keyof ReturnType<typeof computeEmployeePermissions>,
-      readonly string[],
-      string,
-    ]> = [
+    const getters: Array<
+      [keyof ReturnType<typeof computeEmployeePermissions>, readonly string[], string]
+    > = [
       ['disablePartner', privileged, 'disablePartner'],
       ['disableClickPayment', privileged, 'disableClickPayment'],
       ['disableValidateOrder', privileged, 'disableValidateOrder'],

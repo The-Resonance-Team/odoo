@@ -10,7 +10,9 @@ import {
 
 describe('sms composer helpers', () => {
   it('builds unsubscribe url and info', () => {
-    expect(getUnsubscribeUrl('https://example.com', 10, 'abc')).toBe('https://example.com/sms/10/abc');
+    expect(getUnsubscribeUrl('https://example.com', 10, 'abc')).toBe(
+      'https://example.com/sms/10/abc',
+    );
     expect(getUnsubscribeInfo('https://example.com/sms/10/abc')).toBe(
       'STOP SMS: https://example.com/sms/10/abc',
     );
@@ -85,14 +87,16 @@ describe('sms short link update', () => {
       hasMailing: true,
       baseUrl: 'https://example.com',
     });
-    expect(updated).toBe(
-      'Visit https://example.com/r/abc123/s/55 and https://other.com/x',
-    );
+    expect(updated).toBe('Visit https://example.com/r/abc123/s/55 and https://other.com/x');
   });
 
   it('returns original body when no mailing or no body', () => {
-    expect(updateBodyShortLinks({ id: 1, body: 'x', hasMailing: false, baseUrl: 'https://x' })).toBe('x');
-    expect(updateBodyShortLinks({ id: 1, body: null, hasMailing: true, baseUrl: 'https://x' })).toBeNull();
+    expect(
+      updateBodyShortLinks({ id: 1, body: 'x', hasMailing: false, baseUrl: 'https://x' }),
+    ).toBe('x');
+    expect(
+      updateBodyShortLinks({ id: 1, body: null, hasMailing: true, baseUrl: 'https://x' }),
+    ).toBeNull();
   });
 
   it('exposes TEXT_URL_REGEX', () => {

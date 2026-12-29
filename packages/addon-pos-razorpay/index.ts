@@ -23,7 +23,11 @@ export type {
   RazorpayFailedStatus,
 } from './lib/types';
 
-export type { TerminalProviderSelection, RazorpayConfigInput, RazorpayPaymentLineRef } from './lib/config';
+export type {
+  TerminalProviderSelection,
+  RazorpayConfigInput,
+  RazorpayPaymentLineRef,
+} from './lib/config';
 export {
   RAZORPAY_PROVIDER,
   RAZORPAY_PROVIDER_LABEL,
@@ -62,7 +66,11 @@ export {
   mapRazorpayTransportError,
 } from './lib/response';
 
-export type { RazorpayRefundAction, RazorpayRefundCandidate, RazorpayAutoRefundLine } from './lib/refund';
+export type {
+  RazorpayRefundAction,
+  RazorpayRefundCandidate,
+  RazorpayAutoRefundLine,
+} from './lib/refund';
 export {
   RAZORPAY_PARTIAL_REFUND_PENDING_ERROR,
   RAZORPAY_ALREADY_VOIDED_ERROR,

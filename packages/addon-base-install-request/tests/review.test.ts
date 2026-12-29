@@ -15,7 +15,7 @@ import {
 //   fields :76-83, _compute_modules_description :85-91, _get_depending_apps :93-103,
 //   action_install_module :105-111.
 
-const module: ReviewModuleRef = { id: 1, state: 'uninstalled', application: false };
+const account: ReviewModuleRef = { id: 1, state: 'uninstalled', application: false };
 const mail: ReviewModuleRef = { id: 2, state: 'uninstalled', application: true };
 const tools: ReviewModuleRef = { id: 3, state: 'uninstalled', application: false };
 const base: ReviewModuleRef = { id: 4, state: 'uninstalled', application: true };
@@ -35,25 +35,25 @@ const upstream = (node: ReviewModuleRef): readonly ReviewModuleRef[] => {
 };
 
 describe('collectDependingApps', () => {
-  test('keeps the module, its application dependencies and every upstream dependency', () => {
-    // module | deps.filtered(application) -> [1, 2]; then dep 2 upstream -> 4
+  test('keeps the account, its application dependencies and every upstream dependency', () => {
+    // account | deps.filtered(application) -> [1, 2]; then dep 2 upstream -> 4
     // and dep 3 upstream -> 4, 5: [1, 2, 4, 5].
-    expect(collectDependingApps(module, upstream).map((app) => app.id)).toEqual([1, 2, 4, 5]);
+    expect(collectDependingApps(account, upstream).map((app) => app.id)).toEqual([1, 2, 4, 5]);
   });
 
   test('a dependency that is not an application is only reached through its upstream closure', () => {
-    const apps = collectDependingApps(module, upstream);
+    const apps = collectDependingApps(account, upstream);
     expect(apps.some((app) => app.id === tools.id)).toBe(false);
     expect(apps.some((app) => app.id === web.id)).toBe(true);
   });
 
-  test('no module selected raises', () => {
+  test('no account selected raises', () => {
     expect(() => collectDependingApps(null, upstream)).toThrow(InstallRequestError);
     expect(() => collectDependingApps(null, upstream)).toThrow(NO_MODULE_SELECTED);
   });
 
-  test('an installed module raises', () => {
-    expect(() => collectDependingApps({ ...module, state: 'installed' }, upstream)).toThrow(
+  test('an installed account raises', () => {
+    expect(() => collectDependingApps({ ...account, state: 'installed' }, upstream)).toThrow(
       MODULE_ALREADY_INSTALLED,
     );
   });
@@ -61,16 +61,16 @@ describe('collectDependingApps', () => {
 
 describe('planReviewDescription', () => {
   test('sets the depending apps and shows the apps section', () => {
-    expect(planReviewDescription(module, upstream)).toEqual({
+    expect(planReviewDescription(account, upstream)).toEqual({
       module_ids: [6, 0, [1, 2, 4, 5]],
-      apps: [module, mail, base, web],
+      apps: [account, mail, base, web],
       show_apps_section: true,
     });
   });
 
   test('hides the apps section when no app is an application', () => {
     const graph = (node: ReviewModuleRef) => (node.id === 1 ? [tools] : []);
-    const plan = planReviewDescription(module, graph);
+    const plan = planReviewDescription(account, graph);
     expect(plan.show_apps_section).toBe(false);
     expect(plan.module_ids).toEqual([6, 0, [1]]);
   });

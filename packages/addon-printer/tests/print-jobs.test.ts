@@ -21,7 +21,11 @@ import { makePngBytes } from './helpers';
 describe('print job selection', () => {
   test('ePOS job built for qweb-pdf report linked to ePOS printer', () => {
     // test_epos_job_built_from_qweb_pdf_report
-    const input = { reportType: 'qweb-pdf', reportName: 'base.ir_module_reference_print', printerTypes: ['epos'] as const };
+    const input = {
+      reportType: 'qweb-pdf',
+      reportName: 'base.ir_module_reference_print',
+      printerTypes: ['epos'] as const,
+    };
     expect(shouldProduceEposJob(input)).toBe(true);
     expect(shouldProduceZplJob(input)).toBe(false);
     const jobs = decidePrintJobs(input, { renderedEposImage: makePngBytes(100, 200) });
@@ -45,7 +49,11 @@ describe('print job selection', () => {
   test('no job when image rendering fails', () => {
     // test_no_job_when_image_rendering_fails (image is None)
     const jobs = decidePrintJobs(
-      { reportType: 'qweb-pdf', reportName: 'base.ir_module_reference_print', printerTypes: ['epos'] },
+      {
+        reportType: 'qweb-pdf',
+        reportName: 'base.ir_module_reference_print',
+        printerTypes: ['epos'],
+      },
       { renderedEposImage: null },
     );
     expect(jobs).toEqual([]);
@@ -53,14 +61,22 @@ describe('print job selection', () => {
 
   test('non-pdf report not rendered as image even with ePOS printer', () => {
     // test_non_pdf_report_not_rendered_as_image_even_with_epos_printer
-    const input = { reportType: 'qweb-text', reportName: 'base.ir_module_reference_print', printerTypes: ['epos'] as const };
+    const input = {
+      reportType: 'qweb-text',
+      reportName: 'base.ir_module_reference_print',
+      printerTypes: ['epos'] as const,
+    };
     expect(shouldProduceEposJob(input)).toBe(false);
     const jobs = decidePrintJobs(input, { renderedEposImage: makePngBytes(100, 200) });
     expect(jobs).toEqual([]);
   });
 
   test('ZPL job produced for qweb-text report with zpl in name and zpl printer', () => {
-    const input = { reportType: 'qweb-text', reportName: 'my_module.my_zpl_label', printerTypes: ['zpl'] as const };
+    const input = {
+      reportType: 'qweb-text',
+      reportName: 'my_module.my_zpl_label',
+      printerTypes: ['zpl'] as const,
+    };
     expect(shouldProduceZplJob(input)).toBe(true);
     const jobs = decidePrintJobs(input, { renderedZplReport: new TextEncoder().encode('^XA^XZ') });
     expect(jobs).toHaveLength(1);
@@ -69,14 +85,22 @@ describe('print job selection', () => {
   });
 
   test('ZPL job not produced when report name does not contain zpl', () => {
-    const input = { reportType: 'qweb-text', reportName: 'my_module.plain_text', printerTypes: ['zpl'] as const };
+    const input = {
+      reportType: 'qweb-text',
+      reportName: 'my_module.plain_text',
+      printerTypes: ['zpl'] as const,
+    };
     expect(shouldProduceZplJob(input)).toBe(false);
   });
 
   test('ZPL branch takes precedence over ePOS when both predicates somehow match is not possible by type', () => {
     // qweb-text never satisfies ePOS predicate; qweb-pdf never satisfies ZPL predicate.
-    expect(shouldProduceZplJob({ reportType: 'qweb-pdf', reportName: 'x_zpl', printerTypes: ['zpl'] })).toBe(false);
-    expect(shouldProduceEposJob({ reportType: 'qweb-text', reportName: 'x', printerTypes: ['epos'] })).toBe(false);
+    expect(
+      shouldProduceZplJob({ reportType: 'qweb-pdf', reportName: 'x_zpl', printerTypes: ['zpl'] }),
+    ).toBe(false);
+    expect(
+      shouldProduceEposJob({ reportType: 'qweb-text', reportName: 'x', printerTypes: ['epos'] }),
+    ).toBe(false);
   });
 
   test('hasPrinterType matches by type value', () => {

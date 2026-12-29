@@ -6,9 +6,9 @@
  * leaves an unpaid residual.
  */
 export type PosSaleDeliveryLine = {
-	id: number;
-	isDelivery: boolean;
-	priceUnit: number;
+  id: number;
+  isDelivery: boolean;
+  priceUnit: number;
 };
 
 /**
@@ -19,15 +19,15 @@ export type PosSaleDeliveryLine = {
  * either is missing/falsy the Odoo bridge leaves delivery pricing untouched.
  */
 export type PosSaleDeliveryOrder = {
-	amountUntaxed: number;
-	amountUnpaid: number;
-	hasPosOrderLines: boolean;
-	lines: PosSaleDeliveryLine[];
+  amountUntaxed: number;
+  amountUnpaid: number;
+  hasPosOrderLines: boolean;
+  lines: PosSaleDeliveryLine[];
 };
 
 export type DeliveryPriceAdjustment = {
-	lineId: number;
-	priceUnit: number;
+  lineId: number;
+  priceUnit: number;
 };
 
 /**
@@ -45,26 +45,26 @@ export type DeliveryPriceAdjustment = {
  * no adjustment applies, otherwise the adjusted line id and new price.
  */
 export function adjustDeliveryLinePriceForPosUnpaid(
-	order: PosSaleDeliveryOrder,
+  order: PosSaleDeliveryOrder,
 ): DeliveryPriceAdjustment | null {
-	if (!order.amountUnpaid || !order.hasPosOrderLines) {
-		return null;
-	}
+  if (!order.amountUnpaid || !order.hasPosOrderLines) {
+    return null;
+  }
 
-	const deliveryLines = order.lines.filter((line) => line.isDelivery);
-	if (deliveryLines.length !== 1) {
-		return null;
-	}
+  const deliveryLines = order.lines.filter((line) => line.isDelivery);
+  if (deliveryLines.length !== 1) {
+    return null;
+  }
 
-	const [deliveryLine] = deliveryLines;
-	if (!deliveryLine) {
-		return null;
-	}
+  const [deliveryLine] = deliveryLines;
+  if (!deliveryLine) {
+    return null;
+  }
 
-	return {
-		lineId: deliveryLine.id,
-		priceUnit: order.amountUnpaid - (order.amountUntaxed - deliveryLine.priceUnit),
-	};
+  return {
+    lineId: deliveryLine.id,
+    priceUnit: order.amountUnpaid - (order.amountUntaxed - deliveryLine.priceUnit),
+  };
 }
 
 /**
@@ -75,7 +75,7 @@ export function adjustDeliveryLinePriceForPosUnpaid(
  * invoice (`delivery_carrier_id`). Returns `null` when no carrier is set.
  */
 export function resolveInvoiceDeliveryCarrierId(
-	saleOrderCarrierId: number | null | undefined,
+  saleOrderCarrierId: number | null | undefined,
 ): number | null {
-	return saleOrderCarrierId ?? null;
+  return saleOrderCarrierId ?? null;
 }

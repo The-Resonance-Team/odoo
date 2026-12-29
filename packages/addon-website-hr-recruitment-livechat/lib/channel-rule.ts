@@ -50,7 +50,10 @@ export interface RuleMatchContext {
  * `re.search(rule.regex_url or "", url or "")` must match. An absent regex or
  * URL is treated as the empty string, so a rule with no regex matches any URL.
  */
-export function matchesChannelRuleUrl(regexUrl: string | null | undefined, url: string | null | undefined): boolean {
+export function matchesChannelRuleUrl(
+  regexUrl: string | null | undefined,
+  url: string | null | undefined,
+): boolean {
   const pattern = regexUrl || '';
   const target = url || '';
   return new RegExp(pattern).test(target);
@@ -81,7 +84,10 @@ function sortBySequence(rules: readonly LivechatChannelRule[]): LivechatChannelR
   return [...rules].sort((a, b) => a.sequence - b.sequence);
 }
 
-function matchIn(rules: readonly LivechatChannelRule[], ctx: RuleMatchContext): LivechatChannelRule | null {
+function matchIn(
+  rules: readonly LivechatChannelRule[],
+  ctx: RuleMatchContext,
+): LivechatChannelRule | null {
   for (const rule of sortBySequence(rules)) {
     if (isRuleEligible(rule, ctx)) {
       return rule;

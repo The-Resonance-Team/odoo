@@ -1,11 +1,7 @@
 // Pure ports of Odoo 20 `payment_custom` transaction decisions.
 // Source: addons/payment_custom/models/payment_transaction.py
 
-import {
-  CUSTOM_PROCESS_URL,
-  CUSTOM_PROVIDER_CODE,
-  CUSTOM_STATE_DONE_KEY,
-} from './const';
+import { CUSTOM_PROCESS_URL, CUSTOM_PROVIDER_CODE, CUSTOM_STATE_DONE_KEY } from './const';
 
 export type CustomTransactionState = 'done' | 'pending';
 
@@ -52,9 +48,9 @@ export function extractAmountData(providerCode: string): null | 'delegate' {
 /**
  * _log_received_message: remove custom-provider transactions before logging.
  */
-export function filterTransactionsForReceivedMessage<
-  T extends { readonly providerCode: string },
->(transactions: readonly T[]): T[] {
+export function filterTransactionsForReceivedMessage<T extends { readonly providerCode: string }>(
+  transactions: readonly T[],
+): T[] {
   return transactions.filter((t) => t.providerCode !== CUSTOM_PROVIDER_CODE);
 }
 
@@ -62,10 +58,7 @@ export function filterTransactionsForReceivedMessage<
  * _get_sent_message: custom providers use a specific message.
  * Returns the message for custom providers, or null to delegate to super.
  */
-export function getSentMessage(
-  providerCode: string,
-  providerName: string,
-): string | null {
+export function getSentMessage(providerCode: string, providerName: string): string | null {
   if (providerCode === CUSTOM_PROVIDER_CODE) {
     return `The customer has selected ${providerName} to make the payment.`;
   }

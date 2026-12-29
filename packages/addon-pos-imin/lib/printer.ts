@@ -22,10 +22,7 @@ export function isIminPrinter(printerType: string): boolean {
  * _constrains_imin_printer (pos_printer.py:13-18): an iMin printer is only
  * valid as a receipt printer.
  */
-export function validateIminPrinterConfig(input: {
-  printerType: string;
-  useType: string;
-}): void {
+export function validateIminPrinterConfig(input: { printerType: string; useType: string }): void {
   if (input.printerType === IMIN_PRINTER_TYPE && input.useType !== IMIN_ALLOWED_USE_TYPE) {
     throw new PosIminError(
       'imin-receipt-only',

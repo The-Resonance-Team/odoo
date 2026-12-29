@@ -1,16 +1,12 @@
 import { describe, expect, test } from 'bun:test';
 
 import {
-  checkAndNormalizeFormula,
   evalTaxAmountFormula,
   fieldPredicate,
   formulaDecodedInfo,
 } from '@odoo/addon-account-tax-python';
 
-import {
-  POS_TAX_PYTHON_LOADED_FIELD,
-  posTaxPythonLoadedFields,
-} from '../index';
+import { POS_TAX_PYTHON_LOADED_FIELD, posTaxPythonLoadedFields } from '../index';
 
 // Odoo 20 source: odoo-old/addons/pos_account_tax_python/models/account_tax.py
 //   _load_pos_data_fields :8-10

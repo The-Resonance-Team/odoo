@@ -22,7 +22,11 @@ export {
   forumAccessDomainFragment,
 } from './lib/forum';
 
-export type { ChannelForumWritePlanInput, ForumPrivacyWrite, ForumRedirectAction } from './lib/channel';
+export type {
+  ChannelForumWritePlanInput,
+  ForumPrivacyWrite,
+  ForumRedirectAction,
+} from './lib/channel';
 export {
   buildForumRedirectAction,
   FORUM_PRIVACY_ON_CHANNEL_CREATE,

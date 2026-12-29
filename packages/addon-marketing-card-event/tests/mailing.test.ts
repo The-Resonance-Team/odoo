@@ -5,7 +5,12 @@ import type { Domain } from '../index';
 
 describe('getMailingDomainEventId', () => {
   test('extracts from equality', () => {
-    expect(getMailingDomainEventId([['event_id', '=', 5], ['state', 'not in', ['cancel']]])).toBe(5);
+    expect(
+      getMailingDomainEventId([
+        ['event_id', '=', 5],
+        ['state', 'not in', ['cancel']],
+      ]),
+    ).toBe(5);
   });
 
   test('extracts from single-element in', () => {
@@ -27,22 +32,36 @@ describe('transformMailingDomain', () => {
   });
 
   test('rewrites existing event condition', () => {
-    expect(transformMailingDomain([['event_id', '=', 5], ['state', 'not in', ['cancel', 'draft']]], 5)).toEqual([
-      '&',
-      ['event_id', 'in', [5]],
-      ['state', 'not in', ['cancel', 'draft']],
-    ]);
+    expect(
+      transformMailingDomain(
+        [
+          ['event_id', '=', 5],
+          ['state', 'not in', ['cancel', 'draft']],
+        ],
+        5,
+      ),
+    ).toEqual(['&', ['event_id', 'in', [5]], ['state', 'not in', ['cancel', 'draft']]]);
   });
 });
 
 describe('computeMailingDomain', () => {
   test('uses previous domain event id', () => {
     const result = computeMailingDomain({
-      previousDomain: [['event_id', '=', 5], ['state', 'not in', ['cancel', 'draft']]],
-      baseDomain: [['event_id', '=', 5], ['state', 'not in', ['cancel', 'draft']]],
+      previousDomain: [
+        ['event_id', '=', 5],
+        ['state', 'not in', ['cancel', 'draft']],
+      ],
+      baseDomain: [
+        ['event_id', '=', 5],
+        ['state', 'not in', ['cancel', 'draft']],
+      ],
       isCardEventMailing: true,
     });
-    expect(result).toEqual(['&', ['event_id', 'in', [5]], ['state', 'not in', ['cancel', 'draft']]]);
+    expect(result).toEqual([
+      '&',
+      ['event_id', 'in', [5]],
+      ['state', 'not in', ['cancel', 'draft']],
+    ]);
   });
 
   test('falls back to preview record event id', () => {
@@ -67,9 +86,19 @@ describe('computeMailingDomain', () => {
 
   test('supports positional arguments', () => {
     const result = computeMailingDomain(
-      [['event_id', '=', 5], ['state', 'not in', ['cancel', 'draft']]],
-      [['event_id', '=', 5], ['state', 'not in', ['cancel', 'draft']]],
+      [
+        ['event_id', '=', 5],
+        ['state', 'not in', ['cancel', 'draft']],
+      ],
+      [
+        ['event_id', '=', 5],
+        ['state', 'not in', ['cancel', 'draft']],
+      ],
     );
-    expect(result).toEqual(['&', ['event_id', 'in', [5]], ['state', 'not in', ['cancel', 'draft']]]);
+    expect(result).toEqual([
+      '&',
+      ['event_id', 'in', [5]],
+      ['state', 'not in', ['cancel', 'draft']],
+    ]);
   });
 });

@@ -23,6 +23,17 @@ function splitUrl(url: string): UrlParts {
   };
 }
 
+/** Strip leading '/', '\\' and C0 control/space characters (urls.py lstrip set). */
+function stripLeadingUnsafe(value: string): string {
+  let index = 0;
+  while (index < value.length) {
+    const code = value.charCodeAt(index);
+    if (code > 0x20 && value[index] !== '/' && value[index] !== '\\') break;
+    index += 1;
+  }
+  return value.slice(index);
+}
+
 /** _is_within_path (urls.py:13-18). */
 function isWithinPath(path: string, basePath: string): boolean {
   if (!path.startsWith(basePath)) return false;
@@ -55,7 +66,7 @@ export function joinUrl(base: string, extra: string): string {
   let path = baseParts.path;
   if (extraPath) {
     // Odoo strips leading slashes, backslashes and control characters.
-    path = `${path}/${extraPath.replace(/^[/\\\x00-\x20]+/, '')}`;
+    path = `${path}/${stripLeadingUnsafe(extraPath)}`;
   }
   path = path.replace(/\/+/, '/').replace(/\/+/g, '/');
   if (hasDotSegments(path)) throw new Error('Dot segments are not allowed');

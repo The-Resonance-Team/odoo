@@ -35,9 +35,7 @@ export interface MailTemplateContextInput {
  * Build the context passed to action_create_mailing_template_with_leads.
  * default_team_id is forwarded only when present.
  */
-export function buildMailTemplateContext(
-  input: MailTemplateContextInput,
-): Record<string, number> {
+export function buildMailTemplateContext(input: MailTemplateContextInput): Record<string, number> {
   const context: Record<string, number> = {};
   if (input.defaultTeamId) {
     context.default_team_id = input.defaultTeamId;

@@ -93,7 +93,9 @@ describe('planTwilioNumberImport (action_reload_numbers loop, :47-62)', () => {
   test('the same number with another country code is kept', () => {
     let call = 0;
     const alternating = { ...phoneProvider, regionCode: () => (call++ === 0 ? 'BE' : 'NL') };
-    expect(planTwilioNumberImport(['+32455998877', '+32455998877'], alternating).toCreate).toHaveLength(2);
+    expect(
+      planTwilioNumberImport(['+32455998877', '+32455998877'], alternating).toCreate,
+    ).toHaveLength(2);
   });
 
   test('an unparseable number gets an empty country code', () => {

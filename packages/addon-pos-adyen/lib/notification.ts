@@ -40,7 +40,9 @@ export function isValidAdyenNotificationHeader(header: unknown): header is Adyen
 }
 
 /** Response name in SaleToPOIResponse based on message category. */
-export function responseNameForCategory(category: 'Payment' | 'Reversal'): 'PaymentResponse' | 'ReversalResponse' {
+export function responseNameForCategory(
+  category: 'Payment' | 'Reversal',
+): 'PaymentResponse' | 'ReversalResponse' {
   return category === 'Payment' ? 'PaymentResponse' : 'ReversalResponse';
 }
 
@@ -80,6 +82,8 @@ export function shouldLogAdyenWebhookFailure(input: {
   );
 }
 
-export function isAcceptedNotificationMessageCategory(category: unknown): category is 'Payment' | 'Reversal' {
+export function isAcceptedNotificationMessageCategory(
+  category: unknown,
+): category is 'Payment' | 'Reversal' {
   return (ADYEN_NOTIFICATION_MESSAGE_CATEGORIES as readonly unknown[]).includes(category);
 }

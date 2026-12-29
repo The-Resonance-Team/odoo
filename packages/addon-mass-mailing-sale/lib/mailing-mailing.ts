@@ -13,7 +13,9 @@ export const buildUtmReference = utmReference;
 export const mailingUtmReference = utmReference;
 
 /** `mailing.mailing.currency_id` compute (mailing_mailing.py:14, 16-19). */
-export function computeCurrencyId(companyCurrencyId: number | bigint | null | undefined): number | bigint | null {
+export function computeCurrencyId(
+  companyCurrencyId: number | bigint | null | undefined,
+): number | bigint | null {
   return companyCurrencyId ?? null;
 }
 
@@ -55,9 +57,7 @@ export function computeSaleQuotationCount(input: SaleQuotationCountInput): numbe
   return countSaleQuotations(input.orders, utmReference(input.mailingModel, input.mailingId));
 }
 
-export function computeSaleQuotationCountForMailing(
-  input: SaleQuotationCountInput,
-): number {
+export function computeSaleQuotationCountForMailing(input: SaleQuotationCountInput): number {
   return computeSaleQuotationCount(input);
 }
 
@@ -147,7 +147,12 @@ export function selectRateBefore(
     if (row.company !== null && row.company !== rootCompany) continue;
     if (!(row.day < day)) continue;
     if (best === null || row.day > best.day) best = row;
-    else if (best !== null && row.day === best.day && row.company === null && best.company !== null) {
+    else if (
+      best !== null &&
+      row.day === best.day &&
+      row.company === null &&
+      best.company !== null
+    ) {
       // global row outranks? Odoo company ordering; keep simple: company row preferred
     }
   }
@@ -163,7 +168,8 @@ export function effectiveRateForMove(
   targetCurrency: number | bigint | undefined,
   rootCompany: number | bigint | undefined,
 ): number {
-  if (typeof move.effectiveRate === 'number') return move.effectiveRate === 0 ? 1 : move.effectiveRate;
+  if (typeof move.effectiveRate === 'number')
+    return move.effectiveRate === 0 ? 1 : move.effectiveRate;
   if (move.effectiveRate === null) return 1;
   if (rateRows && targetCurrency !== undefined && rootCompany !== undefined && move.date) {
     const found = selectRateBefore(rateRows, targetCurrency, rootCompany, move.date);
@@ -233,118 +239,28 @@ export function computeSaleInvoicedAmounts(
   rootCompany?: number | bigint,
 ): number[] {
   return mailings.map((mailing) =>
-    computeSaleInvoicedAmount(moves, utmReference(mailing.model, mailing.id), rateRows, targetCurrency, rootCompany),
+    computeSaleInvoicedAmount(
+      moves,
+      utmReference(mailing.model, mailing.id),
+      rateRows,
+      targetCurrency,
+      rootCompany,
+    ),
   );
 }
 
 /** Move search domain for `action_redirect_to_invoiced` (mailing_mailing.py:54-58). */
-export function invoicedMoveSearchDomain(mailingKeys: readonly string[]): readonly unknown[] {
+export function invoicedMoveSearchDomain(keys: readonly string[]): readonly unknown[] {
   return [
-    ['utm_reference', 'in', [...mailingKeys]],
+    ['utm_reference', 'in', [...keys]],
     ['state', 'not in', ['draft', 'cancel']],
   ];
 }
 
-export function invoicedMoveDomain(mailingKeys: readonly string[]): readonly unknown[] {
-  return invoicedMoveSearchDomain(mailingKeys);
+export function invoicedMoveDomain(keys: readonly string[]): readonly unknown[] {
+  return invoicedMoveSearchDomain(keys);
 }
 
 // ---------------------------------------------------------------------------
 // Action redirects
 // ---------------------------------------------------------------------------
-
-export interface MailingActionPlan {
-  readonly context: Readonly<Record<string, unknown>>;
-  readonly domain: readonly unknown[];
-  readonly help: string;
-  readonly name: string;
-  readonly res_model: string;
-  readonly type: 'ir.actions.act_window';
-  readonly view_mode: string;
-}
-
-const QUOTATIONS_HELPER_HEADER = 'No Quotations yet!';
-const QUOTATIONS_HELPER_MESSAGE =
-  'Quotations will appear here once your customers add products to their Carts or when your sales reps assign this mailing.';
-const INVOICED_HELPER_HEADER = 'No Revenues yet!';
-const INVOICED_HELPER_MESSAGE = 'Revenues will appear here once orders are turned into invoices.';
-
-/** `action_redirect_to_quotations` (mailing_mailing.py:48-66). */
-export function planQuotationsAction(mailingKeys: readonly string[]): MailingActionPlan {
-  return {
-    context: {
-      create: false,
-      search_default_filter_not_cancelled: true,
-      search_default_group_by_date_day: true,
-      sale_report_view_hide_date: true,
-    },
-    domain: [['utm_reference', 'in', [...mailingKeys]]],
-    help: `<p class="o_view_nocontent_smiling_face">${QUOTATIONS_HELPER_HEADER}</p><p>${QUOTATIONS_HELPER_MESSAGE}</p>`,
-    name: 'Sales Analysis',
-    res_model: 'sale.report',
-    type: 'ir.actions.act_window',
-    view_mode: 'list,pivot,graph,form',
-  };
-}
-
-export function actionRedirectToQuotations(mailingKeys: readonly string[]): MailingActionPlan {
-  return planQuotationsAction(mailingKeys);
-}
-
-export function buildQuotationsAction(mailingKeys: readonly string[]): MailingActionPlan {
-  return planQuotationsAction(mailingKeys);
-}
-
-export function redirectToQuotations(mailingKeys: readonly string[]): MailingActionPlan {
-  return planQuotationsAction(mailingKeys);
-}
-
-/** `action_redirect_to_invoiced` (mailing_mailing.py:68-85). */
-export function planInvoicedAction(input: {
-  readonly mailingKeys: readonly string[];
-  readonly moveIds: readonly (number | bigint)[];
-}): MailingActionPlan {
-  return {
-    context: {
-      create: false,
-      edit: false,
-      view_no_maturity: true,
-      search_default_group_by_invoice_date_week: true,
-      invoice_report_view_hide_invoice_date: true,
-    },
-    domain: [['move_id', 'in', [...input.moveIds]]],
-    help: `<p class="o_view_nocontent_smiling_face">${INVOICED_HELPER_HEADER}</p><p>${INVOICED_HELPER_MESSAGE}</p>`,
-    name: 'Invoices Analysis',
-    res_model: 'account.invoice.report',
-    type: 'ir.actions.act_window',
-    view_mode: 'list,pivot,graph,form',
-  };
-}
-
-export function actionRedirectToInvoiced(input: {
-  readonly mailingKeys: readonly string[];
-  readonly moveIds: readonly (number | bigint)[];
-}): MailingActionPlan {
-  return planInvoicedAction(input);
-}
-
-export function buildInvoicedAction(input: {
-  readonly mailingKeys: readonly string[];
-  readonly moveIds: readonly (number | bigint)[];
-}): MailingActionPlan {
-  return planInvoicedAction(input);
-}
-
-export function redirectToInvoiced(input: {
-  readonly mailingKeys: readonly string[];
-  readonly moveIds: readonly (number | bigint)[];
-}): MailingActionPlan {
-  return planInvoicedAction(input);
-}
-
-/** Build mailing keys from mailing objects. */
-export function mailingKeys(
-  mailings: readonly { readonly model: string; readonly id: number | bigint }[],
-): string[] {
-  return mailings.map((mailing) => utmReference(mailing.model, mailing.id));
-}

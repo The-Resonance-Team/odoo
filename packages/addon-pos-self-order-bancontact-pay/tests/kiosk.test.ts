@@ -72,9 +72,9 @@ describe('findUnsupportedKioskStickerMethod (config-side constrain)', () => {
   const display = { paymentProvider: 'bancontact_pay', bancontactUsage: 'display' } as const;
 
   test('returns the offending sticker method for a kiosk', () => {
-    expect(findUnsupportedKioskStickerMethod({ selfOrderingMode: 'kiosk' }, [display, sticker])).toBe(
-      sticker,
-    );
+    expect(
+      findUnsupportedKioskStickerMethod({ selfOrderingMode: 'kiosk' }, [display, sticker]),
+    ).toBe(sticker);
   });
 
   test('returns null when no method is an unsupported sticker', () => {
@@ -214,9 +214,9 @@ describe('buildKioskBancontactPaymentRequest (bancontact_pay_create_payment_from
   });
 
   test('rejects a non-bancontact method or a method not on the config', () => {
-    expect(
-      buildKioskBancontactPaymentRequest({ ...base, methodPaymentProvider: 'adyen' }),
-    ).toEqual({ ok: false, reason: 'unauthorized' });
+    expect(buildKioskBancontactPaymentRequest({ ...base, methodPaymentProvider: 'adyen' })).toEqual(
+      { ok: false, reason: 'unauthorized' },
+    );
     expect(buildKioskBancontactPaymentRequest({ ...base, methodPaymentProvider: null })).toEqual({
       ok: false,
       reason: 'unauthorized',

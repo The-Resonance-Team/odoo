@@ -12,7 +12,7 @@ export function prepareSmsCommentValues(
   base: Readonly<Record<string, unknown>>,
   templateId: bigint | null,
 ): Record<string, unknown> {
-  return { ...base, 'source_sms_template_id': templateId };
+  return { ...base, source_sms_template_id: templateId };
 }
 
 /**
@@ -23,5 +23,5 @@ export function prepareMassLogValues(
   base: Readonly<Record<string, unknown>>,
   templateId: bigint | null,
 ): Record<string, unknown> {
-  return { ...base, 'source_sms_template_id': templateId };
+  return { ...base, source_sms_template_id: templateId };
 }

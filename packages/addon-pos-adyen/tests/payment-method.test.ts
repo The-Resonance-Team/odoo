@@ -53,7 +53,15 @@ describe('pos_adyen payment method', () => {
   test('detects duplicate terminal in other company', () => {
     const conflict = findTerminalIdentifierConflict(
       { id: 2, adyenTerminalIdentifier: 'P400Plus-123', companyId: 2, displayName: 'Adyen 2' },
-      [{ id: 1, adyenTerminalIdentifier: 'P400Plus-123', companyId: 1, companyName: 'ACME', displayName: 'Adyen 1' }],
+      [
+        {
+          id: 1,
+          adyenTerminalIdentifier: 'P400Plus-123',
+          companyId: 1,
+          companyName: 'ACME',
+          displayName: 'Adyen 1',
+        },
+      ],
     );
     expect(conflict).toEqual({
       kind: 'other-company',
@@ -64,7 +72,9 @@ describe('pos_adyen payment method', () => {
   });
 
   test('no conflict when terminal empty or unique', () => {
-    expect(findTerminalIdentifierConflict({ id: 1, adyenTerminalIdentifier: null, companyId: 1 }, [])).toBeNull();
+    expect(
+      findTerminalIdentifierConflict({ id: 1, adyenTerminalIdentifier: null, companyId: 1 }, []),
+    ).toBeNull();
     expect(
       findTerminalIdentifierConflict(
         { id: 2, adyenTerminalIdentifier: 'P400Plus-999', companyId: 1 },
@@ -76,10 +86,18 @@ describe('pos_adyen payment method', () => {
   test('selects test/live endpoints by operation', () => {
     expect(adyenEnvironment(true)).toBe('test');
     expect(adyenEnvironment(false)).toBe('live');
-    expect(getAdyenEndpoint('terminal_request', 'test')).toBe('https://terminal-api-test.adyen.com/async');
-    expect(getAdyenEndpoint('payment_status', 'live')).toBe('https://terminal-api-live.adyen.com/sync');
-    expect(getAdyenEndpoint('capture', 'live')).toBe('https://pal-live.adyen.com/pal/servlet/Payment/v52/capture');
-    expect(getAdyenEndpoint('adjust', 'test')).toBe('https://pal-test.adyen.com/pal/servlet/Payment/v52/adjustAuthorisation');
+    expect(getAdyenEndpoint('terminal_request', 'test')).toBe(
+      'https://terminal-api-test.adyen.com/async',
+    );
+    expect(getAdyenEndpoint('payment_status', 'live')).toBe(
+      'https://terminal-api-live.adyen.com/sync',
+    );
+    expect(getAdyenEndpoint('capture', 'live')).toBe(
+      'https://pal-live.adyen.com/pal/servlet/Payment/v52/capture',
+    );
+    expect(getAdyenEndpoint('adjust', 'test')).toBe(
+      'https://pal-test.adyen.com/pal/servlet/Payment/v52/adjustAuthorisation',
+    );
     expect(getAdyenEndpoints('test').terminal_request).toContain('terminal-api-test');
   });
 });

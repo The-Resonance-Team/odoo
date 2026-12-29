@@ -38,7 +38,11 @@ describe('mailing defaults and computes', () => {
       }),
     ).toBe('Dear {{ object.display_name }} this is an SMS.');
     expect(
-      computeBodyPlaintext({ mailingType: 'mail', smsTemplateBody: 'tpl', currentBodyPlaintext: 'keep' }),
+      computeBodyPlaintext({
+        mailingType: 'mail',
+        smsTemplateBody: 'tpl',
+        currentBodyPlaintext: 'keep',
+      }),
     ).toBe('keep');
   });
 
@@ -62,12 +66,16 @@ describe('mailing defaults and computes', () => {
   });
 
   it('create uses sms_subject as subject for sms mailings', () => {
-    expect(normalizeSmsSubjectOnCreate({ mailingType: 'sms', smsSubject: 'Title', subject: 'ignored' })).toEqual({
+    expect(
+      normalizeSmsSubjectOnCreate({ mailingType: 'sms', smsSubject: 'Title', subject: 'ignored' }),
+    ).toEqual({
       mailingType: 'sms',
       smsSubject: 'Title',
       subject: 'Title',
     });
-    expect(normalizeSmsSubjectOnCreate({ mailingType: 'mail', smsSubject: 'Title', subject: 'Sub' })).toEqual({
+    expect(
+      normalizeSmsSubjectOnCreate({ mailingType: 'mail', smsSubject: 'Title', subject: 'Sub' }),
+    ).toEqual({
       mailingType: 'mail',
       smsSubject: 'Title',
       subject: 'Sub',

@@ -10,9 +10,7 @@
  * Odoo checks truthiness (`values.get('project_id')`); a missing or falsy
  * project id leaves the values untouched.
  */
-export function prepareMoValsProjectPatch(
-  projectId: unknown,
-): { readonly project_id?: unknown } {
+export function prepareMoValsProjectPatch(projectId: unknown): { readonly project_id?: unknown } {
   if (projectId) {
     return { project_id: projectId };
   }

@@ -1,6 +1,6 @@
 // Odoo 20 source: addons/pos_bancontact_pay/controllers/webhook.py.
 
-import { LOG_PREFIX, WEBHOOK_FINAL_STATUSES, type BancontactWebhookStatus } from "./const";
+import { LOG_PREFIX, WEBHOOK_FINAL_STATUSES, type BancontactWebhookStatus } from './const';
 
 export type BancontactWebhookPayload = {
   paymentId?: unknown;
@@ -28,8 +28,8 @@ export type PaymentRef = {
 };
 
 export function parsePositiveInt(value: unknown): number | null {
-  if (typeof value === "number" && Number.isInteger(value) && value > 0) return value;
-  if (typeof value === "string" && /^[0-9]+$/.test(value)) {
+  if (typeof value === 'number' && Number.isInteger(value) && value > 0) return value;
+  if (typeof value === 'string' && /^[0-9]+$/.test(value)) {
     const n = Number(value);
     if (Number.isInteger(n) && n > 0) return n;
   }
@@ -39,7 +39,7 @@ export function parsePositiveInt(value: unknown): number | null {
 export function isSupportedBancontactPaymentMethod(
   method: PaymentMethodRef | null | undefined,
 ): method is PaymentMethodRef {
-  return !!method && method.paymentProvider === "bancontact_pay";
+  return !!method && method.paymentProvider === 'bancontact_pay';
 }
 
 export function isPaymentMethodConfiguredOnPos(
@@ -50,31 +50,34 @@ export function isPaymentMethodConfiguredOnPos(
 }
 
 export function isBancontactWebhookStatus(value: unknown): value is BancontactWebhookStatus {
-  return typeof value === "string" && (WEBHOOK_FINAL_STATUSES as readonly string[]).includes(value);
+  return typeof value === 'string' && (WEBHOOK_FINAL_STATUSES as readonly string[]).includes(value);
 }
 
 export function isBancontactPaymentFinalized(payment: PaymentRef | null | undefined): boolean {
   if (!payment) return false;
-  return payment.paymentStatus === "done" || payment.posOrderState !== "draft";
+  return payment.paymentStatus === 'done' || payment.posOrderState !== 'draft';
 }
 
 export function getWebhookNotification(
   bancontactId: string,
   bancontactStatus: BancontactWebhookStatus,
-): { notification: "BANCONTACT_PAY_PAYMENTS_NOTIFICATION"; payload: { bancontact_id: string; bancontact_status: BancontactWebhookStatus } } {
+): {
+  notification: 'BANCONTACT_PAY_PAYMENTS_NOTIFICATION';
+  payload: { bancontact_id: string; bancontact_status: BancontactWebhookStatus };
+} {
   return {
-    notification: "BANCONTACT_PAY_PAYMENTS_NOTIFICATION",
+    notification: 'BANCONTACT_PAY_PAYMENTS_NOTIFICATION',
     payload: { bancontact_id: bancontactId, bancontact_status: bancontactStatus },
   };
 }
 
 export type WebhookDecision =
-  | { kind: "reject"; status: 400 | 403; body: string; log: string }
-  | { kind: "ignore"; status: 204; log: string }
+  | { kind: 'reject'; status: 400 | 403; body: string; log: string }
+  | { kind: 'ignore'; status: 204; log: string }
   | {
-      kind: "notify";
+      kind: 'notify';
       status: 200;
-      notification: "BANCONTACT_PAY_PAYMENTS_NOTIFICATION";
+      notification: 'BANCONTACT_PAY_PAYMENTS_NOTIFICATION';
       payload: { bancontact_id: string; bancontact_status: BancontactWebhookStatus };
       log: string;
     };
@@ -99,19 +102,19 @@ export function decideBancontactWebhook(input: {
 
   if (!isSupportedBancontactPaymentMethod(input.paymentMethod)) {
     return {
-      kind: "reject",
+      kind: 'reject',
       status: 400,
-      body: "Invalid POS configuration",
+      body: 'Invalid POS configuration',
       log: `${prefix} webhook rejected: invalid payment_method_id=${String(input.paymentMethodId)}`,
     };
   }
 
   if (!input.signatureValid) {
     return {
-      kind: "reject",
+      kind: 'reject',
       status: 403,
-      body: "Invalid signature",
-      log: `${prefix} webhook rejected: ${input.signatureError ?? "Invalid signature"}`,
+      body: 'Invalid signature',
+      log: `${prefix} webhook rejected: ${input.signatureError ?? 'Invalid signature'}`,
     };
   }
 
@@ -125,18 +128,18 @@ export function decideBancontactWebhook(input: {
     !isPaymentMethodConfiguredOnPos(pmId, input.config)
   ) {
     return {
-      kind: "reject",
+      kind: 'reject',
       status: 400,
-      body: "Invalid POS configuration",
+      body: 'Invalid POS configuration',
       log: `${prefix} webhook rejected: payment_method_id=${String(input.paymentMethodId)} not configured on config_id=${String(input.configId)}`,
     };
   }
 
-  const bancontactId = typeof input.payload?.paymentId === "string" ? input.payload.paymentId : "";
+  const bancontactId = typeof input.payload?.paymentId === 'string' ? input.payload.paymentId : '';
   const status = input.payload?.status;
   if (!isBancontactWebhookStatus(status)) {
     return {
-      kind: "ignore",
+      kind: 'ignore',
       status: 204,
       log: `${prefix} webhook ignored: unsupported status=${String(status)} (paymentId=${bancontactId})`,
     };
@@ -144,7 +147,7 @@ export function decideBancontactWebhook(input: {
 
   if (input.existingPayment && isBancontactPaymentFinalized(input.existingPayment)) {
     return {
-      kind: "ignore",
+      kind: 'ignore',
       status: 204,
       log: `${prefix} webhook ignored: payment already finalized (paymentId=${bancontactId})`,
     };
@@ -152,7 +155,7 @@ export function decideBancontactWebhook(input: {
 
   const notification = getWebhookNotification(bancontactId, status);
   return {
-    kind: "notify",
+    kind: 'notify',
     status: 200,
     notification: notification.notification,
     payload: notification.payload,

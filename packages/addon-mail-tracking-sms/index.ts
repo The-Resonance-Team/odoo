@@ -5,12 +5,6 @@
 
 export { SOURCE_SMS_TEMPLATE_FIELD } from './lib/field-names';
 
-export {
-  getMessageCreateValidFieldNames,
-  getLogValidParameters,
-} from './lib/field-names';
+export { getMessageCreateValidFieldNames, getLogValidParameters } from './lib/field-names';
 
-export {
-  prepareSmsCommentValues,
-  prepareMassLogValues,
-} from './lib/sms-composer';
+export { prepareSmsCommentValues, prepareMassLogValues } from './lib/sms-composer';

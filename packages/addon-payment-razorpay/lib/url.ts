@@ -22,9 +22,16 @@ interface RelativeParts {
 }
 
 const SCHEME_PATTERN = /^[a-zA-Z][a-zA-Z0-9+.-]*:/;
-// Leading characters stripped from the extra path: '/', '\\' and the
-// control/space range, matching Python's lstrip set (urls.py:74).
-const LEADING_PATH_CHARS = /^[/\\\u0000-\u0020]+/;
+// Strip leading '/', '\\' and C0 control/space characters (urls.py lstrip set).
+function stripLeadingPathChars(value: string): string {
+  let index = 0;
+  while (index < value.length) {
+    const code = value.charCodeAt(index);
+    if (code > 0x20 && value[index] !== '/' && value[index] !== '\\') break;
+    index += 1;
+  }
+  return value.slice(index);
+}
 
 function splitBase(base: string): BaseParts {
   const url = new URL(base);
@@ -83,7 +90,7 @@ export function urlJoin(base: string, extra: string): string {
 
   let path = baseParts.path;
   if (relative.path) {
-    const extraPath = relative.path.replace(LEADING_PATH_CHARS, '');
+    const extraPath = stripLeadingPathChars(relative.path);
     path = `${path}/${extraPath}`;
   }
   path = path.replace(/\/+/g, '/');

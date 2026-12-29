@@ -64,9 +64,7 @@ export const EVENT_SNAPSHOT_FRAGMENT_TEMPLATES = {
  * getSnippetName (:25-34): the QWeb template for a fragment key, or undefined
  * for an unknown key (the Odoo switch falls through with no return).
  */
-export function getEventSnapshotSnippetTemplate(
-  fragmentKey: string,
-): string | undefined {
+export function getEventSnapshotSnippetTemplate(fragmentKey: string): string | undefined {
   return (EVENT_SNAPSHOT_FRAGMENT_TEMPLATES as Record<string, string>)[fragmentKey];
 }
 

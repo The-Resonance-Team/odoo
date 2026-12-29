@@ -2,10 +2,7 @@
 // Pure request/response decisions extracted from the POS frontend. Network I/O,
 // timers, UI dialogs, bus handling and Luxon clock access are out of scope.
 
-import {
-  ADYEN_AUTHORISATION_TYPE_PREAUTH,
-  ADYEN_TENDER_OPTION_ASK_GRATUITY,
-} from './const';
+import { ADYEN_AUTHORISATION_TYPE_PREAUTH, ADYEN_TENDER_OPTION_ASK_GRATUITY } from './const';
 import { parseAdyenTransactionId } from './notification';
 
 export interface AdyenMessageHeaderInput {
@@ -34,13 +31,13 @@ export function buildAdyenCommonMessageHeader(input: AdyenMessageHeaderInput): {
 }
 
 /** Service id increments by 1 per call (Math.floor(Math.random() * ...) % 10000000 + 1). */
-export function nextServiceId(previous: number): number {
-  return Math.floor(Math.random() * (10_000_000 - 1 - 0 + 1)) % 10_000_000 + 1;
+export function nextServiceId(_previous: number): number {
+  return (Math.floor(Math.random() * (10_000_000 - 1 - 0 + 1)) % 10_000_000) + 1;
 }
 
 /** Deterministic variant for tests. */
 export function nextServiceIdFromRandom(random: number): number {
-  return Math.floor(random * (10_000_000 - 1 - 0 + 1)) % 10_000_000 + 1;
+  return (Math.floor(random * (10_000_000 - 1 - 0 + 1)) % 10_000_000) + 1;
 }
 
 /** Build SaleToAcquirerData string for a payment request. */
@@ -76,7 +73,9 @@ export function buildPaymentRequestData(input: PaymentRequestInput): Record<stri
       },
       PaymentRequest: {
         SaleData: {
-          SaleToAcquirerData: buildSaleToAcquirerData({ askCustomerForTip: input.askCustomerForTip }),
+          SaleToAcquirerData: buildSaleToAcquirerData({
+            askCustomerForTip: input.askCustomerForTip,
+          }),
           SaleTransactionID: {
             TransactionID: `${input.orderUuid}--${input.sessionId}`,
             TimeStamp: input.timestamp,
@@ -179,7 +178,9 @@ export interface PaymentStatusRequestInput {
 }
 
 /** _adyenCheckPaymentStatus() payload. */
-export function buildPaymentStatusRequestData(input: PaymentStatusRequestInput): Record<string, unknown> {
+export function buildPaymentStatusRequestData(
+  input: PaymentStatusRequestInput,
+): Record<string, unknown> {
   return {
     SaleToPOIRequest: {
       MessageHeader: {
@@ -210,8 +211,7 @@ export function isPaymentSuccessful(input: {
   readonly responseResult: unknown;
 }): boolean {
   return (
-    input.headerServiceId === input.lineTerminalServiceId &&
-    input.responseResult === 'Success'
+    input.headerServiceId === input.lineTerminalServiceId && input.responseResult === 'Success'
   );
 }
 
@@ -233,7 +233,9 @@ export function canMatchAdyenPaymentLine(input: {
 }
 
 /** Which response field holds the payment/reversal result. */
-export function paymentResponseField(body: Record<string, unknown>): 'PaymentResponse' | 'ReversalResponse' | null {
+export function paymentResponseField(
+  body: Record<string, unknown>,
+): 'PaymentResponse' | 'ReversalResponse' | null {
   if ('PaymentResponse' in body) return 'PaymentResponse';
   if ('ReversalResponse' in body) return 'ReversalResponse';
   return null;

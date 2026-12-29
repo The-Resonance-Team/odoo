@@ -35,14 +35,9 @@ export {
   forumAnswersToToggle,
   forumBreadcrumbItems,
   forumWebsiteUrl,
-  getTagsFirstChar,
   normalizeForumWriteValues,
-  tagCreateKarmaError,
-  tagWebsiteUrl,
-  tagWriteCommands,
 } from './lib/forum';
 export type {
-  ExistingTag,
   ForumAccessValues,
   ForumStatistics,
   ForumStatisticsRow,
@@ -51,8 +46,6 @@ export type {
   LastPostValues,
   PendingPostValues,
   PostStateValues,
-  TagWriteCommand,
-  TagWriteValues,
   ToggleAnswerValues,
 } from './lib/forum';
 
@@ -106,3 +99,12 @@ export {
   websiteSuggestedControllers,
 } from './lib/website';
 export type { LinkEntry, SelectionPair } from './lib/website';
+
+export {
+  getTagsFirstChar,
+  tagCreateKarmaError,
+  tagWebsiteUrl,
+  tagWriteCommands,
+} from './lib/forum.tags';
+
+export type { ExistingTag, TagWriteCommand, TagWriteValues } from './lib/forum.tags';

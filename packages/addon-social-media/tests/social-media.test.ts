@@ -72,10 +72,16 @@ describe('social links', () => {
     expect(out.social_twitter).toBe('https://x.com/b');
   });
   test('updateSocialLinks alias', () => {
-    expect(updateSocialLinks(company, { social_discord: 'https://d' }).social_discord).toBe('https://d');
+    expect(updateSocialLinks(company, { social_discord: 'https://d' }).social_discord).toBe(
+      'https://d',
+    );
   });
   test('getMailingSnippetInfo', () => {
-    const info = getMailingSnippetInfo(company, { contact_address: 'addr', display_address: 'disp' }, true);
+    const info = getMailingSnippetInfo(
+      company,
+      { contact_address: 'addr', display_address: 'disp' },
+      true,
+    );
     expect(info.has_logo).toBe(true);
     expect(info.website).toBe('https://example.com');
     expect(info.email).toBe('a@b.com');

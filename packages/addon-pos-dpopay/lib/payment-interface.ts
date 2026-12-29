@@ -1,4 +1,8 @@
-import type { DpopayPaymentStatusDecision, DpopayResponse, DpopayTransactionResultUpdate } from './types';
+import type {
+  DpopayPaymentStatusDecision,
+  DpopayResponse,
+  DpopayTransactionResultUpdate,
+} from './types';
 import { DPOPAY_TERMINAL_IDLE_DISPLAY_TEXT } from './payment-method';
 
 /**
@@ -102,7 +106,9 @@ export function interpretDpopayPaymentStatus(
     // request itself failed (no response), the handler sets force_done.
     return {
       kind: 'error',
-      message: readString(response, 'errorMessage') ?? (response && response['errorMessage'] != null ? String(response['errorMessage']) : null),
+      message:
+        readString(response, 'errorMessage') ??
+        (response && response['errorMessage'] != null ? String(response['errorMessage']) : null),
       lineStatus: response ? 'retry' : 'force_done',
     };
   }
@@ -149,7 +155,9 @@ export function shouldPollDpopayStatus(response: DpopayResponse | null | undefin
  * Odoo 20 JS `_saveTransactionResult`: maps a DPO Pay transaction result to
  * POS payment line fields.
  */
-export function buildDpopayTransactionResultUpdate(response: DpopayResponse): DpopayTransactionResultUpdate {
+export function buildDpopayTransactionResultUpdate(
+  response: DpopayResponse,
+): DpopayTransactionResultUpdate {
   const dataMap = asRecord(response['dataMap']);
   const mno = readString(dataMap, 'MNO');
   const update: DpopayTransactionResultUpdate = {

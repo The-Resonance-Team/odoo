@@ -2,23 +2,14 @@ import { describe, expect, test } from 'bun:test';
 
 import {
   checkOpenUiDiscountProduct,
-  collectDiscountLines,
-  collectSpecialProductTemplatesToArchive,
-  collectSpecialProducts,
-  computeGlobalDiscountSummary,
-  computePosDiscountProductId,
-  configsToDisableOnUninstall,
   DEFAULT_DISCOUNT_PRODUCT_VALUES,
   DEFAULT_DISCOUNT_PRODUCT_XMLID,
   DISCOUNT_PRODUCT_DOMAIN,
   DISCOUNT_PRODUCT_REQUIRED_MESSAGE,
   DiscountProductRequiredError,
   discountProductAllowedForCompany,
-  isGlobalDiscountOrderLine,
-  isPosDiscountInvoiceLine,
   planInstallDiscountProduct,
   POS_CONFIG_DISCOUNT_DEFAULTS,
-  selectDiscountTemplateToLoad,
 } from '../index';
 
 describe('pos_discount defaults', () => {

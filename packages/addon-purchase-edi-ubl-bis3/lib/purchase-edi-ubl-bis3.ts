@@ -1,18 +1,15 @@
 // Pure decisions ported from Odoo 20 purchase_edi_ubl_bis3 (models/).
 // XML building, ORM lookups, tax computation and file I/O stay with the caller.
 
-export const PURCHASE_BIS3_CUSTOMIZATION_ID =
-  'urn:fdc:peppol.eu:poacc:trns:order:3';
-export const PURCHASE_BIS3_PROFILE_ID =
-  'urn:fdc:peppol.eu:poacc:bis:ordering:3';
+export const PURCHASE_BIS3_CUSTOMIZATION_ID = 'urn:fdc:peppol.eu:poacc:trns:order:3';
+export const PURCHASE_BIS3_PROFILE_ID = 'urn:fdc:peppol.eu:poacc:bis:ordering:3';
 export const PURCHASE_BIS3_ORDER_TYPE_CODE = '105';
 export const PURCHASE_BIS3_DOCUMENT_TYPE = 'order';
 export const PURCHASE_BIS3_IMPORT_FILE_TYPE = 'purchase.edi.xml.ubl_bis3';
 export const PURCHASE_BIS3_IMPORT_PRIORITY = 20;
 export const PURCHASE_BIS3_USE_COMPANY_CURRENCY = false;
 export const PURCHASE_BIS3_FIXED_TAXES_AS_ALLOWANCE_CHARGES = true;
-export const PURCHASE_ORDER_IMPORT_ACTIVITY_PREFIX =
-  'Some information could not be imported:';
+export const PURCHASE_ORDER_IMPORT_ACTIVITY_PREFIX = 'Some information could not be imported:';
 
 export type PurchaseOrderLineTuple = readonly [
   name: string,
@@ -44,9 +41,7 @@ export type DeliveryAddressRef = {
   type?: string | null;
 };
 
-export function isPurchaseBis3CustomizationId(
-  customizationId: string | null | undefined,
-): boolean {
+export function isPurchaseBis3CustomizationId(customizationId: string | null | undefined): boolean {
   return customizationId === PURCHASE_BIS3_CUSTOMIZATION_ID;
 }
 
@@ -55,9 +50,7 @@ export function isPurchaseBis3CustomizationId(
 export function getPurchaseOrderImportFileType(
   customizationId: string | null | undefined,
 ): string | null {
-  return isPurchaseBis3CustomizationId(customizationId)
-    ? PURCHASE_BIS3_IMPORT_FILE_TYPE
-    : null;
+  return isPurchaseBis3CustomizationId(customizationId) ? PURCHASE_BIS3_IMPORT_FILE_TYPE : null;
 }
 
 // purchase_order._get_edi_decoder: priority 20 for the BIS3 purchase import.
@@ -122,9 +115,7 @@ export function getPurchaseOrderLineItemName(
 
 // _add_purchase_order_config_vals: dest_address_id wins, else the first delivery
 // child of the commercial customer, else the commercial customer itself.
-export function getPurchaseOrderDeliveryPartnerId<
-  T extends DeliveryAddressRef,
->(input: {
+export function getPurchaseOrderDeliveryPartnerId<T extends DeliveryAddressRef>(input: {
   destAddressId?: number | string | null;
   customerId: number | string;
   customerChildren: readonly T[];
@@ -144,7 +135,9 @@ export function normalizePurchaseOrderImportLine<
     deferredEndDate?: unknown;
     [key: string]: unknown;
   },
->(line: T): Omit<T, 'quantity' | 'deferredStartDate' | 'deferredEndDate'> & {
+>(
+  line: T,
+): Omit<T, 'quantity' | 'deferredStartDate' | 'deferredEndDate'> & {
   productQty?: number;
 } {
   const { quantity, deferredStartDate: _start, deferredEndDate: _end, ...rest } = line;

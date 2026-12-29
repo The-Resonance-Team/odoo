@@ -5,7 +5,4 @@
 // helper are not ported; docs/diff/pos-account-tax-python.md maps every method
 // to ported, gap or out of scope.
 
-export {
-  POS_TAX_PYTHON_LOADED_FIELD,
-  posTaxPythonLoadedFields,
-} from './lib/pos-tax-python';
+export { POS_TAX_PYTHON_LOADED_FIELD, posTaxPythonLoadedFields } from './lib/pos-tax-python';

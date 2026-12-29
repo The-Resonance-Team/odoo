@@ -10,10 +10,7 @@ export type DiscussCounterPermission = 'read';
 /** Portal counter spec for the Discuss entry (controllers/portal.py). */
 export type DiscussCounterSpec = {
   model: 'discuss.channel.member';
-  domain: [
-    ['partner_id', '=', number],
-    ['is_unread', '=', true],
-  ];
+  domain: [['partner_id', '=', number], ['is_unread', '=', true]];
   permission: DiscussCounterPermission;
 };
 

@@ -82,8 +82,12 @@ describe('event snapshot snippet info (event_snapshot_snippet_info.js)', () => {
 describe('getEventCoverUrl (:8-15)', () => {
   test('extracts the background-image URL from cover_properties JSON', () => {
     // getBgImageURLFromURL handles url(...) quoting forms, as in website_event.
-    expect(getEventCoverUrl(JSON.stringify({ 'background-image': "url('/1.jpg')" }))).toBe('/1.jpg');
-    expect(getEventCoverUrl(JSON.stringify({ 'background-image': 'url("/2.jpg")' }))).toBe('/2.jpg');
+    expect(getEventCoverUrl(JSON.stringify({ 'background-image': "url('/1.jpg')" }))).toBe(
+      '/1.jpg',
+    );
+    expect(getEventCoverUrl(JSON.stringify({ 'background-image': 'url("/2.jpg")' }))).toBe(
+      '/2.jpg',
+    );
     expect(getEventCoverUrl(JSON.stringify({ 'background-image': 'url(/3.jpg)' }))).toBe('/3.jpg');
   });
 

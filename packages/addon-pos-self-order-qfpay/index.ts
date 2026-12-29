@@ -9,10 +9,10 @@ export type {
   QfpayWebhookDecision,
   QfpayWebhookInput,
   QfpayWebhookOrder,
-} from "./lib/qfpay-webhook";
+} from './lib/qfpay-webhook';
 
 export {
   buildQfpayPaymentValues,
   decideQfpayWebhook,
   isKioskSelfOrderingMode,
-} from "./lib/qfpay-webhook";
+} from './lib/qfpay-webhook';

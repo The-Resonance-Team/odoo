@@ -3,7 +3,7 @@
 
 /** From odoo.tools.mail.TEXT_URL_REGEX (used by the SMS widget and model). */
 export const TEXT_URL_REGEX =
-  /https?:\/\/([\w@:%+&~#=\/-]|[.,][^\s](?!$))+(?:\?(?:[^\s.,]|[.,][^\s](?!$))+)?/g;
+  /https?:\/\/([\w@:%+&~#=/-]|[.,][^\s](?!$))+(?:\?(?:[^\s.,]|[.,][^\s](?!$))+)?/g;
 
 export interface SmsLinkUpdateInput {
   readonly id: number;

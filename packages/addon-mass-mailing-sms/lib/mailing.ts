@@ -12,9 +12,9 @@ export const DEFAULT_AB_TESTING_SMS_WINNER_SELECTION: AbTestingSmsWinnerSelectio
 /**
  * `default_get` (mailing_mailing.py:22-27): SMS mailings keep archives by default.
  */
-export function applySmsDefaultKeepArchives<T extends { mailingType?: string; keepArchives?: boolean }>(
-  values: T,
-): Omit<T, 'keepArchives'> & { keepArchives: boolean } | T {
+export function applySmsDefaultKeepArchives<
+  T extends { mailingType?: string; keepArchives?: boolean },
+>(values: T): (Omit<T, 'keepArchives'> & { keepArchives: boolean }) | T {
   if (values.mailingType === SMS_MAILING_TYPE) {
     return { ...values, keepArchives: true };
   }
@@ -43,9 +43,7 @@ export interface SmsIapFailureFlags {
 /**
  * `_compute_sms_has_iap_failure` (mailing_mailing.py:100-114): flags from trace failure types.
  */
-export function computeSmsIapFailureFlags(
-  failureTypes: readonly string[],
-): SmsIapFailureFlags {
+export function computeSmsIapFailureFlags(failureTypes: readonly string[]): SmsIapFailureFlags {
   return {
     smsHasInsufficientCredit: failureTypes.includes('sms_credit'),
     smsHasUnregisteredAccount: failureTypes.includes('sms_acc'),
@@ -55,9 +53,9 @@ export function computeSmsIapFailureFlags(
 /**
  * `create` (mailing_mailing.py:120-127): use sms_subject as subject for SMS mailings.
  */
-export function normalizeSmsSubjectOnCreate<T extends { mailingType?: string; smsSubject?: string; subject?: string }>(
-  vals: T,
-): T {
+export function normalizeSmsSubjectOnCreate<
+  T extends { mailingType?: string; smsSubject?: string; subject?: string },
+>(vals: T): T {
   if (vals.mailingType === SMS_MAILING_TYPE && vals.smsSubject) {
     return { ...vals, subject: vals.smsSubject };
   }
@@ -98,7 +96,8 @@ export function getSmsLinkReplacementsPlaceholders(
   input: SmsLinkPlaceholderInput,
 ): SmsLinkPlaceholders {
   const smsIdLength = input.maxSmsId != null ? Math.max(String(input.maxSmsId).length, 5) : 5;
-  const codeLength = input.maxCode != null ? input.maxCode.length + 1 : input.linkTrackerMinCodeLength;
+  const codeLength =
+    input.maxCode != null ? input.maxCode.length + 1 : input.linkTrackerMinCodeLength;
 
   let mailingIdPlaceholderLength: number;
   if (input.mailingId != null) {
@@ -154,7 +153,6 @@ export function isSmsAbTestingSibling(input: {
 }): boolean {
   return input.mailingType === SMS_MAILING_TYPE && input.abTestingEnabled;
 }
-
 
 /**
  * `_compute_medium_id` (mailing_mailing.py:72-81): pick default UTM medium by mailing type.

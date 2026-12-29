@@ -5,7 +5,4 @@
 // are not ported; docs/diff/sale_gelato_stock.md maps every method.
 
 export type { StockRuleLaunchLine } from './lib/stock-rule-launch';
-export {
-  isGelatoProductLine,
-  selectStockRuleLaunchLines,
-} from './lib/stock-rule-launch';
+export { isGelatoProductLine, selectStockRuleLaunchLines } from './lib/stock-rule-launch';

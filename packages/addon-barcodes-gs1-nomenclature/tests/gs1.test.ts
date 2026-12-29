@@ -1,7 +1,5 @@
 import { expect, test } from 'bun:test';
-import { gs1DateToDate, gs1DecomposeExtended, parseGs1RulePattern } from '../index';
-import type { Gs1BarcodeRuleLike } from '../index';
-
+import { gs1DateToDate, gs1DecomposeExtended } from '../index';
 test('gs1 date to date', () => {
   const d1 = gs1DateToDate('151020');
   expect(d1.getDate()).toBe(20);
@@ -65,8 +63,5 @@ test('gs1 decompose extended 1', () => {
   expect(res?.[2].ai).toBe('3102');
   expect(res?.[2].value).toBe(20.04);
   expect(res?.[3].ai).toBe('15');
-  expect((res?.[3].value as Date).getFullYear()).toBe(2013);
-
-  const code2 = '0194019097685457131701193017';
-  // need rules for 13 and 30; use default? skip
+  expect((res![3].value as Date).getFullYear()).toBe(2013);
 });

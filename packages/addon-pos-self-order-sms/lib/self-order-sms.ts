@@ -48,9 +48,7 @@ export function isSelfOrderSource(source: string | null): source is SelfOrderSou
  * super() call, action_sent_message_on_sms (pos_sms), the UserError-only
  * catch and the warning log are the caller's.
  */
-export function planSelfOrderSmsReceipt(
-  order: SelfOrderSmsOrder,
-): SelfOrderSmsReceiptPlan | null {
+export function planSelfOrderSmsReceipt(order: SelfOrderSmsOrder): SelfOrderSmsReceiptPlan | null {
   if (!isSelfOrderSource(order.source)) return null;
   if (!order.mobile) return null;
   if (order.smsReceiptTemplateId === null) return null;

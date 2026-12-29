@@ -10,12 +10,7 @@ export interface RazorpayPaymentMethodConfig {
   readonly razorpayTestMode: boolean;
 }
 
-export type RazorpayEndpoint =
-  | 'pay'
-  | 'status'
-  | 'cancel'
-  | 'unified/refund'
-  | 'void';
+export type RazorpayEndpoint = 'pay' | 'status' | 'cancel' | 'unified/refund' | 'void';
 
 export interface RazorpayErrorResult {
   readonly error: string;

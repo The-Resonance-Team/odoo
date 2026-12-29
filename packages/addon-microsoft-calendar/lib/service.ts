@@ -33,7 +33,10 @@ export function isMicrosoftServiceAuthorized(input: {
 
 export const DEFAULT_MICROSOFT_SYNC_RANGE_DAYS = 365;
 
-export function computeSyncRangeWindow(now: Date, dayRangeDays: number | null | undefined): {
+export function computeSyncRangeWindow(
+  now: Date,
+  dayRangeDays: number | null | undefined,
+): {
   readonly startDateTime: string;
   readonly endDateTime: string;
 } {

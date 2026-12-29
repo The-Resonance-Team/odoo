@@ -3,7 +3,7 @@
 // and addons/pos_glory_cash/static/src/app/models/pos_payment.js.
 
 import { parseGloryResult } from './xml';
-import { parseGloryCashElement, totalFromGloryCashElement } from './denominations';
+import { totalFromGloryCashElement } from './denominations';
 
 export const PAYMENT_BLOCKED_STATUSES = [
   'DISCONNECTED',

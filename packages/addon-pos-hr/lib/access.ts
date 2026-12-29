@@ -5,7 +5,7 @@
 import { createHash } from 'node:crypto';
 
 import { computeEmployeeRole, type EmployeeRoleResult } from './roles';
-import type { EmployeeRole, Id, UserRole } from './types';
+import type { Id } from './types';
 
 export interface EmployeeCredentialSource {
   readonly id: Id;

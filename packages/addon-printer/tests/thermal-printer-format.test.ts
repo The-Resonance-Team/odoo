@@ -90,7 +90,9 @@ describe('thermalPrinterFormat', () => {
   test('rotateLandscape false keeps landscape orientation', () => {
     // Mirrors Odoo get_print_jobs: thermal_printer_format(image, rotate_landscape=False).
     // A 576x256 landscape image should stay 576x256 (no rotation).
-    const result = decodeXml(thermalPrinterFormat(makePngBytes(576, 256), { rotateLandscape: false }));
+    const result = decodeXml(
+      thermalPrinterFormat(makePngBytes(576, 256), { rotateLandscape: false }),
+    );
     expect(result).toContain('height="256"');
   });
 });

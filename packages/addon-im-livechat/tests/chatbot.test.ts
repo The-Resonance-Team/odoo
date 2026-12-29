@@ -16,7 +16,10 @@ import type { ScriptStepLike, TriggeringAnswerLike } from '../index';
 // Odoo 20 source: odoo-old/addons/im_livechat/models/chatbot_script.py and
 // chatbot_script_step.py (pinned 67611077d3ee).
 
-function step(partial: Partial<ScriptStepLike> & Pick<ScriptStepLike, 'id' | 'sequence' | 'scriptId' | 'stepType'>): ScriptStepLike {
+function step(
+  partial: Partial<ScriptStepLike> &
+    Pick<ScriptStepLike, 'id' | 'sequence' | 'scriptId' | 'stepType'>,
+): ScriptStepLike {
   return {
     triggeringAnswerIds: [],
     answerIds: [],
@@ -172,17 +175,41 @@ describe('isLastStep (_is_last_step)', () => {
 describe('getParentStep / computeIsForwardOperatorChild', () => {
   test('finds a preceding question step as parent when triggering answers match', () => {
     const a1: TriggeringAnswerLike = { id: 101, scriptStepId: 1 };
-    const s1 = step({ id: 1, sequence: 1, scriptId: 1, stepType: 'question_selection', answerIds: [a1] });
-    const s2 = step({ id: 2, sequence: 2, scriptId: 1, stepType: 'text', triggeringAnswerIds: [a1] });
+    const s1 = step({
+      id: 1,
+      sequence: 1,
+      scriptId: 1,
+      stepType: 'question_selection',
+      answerIds: [a1],
+    });
+    const s2 = step({
+      id: 2,
+      sequence: 2,
+      scriptId: 1,
+      stepType: 'text',
+      triggeringAnswerIds: [a1],
+    });
     const parent = getParentStep(s2, [s1]);
     expect(parent?.id).toBe(1);
   });
 
   test('forward-operator child is detected through the parent chain', () => {
     const a1: TriggeringAnswerLike = { id: 101, scriptStepId: 1 };
-    const s1 = step({ id: 1, sequence: 1, scriptId: 1, stepType: 'question_selection', answerIds: [a1] });
+    const s1 = step({
+      id: 1,
+      sequence: 1,
+      scriptId: 1,
+      stepType: 'question_selection',
+      answerIds: [a1],
+    });
     const s2 = step({ id: 2, sequence: 2, scriptId: 1, stepType: 'forward_operator' });
-    const s3 = step({ id: 3, sequence: 3, scriptId: 1, stepType: 'text', triggeringAnswerIds: [a1] });
+    const s3 = step({
+      id: 3,
+      sequence: 3,
+      scriptId: 1,
+      stepType: 'text',
+      triggeringAnswerIds: [a1],
+    });
     // s3's nearest parent is s2 (forward_operator) => child of forward operator.
     expect(computeIsForwardOperatorChild(s3, [s1, s2, s3])).toBe(true);
     // s2's parent is s1 (question_selection) and s1 has no forward-operator parent.

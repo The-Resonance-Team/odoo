@@ -20,7 +20,6 @@ export type {
   PineLabsMakePaymentResult,
   PineLabsPaymentMethodConfig,
   PineLabsRequestBody,
-  PineLabsTerminalRecord,
 } from './lib/pine-labs';
 
 export {
@@ -35,19 +34,24 @@ export {
   PINE_LABS_UAT_URL,
   REQUEST_TIMEOUT_SECONDS,
   assertAllowedEndpoint,
-  buildCancelPaymentRequest,
-  buildFetchPaymentStatusRequest,
-  buildMakePaymentRequest,
   buildPineLabsRequest,
-  checkPineLabsTerminal,
   getPineLabsUrl,
   isAllowedEndpoint,
-  isPineLabsInrCurrencyAllowed,
   mapCancelPaymentResponse,
   mapFetchPaymentStatusResponse,
   mapMakePaymentResponse,
-  pineLabsProviderSelection,
   pineLabsRequestBody,
   resolveAllowedPaymentMode,
   resolveAutoCancelDurationMinutes,
 } from './lib/pine-labs';
+
+export {
+  buildCancelPaymentRequest,
+  buildFetchPaymentStatusRequest,
+  buildMakePaymentRequest,
+  checkPineLabsTerminal,
+  isPineLabsInrCurrencyAllowed,
+  pineLabsProviderSelection,
+} from './lib/pine-labs.requests';
+
+export type { PineLabsTerminalRecord } from './lib/pine-labs.requests';

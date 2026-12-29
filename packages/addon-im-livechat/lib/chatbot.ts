@@ -152,7 +152,6 @@ export function getParentStep<T extends ScriptStepLike>(
     return null;
   }
   const triggering = new Set(step.triggeringAnswerIds.map((a) => a.id));
-  const answers = new Set(step.answerIds.map((a) => a.id));
   for (const candidate of precedingCandidates) {
     if (candidate.sequence >= step.sequence) {
       continue;
@@ -161,8 +160,7 @@ export function getParentStep<T extends ScriptStepLike>(
       const candidateTriggering = candidate.triggeringAnswerIds;
       const candidateAnswers = candidate.answerIds;
       const allTriggeringCovered =
-        candidateTriggering.length === 0 ||
-        candidateTriggering.every((a) => triggering.has(a.id));
+        candidateTriggering.length === 0 || candidateTriggering.every((a) => triggering.has(a.id));
       const anyAnswerSelected = candidateAnswers.some((a) => triggering.has(a.id));
       if (!(allTriggeringCovered || anyAnswerSelected)) {
         continue;
@@ -179,10 +177,7 @@ export function getParentStep<T extends ScriptStepLike>(
  * _is_last_step: a non-question step with no next step ends the script.
  * Question-selection steps are never treated as last by this check.
  */
-export function isLastStep(
-  stepType: ChatbotStepType,
-  hasNextStep: boolean,
-): boolean {
+export function isLastStep(stepType: ChatbotStepType, hasNextStep: boolean): boolean {
   return stepType !== 'question_selection' && !hasNextStep;
 }
 
@@ -243,7 +238,11 @@ export function computeAnswerDisplayName(input: {
     return input.answerName;
   }
   const normalized = input.stepMessage.replace(/\n/g, ' ');
-  const shortened = shortenText(normalized, ANSWER_SHORT_MESSAGE_WIDTH, ANSWER_SHORT_MESSAGE_PLACEHOLDER);
+  const shortened = shortenText(
+    normalized,
+    ANSWER_SHORT_MESSAGE_WIDTH,
+    ANSWER_SHORT_MESSAGE_PLACEHOLDER,
+  );
   return `${shortened}: ${input.answerName}`;
 }
 

@@ -3,13 +3,10 @@ import { describe, expect, test } from 'bun:test';
 import {
   buildEmployeeDomain,
   buildPartnerWorkContactDomain,
-  checkEmployeeUnlink,
-  planEmployeeConfigCleanup,
   planPosConfigWrite,
   planSettingsCreateVals,
   resolveManagerEmployees,
   selectManagerEmployeeIdsForCompany,
-  shouldSkipEmployeePosCleanup,
 } from '../index';
 
 // Odoo 20 source: pos_config.py:41-110, res_config_settings.py:26-34,

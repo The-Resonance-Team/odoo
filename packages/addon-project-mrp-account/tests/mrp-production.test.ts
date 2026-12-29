@@ -39,7 +39,10 @@ describe('buildAnalyticAccountsAction (mrp_production.py:19-27)', () => {
 
   test('the domain ids are a fresh array', () => {
     const ids = [1n];
-    const action = buildAnalyticAccountsAction({ analyticAccountIds: ids, name: 'Analytic Accounts' });
+    const action = buildAnalyticAccountsAction({
+      analyticAccountIds: ids,
+      name: 'Analytic Accounts',
+    });
     expect(action.domain[0]).toEqual({ field: 'id', operator: 'in', value: [1n] });
     (action.domain[0] as { value: bigint[] }).value.push(2n);
     expect(ids).toEqual([1n]);

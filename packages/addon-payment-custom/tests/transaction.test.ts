@@ -98,9 +98,9 @@ describe('isHtmlEmpty', () => {
 
 describe('getStatusMessage (_get_status_message)', () => {
   test('shows finalize message for pending custom tx with no status message', () => {
-    expect(
-      getStatusMessage({ providerCode: 'custom', state: 'pending', statusMessage: '' }),
-    ).toBe('<h4>Finalize your payment</h4>');
+    expect(getStatusMessage({ providerCode: 'custom', state: 'pending', statusMessage: '' })).toBe(
+      '<h4>Finalize your payment</h4>',
+    );
     expect(
       getStatusMessage({ providerCode: 'custom', state: 'pending', statusMessage: '<p><br></p>' }),
     ).toBe('<h4>Finalize your payment</h4>');

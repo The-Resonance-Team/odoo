@@ -26,8 +26,6 @@ export function selectWorkorderAnalyticDistribution<T>(
  * The workorder MO line is posted only when _perform_analytic_distribution
  * produced line values (mrp_workorder.py:15-16).
  */
-export function shouldCreateMoAnalyticLines(
-  moAnalyticLineVals: readonly unknown[],
-): boolean {
+export function shouldCreateMoAnalyticLines(moAnalyticLineVals: readonly unknown[]): boolean {
   return moAnalyticLineVals.length > 0;
 }

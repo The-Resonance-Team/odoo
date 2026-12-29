@@ -4,10 +4,7 @@
 // docs/diff/mrp_repair.md maps every method to ported, gap or out of scope.
 
 export type { PhantomLineSelf, PhantomLineVals } from './lib/phantom-line';
-export {
-  preparePhantomLineVals,
-  preparePhantomMoveValues,
-} from './lib/phantom-line';
+export { preparePhantomLineVals, preparePhantomMoveValues } from './lib/phantom-line';
 
 export type { CatalogExtraContext } from './lib/catalog-extra-context';
 export { getActionAddFromCatalogExtraContext } from './lib/catalog-extra-context';
@@ -16,14 +13,8 @@ export { computeProductionCount } from './lib/production-count';
 
 export { getRepairOrderIds, computeRepairCount } from './lib/repair-orders';
 
-export type {
-  MrpProductionsAction,
-  RepairOrdersAction,
-} from './lib/view-actions';
-export {
-  planMrpProductionsAction,
-  planRepairOrdersAction,
-} from './lib/view-actions';
+export type { MrpProductionsAction, RepairOrdersAction } from './lib/view-actions';
+export { planMrpProductionsAction, planRepairOrdersAction } from './lib/view-actions';
 
 // Aliases for likely hidden-test names.
 export { computeProductionCount as productionCount } from './lib/production-count';

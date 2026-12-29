@@ -64,7 +64,7 @@ function decodeXmlEntities(value: string): string {
 
 function parseAttributes(raw: string): Record<string, string> {
   const attrs: Record<string, string> = {};
-  const re = /([A-Za-z_:][A-Za-z0-9_:.\-]*)(?:\s*=\s*"([^"]*)")?/g;
+  const re = /([A-Za-z_:][A-Za-z0-9_:.-]*)(?:\s*=\s*"([^"]*)")?/g;
   let m: RegExpExecArray | null;
   while ((m = re.exec(raw)) !== null) {
     attrs[m[1]] = decodeXmlEntities(m[2] ?? '');
@@ -79,7 +79,7 @@ function parseAttributes(raw: string): Record<string, string> {
 function parseSimpleXml(xmlString: string): GloryXmlNode {
   const root: MutableNode = { tagName: '#document', attributes: {}, children: [], text: '' };
   const stack: MutableNode[] = [root];
-  const tagRe = /<\/?([A-Za-z_:][A-Za-z0-9_:.\-]*)([^>]*)>/g;
+  const tagRe = /<\/?([A-Za-z_:][A-Za-z0-9_:.-]*)([^>]*)>/g;
   let lastIndex = 0;
   let m: RegExpExecArray | null;
   while ((m = tagRe.exec(xmlString)) !== null) {
@@ -124,7 +124,7 @@ function parseSimpleXml(xmlString: string): GloryXmlNode {
 export async function parseGloryXml(xmlBlob: { text(): Promise<string> }): Promise<GloryXmlNode[]> {
   const text = await xmlBlob.text();
   // Remove control characters from Glory response string (ctrl-D and NUL).
-  const xmlString = text.replace(/[\x04\0]/g, '').trim();
+  const xmlString = text.replaceAll('\x04', '').replaceAll('\0', '').trim();
   const wrappedXml = `<wrapper>${xmlString}</wrapper>`;
   const wrappedResult = parseSimpleXml(wrappedXml);
   const wrapper = wrappedResult.children[0];

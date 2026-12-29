@@ -49,9 +49,7 @@ describe('stampRewardLinesWithLastCourse', () => {
   });
 
   test('handles an empty reward line list', () => {
-    expect(
-      stampRewardLinesWithLastCourse([], { hasCourses: true, lastCourseId: 1 }),
-    ).toEqual([]);
+    expect(stampRewardLinesWithLastCourse([], { hasCourses: true, lastCourseId: 1 })).toEqual([]);
   });
 
   test('assigns an undefined last course when courses are active but no course is resolved', () => {

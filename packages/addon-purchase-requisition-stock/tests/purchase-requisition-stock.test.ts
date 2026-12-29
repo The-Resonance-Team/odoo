@@ -117,7 +117,9 @@ describe('preparePurchaseOrderRequisitionValues (_prepare_purchase_order, stock.
   });
 
   test('omits currency when the requisition has none', () => {
-    expect(preparePurchaseOrderRequisitionValues({ id: 7n, name: 'BO001', currencyId: null })).toEqual({
+    expect(
+      preparePurchaseOrderRequisitionValues({ id: 7n, name: 'BO001', currencyId: null }),
+    ).toEqual({
       partnerRef: 'BO001',
       requisitionId: 7n,
     });

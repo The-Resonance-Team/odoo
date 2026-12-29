@@ -61,9 +61,7 @@ describe('import file type and decoder (purchase_order.py)', () => {
 
 describe('import activity and line mapping (purchase_order.py)', () => {
   test('activity body keeps the Odoo warning prefix', () => {
-    expect(PURCHASE_ORDER_IMPORT_ACTIVITY_PREFIX).toBe(
-      'Some information could not be imported:',
-    );
+    expect(PURCHASE_ORDER_IMPORT_ACTIVITY_PREFIX).toBe('Some information could not be imported:');
     expect(formatPurchaseOrderImportActivity('\n- x')).toBe(
       'Some information could not be imported:\n- x',
     );
@@ -121,9 +119,15 @@ describe('delivery partner selection (purchase_edi_xml_ubl_bis3.py)', () => {
       { id: 12, type: 'delivery' },
     ];
     expect(
-      getPurchaseOrderDeliveryPartnerId({ destAddressId: 99, customerId: 1, customerChildren: children }),
+      getPurchaseOrderDeliveryPartnerId({
+        destAddressId: 99,
+        customerId: 1,
+        customerChildren: children,
+      }),
     ).toBe(99);
-    expect(getPurchaseOrderDeliveryPartnerId({ customerId: 1, customerChildren: children })).toBe(11);
+    expect(getPurchaseOrderDeliveryPartnerId({ customerId: 1, customerChildren: children })).toBe(
+      11,
+    );
     expect(getPurchaseOrderDeliveryPartnerId({ customerId: 1, customerChildren: [] })).toBe(1);
   });
 });

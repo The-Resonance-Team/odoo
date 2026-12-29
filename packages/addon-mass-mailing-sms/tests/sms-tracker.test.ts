@@ -46,15 +46,27 @@ describe('planSmsTraceUpdate', () => {
 
   it('uses set_bounced/set_failed actions', () => {
     expect(
-      planSmsTraceUpdate([{ id: 1n, traceStatus: 'pending', sentDatetime: null }], 'bounce', 'sms_bounce', 'bad')?.action,
+      planSmsTraceUpdate(
+        [{ id: 1n, traceStatus: 'pending', sentDatetime: null }],
+        'bounce',
+        'sms_bounce',
+        'bad',
+      )?.action,
     ).toBe('set_bounced');
     expect(
-      planSmsTraceUpdate([{ id: 1n, traceStatus: 'pending', sentDatetime: null }], 'error', 'sms_credit', 'no credit')?.action,
+      planSmsTraceUpdate(
+        [{ id: 1n, traceStatus: 'pending', sentDatetime: null }],
+        'error',
+        'sms_credit',
+        'no credit',
+      )?.action,
     ).toBe('set_failed');
   });
 
   it('returns null when no trace can be updated', () => {
-    expect(planSmsTraceUpdate([{ id: 1n, traceStatus: 'sent', sentDatetime: 'x' }], 'sent')).toBeNull();
+    expect(
+      planSmsTraceUpdate([{ id: 1n, traceStatus: 'sent', sentDatetime: 'x' }], 'sent'),
+    ).toBeNull();
     expect(planSmsTraceUpdate([], 'sent')).toBeNull();
   });
 });

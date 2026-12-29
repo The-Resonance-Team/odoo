@@ -50,7 +50,11 @@ export function synchronizePublisherValues<T extends PublisherSyncValues>(
     return values;
   }
   let changed = false;
-  const out: { publisherComment?: string | null | false; publisherDatetime?: string | null; publisherId?: number | null } = { ...values };
+  const out: {
+    publisherComment?: string | null | false;
+    publisherDatetime?: string | null;
+    publisherId?: number | null;
+  } = { ...values };
   if (!out.publisherDatetime) {
     out.publisherDatetime = context.now;
     changed = true;

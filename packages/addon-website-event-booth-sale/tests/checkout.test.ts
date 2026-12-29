@@ -51,9 +51,9 @@ describe('computeMainValuesHasPaymentStep (event_booth.py:62-67)', () => {
         availableBoothCategoryPrices: [0, 0],
       }),
     ).toBe(false);
-    expect(computeMainValuesHasPaymentStep({ cartAmountTotal: 0, availableBoothCategoryPrices: [] })).toBe(
-      false,
-    );
+    expect(
+      computeMainValuesHasPaymentStep({ cartAmountTotal: 0, availableBoothCategoryPrices: [] }),
+    ).toBe(false);
   });
 });
 

@@ -32,11 +32,7 @@ export function buildRedirectToLeadsAndOpportunitiesAction(
   const helperMessage =
     'Note that Odoo cannot track replies if they are sent towards email addresses to this database.';
   const help =
-    '<p class="o_view_nocontent_smiling_face">' +
-    helperHeader +
-    '</p><p>' +
-    helperMessage +
-    '</p>';
+    '<p class="o_view_nocontent_smiling_face">' + helperHeader + '</p><p>' + helperMessage + '</p>';
   const references = input.mailings.map((mailing) => mailing.model + ',' + String(mailing.id));
   return {
     context: {

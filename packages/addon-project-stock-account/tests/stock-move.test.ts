@@ -215,7 +215,7 @@ describe('checkPickingMandatoryPlans (:32-37)', () => {
 describe('formatMandatoryPlansError (:38-42)', () => {
   test('the plan names render like a Python list', () => {
     // :40: missing_plan_names=missing_plan_names is interpolated with %s
-    expect(pythonListRepr(['Plan 1', 'Plan 2'])).toBe("[\'Plan 1\', \'Plan 2\']");
+    expect(pythonListRepr(['Plan 1', 'Plan 2'])).toBe("['Plan 1', 'Plan 2']");
   });
 
   test('an empty list', () => {
@@ -223,7 +223,7 @@ describe('formatMandatoryPlansError (:38-42)', () => {
   });
 
   test('quotes follow Python repr', () => {
-    expect(pythonListRepr(["it\'s"])).toBe('["it\'s"]');
+    expect(pythonListRepr(["it's"])).toBe('["it\'s"]');
     expect(pythonListRepr(['a\'b"c'])).toBe("['a\\'b\"c']");
   });
 

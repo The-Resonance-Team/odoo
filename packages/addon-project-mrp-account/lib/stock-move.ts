@@ -144,7 +144,9 @@ export function findMissingMandatoryProjectPlanNames(
   plans: readonly MandatoryPlan[],
   projectPlanValueByColumn: Readonly<Record<string, unknown>>,
 ): string[] {
-  return plans.filter((plan) => !projectPlanValueByColumn[plan.columnName]).map((plan) => plan.name);
+  return plans
+    .filter((plan) => !projectPlanValueByColumn[plan.columnName])
+    .map((plan) => plan.name);
 }
 
 /** `_prepare_analytic_lines` (stock_move.py:47): validation runs only when lines exist. */

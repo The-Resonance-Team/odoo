@@ -13,7 +13,7 @@ import {
   planAuthenticatedMailingContactInsert,
   privateMailingLists,
   shouldReuseAuthenticatedMailingContact,
-} from '../lib/website-form';
+} from '../index';
 
 describe('parseWebsiteFormListIds', () => {
   it('rejects missing list ids like the Odoo website form controller', () => {

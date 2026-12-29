@@ -36,11 +36,7 @@ export function channelGrantsForumAccess(
   if (user.isPublic) {
     return channel.visibility === 'public';
   }
-  return (
-    channel.visibility === 'public' ||
-    channel.visibility === 'connected' ||
-    channel.isMember
-  );
+  return channel.visibility === 'public' || channel.visibility === 'connected' || channel.isMember;
 }
 
 /**
@@ -84,9 +80,7 @@ export type ForumAccessDomainFragment =
       readonly orIsMember: true;
     };
 
-export function forumAccessDomainFragment(
-  user: ForumAccessUserInput,
-): ForumAccessDomainFragment {
+export function forumAccessDomainFragment(user: ForumAccessUserInput): ForumAccessDomainFragment {
   if (user.isSlidesOfficer) {
     return { kind: 'all' };
   }

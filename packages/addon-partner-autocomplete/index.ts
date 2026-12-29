@@ -3,15 +3,7 @@
 // HTTP, controllers, views, assets and DML are not ported; docs/diff/partner_autocomplete.md
 // maps every method to ported, gap or out of scope.
 
-export type { PartnerDomainInput } from './lib/partner-domain';
-export {
-  MAIL_PROVIDERS,
-  emailDomainExtract,
-  urlDomainExtract,
-  getPartnerDomain,
-  get_partner_domain,
-  extractPartnerDomain,
-} from './lib/partner-domain';
+export { MAIL_PROVIDERS } from './lib/partner-domain';
 
 export type { ViesResult } from './lib/vies';
 export { parseViesResult, parseViesAutocomplete, _parse_vies } from './lib/vies';
@@ -50,3 +42,13 @@ export {
 } from './lib/js-helpers';
 
 export type { Suggestion, EnrichMethod } from './lib/js-helpers';
+
+export {
+  emailDomainExtract,
+  urlDomainExtract,
+  getPartnerDomain,
+  get_partner_domain,
+  extractPartnerDomain,
+} from './lib/partner-domain.extract';
+
+export type { PartnerDomainInput } from './lib/partner-domain.extract';

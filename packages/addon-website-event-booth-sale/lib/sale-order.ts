@@ -108,12 +108,10 @@ export function prepareOrderLineValues(
   return {
     ...input.values,
     event_id: input.booths[0]?.eventId ?? null,
-    event_booth_registration_ids: input.booths.map(
-      (booth): BoothRegistrationCreateValues => ({
-        ...registrationValues,
-        event_booth_id: booth.id,
-      }),
-    ),
+    event_booth_registration_ids: input.booths.map((booth): BoothRegistrationCreateValues => ({
+      ...registrationValues,
+      event_booth_id: booth.id,
+    })),
   };
 }
 
@@ -166,15 +164,14 @@ export function prepareOrderLineUpdateValues(
   }
   const registrationValues = input.registrationValues ?? {};
   const commands: BoothRegistrationCommand[] = [
-    ...input.orderLine.eventBoothRegistrationIds.map(
-      (registration): BoothRegistrationCommand => ({ action: 'delete', id: registration.id }),
-    ),
-    ...input.booths.map(
-      (booth): BoothRegistrationCommand => ({
-        action: 'create',
-        values: { ...registrationValues, event_booth_id: booth.id },
-      }),
-    ),
+    ...input.orderLine.eventBoothRegistrationIds.map((registration): BoothRegistrationCommand => ({
+      action: 'delete',
+      id: registration.id,
+    })),
+    ...input.booths.map((booth): BoothRegistrationCommand => ({
+      action: 'create',
+      values: { ...registrationValues, event_booth_id: booth.id },
+    })),
   ];
   return { ...input.values, event_booth_registration_ids: commands };
 }

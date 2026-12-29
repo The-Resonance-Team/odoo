@@ -16,7 +16,12 @@ function u32be(n: number): Uint8Array {
 }
 
 function chunk(type: string, data: Uint8Array): Uint8Array {
-  const typeBytes = new Uint8Array([type.charCodeAt(0), type.charCodeAt(1), type.charCodeAt(2), type.charCodeAt(3)]);
+  const typeBytes = new Uint8Array([
+    type.charCodeAt(0),
+    type.charCodeAt(1),
+    type.charCodeAt(2),
+    type.charCodeAt(3),
+  ]);
   const len = u32be(data.length);
   const crcInput = new Uint8Array(typeBytes.length + data.length);
   crcInput.set(typeBytes, 0);
@@ -61,7 +66,12 @@ export function makePngBytes(width: number, height: number, mode: PngMode = 'RGB
   ihdr[11] = 0; // filter
   ihdr[12] = 0; // interlace
 
-  const parts = [sig, chunk('IHDR', ihdr), chunk('IDAT', compressed), chunk('IEND', new Uint8Array(0))];
+  const parts = [
+    sig,
+    chunk('IHDR', ihdr),
+    chunk('IDAT', compressed),
+    chunk('IEND', new Uint8Array(0)),
+  ];
   const total = parts.reduce((n, p) => n + p.length, 0);
   const out = new Uint8Array(total);
   let pos = 0;

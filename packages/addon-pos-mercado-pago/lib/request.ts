@@ -1,7 +1,7 @@
 // Pure request/response decisions for the Mercado Pago POS API
 // (models/mercado_pago_pos_request.py). The HTTP transport is the caller's.
 
-import { MERCADO_PAGO_API_ENDPOINT } from "./constants";
+import { MERCADO_PAGO_API_ENDPOINT } from './constants';
 
 export type MercadoPagoErrorResponse = { errorMessage: string };
 
@@ -17,14 +17,12 @@ export type MercadoPagoHeaderInput = {
 };
 
 /** Builds the request headers for a Mercado Pago call. */
-export function buildMercadoPagoHeaders(
-  input: MercadoPagoHeaderInput,
-): Record<string, string> {
+export function buildMercadoPagoHeaders(input: MercadoPagoHeaderInput): Record<string, string> {
   const header: Record<string, string> = {
     Authorization: `Bearer ${input.bearerToken}`,
   };
   if (input.idempotencyKey !== undefined) {
-    header["X-Idempotency-Key"] = input.idempotencyKey;
+    header['X-Idempotency-Key'] = input.idempotencyKey;
   }
   return header;
 }
@@ -41,10 +39,8 @@ export type MercadoPagoRawResponse = {
  * 204, or an empty body, returns an empty object; otherwise the body is JSON.
  * Throws on invalid JSON (the caller maps it to the decode error message).
  */
-export function normalizeMercadoPagoResponse(
-  response: MercadoPagoRawResponse,
-): unknown {
-  if (response.status === 204 || response.bodyText === "") {
+export function normalizeMercadoPagoResponse(response: MercadoPagoRawResponse): unknown {
+  if (response.status === 204 || response.bodyText === '') {
     return {};
   }
   return JSON.parse(response.bodyText) as unknown;

@@ -21,16 +21,10 @@ export function computeHelpStatus(input: {
   if (input.livechatMemberType !== 'agent') {
     return null;
   }
-  if (
-    input.requestingHelpHistoryId != null &&
-    input.historyId === input.requestingHelpHistoryId
-  ) {
+  if (input.requestingHelpHistoryId != null && input.historyId === input.requestingHelpHistoryId) {
     return 'requested';
   }
-  if (
-    input.providingHelpHistoryId != null &&
-    input.historyId === input.providingHelpHistoryId
-  ) {
+  if (input.providingHelpHistoryId != null && input.historyId === input.providingHelpHistoryId) {
     return 'provided';
   }
   return null;

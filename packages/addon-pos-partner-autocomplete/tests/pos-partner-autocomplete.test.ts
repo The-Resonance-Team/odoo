@@ -21,19 +21,12 @@ describe('POS_PARTNER_AUTOCOMPLETE_MODULE (pos_partner_autocomplete/__manifest__
   });
 
   test('depends on partner_autocomplete and point_of_sale in manifest order', () => {
-    expect(POS_PARTNER_AUTOCOMPLETE_DEPENDS).toEqual([
-      'partner_autocomplete',
-      'point_of_sale',
-    ]);
-    expect(POS_PARTNER_AUTOCOMPLETE_MODULE.depends).toBe(
-      POS_PARTNER_AUTOCOMPLETE_DEPENDS,
-    );
+    expect(POS_PARTNER_AUTOCOMPLETE_DEPENDS).toEqual(['partner_autocomplete', 'point_of_sale']);
+    expect(POS_PARTNER_AUTOCOMPLETE_MODULE.depends).toBe(POS_PARTNER_AUTOCOMPLETE_DEPENDS);
   });
 
   test('does not depend on itself', () => {
-    expect(POS_PARTNER_AUTOCOMPLETE_DEPENDS).not.toContain(
-      'pos_partner_autocomplete',
-    );
+    expect(POS_PARTNER_AUTOCOMPLETE_DEPENDS).not.toContain('pos_partner_autocomplete');
   });
 });
 
@@ -50,14 +43,10 @@ describe('POS_PARTNER_AUTOCOMPLETE_ASSET_PATCHES (__manifest__.py assets)', () =
 
 describe('isAutoInstallable (auto_install: True)', () => {
   test('auto-installs only when every dependency is installed', () => {
-    expect(
-      isAutoInstallable(new Set(['partner_autocomplete', 'point_of_sale'])),
-    ).toBe(true);
-    expect(
-      isAutoInstallable(
-        new Set(['partner_autocomplete', 'point_of_sale', 'sale']),
-      ),
-    ).toBe(true);
+    expect(isAutoInstallable(new Set(['partner_autocomplete', 'point_of_sale']))).toBe(true);
+    expect(isAutoInstallable(new Set(['partner_autocomplete', 'point_of_sale', 'sale']))).toBe(
+      true,
+    );
   });
 
   test('does not auto-install when a dependency is missing', () => {
@@ -67,15 +56,11 @@ describe('isAutoInstallable (auto_install: True)', () => {
   });
 
   test('accepts an array of installed module names', () => {
-    expect(isAutoInstallable(['partner_autocomplete', 'point_of_sale'])).toBe(
-      true,
-    );
+    expect(isAutoInstallable(['partner_autocomplete', 'point_of_sale'])).toBe(true);
     expect(isAutoInstallable(['partner_autocomplete'])).toBe(false);
   });
 
   test('is case-sensitive like Odoo module names', () => {
-    expect(isAutoInstallable(['Partner_Autocomplete', 'point_of_sale'])).toBe(
-      false,
-    );
+    expect(isAutoInstallable(['Partner_Autocomplete', 'point_of_sale'])).toBe(false);
   });
 });

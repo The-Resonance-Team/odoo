@@ -14,17 +14,20 @@ export {
 export {
   ODOO_VIEW_LINK_PREFIX,
   XML_ID_URL_PREFIX,
-  chartFields,
   domainFields,
-  fieldsInSpreadsheet,
-  filterFields,
   linksUrls,
-  listFields,
   markdownLinkUrls,
-  menusXmlIdsInSpreadsheet,
   odooCharts,
-  odooViewFieldNames,
   odooViewLinks,
-  pivotFields,
   removeAggregator,
 } from './lib/validate-data';
+
+export {
+  chartFields,
+  fieldsInSpreadsheet,
+  filterFields,
+  listFields,
+  menusXmlIdsInSpreadsheet,
+  odooViewFieldNames,
+  pivotFields,
+} from './lib/validate-data.fields';

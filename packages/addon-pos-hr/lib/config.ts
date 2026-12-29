@@ -6,7 +6,7 @@
 
 import type { Domain } from '@odoo/addon-mail';
 
-import { POS_ROLE_FIELDS, type PosRoleField, uniqueIds } from './roles';
+import { POS_ROLE_FIELDS, uniqueIds } from './roles';
 import type { Id } from './types';
 
 function combineAnd(left: Domain, right: Domain): Domain {

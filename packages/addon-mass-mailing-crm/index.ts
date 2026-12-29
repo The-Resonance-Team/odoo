@@ -33,10 +33,7 @@ export {
 
 export { formatDecimalizedNumber } from './lib/format';
 
-export {
-  CRM_LEAD_COUNT_SELECTION,
-  CRM_LEAD_COUNT_WINNER_VALUE,
-} from './lib/utm';
+export { CRM_LEAD_COUNT_SELECTION, CRM_LEAD_COUNT_WINNER_VALUE } from './lib/utm';
 
 export {
   MASS_MAILING_MODEL,

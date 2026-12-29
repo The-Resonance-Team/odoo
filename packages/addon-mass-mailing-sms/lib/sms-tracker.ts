@@ -12,13 +12,7 @@ export type SmsTraceStatus =
   | 'open'
   | 'reply';
 
-export type SmsProviderState =
-  | 'error'
-  | 'process'
-  | 'outgoing'
-  | 'canceled'
-  | 'pending'
-  | 'sent';
+export type SmsProviderState = 'error' | 'process' | 'outgoing' | 'canceled' | 'pending' | 'sent';
 
 /** `SMS_STATE_TO_TRACE_STATUS` (sms_tracker.py:8-17). */
 export const SMS_STATE_TO_TRACE_STATUS: Readonly<Record<SmsProviderState, SmsTraceStatus>> = {
@@ -38,17 +32,18 @@ export function traceStatusFromSmsState(state: SmsProviderState): SmsTraceStatus
  * The statuses that prevent an update, by target trace status
  * (sms_tracker.py:39-48).
  */
-export const TRACE_STATUSES_TO_IGNORE: Readonly<Record<SmsTraceStatus, readonly SmsTraceStatus[]>> = {
-  cancel: ['cancel', 'process', 'pending', 'sent'],
-  outgoing: ['outgoing', 'process', 'pending', 'sent'],
-  process: ['process', 'pending', 'sent'],
-  pending: ['pending', 'sent'],
-  bounce: ['bounce'],
-  sent: ['sent'],
-  error: ['error'],
-  open: [],
-  reply: [],
-};
+export const TRACE_STATUSES_TO_IGNORE: Readonly<Record<SmsTraceStatus, readonly SmsTraceStatus[]>> =
+  {
+    cancel: ['cancel', 'process', 'pending', 'sent'],
+    outgoing: ['outgoing', 'process', 'pending', 'sent'],
+    process: ['process', 'pending', 'sent'],
+    pending: ['pending', 'sent'],
+    bounce: ['bounce'],
+    sent: ['sent'],
+    error: ['error'],
+    open: [],
+    reply: [],
+  };
 
 export interface TraceStatusUpdate {
   readonly traceStatus: SmsTraceStatus;

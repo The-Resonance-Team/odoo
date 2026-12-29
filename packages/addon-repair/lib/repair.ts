@@ -113,7 +113,8 @@ export function computeReserveVisibility(input: {
   readonly moves: readonly RepairMoveInput[];
 }): { readonly unreserveVisible: boolean; readonly reserveVisible: boolean } {
   const unreserveVisible =
-    input.state === 'confirmed' && input.moves.some((m) => (m.hasMoveLineQuantity ?? false) === true);
+    input.state === 'confirmed' &&
+    input.moves.some((m) => (m.hasMoveLineQuantity ?? false) === true);
   const reserveVisible =
     input.state === 'confirmed' &&
     input.moves.some(
@@ -185,11 +186,19 @@ export function computeSaleOrderValues(input: SaleOrderValuesInput): {
 
 export type SaleOrderGuardResult =
   | { readonly ok: true }
-  | { readonly ok: false; readonly code: 'already_linked' | 'missing_partner'; readonly names: readonly string[] };
+  | {
+      readonly ok: false;
+      readonly code: 'already_linked' | 'missing_partner';
+      readonly names: readonly string[];
+    };
 
 /** _create_sale_order guards (:740-765). */
 export function guardCreateSaleOrder(
-  repairs: readonly { readonly name: string; readonly saleOrderId: bigint | null; readonly partnerId: bigint | null }[],
+  repairs: readonly {
+    readonly name: string;
+    readonly saleOrderId: bigint | null;
+    readonly partnerId: bigint | null;
+  }[],
 ): SaleOrderGuardResult {
   const linked = repairs.filter((r) => r.saleOrderId !== null);
   if (linked.length > 0) {
@@ -213,8 +222,16 @@ export type RepairAvailabilityState = 'available' | 'expected' | 'late' | null;
 export function computePartsAvailability(input: {
   readonly state: RepairState;
   readonly scheduleDate: string | null;
-  readonly moves: readonly { readonly forecastAvailability: number; readonly productQty: number; readonly forecastExpectedDate: string | null }[];
-}): { readonly partsAvailabilityState: RepairAvailabilityState; readonly isPartsAvailable: boolean; readonly isPartsLate: boolean } {
+  readonly moves: readonly {
+    readonly forecastAvailability: number;
+    readonly productQty: number;
+    readonly forecastExpectedDate: string | null;
+  }[];
+}): {
+  readonly partsAvailabilityState: RepairAvailabilityState;
+  readonly isPartsAvailable: boolean;
+  readonly isPartsLate: boolean;
+} {
   if (input.state !== 'confirmed') {
     return { partsAvailabilityState: null, isPartsAvailable: false, isPartsLate: false };
   }
@@ -222,7 +239,9 @@ export function computePartsAvailability(input: {
   if (hasShortage) {
     return { partsAvailabilityState: 'late', isPartsAvailable: false, isPartsLate: true };
   }
-  const dates = input.moves.map((m) => m.forecastExpectedDate).filter((d): d is string => Boolean(d));
+  const dates = input.moves
+    .map((m) => m.forecastExpectedDate)
+    .filter((d): d is string => Boolean(d));
   if (dates.length === 0) {
     return { partsAvailabilityState: 'available', isPartsAvailable: true, isPartsLate: false };
   }

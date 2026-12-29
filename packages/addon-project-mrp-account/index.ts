@@ -19,10 +19,7 @@ export {
 } from './lib/mrp-production';
 
 // mrp.workorder (lib/workorder.ts)
-export {
-  selectWorkorderAnalyticDistribution,
-  shouldCreateMoAnalyticLines,
-} from './lib/workorder';
+export { selectWorkorderAnalyticDistribution, shouldCreateMoAnalyticLines } from './lib/workorder';
 
 // stock.move (lib/stock-move.ts)
 export type {

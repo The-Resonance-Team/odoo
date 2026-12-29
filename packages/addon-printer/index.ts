@@ -24,7 +24,6 @@ export {
 } from './lib/epos';
 
 export type { ThermalPrinterFormatOptions } from './lib/thermal';
-export { thermalPrinterFormat } from './lib/thermal';
 
 export type { PrintJob, ReportPrintInput } from './lib/print-jobs';
 export {
@@ -35,3 +34,5 @@ export {
   shouldProduceEposJob,
   shouldProduceZplJob,
 } from './lib/print-jobs';
+
+export { thermalPrinterFormat } from './lib/thermal.image';

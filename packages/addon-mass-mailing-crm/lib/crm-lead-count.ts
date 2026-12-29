@@ -5,7 +5,10 @@
 // grouping/lookup pure and lets the caller perform the read.
 
 /** A mailing reference as Odoo encodes it: "model,id". */
-export function buildUtmReference(mailingModel: string, mailingId: number | bigint | string): string {
+export function buildUtmReference(
+  mailingModel: string,
+  mailingId: number | bigint | string,
+): string {
   return mailingModel + ',' + String(mailingId);
 }
 

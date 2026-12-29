@@ -17,11 +17,7 @@ export {
   hasVivaComCredentials,
   parseMerchantTrns,
 } from './lib/viva-com';
-export type {
-  ParsedMerchantTrns,
-  VivaComCredential,
-  VivaComEndpoints,
-} from './lib/viva-com';
+export type { ParsedMerchantTrns, VivaComCredential, VivaComEndpoints } from './lib/viva-com';
 
 export {
   buildVivaComMismatchNotification,

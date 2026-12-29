@@ -163,7 +163,7 @@ describe('action_send_guidelines (mail_group.py:371-408)', () => {
       { id: 4, email: 'employee_4@test.com' },
     ];
     expect(
-      selectGuidelineMembers(members, ['banned_member@test.com']).map((member) => member.id),
+      selectGuidelineMembers(members, ['banned_member@test.com']).map((entry) => entry.id),
     ).toEqual([1, 2, 4]);
   });
 });

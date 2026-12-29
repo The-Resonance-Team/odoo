@@ -37,7 +37,11 @@ export {
   getAdyenEndpoints,
   adyenEnvironment,
 } from './lib/payment-method';
-export type { TerminalProviderSelection, AdyenPaymentMethodIdentity, TerminalIdentifierConflict } from './lib/payment-method';
+export type {
+  TerminalProviderSelection,
+  AdyenPaymentMethodIdentity,
+  TerminalIdentifierConflict,
+} from './lib/payment-method';
 
 export {
   UNPREDICTABLE_ADYEN_DATA,
@@ -50,16 +54,10 @@ export {
   isValidAcquirerData,
   getHmacMessage,
   appendHmacMetadata,
-  getAdditionalDataFromUnparsed,
   getAdditionalDataFromParsed,
-  stripHmacFromAdditionalResponse,
-  buildCapturePayload,
-  getExpectedAdjustData,
-  getExpectedCaptureData,
-  getExpectedCancelData,
-  getExpectedPaymentStatusData,
+  getAdditionalDataFromUnparsed,
 } from './lib/request';
-export type { Unpredictable, ExpectedAdyenValue, CaptureInput } from './lib/request';
+export type { Unpredictable, ExpectedAdyenValue } from './lib/request';
 
 export {
   shouldClearLatestAdyenResponse,
@@ -68,7 +66,11 @@ export {
   requestKindNeedsHmacMetadata,
   requestNameForKind,
 } from './lib/proxy-validation';
-export type { ProxyOperation, ProxyValidationInput, ProxyRequestKind } from './lib/proxy-validation';
+export type {
+  ProxyOperation,
+  ProxyValidationInput,
+  ProxyRequestKind,
+} from './lib/proxy-validation';
 
 export {
   isValidAdyenNotificationHeader,
@@ -108,3 +110,14 @@ export type {
   CancelRequestInput,
   PaymentStatusRequestInput,
 } from './lib/frontend';
+
+export {
+  stripHmacFromAdditionalResponse,
+  buildCapturePayload,
+  getExpectedAdjustData,
+  getExpectedCaptureData,
+  getExpectedCancelData,
+  getExpectedPaymentStatusData,
+} from './lib/request.extra';
+
+export type { CaptureInput } from './lib/request.extra';

@@ -8,7 +8,10 @@
 
 /** True when every code unit is ASCII, like Python's `str.encode('ascii')`. */
 function isAscii(value: string): boolean {
-  return /^[\u0000-\u007f]*$/.test(value);
+  for (let index = 0; index < value.length; index += 1) {
+    if (value.charCodeAt(index) > 0x7f) return false;
+  }
+  return true;
 }
 
 /** Split an address list on commas/semicolons outside quotes and angle brackets. */

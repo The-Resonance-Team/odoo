@@ -1,19 +1,10 @@
 import { describe, expect, test } from 'bun:test';
 
 import {
-  canEditPaymentForModule,
   canSwitchCashier,
   evaluateCashierSelection,
-  planEmployeeBufferFlush,
   resolveCashierCandidates,
-  resolveLoginRedirect,
-  resolveNewLineOrderEmployeeAssignment,
-  resolveNumpadModeAfterCashierChange,
-  resolveOrderEmployeeAssignment,
   sha1Hex,
-  shouldClaimEmptyOrder,
-  shouldShowOpeningControlForModule,
-  syncAllOrdersContext,
 } from '../index';
 
 // Odoo 20 source: pos_store.js, order_payment_validation.js,

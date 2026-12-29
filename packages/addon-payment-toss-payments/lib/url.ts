@@ -81,8 +81,16 @@ function containsDotSegments(path: string): boolean {
   return decoded.split('/').some((segment) => segment === '.' || segment === '..');
 }
 
-/** Leading slashes, backslashes and control characters/space stripped from the extra path. */
-const LEADING_JUNK = /^[/\\\x00-\x20]+/;
+/** Strip leading '/', '\\' and C0 control/space characters from the extra path. */
+function stripLeadingJunk(value: string): string {
+  let index = 0;
+  while (index < value.length) {
+    const code = value.charCodeAt(index);
+    if (code > 0x20 && value[index] !== '/' && value[index] !== '\\') break;
+    index += 1;
+  }
+  return value.slice(index);
+}
 
 /**
  * `urljoin(base, extra)` (urls.py:22-81): join a trusted base URL with a
@@ -107,7 +115,7 @@ export function urljoin(base: string, extra: string): string {
 
   let path = baseParts.path;
   if (extraPath) {
-    extraPath = extraPath.replace(LEADING_JUNK, '');
+    extraPath = stripLeadingJunk(extraPath);
     path = `${path}/${extraPath}`;
   }
 

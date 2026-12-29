@@ -29,8 +29,9 @@ export const PRODUCT_SNAPSHOT_SNIPPET_INFO = {
         return undefined;
     }
   },
-  async additionalRenderingContext(record: ProductSnapshotRecord): Promise<ProductSnapshotRenderingContext> {
-    const currencyId = Array.isArray(record.currency_id) ? record.currency_id[0] : record.currency_id;
+  async additionalRenderingContext(
+    record: ProductSnapshotRecord,
+  ): Promise<ProductSnapshotRenderingContext> {
     return {
       listPrice: record.list_price,
       coverUrl: `/web/image/product.template/${record.id}/image_1024`,

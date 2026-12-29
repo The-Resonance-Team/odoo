@@ -28,8 +28,7 @@ export interface MailingTemplateWithLeadsInput {
 export function buildMailingTemplateWithLeadsAction(
   input: MailingTemplateWithLeadsInput,
 ): MailingTemplateWithLeadsAction {
-  const replyTo =
-    input.defaultTeamAliasEmail || input.userSaleTeamAliasEmail || false;
+  const replyTo = input.defaultTeamAliasEmail || input.userSaleTeamAliasEmail || false;
   return {
     type: 'ir.actions.act_window',
     res_model: 'mailing.mailing',

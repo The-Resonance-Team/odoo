@@ -18,7 +18,10 @@ describe('buildRedirectToLeadsAndOpportunitiesAction', () => {
   test('opportunities variant', () => {
     const action = buildRedirectToLeadsAndOpportunitiesAction({
       useLeads: false,
-      mailings: [{ model: 'mailing.mailing', id: 1 }, { model: 'mailing.mailing', id: 2 }],
+      mailings: [
+        { model: 'mailing.mailing', id: 1 },
+        { model: 'mailing.mailing', id: 2 },
+      ],
     });
     expect(action.help).toContain('No Opportunities yet!');
     expect(action.domain[0][2]).toEqual(['mailing.mailing,1', 'mailing.mailing,2']);

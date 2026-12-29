@@ -21,7 +21,11 @@ export {
   PORTAL_RATING_FORMAT_PROPERTIES,
 } from './lib/mail-message';
 
-export type { ModelWriteAccess, PublisherSyncContext, PublisherSyncValues } from './lib/rating-rating';
+export type {
+  ModelWriteAccess,
+  PublisherSyncContext,
+  PublisherSyncValues,
+} from './lib/rating-rating';
 export {
   decidePublisherAccess,
   hasPublisherComment,

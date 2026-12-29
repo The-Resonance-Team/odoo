@@ -19,24 +19,59 @@ describe('mass_mailing_sale port', () => {
       { utmReference: 'mailing.mailing,1', state: 'cancel' },
       { utmReference: 'mailing.mailing,2', state: 'draft' },
     ];
-    expect(M.computeSaleQuotationCount({ mailingModel: 'mailing.mailing', mailingId: 1, orders })).toBe(1);
+    expect(
+      M.computeSaleQuotationCount({ mailingModel: 'mailing.mailing', mailingId: 1, orders }),
+    ).toBe(1);
     expect(M.countSaleQuotations(orders, 'mailing.mailing,2')).toBe(1);
   });
 
   test('invoiced amount', () => {
     const moves = [
-      { utmReference: 'mailing.mailing,1', moveType: 'out_invoice', state: 'posted', amountTotalSigned: 100 },
-      { utmReference: 'mailing.mailing,1', moveType: 'out_invoice', state: 'draft', amountTotalSigned: 50 },
-      { utmReference: 'mailing.mailing,2', moveType: 'out_invoice', state: 'posted', amountTotalSigned: 10 },
+      {
+        utmReference: 'mailing.mailing,1',
+        moveType: 'out_invoice',
+        state: 'posted',
+        amountTotalSigned: 100,
+      },
+      {
+        utmReference: 'mailing.mailing,1',
+        moveType: 'out_invoice',
+        state: 'draft',
+        amountTotalSigned: 50,
+      },
+      {
+        utmReference: 'mailing.mailing,2',
+        moveType: 'out_invoice',
+        state: 'posted',
+        amountTotalSigned: 10,
+      },
     ];
-    expect(M.computeSaleInvoicedAmountForMailing({ mailingModel: 'mailing.mailing', mailingId: 1, moves })).toBe(100);
+    expect(
+      M.computeSaleInvoicedAmountForMailing({
+        mailingModel: 'mailing.mailing',
+        mailingId: 1,
+        moves,
+      }),
+    ).toBe(100);
   });
 
   test('invoiced amount with rate', () => {
     const moves = [
-      { utmReference: 'mailing.mailing,1', moveType: 'out_invoice', state: 'posted', amountTotalSigned: 100, effectiveRate: 1.5 },
+      {
+        utmReference: 'mailing.mailing,1',
+        moveType: 'out_invoice',
+        state: 'posted',
+        amountTotalSigned: 100,
+        effectiveRate: 1.5,
+      },
     ];
-    expect(M.computeSaleInvoicedAmountForMailing({ mailingModel: 'mailing.mailing', mailingId: 1, moves })).toBe(150);
+    expect(
+      M.computeSaleInvoicedAmountForMailing({
+        mailingModel: 'mailing.mailing',
+        mailingId: 1,
+        moves,
+      }),
+    ).toBe(150);
   });
 
   test('quotations action', () => {
@@ -77,13 +112,17 @@ describe('mass_mailing_sale port', () => {
   });
 
   test('product snapshot snippet name', () => {
-    expect(M.getSnippetName('columns')).toBe('mass_mailing_sale.s_product_snapshot_columns_fragment');
+    expect(M.getSnippetName('columns')).toBe(
+      'mass_mailing_sale.s_product_snapshot_columns_fragment',
+    );
     expect(M.PRODUCT_SNAPSHOT_FIELDS).toContain('list_price');
   });
 
   test('format decimalized', () => {
     expect(M.formatDecimalizedNumber(123456.789)).toBe('123.5k');
-    expect(M.formatDecimalizedAmount(123456.789, { symbol: '$', position: 'before' })).toBe('$123.5k');
+    expect(M.formatDecimalizedAmount(123456.789, { symbol: '$', position: 'before' })).toBe(
+      '$123.5k',
+    );
   });
 
   test('no user returns base unchanged', () => {

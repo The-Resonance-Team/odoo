@@ -116,20 +116,52 @@ describe('getRecurrence', () => {
 
 describe('owner resolution', () => {
   it('prefers organizer as current user', () => {
-    expect(resolveOwnerId({ isOrganizer: true, organizerEmailNormalized: 'a@b.com', userIdByEmail: 2, currentUserId: 1 })).toBe(1);
+    expect(
+      resolveOwnerId({
+        isOrganizer: true,
+        organizerEmailNormalized: 'a@b.com',
+        userIdByEmail: 2,
+        currentUserId: 1,
+      }),
+    ).toBe(1);
   });
 
   it('resolves by normalized organizer email', () => {
-    expect(resolveOwnerId({ isOrganizer: false, organizerEmailNormalized: 'a@b.com', userIdByEmail: 2, currentUserId: 1 })).toBe(2);
+    expect(
+      resolveOwnerId({
+        isOrganizer: false,
+        organizerEmailNormalized: 'a@b.com',
+        userIdByEmail: 2,
+        currentUserId: 1,
+      }),
+    ).toBe(2);
   });
 
   it('returns null when no organizer email or no matching user', () => {
-    expect(resolveOwnerId({ isOrganizer: false, organizerEmailNormalized: null, userIdByEmail: null, currentUserId: 1 })).toBeNull();
-    expect(resolveOwnerId({ isOrganizer: false, organizerEmailNormalized: 'x@y.com', userIdByEmail: null, currentUserId: 1 })).toBeNull();
+    expect(
+      resolveOwnerId({
+        isOrganizer: false,
+        organizerEmailNormalized: null,
+        userIdByEmail: null,
+        currentUserId: 1,
+      }),
+    ).toBeNull();
+    expect(
+      resolveOwnerId({
+        isOrganizer: false,
+        organizerEmailNormalized: 'x@y.com',
+        userIdByEmail: null,
+        currentUserId: 1,
+      }),
+    ).toBeNull();
   });
 
   it('extracts organizer email normalized fallback', () => {
-    expect(getOrganizerEmailNormalized({ organizer: { emailAddress: { address: ' Alice@Example.COM ' } } })).toBe('alice@example.com');
+    expect(
+      getOrganizerEmailNormalized({
+        organizer: { emailAddress: { address: ' Alice@Example.COM ' } },
+      }),
+    ).toBe('alice@example.com');
     expect(getOrganizerEmailNormalized({})).toBeNull();
   });
 });

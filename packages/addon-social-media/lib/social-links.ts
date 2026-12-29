@@ -5,10 +5,7 @@
 //
 // Source: odoo-old/addons/mass_mailing/models/res_company.py:8-40.
 
-import {
-  SOCIAL_MEDIA_FIELDS,
-  type SocialMediaField,
-} from './fields';
+import { SOCIAL_MEDIA_FIELDS, type SocialMediaField } from './fields';
 
 export interface CompanySocialValues {
   readonly logo?: unknown;
@@ -51,7 +48,9 @@ export function validateSocialLinkKeys(keys: readonly string[]): void {
   const authorized = new Set<string>(SOCIAL_MEDIA_FIELDS);
   for (const key of keys) {
     if (!authorized.has(key)) {
-      throw new Error("%(key)s is not a valid social link field name, use write instead.".replace('%(key)s', key));
+      throw new Error(
+        '%(key)s is not a valid social link field name, use write instead.'.replace('%(key)s', key),
+      );
     }
   }
 }

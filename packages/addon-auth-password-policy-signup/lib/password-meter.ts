@@ -57,8 +57,8 @@ export function requiredPolicy(minlength: number | undefined): PasswordPolicyCon
 }
 
 /** The template's `t-if="this.state.password and this.hasMinlength"`, as a boolean. */
-export function meterVisible(password: string, hasMinlength: boolean): boolean {
-  return Boolean(password && hasMinlength);
+export function meterVisible(password: string, hasMinlengthFlag: boolean): boolean {
+  return Boolean(password && hasMinlengthFlag);
 }
 
 /** PasswordMeter.setup: the initial password, the parsed minlength and its flag. */

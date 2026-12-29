@@ -2,15 +2,12 @@ import { describe, expect, test } from 'bun:test';
 
 import {
   applyExclusiveRole,
-  computeEmployeePermissions,
   computeEmployeeRole,
   EMPLOYEE_ROLES,
   filterPosEmployees,
   hasEmployeeRole,
   POS_ROLE_FIELDS,
   POS_SETTINGS_ROLE_FIELDS,
-  resolveCashierUserId,
-  selectLoggedCashier,
 } from '../index';
 
 // Odoo 20 source: pos_config.py:73-102, res_config_settings.py:36-65,

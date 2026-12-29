@@ -9,13 +9,9 @@
  */
 
 /** Odoo module names this addon depends on (manifest `depends`). */
-export const POS_PARTNER_AUTOCOMPLETE_DEPENDS = [
-  'partner_autocomplete',
-  'point_of_sale',
-] as const;
+export const POS_PARTNER_AUTOCOMPLETE_DEPENDS = ['partner_autocomplete', 'point_of_sale'] as const;
 
-export type PosPartnerAutocompleteDependency =
-  (typeof POS_PARTNER_AUTOCOMPLETE_DEPENDS)[number];
+export type PosPartnerAutocompleteDependency = (typeof POS_PARTNER_AUTOCOMPLETE_DEPENDS)[number];
 
 /**
  * Manifest fields that drive installation and asset wiring.
@@ -81,9 +77,6 @@ export const POS_PARTNER_AUTOCOMPLETE_ASSET_PATCHES: readonly PosAssetBundlePatc
 export function isAutoInstallable(
   installedModules: ReadonlySet<string> | readonly string[],
 ): boolean {
-  const installed =
-    installedModules instanceof Set
-      ? installedModules
-      : new Set(installedModules);
+  const installed = installedModules instanceof Set ? installedModules : new Set(installedModules);
   return POS_PARTNER_AUTOCOMPLETE_DEPENDS.every((dep) => installed.has(dep));
 }

@@ -17,7 +17,7 @@ import {
   subscriptionFieldName,
   subscriptionNormalizedField,
   subscriptionSessionKey,
-} from '../lib/subscription';
+} from '../index';
 
 describe('subscriptionFieldName', () => {
   it('maps email to email and everything else to empty string', () => {

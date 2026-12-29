@@ -43,12 +43,7 @@ export const GS1_RULE_TYPES = [
 ] as const;
 
 /** `barcode.rule.gs1_content_type` selection. */
-export const GS1_CONTENT_TYPES = [
-  'date',
-  'measure',
-  'identifier',
-  'alpha',
-] as const;
+export const GS1_CONTENT_TYPES = ['date', 'measure', 'identifier', 'alpha'] as const;
 export type Gs1ContentType = (typeof GS1_CONTENT_TYPES)[number];
 
 /** `barcode.nomenclature.gs1_separator_fnc1` field default. */

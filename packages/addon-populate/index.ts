@@ -25,33 +25,29 @@ export {
   sessionProgress,
 } from './lib/planning';
 
-export type {
-  Distribution,
-  DistributionFactory,
-  DistributionName,
-  RandomSource,
-} from './lib/distributions';
+export type { Distribution, DistributionFactory, RandomSource } from './lib/distributions';
+export { MAX_REJECTION_SAMPLES, WeightedDistribution, clamp } from './lib/distributions';
+
+export type { BlueprintBlock, XmlNode } from './lib/blueprint-xml';
+export { ensureRoot, parseXmlNodes } from './lib/blueprint-xml';
+
+export {
+  expandImports,
+  namespaceReferences,
+  parseBlueprintXml,
+  parseXmlRoot,
+} from './lib/blueprint-xml.parse';
+
 export {
   BetaDistribution,
   ExponentialDistribution,
-  MAX_REJECTION_SAMPLES,
   NormalDistribution,
   PoissonDistribution,
   TriangularDistribution,
   UniformDistribution,
-  WeightedDistribution,
-  clamp,
   createDistribution,
   distributionFromDefinition,
   parseDistributionDefinition,
-} from './lib/distributions';
+} from './lib/distributions.more';
 
-export type { BlueprintBlock, XmlNode } from './lib/blueprint-xml';
-export {
-  ensureRoot,
-  expandImports,
-  namespaceReferences,
-  parseBlueprintXml,
-  parseXmlNodes,
-  parseXmlRoot,
-} from './lib/blueprint-xml';
+export type { DistributionName } from './lib/distributions.more';

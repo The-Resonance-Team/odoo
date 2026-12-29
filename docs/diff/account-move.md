@@ -36,3 +36,31 @@ Odoo.
   required field, so the case is unreachable there.
 - The lock-date functions take effective `user_*` values instead of reading
   company records and lock exceptions.
+
+## Web write surface
+
+`apps/api/src/web/web.writes.account-move.ts`,
+`web.writes.account-move-line.ts`, `web.writes.account-move.totals.ts` and the
+extended `web.models.account-move.ts` / `web.models.account-move-line.ts`
+descriptors add an `account.move` write surface served through the generic
+engine (`/web/dataset/call_kw`): create, write, unlink, web_unlink, web_save,
+copy, default_get and name_create, with the session write policy and strict 400
+validation. `line_ids` (`account_move.py:194`, One2many over
+`account_move_line.move_id`) is projected as an id list and accepts commands
+0-6 in the parent transaction over Prisma `AccountMoveLine.moveId`
+(`onDelete: Cascade`, matching `account_move_line.py:43-54`).
+
+| Behavior | Odoo 20 | Rewrite | Status and evidence |
+| --- | --- | --- | --- |
+| Required header fields | `date` `:131`, `move_type` `:151`, `journal_id` `:169`, `currency_id` `:538` | `accountMoveFields` required flags, `derivedRequiredFields`, `validateAccountMoveValues` | **Partial**: create requires `date`, `move_type` and `journal_id`; `currency_id` and `company_id` are derived only from a stored `AccountJournal` row (`_compute_currency_id` `:1154-1164`, `_compute_company_id` `:934-943`), else 400. Session company, today's date and `_search_default_journal` (`:960-985`) are not ported. Evidence: `web.writes.account-move.validation.spec.ts`. |
+| Structural defaults | `state='draft'` `:138-148`, `auto_post='no'` `:296-307`, `review_state='no_review'` `:319-325` | `accountMoveDefaults` | **Partial**: stored NOT NULL defaults only; `state` is readonly and explicit `state` writes fail 400; no auto-post, recurrence or review workflows. `account.move` has no `active` field, so archive/unarchive/toggle_active fail 400 (`odoo/orm/models.py:5282-5297`). |
+| `line_ids` commands | `commands.py:Command`, `fields_relational.py:1029-1118 One2many.write_batch`, `account_move.py:194` | `ModelWrites.one2many.line_ids` + `applyOne2ManyCommands` | **Partial**: commands 0-6 run sequentially in the parent transaction; UNLINK(3)/CLEAR(5)/SET(6) delete lines via `onDeleteCascade: true`. Minimal `account.move.line` comodel target (no direct generic line writes) with schema validation and parent-derived stored defaults. No comodel ACLs/domains, onchange recomputation, tax repartition or fiscal-position mapping. Evidence: `web.writes.account-move.spec.ts`, `web.writes.account-move.validation.spec.ts`. |
+| Line/header totals | `_compute_balance`, `_compute_debit_credit`, `_inverse_debit`, `_inverse_credit` (`account_move_line.py:841-860, 1800-1810`); `_compute_direction_sign`, `_compute_amount` (`account_move.py:1196-1203, 1210-1273`) | `syncAccountMoveAmounts` | **Partial**: canonicalizes line `balance`/`debit`/`credit`; recomputes header `amount_untaxed`, `amount_tax`, `amount_total` from stored `amount_currency` by `display_type` and `direction_sign`, and `amount_residual` only for posted invoice-like moves from payment-term `amount_residual_currency` (zero for non-invoice entries). Draft/cancel residuals, `tax_totals`, `amount_*_signed`, `amount_currency` rate derivation, payment-term line sync, reconciliation, cash rounding and rounding-line repartition classification are **out of scope** (unknown parity). Evidence: `web.writes.account-move.totals.spec.ts`. |
+| `create` / `write` / `copy` | `account_move.py:4005 create`, `:4024 write`, `:3893 copy_data`, `:4229 unlink` | `web.writes.ts` generic engine | **Partial**: header values and `line_ids` commands; no `_check_balanced`, `_sync_dynamic_lines`, posted-move immutability, lock dates, sequence generation, chatter/posting effects or line duplication on `copy`. |
+
+Focused evidence: `apps/api/src/web/web.account-move.spec-support.ts` and the
+three `web.writes.account-move*.spec.ts` files use a transactional fake Prisma
+delegate; they do not claim database-backed or browser-level accounting parity.
+Frontend routing is unchanged (`apps/web/src/core/network/routes.ts`):
+`account.move` is not in `WRITABLE_MODELS`, so its write calls stay on the
+legacy transport. See [Web write surface](web-write.md) for the full mapping.

@@ -22,18 +22,16 @@ export function idList(value: unknown): bigint[] {
 
 /** One values dictionary, as Odoo's write takes it. */
 export function recordValues(value: unknown): Record<string, unknown> {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+  if (typeof value !== 'object' || value === null || Array.isArray(value))
     throw new BadRequestException('values must be an object');
-  }
   return value as Record<string, unknown>;
 }
 
 /** create also accepts Odoo's one-element list of values. */
 export function createValues(value: unknown): Record<string, unknown> {
   if (Array.isArray(value)) {
-    if (value.length !== 1) {
+    if (value.length !== 1)
       throw new BadRequestException('batch create is not served by the rewrite model API');
-    }
     return recordValues(value[0]);
   }
   return recordValues(value);
@@ -146,6 +144,7 @@ export function relatedWriteData(
         ? { en_US: scalarValue(label, name, field, value) }
         : converted;
   }
+  target.validateValues?.(data, values, label);
   return data;
 }
 
@@ -159,7 +158,7 @@ function validateRelationCommand(
   const targetLabel = `${target.prismaModel} values for ${label}`;
   switch (command.type) {
     case 'create':
-      checkRequiredFields(target.fields, command.values, targetLabel);
+      checkRequiredFields(target.fields, command.values, targetLabel, target.autoFilledFields);
       relatedWriteData(target, command.values, targetLabel);
       return;
     case 'update':
@@ -251,9 +250,11 @@ export function checkRequiredFields(
   fields: FieldMap,
   values: Record<string, unknown>,
   model: string,
+  autoFilled: readonly string[] = [],
 ): void {
+  const filled = new Set(autoFilled);
   for (const [name, field] of Object.entries(fields)) {
-    if (field.required === true && !(name in values)) {
+    if (field.required === true && !filled.has(name) && !(name in values)) {
       throw new BadRequestException(`${model}.${name} is required`);
     }
   }

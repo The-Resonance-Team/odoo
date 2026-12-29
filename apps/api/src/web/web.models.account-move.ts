@@ -3,6 +3,7 @@ import { PrismaService } from '@odoo/pkg-db';
 import { resolveTranslatedText } from '../common/translated-text';
 
 import { formatDate } from './web.records';
+import { accountMoveFields, accountMoveWrites } from './web.writes.account-move';
 
 import type { ModelDescriptor } from './web.models';
 import type { OrmRecord } from './web.types';
@@ -19,80 +20,15 @@ function dateOnly(value: Date | null | undefined): string | false {
 /**
  * account.move (account_move.py), served from the AccountMove table. Minimal
  * read surface for journal entries and invoices: identity, dates, status,
- * relations and stored totals. Display name is the move number (or '*' when
- * unset), not Odoo's full draft-name computation.
+ * relations, stored totals and the line_ids id projection. Display name is
+ * the move number (or '*' when unset), not Odoo's full draft-name computation.
+ * Writes and their limits: docs/diff/web-write.md, docs/diff/account-move.md.
  */
 export const accountMoveModel: ModelDescriptor = {
   model: 'account.move',
   order: 'date desc, name desc, id desc',
-  fields: {
-    id: { type: 'integer', string: 'ID' },
-    name: { type: 'char', string: 'Number' },
-    display_name: { type: 'char', string: 'Display Name' },
-    ref: { type: 'char', string: 'Reference' },
-    date: { type: 'date', string: 'Date', required: true },
-    invoice_date: { type: 'date', string: 'Invoice/Bill Date' },
-    invoice_date_due: { type: 'date', string: 'Due Date' },
-    state: {
-      type: 'selection',
-      string: 'Status',
-      selection: [
-        ['draft', 'Draft'],
-        ['posted', 'Posted'],
-        ['cancel', 'Cancelled'],
-      ],
-    },
-    move_type: {
-      type: 'selection',
-      string: 'Type',
-      selection: [
-        ['entry', 'Journal Entry'],
-        ['out_invoice', 'Customer Invoice'],
-        ['out_refund', 'Customer Credit Note'],
-        ['in_invoice', 'Vendor Bill'],
-        ['in_refund', 'Vendor Credit Note'],
-        ['out_receipt', 'Sales Receipt'],
-        ['in_receipt', 'Purchase Receipt'],
-      ],
-    },
-    payment_state: {
-      type: 'selection',
-      string: 'Payment Status',
-      selection: [
-        ['not_paid', 'Not Paid'],
-        ['in_payment', 'In Payment'],
-        ['paid', 'Paid'],
-        ['partial', 'Partially Paid'],
-        ['reversed', 'Reversed'],
-        ['blocked', 'Blocked'],
-        ['invoicing_legacy', 'Invoicing App Legacy'],
-      ],
-    },
-    journal_id: {
-      type: 'many2one',
-      string: 'Journal',
-      relation: 'account.journal',
-      required: true,
-    },
-    company_id: { type: 'many2one', string: 'Company', relation: 'res.company' },
-    partner_id: { type: 'many2one', string: 'Partner', relation: 'res.partner' },
-    commercial_partner_id: {
-      type: 'many2one',
-      string: 'Commercial Entity',
-      relation: 'res.partner',
-    },
-    currency_id: { type: 'many2one', string: 'Currency', relation: 'res.currency', required: true },
-    invoice_payment_term_id: {
-      type: 'many2one',
-      string: 'Payment Terms',
-      relation: 'account.payment.term',
-    },
-    invoice_user_id: { type: 'many2one', string: 'Salesperson', relation: 'res.users' },
-    amount_untaxed: { type: 'monetary', string: 'Untaxed Amount' },
-    amount_tax: { type: 'monetary', string: 'Tax' },
-    amount_total: { type: 'monetary', string: 'Total' },
-    amount_residual: { type: 'monetary', string: 'Amount Due' },
-  },
+  fields: accountMoveFields,
+  writes: accountMoveWrites,
   async load(prisma: PrismaService, ids?: readonly bigint[]): Promise<Map<bigint, OrmRecord>> {
     const rows = await prisma.client.accountMove.findMany({
       where: ids === undefined ? {} : { id: { in: [...ids] } },
@@ -117,6 +53,10 @@ export const accountMoveModel: ModelDescriptor = {
         amountTax: true,
         amountTotal: true,
         amountResidual: true,
+        accountMoveLines: {
+          select: { id: true },
+          orderBy: [{ id: 'asc' }],
+        },
       },
       orderBy: [{ date: 'desc' }, { name: 'desc' }, { id: 'desc' }],
     });
@@ -154,6 +94,7 @@ export const accountMoveModel: ModelDescriptor = {
           amount_tax: amount(row.amountTax),
           amount_total: amount(row.amountTotal),
           amount_residual: amount(row.amountResidual),
+          line_ids: (row.accountMoveLines ?? []).map((line) => Number(line.id)),
         };
         return [row.id, record] as const;
       }),

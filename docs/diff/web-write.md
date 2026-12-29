@@ -26,6 +26,12 @@ command target and parent-derived defaults),
 `web.writes.crm-lead.ts` (the `crm.lead` mapping, stored-data defaults and
 validation), `web.writes.crm-lead.stages.ts` (stored stage lookup) and
 `web.writes.crm-lead.states.ts` (create/write state computations).
+`web.writes.account-move.ts` (the `account.move` mapping, journal-derived
+defaults and `line_ids` relation descriptor), `web.writes.account-move-line.ts`
+(the minimal `account.move.line` command target and parent-derived defaults),
+`web.writes.account-move.totals.ts` (stored line/header total recomputation)
+and the extended `web.models.account-move.ts` / `web.models.account-move-line.ts`
+read descriptors complete the journal-entry write surface.
 The Odoo 20 sources are `odoo/orm/models.py` (create, write, unlink,
 name_create, default_get, action_archive/action_unarchive),
 `odoo/orm/commands.py` (Command IntEnum),
@@ -47,7 +53,9 @@ and `addons/web/models/models.py` (web_save, web_unlink, onchange); the pinned
 `addons/stock/models/stock_picking_type.py`,
 `addons/stock/models/stock_move_line.py`
 and `addons/web/models/models.py` (web_save, web_unlink, onchange); the pinned
-source is `odoo-old` at `67611077d3ee`. The read projection these methods return through is
+`addons/account/models/account_move.py` and
+`addons/account/models/account_move_line.py`; the source is `odoo-old` at
+`67611077d3ee`. The read projection these methods return through is
 documented in [Web client bootstrap](web-bootstrap.md).
 
 ## Method mapping
@@ -65,6 +73,7 @@ documented in [Web client bootstrap](web-bootstrap.md).
 | `commands.py:Command` + `fields_relational.py:Many2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.category_id` and `crm.lead.tag_ids`: commands 0-6 applied in the parent write transaction |
 | `commands.py:Command` + `fields_relational.py:One2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.child_ids`, `sale.order.order_line` and `purchase.order.order_line`: commands 0-6 applied in the parent write transaction |
 | `commands.py:Command` + `fields_relational.py:One2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.child_ids`, `sale.order.order_line` and `stock.picking.move_line_ids`: commands 0-6 applied in the parent write transaction |
+| `commands.py:Command` + `fields_relational.py:One2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `account.move.line_ids`: commands 0-6 applied in the parent write transaction over `AccountMoveLine.moveId` (cascade) |
 | `sale_order.py:1457 create`, `:1501 write`, `:1477 copy_data`, `:1487 _unlink_except_draft_or_cancel` | `web.writes.ts` + `web.writes.sale-order.ts` | Served through the generic engine (header values and `order_line` commands); sequence generation, confirmed-order pricelist guard, line duplication on copy and the draft/cancel unlink guard are not ported |
 | `purchase_order.py:424 create`, `:499 write`, `:470 copy`, `:472 _unlink_if_cancelled` | `web.writes.ts` + `web.writes.purchase-order.ts` | Served through the generic engine (header values and `order_line` commands); sequence generation, approval checks, line date-planning recomputation on copy and the cancel-before-unlink guard are not ported |
 | `web/models.py:192 web_save` | `web.writes.webSave` | Served: creates when ids is empty, writes otherwise, then projects `web_read(specification)` in the same transaction |
@@ -74,6 +83,7 @@ documented in [Web client bootstrap](web-bootstrap.md).
 | `web/models.py:234 web_save_offline` | - | Not served: 400 |
 | `stock_picking.py:674 create`, `:703 write`, `:754 unlink` | `web.writes.ts` + `web.writes.stock-picking.ts` | Served through the generic engine (header values and `move_line_ids` commands); operation-type sequence names, `_autoconfirm_picking`, move creation/sync, done/cancel guards and workflow buttons are not ported |
 | `crm_lead.py:728 create`, `:760 write`, `:971 unlink`, `:954 copy_data`, `:562 _compute_won_status`, `:257 _check_won_validity` | `web.writes.ts` + `web.writes.crm-lead.ts` | Served through the generic engine (mapped header fields and `tag_ids` commands); stored-data defaults, won-stage forcing, probability CHECK and `won_status` recomputation are ported; see [CRM lead web write](crm-lead-web.md) for scored probability, conversion, partner computes, mail/activity and ACL limits |
+| `account_move.py:194 line_ids`, `:1154 _compute_currency_id`, `:1210 _compute_amount`, `:4005 create`, `:4024 write`, `:4229 unlink`, `:3893 copy_data` | `web.writes.ts` + `web.writes.account-move.ts` + `web.writes.account-move.totals.ts` | Served through the generic engine (header values and `line_ids` commands 0-6, journal-derived defaults, stored line/header totals); posting/state transitions, sequence generation, tax repartition, fiscal positions, cash rounding, payment-term sync and line duplication on copy are not ported |
 
 The remaining entries (`web_resequence`) stay 400; `action_archive`,
 `action_unarchive`, `copy` and `toggle_active` are served on writable models
@@ -340,6 +350,89 @@ that are directly derivable from stored `CrmStage.isWon` and explicit values,
 using the pure ports of `@odoo/addon-crm`; the documented limits are in
 [CRM lead web write](crm-lead-web.md).
 
+## Account move mapping
+
+`web.writes.account-move.ts` maps the writable header fields of `account.move`
+(`addons/account/models/account_move.py` at `67611077d3ee`) to the Prisma
+`AccountMove` table: `name`, `ref`, `date`, `move_type`, `invoice_date`,
+`invoice_date_due` and `state` to their scalar columns, and `journal_id`,
+`company_id`, `currency_id`, `partner_id`, `commercial_partner_id`,
+`invoice_payment_term_id` and `invoice_user_id` to their foreign keys. Odoo's
+`date`, `move_type`, `journal_id` and `currency_id` are required
+(`account_move.py:131, 151, 169, 538`); create requires `date`, `move_type`
+and `journal_id` from the client, and derives `currency_id` and `company_id`
+from the stored `AccountJournal` row only (`_compute_currency_id`
+`:1154-1164`, `_compute_company_id` `:934-943`). When the journal row or its
+currency is absent, create returns 400 naming the missing reference instead of
+inventing an id; `default_get` tolerates missing references. Static defaults
+satisfy the other NOT NULL columns: `state: 'draft'` (`:138-148`),
+`auto_post: 'no'` (`:296-307`) and `review_state: 'no_review'` (`:319-325`);
+`auto_post` and `review_state` are not exposed as writable fields. `state` is
+readonly (`account_move.py:142`) and any explicit `state` write or create
+returns 400. Odoo 20 `account.move` has no `active` field, so
+`action_archive`, `action_unarchive` and `toggle_active` fail with 400 naming
+the missing field (`odoo/orm/models.py:5282-5297`).
+
+`line_ids = fields.One2many('account.move.line', 'move_id', ..., copy=True)`
+(`account_move.py:194`) is served by `ModelWrites.one2many.line_ids` over
+`AccountMoveLine.moveId` (Prisma `onDelete: Cascade`; Odoo
+`account_move_line.py:43-54` `required=True, ondelete="cascade"`). Commands
+0-6 run sequentially in the parent create/write transaction, and CLEAR(5),
+UNLINK(3) and SET(6) delete comodel rows via `onDeleteCascade: true`. The
+read surface in `web.models.account-move.ts` projects `line_ids` as a sorted
+list of numeric line ids.
+
+`account.move.line` has no direct generic write surface: it is the minimal
+comodel command target `accountMoveLineTarget` in
+`web.writes.account-move-line.ts`, sharing its `FieldMap` with the read
+descriptor in `web.models.account-move-line.ts`. CREATE(0)/UPDATE(1) validate
+`name`, `date`, `date_maturity`, `sequence`, `display_type`, `debit`, `credit`,
+`balance`, `amount_currency`, `account_id` and `partner_id` against Odoo field
+metadata, reject non-finite amounts and invalid `YYYY-MM-DD` dates, and refuse
+to clear the NOT NULL `currencyId` and `displayType` columns. Ambiguous amount
+combinations (both `debit` and `credit` nonzero, or `balance` disagreeing with
+`debit - credit`) return 400. CREATE(0) derives the stored parent-related
+fields (`currencyId`, `date`, `journalId`, `companyId`, `companyCurrencyId`,
+`moveName`, `parentState`, `invoiceDate`, `ref`) from the parent `AccountMove`
+row (`account_move_line.py:48-98, 643-651`) inside the transaction, returning
+400 if the parent move or its currency is missing. `move_id`,
+`currency_id`, `display_type`, related parent fields and computed residual
+fields cannot be written by command values.
+
+`syncAccountMoveAmounts` (`web.writes.account-move.totals.ts`) runs in the same
+transaction after header create/write and after every `line_ids` command list:
+- Line consistency follows `_compute_balance` / `_compute_debit_credit` and
+  `_inverse_debit` / `_inverse_credit` (`account_move_line.py:841-860,
+  1800-1810`): a nonzero `balance` makes `debit = max(balance, 0)` and
+  `credit = max(-balance, 0)`; otherwise `debit - credit` supplies `balance`
+  and the two sides are canonicalized. Section/subsection/note lines carry
+  zero balance/debit/credit. `amount_currency` is never recomputed because no
+  currency rate is derived.
+- Header `amount_untaxed`, `amount_tax` and `amount_total` follow
+  `_compute_amount` / `_compute_direction_sign` (`account_move.py:1196-1203,
+  1210-1273`): invoice-like move types split `amount_currency` by
+  `display_type` and apply `direction_sign` (`entry`, `in_invoice`,
+  `out_refund`, `in_receipt` are +1, others -1); non-invoice entries sum
+  `amount_currency` of debit lines only and leave untaxed/tax at zero.
+  `amount_residual` is recomputed only for posted invoice-like moves from
+  stored payment-term `amount_residual_currency` (`-sign * sum`), and is set
+  to zero for non-invoice entries. Draft/cancel invoice residuals keep their
+  stored value.
+
+Exact limits: no tax repartition, `tax_totals`, fiscal position, cash rounding,
+`rounding` line classification (a `rounding` line with a repartition is
+treated as untaxed here), currency rate / `amount_currency` recomputation,
+payment-term line synchronization, reconciliation, sequence generation,
+`amount_*_signed` companion columns, posted-move immutability or state
+transitions. `copy` duplicates writable scalar/many2one header fields and
+recomputes zero totals; it does not duplicate `line_ids` like Odoo's
+`copy_data` (`:3893-3910`), and `name_create` fails 400 on the required
+header fields. `onchange` stays the generic safe echo
+(`{ value, warning: false }`), not Odoo's account.move onchange handlers.
+The frontend `WRITABLE_MODELS` list in `apps/web/src/core/network/routes.ts`
+is unchanged, so account.move write calls stay on the legacy transport until
+the webclient route is migrated; the API serves them through
+`/web/dataset/call_kw`.
 ## Verified against Odoo 20
 - Values are validated before any SQL: an unknown field, a field that is not
   writable, a wrong scalar type (char/text string, boolean boolean, integer
@@ -728,6 +821,15 @@ using the pure ports of `@odoo/addon-crm`; the documented limits are in
   mode (`allow_full_delete = not create`, `fields_relational.py:1053,
   1100-1110`), whereas the rewrite executes commands sequentially in creation
   mode too.
+- `account.move` creation requires `date`, `move_type` and `journal_id` from
+  the client and derives `company_id` / `currency_id` only from the stored
+  `AccountJournal` row; it does not consult session `company`, today's date,
+  default journal search (`_search_default_journal`, `account_move.py:960-985`)
+  or move-type journal domains. `state` writes and archive/toggle_active fail
+  400, and no sequence, posting or review effects are produced.
+- `account.move.line_ids` command values validate only the minimal stored
+  comodel fields; line `date` and `ref` overrides do not propagate an inverse
+  write to the parent move, and `line_ids` is not duplicated on `copy`.
 
 ## Gaps
 - onchange beyond the five `res.partner` handlers: no computed/default fields
@@ -772,6 +874,10 @@ using the pure ports of `@odoo/addon-crm`; the documented limits are in
   `stock.picking` fails with 400 because `picking_type_id` is absent.
 
 ## Unknown
+- Exact parity of the `account.move` stored-total recomputation against a
+  running Odoo 20 instance for tax repartition lines, cash rounding, fiscal
+  positions, foreign-currency rates and payment-term synchronization; these
+  effects are out of scope and unverified here.
 - How Odoo serializes a create recordset over RPC in every client path; the
   rewrite returns the new id, the shape the copied webclient's
   `orm.create` consumes.

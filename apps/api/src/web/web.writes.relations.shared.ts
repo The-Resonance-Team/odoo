@@ -23,6 +23,21 @@ export interface RelationTargetWrites {
   readonly defaults?: Readonly<Record<string, unknown>>;
   /** Prisma columns that cannot be cleared with false/null by command values. */
   readonly requiredColumns?: readonly string[];
+  /**
+   * Odoo fields supplied automatically by the relation engine (inverse FK,
+   * createDefaults or target defaults); they are not required in CREATE(0)
+   * command values even when field metadata marks them required.
+   */
+  readonly autoFilledFields?: readonly string[];
+  /**
+   * Extra validation of one converted command values dict, before any SQL.
+   * Receives the converted Prisma columns and the raw Odoo command values.
+   */
+  readonly validateValues?: (
+    data: Record<string, unknown>,
+    values: Record<string, unknown>,
+    label: string,
+  ) => void;
 }
 
 /** Declarative many2many relation: the join table and the comodel to write. */

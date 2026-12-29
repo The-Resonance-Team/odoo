@@ -46,6 +46,8 @@ export interface ModelWrites {
     mode: 'create' | 'default_get',
     sessionUserId?: bigint,
   ) => Promise<Record<string, unknown>>;
+  /** DB-derived defaults (keyed by Prisma column) may satisfy required fields on create. */
+  readonly derivedRequiredFields?: boolean;
   /** Model-specific value validation, run before any SQL on create and write. */
   readonly validateValues?: (values: Record<string, unknown>) => void;
   /** Odoo many2many field -> relation descriptor. Fields absent here reject commands. */
@@ -90,17 +92,15 @@ interface WriteDelegate {
 }
 
 function writesOf(descriptor: ModelDescriptor): ModelWrites {
-  if (descriptor.writes === undefined) {
+  if (descriptor.writes === undefined)
     throw new BadRequestException(`${descriptor.model} is read-only in the rewrite model API`);
-  }
   return descriptor.writes;
 }
 
 function delegateOf(client: WriteClient, writes: ModelWrites): WriteDelegate {
   const delegate = client[writes.prismaModel];
-  if (delegate === undefined || delegate === null) {
+  if (delegate === undefined || delegate === null)
     throw new Error(`Prisma delegate ${writes.prismaModel} is missing`);
-  }
   return delegate as WriteDelegate;
 }
 
@@ -125,11 +125,19 @@ async function createIn(
   sessionUserId?: bigint,
 ): Promise<bigint> {
   const raw = createValues(values);
-  checkRequired(descriptor, raw);
-  const { data, relations } = splitWriteValues(descriptor, writes, raw);
   const dynamic = writes.defaultValues
     ? await writes.defaultValues(tx, raw, 'create', sessionUserId)
     : {};
+  const forRequired: Record<string, unknown> = { ...raw };
+  if (writes.derivedRequiredFields === true) {
+    const columns = { ...writes.many2one, ...writes.columns, ...writes.translatedColumns };
+    for (const [field, column] of Object.entries(columns)) {
+      const value = dynamic[column];
+      if (value !== null && value !== undefined && value !== false) forRequired[field] = value;
+    }
+  }
+  checkRequired(descriptor, forRequired);
+  const { data, relations } = splitWriteValues(descriptor, writes, raw);
   const row = await delegateOf(tx, writes).create({
     data: { ...writes.defaults, ...dynamic, ...data },
     select: { id: true },

@@ -1,5 +1,31 @@
 import type { PrismaService } from '@odoo/pkg-db';
 
+import { accountMoveLineModel } from './web.models.account-move-line';
+import { accountAccountModel } from './web.models.account';
+import { productTemplateModel } from './web.models.product-template';
+import { employeeModel } from './web.models.employee';
+import { crmLeadModel } from './web.models.crm-lead';
+import { projectModel, taskModel } from './web.models.project';
+import { pickingModel } from './web.models.picking';
+import { purchaseOrderModel } from './web.models.purchase';
+import { saleOrderModel } from './web.models.sale-order';
+import { accountMoveModel } from './web.models.account-move';
+import { accountJournalModel } from './web.models.account-journal';
+import { accountTaxModel } from './web.models.account-tax';
+import { mailTemplateModel } from './web.models.mail-template';
+import { pricelistModel } from './web.models.pricelist';
+import { resourceCalendarModel } from './web.models.resource-calendar';
+import { departmentModel } from './web.models.hr.department';
+import { jobModel } from './web.models.hr.job';
+import { analyticAccountModel } from './web.models.analytic-account';
+import { mailAliasModel } from './web.models.mail-alias';
+import { partnerIndustryModel } from './web.models.partner-industry';
+import { categoryModel } from './web.models.category';
+import { productModel } from './web.models.product';
+import { clearingLabelModel } from './web.models.clearing-label';
+import { partnerBankModel } from './web.models.bank';
+import { moduleModel } from './web.models.module';
+import { uomModel } from './web.models.uom';
 import { actionModels } from './web.models.action';
 import { attachmentModel } from './web.models.attachment';
 import { companyModel } from './web.models.company';
@@ -47,6 +73,33 @@ const DESCRIPTORS: readonly ModelDescriptor[] = [
   modelModel,
   attachmentModel,
   httpModel,
+  accountMoveLineModel,
+  accountAccountModel,
+  productTemplateModel,
+  employeeModel,
+  crmLeadModel,
+  projectModel,
+  taskModel,
+  pickingModel,
+  purchaseOrderModel,
+  saleOrderModel,
+  accountMoveModel,
+  accountJournalModel,
+  accountTaxModel,
+  mailTemplateModel,
+  pricelistModel,
+  resourceCalendarModel,
+  departmentModel,
+  jobModel,
+  analyticAccountModel,
+  mailAliasModel,
+  partnerIndustryModel,
+  categoryModel,
+  productModel,
+  clearingLabelModel,
+  partnerBankModel,
+  moduleModel,
+  uomModel,
 ];
 
 export const MODELS: Readonly<Record<string, ModelDescriptor>> = Object.fromEntries(

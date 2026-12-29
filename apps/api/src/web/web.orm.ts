@@ -2,13 +2,22 @@ import { BadRequestException, NotFoundException } from '@nestjs/common';
 import type { PrismaService } from '@odoo/pkg-db';
 
 import { loadAction } from './web.bootstrap';
-import { hasGroup } from './web.groups';
+import { dispatchWrite, WRITE_METHODS } from './web.orm.dispatch';
+import {
+  checkAccessRights,
+  defaultGet,
+  getFormviewId,
+  getMetadata,
+  getRecordDefaultAction,
+  nameGet,
+  userContextGet,
+} from './web.orm.methods';
+import { hasGroup, hasGroups } from './web.groups';
 import { fieldsGet, projectFields, validateFields } from './web.fields';
 import { toIdList, UnsupportedDomainError } from './web.mappers';
 import { allCurrencies, installedLanguages, lazySessionInfo } from './web.methods';
 import { formattedReadGroup, formattedReadGroupingSets } from './web.formatted.group';
 import { readProgressBar } from './web.progress';
-import { isRecord } from './web.read.group';
 import { webReadGroup } from './web.read.group.open';
 import {
   domainOf,
@@ -22,13 +31,16 @@ import { exposedModelNames, modelDescriptor } from './web.models';
 import { availableModels, displayNameFor } from './web.models.model';
 import { orderRecords, paginate } from './web.records';
 import { getViews } from './web.views';
-import { create, nameCreate, unlink, webSave, write } from './web.writes';
 
 import type { ModelDescriptor } from './web.models';
 import type { CallKwBody, OrmRecord } from './web.types';
 
 /** The read methods the generic surface serves on every allow-listed model. */
 const READ_METHODS: readonly string[] = [
+  'default_get',
+  'name_get',
+  'check_access_rights',
+  'get_metadata',
   'read',
   'search',
   'search_read',
@@ -47,33 +59,6 @@ const READ_METHODS: readonly string[] = [
   'get_record_default_action',
   'web_name_search',
 ];
-
-/** Odoo's orm_plugin UPDATE_METHODS plus the other model methods that write. */
-const WRITE_METHODS = new Set([
-  'create',
-  'write',
-  'unlink',
-  'web_unlink',
-  'web_save',
-  'web_save_offline',
-  'web_save_multi',
-  'action_archive',
-  'action_unarchive',
-  'copy',
-  'name_create',
-  'toggle_active',
-  'web_resequence',
-]);
-
-/** The write methods served on a model whose descriptor has a write surface. */
-const SERVED_WRITE_METHODS = new Set([
-  'create',
-  'write',
-  'unlink',
-  'web_unlink',
-  'web_save',
-  'name_create',
-]);
 
 async function readRecords(
   prisma: PrismaService,
@@ -152,49 +137,24 @@ export async function callModel(
   }
   const args = Array.isArray(call.args) ? call.args : [];
   const kwargs = call.kwargs ?? {};
-  if (method === 'onchange') {
-    // No onchange recomputation yet: Odoo's base onchange with no handler also
-    // returns an empty result. Gap: docs/diff/web-write.md.
-    return {};
-  }
-  if (WRITE_METHODS.has(method)) {
-    if (descriptor.writes === undefined) {
-      throw new BadRequestException(
-        `${model}.${method} writes data; ${model} is read-only in the rewrite model API`,
-      );
-    }
-    if (!SERVED_WRITE_METHODS.has(method)) {
-      throw new BadRequestException(
-        `${model}.${method} is not served by the rewrite model API; write methods: ${[...SERVED_WRITE_METHODS].join(', ')}`,
-      );
-    }
-    switch (method) {
-      case 'create':
-        return await create(prisma, descriptor, args[0], sessionUserId);
-      case 'write':
-        return await write(prisma, descriptor, args[0], args[1], sessionUserId);
-      case 'unlink':
-      case 'web_unlink':
-        return await unlink(prisma, descriptor, args[0], sessionUserId);
-      case 'name_create':
-        return await nameCreate(prisma, descriptor, args[0], sessionUserId);
-      case 'web_save':
-        return await webSave(
-          prisma,
-          descriptor,
-          args[0],
-          args[1],
-          kwargs.specification ?? args[2],
-          sessionUserId,
-        );
-      default:
-        throw new BadRequestException(`${model}.${method} is not served by the rewrite model API`);
-    }
+  if (method === 'onchange' || WRITE_METHODS.has(method)) {
+    return await dispatchWrite(prisma, descriptor, model, method, args, kwargs, sessionUserId);
   }
   try {
-    if (model === 'res.users' && method === 'has_group') {
+    if (model === 'res.users' && (method === 'has_group' || method === 'has_groups')) {
       // Odoo rejects reading another user's groups: the session user wins.
-      return await hasGroup(prisma, sessionUserId ?? args[0], args[1]);
+      const groupArg =
+        args.length >= 2
+          ? args[1]
+          : args.length === 1
+            ? args[0]
+            : (kwargs.group_ext_id ?? kwargs.ext_id ?? kwargs.group ?? kwargs.groups ?? null);
+      const userId = sessionUserId ?? (args.length >= 2 ? args[0] : undefined);
+      if (method === 'has_groups') return await hasGroups(prisma, userId, groupArg);
+      return await hasGroup(prisma, userId, groupArg);
+    }
+    if (model === 'res.users' && method === 'context_get') {
+      return await userContextGet(prisma, sessionUserId);
     }
     if (model === 'res.currency' && method === 'get_all_currencies') {
       return await allCurrencies(prisma);
@@ -243,21 +203,12 @@ export async function callModel(
       // res_users.py action_get: the user menu's preferences action.
       return await loadAction(prisma, 'base.action_res_users_my');
     }
-    if (method === 'get_formview_id') {
-      // No addon overrides it in the rewrite scope (ir_ui_view.py returns False).
-      return false;
-    }
-    if (method === 'get_record_default_action') {
-      const ids = toIdList(args[0]);
-      return {
-        type: 'ir.actions.act_window',
-        res_model: model,
-        views: [[false, 'form']],
-        target: 'current',
-        res_id: ids.length > 0 ? Number(ids[0]) : false,
-        context: isRecord(kwargs.context) ? kwargs.context : {},
-      };
-    }
+    if (method === 'get_formview_id') return getFormviewId();
+    if (method === 'get_metadata') return getMetadata(args);
+    if (method === 'check_access_rights') return checkAccessRights();
+    if (method === 'name_get') return await nameGet(prisma, descriptor, args);
+    if (method === 'default_get') return await defaultGet(prisma, args, descriptor);
+    if (method === 'get_record_default_action') return getRecordDefaultAction(model, args, kwargs);
     switch (method) {
       case 'fields_get':
         return fieldsGet(

@@ -138,10 +138,31 @@ describe('write validation', () => {
     ).rejects.toThrow(message);
   });
 
-  test('x2many values are a 400: not supported yet', async () => {
+  test('empty x2many command list is accepted as a no-op', async () => {
+    let called = false;
+    const prisma = writePrisma({
+      item: {
+        updateMany: async () => {
+          called = true;
+          return { count: 1 };
+        },
+      },
+    });
+    // empty command list: nothing to apply, no relation side effects
+    await expect(write(prisma, itemModel, [3], { line_ids: [] }, sessionUser)).resolves.toBe(true);
+    expect(called).toBe(false);
+  });
+
+  test('x2many command values are validated and rejected when they need relation metadata', async () => {
     await expect(
-      write(writePrisma(), itemModel, [3], { line_ids: [] }, sessionUser),
-    ).rejects.toThrow('x2many values are not supported yet');
+      write(writePrisma(), itemModel, [3], { line_ids: [[4, 1, 0]] }, sessionUser),
+    ).rejects.toThrow('requires relation-table metadata');
+  });
+
+  test('malformed x2many command is a 400', async () => {
+    await expect(
+      write(writePrisma(), itemModel, [3], { line_ids: [[9, 0, 0]] }, sessionUser),
+    ).rejects.toThrow('unknown x2many command opcode 9');
   });
 
   test('a required field must be present on create', async () => {

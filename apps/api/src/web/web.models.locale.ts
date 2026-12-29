@@ -6,6 +6,8 @@ import { decimalPlacesOf, formatDate } from './web.records';
 
 import type { ModelDescriptor } from './web.models';
 import type { OrmRecord } from './web.types';
+import { currencyWrites } from './web.writes.currency';
+import { languageWrites } from './web.writes.language';
 
 /** Every currency with its latest rate, as res.currency reads compute them. */
 export async function currencyRecords(
@@ -62,6 +64,7 @@ export async function currencyRecords(
 export const currencyModel: ModelDescriptor = {
   model: 'res.currency',
   order: 'active desc, name',
+  writes: currencyWrites,
   fields: {
     id: { type: 'integer', string: 'ID' },
     name: { type: 'char', string: 'Currency', required: true },
@@ -93,6 +96,7 @@ export const currencyModel: ModelDescriptor = {
 export const languageModel: ModelDescriptor = {
   model: 'res.lang',
   order: 'name',
+  writes: languageWrites,
   fields: {
     id: { type: 'integer', string: 'ID' },
     name: { type: 'char', string: 'Name', required: true },

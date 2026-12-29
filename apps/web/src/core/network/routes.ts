@@ -17,27 +17,63 @@ function queryOf(call: RpcCall): Record<string, string> | undefined {
  * its calls stay on the legacy JSON-RPC transport during the migration.
  */
 export const ROUTED_MODELS: readonly string[] = [
-  'ir.actions.actions',
+  'account.account',
+  'account.analytic.account',
+  'account.journal',
+  'account.move',
+  'account.move.line',
+  'account.tax',
+  'clearing.label',
+  'crm.lead',
+  'hr.department',
+  'hr.employee',
+  'hr.job',
   'ir.actions.act_window',
+  'ir.actions.actions',
   'ir.actions.client',
   'ir.attachment',
   'ir.model',
+  'ir.module.module',
   'ir.ui.menu',
   'ir.ui.view',
+  'mail.alias',
+  'mail.template',
+  'product.category',
+  'product.pricelist',
+  'product.product',
+  'product.template',
+  'project.project',
+  'project.task',
+  'purchase.order',
   'res.company',
   'res.currency',
   'res.groups',
   'res.lang',
   'res.partner',
+  'res.partner.bank',
+  'res.partner.industry',
   'res.users',
+  'resource.calendar',
+  'sale.order',
+  'stock.picking',
+  'uom.uom',
 ];
 
 /**
- * The models whose descriptor has a write surface (apps/api/src/web/web.models.ts):
- * the generic write methods are routed only for these. A write on any other
- * model stays on the legacy JSON-RPC transport during the migration.
+ * Models with a write surface in the rewrite API (web.models descriptors).
+ * The API still enforces per-model support; this keeps the frontend explicit.
  */
-export const WRITABLE_MODELS: readonly string[] = ['res.partner'];
+export const WRITABLE_MODELS: readonly string[] = [
+  'clearing.label',
+  'product.template',
+  'res.company',
+  'res.currency',
+  'res.groups',
+  'res.lang',
+  'res.partner',
+  'res.partner.bank',
+  'res.partner.industry',
+];
 
 /** The write methods of the generic surface (apps/api/src/web/web.orm.ts). */
 export const ROUTED_WRITE_METHODS: readonly string[] = [
@@ -47,10 +83,19 @@ export const ROUTED_WRITE_METHODS: readonly string[] = [
   'web_unlink',
   'name_create',
   'web_save',
+  'copy',
+  'onchange',
+  'action_archive',
+  'action_unarchive',
+  'toggle_active',
 ];
 
 /** The read methods of the generic surface (apps/api/src/web/web.orm.ts). */
 export const ROUTED_METHODS: readonly string[] = [
+  'default_get',
+  'name_get',
+  'check_access_rights',
+  'get_metadata',
   'read',
   'search',
   'search_read',
@@ -86,7 +131,7 @@ function isModelRead(call: RpcCall): boolean {
   );
 }
 
-/** onchange: the form view's recompute, answered for every allow-listed model. */
+/** onchange: form recompute answered for every allow-listed model (res.partner handlers, safe echo elsewhere). */
 function isModelOnchange(call: RpcCall): boolean {
   return (
     call.model !== undefined && call.method === 'onchange' && ROUTED_MODELS.includes(call.model)
@@ -188,6 +233,14 @@ export const routes: readonly ApiRoute[] = [
     request: modelCall,
   },
   {
+    match: { model: 'res.users', method: 'has_groups' },
+    request: modelCall,
+  },
+  {
+    match: { model: 'res.users', method: 'context_get' },
+    request: modelCall,
+  },
+  {
     // translation.js lists installed languages.
     match: { model: 'res.lang', method: 'get_installed' },
     request: modelCall,
@@ -219,14 +272,12 @@ export const routes: readonly ApiRoute[] = [
     request: modelCall,
   },
   {
-    // The form view's onchange recompute: the API answers it for every
-    // allow-listed model (an empty result until handlers are ported).
+    // The form view's onchange recompute: answered for allow-listed models.
     test: isModelOnchange,
     request: modelCall,
   },
   {
-    // The generic write surface: create/write/unlink/web_unlink/name_create/
-    // web_save on the models whose descriptor has a write mapping.
+    // The generic write surface: create/write/unlink/web_unlink/name_create/web_save/copy/toggle etc.
     test: isModelWrite,
     request: modelCall,
   },

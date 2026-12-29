@@ -4,6 +4,7 @@ import { resolveTranslatedText } from '../common/translated-text';
 
 import type { ModelDescriptor } from './web.models';
 import type { OrmRecord } from './web.types';
+import { companyWrites } from './web.writes.company';
 
 /** Every company row with the relations the webclient's company switcher reads. */
 export async function companyRecords(
@@ -57,6 +58,7 @@ export async function companyRecords(
 export const companyModel: ModelDescriptor = {
   model: 'res.company',
   order: 'sequence, name',
+  writes: companyWrites,
   fields: {
     id: { type: 'integer', string: 'ID' },
     name: { type: 'char', string: 'Company Name', required: true },

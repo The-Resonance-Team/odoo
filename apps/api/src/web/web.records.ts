@@ -6,6 +6,11 @@ export function formatDate(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
 
+/** Odoo's datetime wire format: 'YYYY-MM-DD HH:MM:SS' in UTC. */
+export function formatDatetime(date: Date): string {
+  return date.toISOString().slice(0, 19).replace('T', ' ');
+}
+
 export function decimalPlacesOf(rounding: unknown): number {
   const value = rounding === null || rounding === undefined ? 0.01 : Number(rounding);
   return value > 0 && value < 1 ? Math.ceil(Math.log10(1 / value)) : 0;

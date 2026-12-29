@@ -23,10 +23,12 @@ export type { WritePolicy } from './web.writes.policy';
 /** A Prisma client or transaction client, addressed by delegate name. */
 export type WriteClient = Record<string, unknown>;
 
-/** Who may write a model: any internal user, an admin, or a system user. */
-export type WritePolicy = 'internal' | 'admin' | 'system';
-
-/** One Odoo model's column maps, declarative x2many relations and stored-compute hooks. */export interface ModelWrites {
+/**
+ * The write surface of one Odoo model: the Odoo field to Prisma column maps,
+ * the declarative x2many relations, and the hooks that keep stored computed
+ * columns in sync.
+ */
+export interface ModelWrites {
   /** The Prisma delegate name, e.g. 'partner'. */
   readonly prismaModel: string;
   /** Odoo scalar field -> Prisma scalar column. */
@@ -63,11 +65,7 @@ export type WritePolicy = 'internal' | 'admin' | 'system';
     values: Record<string, unknown>,
   ) => Promise<void>;
   /** Maintains the stored computes of written records, in their transaction. */
-  readonly afterWrite?: (
-    tx: WriteClient,
-    ids: readonly bigint[],
-    values?: Record<string, unknown>,
-  ) => Promise<void>;
+  readonly afterWrite?: (tx: WriteClient, ids: readonly bigint[]) => Promise<void>;
   /** The group the writer needs; defaults to any authenticated non-public user. */
   readonly policy?: WritePolicy;
 }
@@ -115,6 +113,44 @@ function prismaOver(tx: WriteClient): PrismaService {
   return { client: tx } as unknown as PrismaService;
 }
 
+async function createIn(
+  tx: WriteClient,
+  descriptor: ModelDescriptor,
+  writes: ModelWrites,
+  values: unknown,
+  sessionUserId?: bigint,
+): Promise<bigint> {
+  const raw = createValues(values);
+  checkRequired(descriptor, raw);
+  const { data, relations } = splitWriteValues(descriptor, writes, raw);
+  const dynamic = writes.defaultValues
+    ? await writes.defaultValues(tx, raw, 'create', sessionUserId)
+    : {};
+  const row = await delegateOf(tx, writes).create({
+    data: { ...writes.defaults, ...dynamic, ...data },
+    select: { id: true },
+  });
+  if (writes.afterCreate !== undefined) await writes.afterCreate(tx, row.id, raw);
+  await applyWriteRelations(tx, [row.id], descriptor.model, relations);
+  return row.id;
+}
+
+async function writeIn(
+  tx: WriteClient,
+  descriptor: ModelDescriptor,
+  writes: ModelWrites,
+  ids: readonly bigint[],
+  values: unknown,
+): Promise<void> {
+  const raw = recordValues(values);
+  const { data, relations } = splitWriteValues(descriptor, writes, raw);
+  const derived = writes.beforeWrite !== undefined ? await writes.beforeWrite(tx, ids, raw) : {};
+  const updateData = { ...data, ...derived };
+  const hasData = Object.keys(updateData).length > 0;
+  if (!hasData && relations.length === 0) return;
+  if (hasData)
+    await delegateOf(tx, writes).updateMany({ where: { id: { in: [...ids] } }, data: updateData });
+  if (writes.afterWrite !== undefined) await writes.afterWrite(tx, ids, raw);
   await applyWriteRelations(tx, ids, descriptor.model, relations);
 }
 

@@ -1,3 +1,6 @@
+import { formatDate, formatDatetime } from './web.records';
+import { parseOdooDateValue } from './web.writes.dates';
+
 import type { ModelDescriptor } from './web.models';
 import type { ModelWrites } from './web.writes';
 
@@ -26,6 +29,11 @@ export function copyValues(
       if (typeof value === 'number' && Number.isInteger(value)) values[name] = value;
     } else if (field.type === 'float' || field.type === 'monetary') {
       if (typeof value === 'number' && Number.isFinite(value)) values[name] = value;
+    } else if (field.type === 'date' || field.type === 'datetime') {
+      const parsed = parseOdooDateValue(value, descriptor.model, name, field.type);
+      if (parsed !== null) {
+        values[name] = field.type === 'date' ? formatDate(parsed) : formatDatetime(parsed);
+      }
     } else if (
       field.type === 'char' ||
       field.type === 'text' ||
@@ -33,8 +41,6 @@ export function copyValues(
       field.type === 'selection'
     ) {
       if (typeof value === 'string') values[name] = value;
-    } else {
-      // float/date/datetime etc. are not writable by writeData today; skip.
     }
   }
   for (const [name, value] of Object.entries(defaults)) {

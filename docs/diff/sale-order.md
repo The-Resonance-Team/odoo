@@ -95,6 +95,48 @@ access rights are not modelled; and the refund search mentioned in
 `_get_invoiced`'s comment is limited to the order line invoice links, like the
 code itself.
 
+## Web write surface: `sale.order` header + `order_line`
+
+`apps/api/src/web/web.writes.sale-order.ts` and
+`apps/api/src/web/web.writes.sale-order.totals.ts` serve the `sale.order` write
+surface through the generic engine (`web.writes.ts`), with `order_line` declared
+as a `One2ManyWrites` relation over `SaleOrderLine.orderId` and a minimal
+`sale.order.line` read descriptor (`web.models.sale-order-line.ts`). See also
+[Web write surface](web-write.md). Status: **verified by fake-delegate unit
+tests** (`apps/api/src/web/web.writes.sale-order*.spec.ts`), not a differential
+against a running Odoo 20.
+
+- **Line totals** (`sale_order_line.py:1079-1089`, `_compute_amount`): on any
+  header create/write and after any `order_line` command list,
+  `syncSaleOrderTotals` builds one `@odoo/pkg-tax` base line per
+  `SaleOrderLine` from `price_unit`, `product_uom_qty`, `discount`,
+  `document_tax_mode` and `SaleOrderLineTax -> AccountTax`, then calls
+  `computeSaleLineAmount` to store `price_subtotal`, `price_total` and
+  `price_tax = price_total - price_subtotal`.
+- **Order totals** (`sale_order.py:722-723` `_get_priced_lines`, `726-741`
+  `_compute_amounts`): `computeSaleOrderAmounts` sums the non-display lines
+  through the pkg-tax summary and stores `amount_untaxed`, `amount_tax` and
+  `amount_total` on `SaleOrder`. `_compute_tax_totals` (`sale_order.py:1182-1194`)
+  is the same summary and is not projected as a `tax_totals` field here.
+  `_amount_by_group` does not exist in the pinned Odoo 20 source.
+- **Exact tax limits (intentional)**: only `AccountTax.amountType = 'percent'`
+  rows joined through `SaleOrderLineTax` are supplied; `fixed`, `division`,
+  `code` and `group` taxes are skipped rather than guessed. Fiscal positions,
+  repartition lines, rate versions, cash rounding, early-payment discounts
+  (`sale_order.py:743-780`), global discounts, down payments, combo items and
+  multi-currency conversion are not modelled (`rate: 1`, document currency
+  only). `company.taxCalculationRoundingMethod` has no column in the schema,
+  so `'round_per_line'` is used; currency rounding/decimal places come from
+  `Company.currency` with a `0.01` / `2` fallback. Tax groups come from
+  `AccountTaxGroup` (`name`, `sequence`, `preceding_subtotal`,
+  `pos_receipt_label`), with a synthetic group when a tax has no group row.
+  `document_tax_mode` is stored on `SaleOrder` (NOT NULL, defaulted to
+  `'tax_excluded'` on create); there is no company tax-mode column to derive
+  Odoo's `_compute_document_tax_mode` from.
+- **Unknown**: differential amounts against a live Odoo 20 for multi-currency,
+  cash rounding, `round_globally`, tax groups with preceding subtotals and
+  locale-specific rounding; the ORM recompute dependency graph
+  (`@api.depends`) is replaced by the synchronous transaction hooks.
 ## Intentional differences
 
 - Odoo's empty recordset (`False`) is `null` for many2one-like values, and

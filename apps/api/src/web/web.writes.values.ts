@@ -1,5 +1,6 @@
 import { BadRequestException } from '@nestjs/common';
 
+import { parseOdooDateValue } from './web.writes.dates';
 import { describeX2ManyCommand, isNoOpX2ManyCommands, parseX2ManyCommands } from './web.x2many';
 
 import type { FieldMap } from './web.fields';
@@ -81,6 +82,9 @@ function scalarValue(
       }
       return value;
     }
+    case 'date':
+    case 'datetime':
+      return parseOdooDateValue(value, model, name, field.type);
     default:
       throw new BadRequestException(`${label}: ${field.type} values are not supported yet`);
   }
@@ -279,7 +283,8 @@ export function sanitizeOnchangeValues(
       const id = many2oneValue(descriptor.model, name, value);
       out[name] = id === null ? false : Number(id);
     } else {
-      out[name] = scalarValue(descriptor.model, name, field, value);
+      const checked = scalarValue(descriptor.model, name, field, value);
+      out[name] = checked === null ? false : checked instanceof Date ? value : checked;
     }
   }
   return out;

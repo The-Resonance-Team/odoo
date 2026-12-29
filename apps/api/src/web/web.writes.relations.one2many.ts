@@ -30,14 +30,19 @@ export async function applyOne2ManyCommands(
 
   const link = (ids: readonly bigint[], parentId: bigint) =>
     target.updateMany({ where: { id: { in: [...ids] } }, data: { [inverse]: parentId } });
-  const clearCurrent = (keep: readonly bigint[] = []) =>
-    target.updateMany({
-      where: {
-        [inverse]: { in: [...parentIds] },
-        ...(keep.length > 0 ? { id: { notIn: [...keep] } } : {}),
-      },
-      data: { [inverse]: null },
-    });
+  const unlinkRows = (ids: readonly bigint[]) =>
+    relation.onDeleteCascade === true
+      ? target.deleteMany({ where: { id: { in: [...ids] } } })
+      : target.updateMany({ where: { id: { in: [...ids] } }, data: { [inverse]: null } });
+  const clearCurrent = (keep: readonly bigint[] = []) => {
+    const where = {
+      [inverse]: { in: [...parentIds] },
+      ...(keep.length > 0 ? { id: { notIn: [...keep] } } : {}),
+    };
+    return relation.onDeleteCascade === true
+      ? target.deleteMany({ where })
+      : target.updateMany({ where, data: { [inverse]: null } });
+  };
 
   const applyOne = async (command: X2ManyCommand): Promise<void> => {
     switch (command.type) {
@@ -65,13 +70,9 @@ export async function applyOne2ManyCommands(
         await target.deleteMany({ where: { id: { in: [BigInt(command.id)] } } });
         break;
       }
-      case 'unlink': {
-        await target.updateMany({
-          where: { id: BigInt(command.id) },
-          data: { [inverse]: null },
-        });
+      case 'unlink':
+        await unlinkRows([BigInt(command.id)]);
         break;
-      }
       case 'link': {
         const id = BigInt(command.id);
         for (const parentId of parentIds) {
@@ -101,4 +102,5 @@ export async function applyOne2ManyCommands(
     }
   };
   await commands.reduce((step, command) => step.then(() => applyOne(command)), Promise.resolve());
+  if (relation.afterCommands !== undefined) await relation.afterCommands(tx, parentIds);
 }

@@ -1274,3 +1274,18 @@ this is a documented response-translation gap, not Odoo error-response parity.
 - Odoo's language negotiation for `translate=True` fields in `default_get`,
   `create` and `write` with a non-English session `lang` context; the
   rewrite always uses `en_US`.
+
+## Persisted sales-line editability read metadata (wave 97)
+
+The [sales ledger](sale-order.md#persisted-sales-line-editability-reads-wave-97)
+records source, conversions, validation, permanent red/green tests and limits.
+`product_updatable` and `product_uom_readonly` are readonly Boolean metadata
+and persisted-line read projections, not new write authority. Parent commands,
+creation paths and direct line DML cannot write them; defaults/onchange do not
+compute unsaved-line authority. The private product decision is shared with
+Wave 96 without changing its checks, errors or same-product lock behavior.
+Only line `read`/`search_read`/`web_read`/`web_search_read` project the flags;
+a parent nested `order_line` specification still returns ids. No write executor,
+session policy, schema, workflow, frontend or other model changes are included.
+Coordinator-owned Wave 97 PostgreSQL/HTTP proof is pending; completed Wave
+94/95/96 evidence and assertions remain unchanged.

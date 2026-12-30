@@ -4,6 +4,12 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+Wave 97: [persisted sales-line editability reads](sale-order.md#persisted-sales-line-editability-reads-wave-97)
+adds readonly Boolean line flags to the four supported read dispatchers, shares
+the Wave 96 decision, and preserves the parent nested-id limitation and write
+boundary. Permanent dispatch tests use doubles; coordinator PostgreSQL/HTTP
+verification is pending. Completed Wave 94/95/96 evidence remains complete.
+
 Wave 96: [sales line product-change safety](sale-order.md#sales-line-product-change-safety-wave-96)
 adds the stored/current-owner changed-product check before locked-field refusal,
 with permanent real-dispatch red/green evidence, strict data-validation limits

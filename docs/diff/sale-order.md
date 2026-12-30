@@ -686,6 +686,90 @@ logs/PID files. No browser, live-Odoo differential, full ACL/company policy,
 lock/unlock authorization, product onchange/repricing/UoM/taxes, quantity
 tracking, workflow or concurrent-owner/isolation parity is established.
 
+## Persisted sales-line editability reads (wave 97)
+
+**Source inspected, not live-Odoo differential proof**: the clean local Odoo 20
+reference at `67611077d3eee3553491e6e6a8afe5d538dbeb7b` defines the two
+Boolean computes at `addons/sale/models/sale_order_line.py:402-405`,
+implements them at `:1688-1706`, and stores line state as related to
+`order_id.state` at `:68-70`.
+
+`sale.order.line` now exposes readonly Boolean `product_updatable` and
+`product_uom_readonly` through actual `read`, `search_read`,
+`web_read` and `web_search_read` dispatch. Product updatability is false
+for a stored down payment, a cancelled current owner, or a sale owner with a
+true lock or strictly positive stored invoiced/delivered quantity. UoM readonly
+is true only for persisted lines whose current owner is sale/cancel; draft/sent
+are false. Product presence, display type, invoice links, stale stored line
+state, outer requested parents and caller flags do not supply this authority.
+
+The descriptor loads current owner state/lock with each stored line read.
+Projection-local getters use that load's snapshot, with no cache, stored fake
+field or schema column. They prevent new validation from changing unrelated
+selected-field reads. All-fields reads serialize the computed Booleans too.
+The private `web.sale-editability.ts` decision and fact conversions have two
+real consumers: the existing Wave 96 guard and this descriptor. The guard keeps
+its validation/query sequence, same-product early return after validation,
+changed-product refusal, protected-field presence rule and error precedence.
+
+**Explicit data boundary**: product reads validate the down-payment Boolean,
+both quantities, and current owner state/lock even if one blocking condition
+already holds. SQL-null flags map to false; SQL-null/False quantities map to
+zero. Finite numeric text (including the existing Decimal string conversion)
+is accepted; whitespace-only, non-finite, missing, true, array and nonnumeric
+values fail with 400. Missing/non-Boolean flags and missing/null/unknown owner
+state also fail. UoM reads validate only current owner state, not unrelated
+quantity/down-payment/lock values. Neither flag introduces product-FK validation
+on reads; Wave 96's existing product/owner-FK write checks remain unchanged.
+These corrupt-data cases use doubles, not weakened database constraints, and
+are intentional stricter validation rather than Odoo corruption parity.
+
+Field selection preserves other values, record order and existing many2one
+pairs. A parent `sale.order` nested `order_line` specification still returns
+ids, **not expanded line records**: `projectSpecification` expands only
+many2one pairs. The two flags are supported on line dispatch, not that unsupported
+parent projection. Direct line DML stays read-only; parent UPDATE/CREATE,
+`create` and empty-id `web_save` cannot write either field. Defaults return
+type-default false, not an unsaved-line compute; onchange cannot echo authority.
+No generic dispatcher, session/read policy, ACL/company, frontend, repricing,
+onchange compute, state/lock workflow or purchase/account/partner behavior changes.
+
+**Permanent real-dispatch/unit-double evidence**:
+`web.reads.sale-editability{,.data}.spec.ts` was added before implementation.
+The corrected exact-base rerun is **20 pass / 1,013 behavioral fail across 1,033
+cases**, with no setup/type failure counted. The first run had **19 pass /
+1,014 fail**: one additional failure was a test's wrong parent search-order
+expectation; its correction preserves the existing order. The read fixture was
+also corrected to follow committed double state after transactions rather than
+holding old arrays. The feature expectations were not weakened. Green is
+**1,033/1,033**; coverage includes the 900-case state/lock/down-payment/quantity
+matrix, all four read methods, readonly metadata and single-field selection,
+wire Booleans, invoice-link independence, stale state, productless/display lines,
+multiple owners, nested-id limitation, write refusals, defaults/onchange and
+projection-local corrupt-data handling. Fresh dispatch reads follow persisted
+header rename/product clearing and an inverse move into a locked sale owner;
+there is no invented generic header state/lock write. Wave 94/95/96 assertions
+are unchanged. Source inspection and doubles are not PostgreSQL, HTTP, browser,
+live-Odoo or concurrency proof.
+
+**Worker gates** all exited **0**, in order: `bun fmt`, root `bun run lint`,
+root `bun run check` (628/628 tasks, 627 cached; fresh API check: 2,404 files),
+API tests (3,168/3,168; 5,668 expects; 139 files), web tests (89/89;
+1,043 expects; 12 files), and root `bun run format:check` (12,108 files).
+The non-fatal remote-cache HTTP 402 does not prove cache availability. Final
+focused feature tests pass 1,033/1,033 with 1,262 expects; sales/purchase/account/
+shared-relation cross-path checks pass 2,517/2,517 with 4,390 expects across
+37 files. Dependency boundaries pass with no violations across 10,640 modules
+and 22,982 dependencies. An earlier lint run found two new test loop warnings;
+they were fixed without suppressions before the successful full ordered rerun.
+
+**Coordinator-owned Wave 97 PostgreSQL/HTTP verification: pending.** The
+independent exact-merged-base baseline is 4 projection controls passing and 10
+feature failures across 14 PostgreSQL dispatch cases; the worker did not edit
+its scripts, expectations or logs. Completed Wave 94/95/96 evidence above stays
+complete. Worker gate details and logs are recorded in the delivery report at
+`/tmp/opencode/w97-sale-editability-report.md`.
+
 ## Intentional differences
 
 - Odoo's empty recordset (`False`) is `null` for many2one-like values, and

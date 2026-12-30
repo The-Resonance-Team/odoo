@@ -61,6 +61,7 @@ export const saleOrderModel: ModelDescriptor = {
         incotermRel: { select: { id: true, name: true } },
         incotermLocation: true,
         invoiceStatus: true,
+        invoicingClosed: true,
         invoiceOverages: true,
         amountUntaxed: true,
         amountTax: true,
@@ -130,6 +131,7 @@ export const saleOrderModel: ModelDescriptor = {
             }
             return row.invoiceOverages === true;
           },
+          invoicing_closed: row.invoicingClosed === true,
           invoice_status: row.invoiceStatus ?? false,
           amount_untaxed: toNumber(row.amountUntaxed),
           amount_tax: toNumber(row.amountTax),

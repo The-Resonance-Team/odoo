@@ -1640,3 +1640,56 @@ All 21 local checks passed, including 32 focused tests, 81 sales tests,
 tests, 3,373 API tests and 89 web tests. The workspace test run completed
 all 628 tasks despite remote cache warnings. Live Odoo, browser behavior
 and automatic refresh of stored quantities remain unverified.
+
+## Manual invoicing (Wave 106)
+
+**Partially ported.** Odoo 20
+`sale_order.py:98–102,367–373,865–917,1764–1787` and
+`addons/sale/tests/test_sale_order.py:921–989` define the flag, stored status,
+order aggregation and actions. Close rejects the whole selection if any state
+is outside `sale`, listing invalid names in request order. Locked orders are
+eligible. Close sets `invoiced` and can repair a stale status on repeat.
+Reopen clears only true flags, even outside `sale`, and leaves state and lock
+unchanged. Non-sale orders reopen to `no`.
+
+Reopen uses `computeSaleOrderInvoiceStatus` on stored line selections. An unset
+selection groups as `false`: it prevents all-invoiced and upselling results
+and does not count as `no` for the special-line check. Display and down-payment
+lines are excluded. The order's current company supplies the discount product
+(even two absent IDs compare equal); missing delivery and loyalty sidecars mean
+ordinary lines. See `sale_order_line.py:53–62,338–345,1438–1446` and the
+`addons/delivery` and `addons/sale_loyalty` overrides in `models/sale_order_line.py`
+at 16–17 and 28–31,67–68 respectively. This uses the public delivery and loyalty
+hooks. Other addon overrides remain unknown.
+
+The web API returns the stored status and a readonly `invoicing_closed` (null
+reads as false). Ordinary saves do not schedule status updates. These actions
+leave lines, quantities and totals untouched. There is no ORM dependency
+invalidation or deferred recompute, so stale inputs can produce stale results.
+Evidence: `packages/addon-sale/tests/order-invoice-status.test.ts` and
+`apps/api/src/web/web.sale-invoicing*.spec.ts`. See [write limits](web-write.md#sale-invoicing-actions-wave-106).
+
+### Independent Wave 106 verification (2026-12-31)
+
+At Odoo `67611077d3eee3553491e6e6a8afe5d538dbeb7b`, the action and status
+methods ran on record doubles in 638 scenarios. The 1,348 steps produced
+1,238 note bodies and 50 expected errors. The existing status calculation
+matched all 2,019 comparisons. Treating an unset selection as `no` changed
+34 results. Before the change the public type rejected `false`, both actions
+were unavailable, and 55 PostgreSQL controls passed without creating notes.
+
+The local company has no discount product. Replaying the source with local
+product and discount values preserved all 628 steps in the 278 selected
+scenarios. Both PostgreSQL and HTTP passed the same 55 cases, including those
+steps in 172 action calls. Each run matched 518 transition notes and 50
+expected refusals. The readback controls added 12 notes. Each run removed
+all 530 notes, 293 orders, 969 lines and the other captured fixtures.
+See [access and concurrency checks](web-write.md#sale-invoicing-actions-wave-106).
+
+Across 29 PostgreSQL suites, 12,276 of 12,380 executions passed. Each of the
+104 older failures had a passing replacement: eight for nested line reads,
+88 for ordering and limits, and eight for delivered quantities. All 30
+PostgreSQL and HTTP cleanup checks passed. All 25 local checks passed,
+including 3,412 API tests, 89 web tests and 628 workspace test tasks. The
+remote cache returned HTTP 402; all 628 test tasks ran uncached. Live Odoo,
+browser behavior and automatic status refresh remain unverified.

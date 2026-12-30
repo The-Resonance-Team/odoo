@@ -1,8 +1,8 @@
-import { BadRequestException } from '@nestjs/common';
 import { PrismaService } from '@odoo/pkg-db';
 
 import { resolveTranslatedText } from '../common/translated-text';
 
+import { deliveryFraction, overageTemplateFields, saleOverage } from './web.sale-delivery';
 import { saleOrderLineFields } from './web.writes.sale-order';
 import {
   saleDownpayment,
@@ -19,13 +19,6 @@ import type { OrmRecord } from './web.types';
 function toNumber(value: unknown): number | false {
   if (value === null || value === undefined) return false;
   return Number(value);
-}
-
-function finiteDelivery(value: number): number {
-  if (!Number.isFinite(value)) {
-    throw new BadRequestException('sale.order.line: nonfinite delivery result');
-  }
-  return value;
 }
 
 /**
@@ -54,8 +47,7 @@ export const saleOrderLineModel: ModelDescriptor = {
             template: {
               select: {
                 name: true,
-                type: true,
-                productTemplateSale: { select: { invoicePolicy: true } },
+                ...overageTemplateFields,
               },
             },
           },
@@ -99,21 +91,10 @@ export const saleOrderLineModel: ModelDescriptor = {
           },
           qty_delivered_method: row.qtyDeliveredMethod ?? false,
           get qty_delivered_percent() {
-            const ordered = saleQuantity(row.productUomQty, 'sale.order.line');
-            if (ordered === 0) return 1;
-            return finiteDelivery(saleQuantity(row.qtyDelivered, 'sale.order.line') / ordered);
+            return deliveryFraction(row);
           },
           get qty_overage() {
-            const template = row.product?.template;
-            if (
-              template?.type !== 'service' ||
-              template.productTemplateSale?.invoicePolicy !== 'order'
-            ) {
-              return 0;
-            }
-            const delivered = saleQuantity(row.qtyDelivered, 'sale.order.line');
-            const ordered = saleQuantity(row.productUomQty, 'sale.order.line');
-            return Math.max(finiteDelivery(delivered - ordered), 0);
+            return saleOverage(row);
           },
           get qty_invoiced() {
             return saleQuantity(row.qtyInvoiced, 'sale.order.line');

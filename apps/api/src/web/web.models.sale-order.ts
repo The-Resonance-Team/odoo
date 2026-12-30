@@ -1,8 +1,10 @@
+import { BadRequestException } from '@nestjs/common';
 import { PrismaService } from '@odoo/pkg-db';
 
 import { resolveTranslatedText } from '../common/translated-text';
 
 import { formatDate, formatDatetime } from './web.records';
+import { overageTemplateFields, saleOverage } from './web.sale-delivery';
 import { saleOrderFields, saleOrderWrites } from './web.writes.sale-order';
 
 import type { ModelDescriptor } from './web.models';
@@ -59,6 +61,7 @@ export const saleOrderModel: ModelDescriptor = {
         incotermRel: { select: { id: true, name: true } },
         incotermLocation: true,
         invoiceStatus: true,
+        invoiceOverages: true,
         amountUntaxed: true,
         amountTax: true,
         amountTotal: true,
@@ -67,7 +70,12 @@ export const saleOrderModel: ModelDescriptor = {
         signedBy: true,
         signedOn: true,
         saleOrderLines: {
-          select: { id: true },
+          select: {
+            id: true,
+            productUomQty: true,
+            qtyDelivered: true,
+            product: { select: { template: { select: overageTemplateFields } } },
+          },
           orderBy: [{ sequence: 'asc' }, { id: 'asc' }],
         },
       },
@@ -112,6 +120,16 @@ export const saleOrderModel: ModelDescriptor = {
             ? [Number(row.incotermRel.id), resolveTranslatedText(row.incotermRel.name) ?? '']
             : false,
           incoterm_location: row.incotermLocation ?? false,
+          // Use the full relation before nested presentation limits or reordering.
+          get has_overages() {
+            return row.saleOrderLines.some((line) => saleOverage(line) !== 0);
+          },
+          get invoice_overages() {
+            if (row.invoiceOverages !== null && typeof row.invoiceOverages !== 'boolean') {
+              throw new BadRequestException('sale.order: invalid stored invoice_overages');
+            }
+            return row.invoiceOverages === true;
+          },
           invoice_status: row.invoiceStatus ?? false,
           amount_untaxed: toNumber(row.amountUntaxed),
           amount_tax: toNumber(row.amountTax),

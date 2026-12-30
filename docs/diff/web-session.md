@@ -66,6 +66,43 @@ Source: `odoo-old/addons/web/models/ir_http.py` (`session_info`),
   POSTs return Nest's default 201 rather than Odoo's 200. Exact-version semantics of current
   Context7 docs for `@nestjs/authentication` 1.0.0 remain UNKNOWN beyond the installed dist.
 
+### Coordinator runtime verification (2026-12-30)
+
+- With the integrated tree running against migrated local PostgreSQL, a real login
+  returned 200 and a session cookie. The same cookie reached `callModel` through all
+  four call_kw / call_button route variants (201, `true` for an empty write).
+  A contact created through the body route was updated through the URL route,
+  read back with its changed name, and deleted through the body route. Anonymous
+  reads remained available; anonymous writes, revoked-session writes after logout,
+  and a live-cookie cross-origin write each returned 403. Only the captured QA
+  contact was removed.
+- In real Chrome through `browse`, normal input completed logout and login and
+  returned to the navbar. A temporary stored contact action with minimal list/form
+  views still rendered only the navbar. The repeatable browser assertion
+  `wait_for({text: 'QA Contacts'})` timed out, so contact CRUD through the browser
+  is **not verified**.
+- Network capture showed successful session, action load, `get_views` and
+  `web_search_read` responses; the last contained the two pre-existing partner
+  records. Thus the deep link reached the action, view and stored-data read path.
+  Console capture repeatedly reported `Missing template: "web.ActionDialog.header"`.
+  Read-only inspection of the live template service returned null for both
+  `web.ActionDialog.header` and `web.ActionDialog`, while `web.Dialog` was present.
+- The unchanged frontend registration code in `apps/web/src/templates-registry.js`
+  sends every named `t-inherit` definition to `registerTemplateExtension`, including
+  `t-inherit-mode="primary"`. The copied definitions in
+  `apps/web/web/webclient/actions/action_dialog.xml` require named primary templates;
+  `apps/web/web/core/templates.js` keeps named templates and extensions separate.
+  This explains their missing registration and the repeated error-dialog failure.
+  The bounded console buffer contained only that repeated error, but the Vite
+  runtime log preserved the first failure: `Missing template: "web.ListCogMenu"`
+  in `ListController`. Its copied XML also defines a named inherited template
+  (`apps/web/web/views/list/list_cog_menu.xml`), which the same registration
+  branch misclassifies. This is the verified initial list-render blocker; other
+  browser-flow behavior after that blocker is removed remains **unknown**.
+- This is a separate frontend-track defect, not a claimed fix in wave 90. No file
+  under `apps/web/` was changed. The temporary action and its two views were removed;
+  no browser-created contact existed. Browser capture and the test tab were closed.
+
 ## Field differences
 
 - `registry_hash`: Odoo HMACs the registry sequence. The rewrite digests the latest change and size of the menu, action, view and role rows; the client keys its caches on it, so it must change when those rows do.

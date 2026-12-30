@@ -503,6 +503,36 @@ reproduction, HTTP regression and remaining limits in
 [Web session and login/logout](web-session.md), and the database smoke evidence
 and limits in [Account move behavior](account-move.md).
 
+## Coordinator PostgreSQL and HTTP smoke (wave 91)
+
+On 2026-12-30, the coordinator ran the same 42-case harness against the
+migrated local Docker PostgreSQL database with real Prisma delegates and
+`callModel`. On the pre-wave-91 tree, 18 cases passed and 24 failed because
+protected, null-state or mixed existing/missing batches were deleted. After
+the guards were integrated, all 42 cases passed:
+
+- Every declared sale/purchase state through both `unlink` and `web_unlink`.
+- Allowed parent deletion cascades its own lines and leaves an unrelated
+  captured order and its lines unchanged.
+- Protected and mixed allowed/protected batches leave all parents and lines
+  unchanged; null stored state and mixed existing/missing batches fail closed.
+- Duplicate valid ids, empty no-op lists and anonymous-write refusal.
+
+A second 42-case run used the actual API after a real local login, rotating
+across body and URL forms of both call_kw and call_button. All 42 passed:
+successful deletion/no-op requests returned 201, state/missing-record
+rejections returned 400, and anonymous requests returned 403 despite a forged
+context uid. The QA session was revoked afterward. The harness removed only
+its captured orders, verified that their lines were gone, and left the
+pre-existing company/currency/partner rows unchanged. The verification API
+was stopped afterward.
+
+Fixtures used direct database writes to arrange stored order states, not an
+implemented confirm/cancel workflow. Unknown states are covered by the
+fake-delegate specs, not this database run. This is real-database and HTTP
+smoke evidence, not an Odoo differential, browser-flow check or concurrency
+proof; concurrent state changes and line-level restrictions remain gaps.
+
 ## Verified against Odoo 20
 - Source-backed parent deletion guards on `sale.order` (`sale_order.py:1490-1499`)
   and `purchase.order` (`purchase_order.py:475-479`) run inside the generic

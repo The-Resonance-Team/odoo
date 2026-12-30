@@ -149,7 +149,10 @@ against a running Odoo 20.
   here. Evidence: `apps/api/src/web/web.writes.sale-order.unlink.spec.ts`
   (fake-delegate transactional `callModel` specs over both `unlink` and
   `web_unlink`, checking that rejected batches leave parents and lines
-  untouched); not a real-PostgreSQL cascade or concurrency check.
+  untouched). Those specs alone are not a real-PostgreSQL cascade or
+  concurrency check. A separate coordinator smoke run verified the state
+  matrix, batch rollback and own-line cascades with real PostgreSQL and HTTP;
+  see [wave 91 smoke evidence](web-write.md#coordinator-postgresql-and-http-smoke-wave-91).
 - **Unknown**: differential amounts against a live Odoo 20 for multi-currency,
   cash rounding, `round_globally`, tax groups with preceding subtotals and
   locale-specific rounding; the ORM recompute dependency graph

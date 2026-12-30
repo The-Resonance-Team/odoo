@@ -1354,4 +1354,13 @@ Odoo declares the fraction writable and its onchange updates delivered quantity
 editing to manual delivery on non-down-payment lines with nonzero ordered
 quantity (`addons/sale/views/sale_order_views.xml:797-823`). The rewrite has
 no such edit or onchange. It does not refresh stored methods or run delivery
-or invoice workflows. Independent PostgreSQL and HTTP verification is pending.
+or invoice workflows.
+
+[Independent Wave 101 verification](sale-order.md#independent-wave-101-verification-2026-12-31)
+passed 148 parent `web_save` cases on both PostgreSQL and HTTP. These
+included 48 line moves with UPDATE, LINK or SET and 16 late projection
+failures. Eight failures restored existing owners, lines and related links.
+Eight prevented creation of a new order. All 96 attempts to set the three
+fields via parent commands and all 20 direct line mutations were refused.
+Four additional quotient overflow cases on each transport rolled back the
+header change and line creation when the nested response failed.

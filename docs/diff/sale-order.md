@@ -1226,5 +1226,59 @@ addon resolution, selection validation or method recomputation here. Compare
 `apps/api/src/web/web.reads.sale-delivery.spec.ts` uses `callModel` and
 persistence doubles for direct and nested reads, field filtering, skipped
 rows and [save responses](web-write.md#delivery-progress-in-save-responses-wave-101).
-Independent PostgreSQL and HTTP verification is pending. Live Odoo, browser,
-workflow and access-rule behavior remain unverified.
+
+### Independent Wave 101 verification (2026-12-31)
+
+All seven files at `30f67b6a1b0378c10d6f9467afef6b9df8d2a67f` matched their
+reported hashes. Integration `3c565436d38a82e6e5a8e43e93b190e052078cb0` has
+the same tree on Wave 100 merge `4e030713f3a9584667c2daa8e62566673f72dbeb`.
+The pinned Odoo compute bodies produced all 68 expected numeric results on
+34 record doubles. This exercise excluded ORM conversion and rounding.
+
+| PostgreSQL dispatch | Wave 100 | Wave 101 |
+| --- | --- | --- |
+| Delivery progress baseline | 11/32 | 32/32 |
+| Delivery progress matrix | 179/1,135 | 1,135/1,135 |
+| Stored line facts | 24/24 and 1,027/1,027 | 24/24 and 1,027/1,027 |
+| Ordering and expansion | 23/23 and 946/946 | 23/23 and 946/946 |
+| Wave 98 nested reads | 16/16 and 927/1,023 | 16/16 and 927/1,023 |
+| Wave 97 editability | 14/14 and 1,631/1,639 | 14/14 and 1,631/1,639 |
+| Wave 96, 95 and 94 matrices | Previously verified | 1,935/1,935, 834/834 and 692/692 |
+| Other product, lock, destination and cross-path probes | Previously verified | 60/60 |
+
+Across 19 PostgreSQL suites, 9,296 of 9,400 executions passed. The 104
+historical failures remain in the count. Each had a passing replacement:
+88 Wave 98 order or limit refusals, eight `qty_delivered` refusals and eight
+Wave 97 expectations of raw ids. The historical scripts stayed unchanged.
+
+The same 1,135 cases passed in the same order over HTTP. They cover field
+subsets and complete records, signed and zero quantities, missing products
+and policies, extension codes, owner state and locks, changes between reads,
+224 nested limit cases, name search, unfolded groups and save responses.
+The four dataset routes handled 1,384 requests in 23 batches: 1,084 HTTP 201,
+160 HTTP 400 and 140 HTTP 403.
+
+A separate 175/175 checks passed on each transport. Finite operands produced
+an overflowing quotient, a positive overflowing difference or a negative
+overflowing difference. All 24 complete-record serialization checks and 48
+explicit field checks rejected overflow. Nested reads skipped 24 unexpanded
+values and refused 24 expanded ones. The other 55 cases checked finite
+fields, failed saves and unchanged rows. Four more HTTP batches handled 188
+requests: 72 HTTP 201, 100 HTTP 400 and 16 HTTP 403.
+
+All 47 fixture checks found zero captured residue. The API revoked 27 test
+sessions and refused 108 probes with logged-out cookies. Read-only checks
+found no remaining test sessions or prefixed orders or lines. Two older
+sessions remained. All 27 API processes exited and port 3000 was clear.
+
+The 51 focused tests passed. A fresh API type check covered 2,409 files.
+API tests passed 3,322/3,322 and web tests 89/89. Format, lint and package
+boundaries passed. Workspace checks used 628 cached results and workspace
+tests used 627 of 628. A remote cache request returned HTTP 402. The run
+completed.
+
+Local evidence under `/tmp/opencode/`: `w101-integration-proof.json`,
+`w101-delivery-source-check.log`, `w101-before-proof.json`,
+`wave101-integrated-gates.log`, `wave101-independent-proof.json`,
+`wave101-wave98-mapping.json` and `w101-overflow-proof.json`. Live Odoo,
+browser, full workflow, company access and concurrency remain unverified.

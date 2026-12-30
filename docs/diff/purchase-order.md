@@ -49,7 +49,7 @@ Odoo.
 | `_compute_document_tax_mode` | `543-551` | none | **Gap**: defaults the document tax mode from the company price-include setting; pkg-tax consumes `documentTaxMode` when the caller sets it. |
 | `_compute_date_calendar_start`, `_compute_display_name`, `_compute_receipt_reminder_email`, `_compute_incoterm_id`, `_compute_incoterm_location`, `_compute_show_comparison`, `_compute_show_receive_button`, `_compute_purchase_warning_text`, `_compute_duplicated_order_ids`, `_fetch_duplicate_orders`, `_compute_access_url` | `223-227`, `240-243`, `271-279`, `281-291`, `293-298`, `328-333`, `335-340`, `342-352`, `354-361`, `363-378`, `380-419` | none | **Out of scope**: calendar/display fields, receipt reminder mail, incoterm master data, comparison and receive-button UI, purchase warnings, duplicate-order detection (raw SQL) and portal access URL. |
 | `_check_order_line_company_id` | `207-221` | none | **Out of scope**: ORM constraint over product company branches. |
-| `create`, `write`, `copy`, `onchange`, `_unlink_if_cancelled`, `_must_delete_date_planned`, `onchange_date_planned`, `onchange_partner_id`, `_compute_tax_id` | `424-553` | `web.writes.purchase-order.ts` (generic engine) | **Partial**: header values and `order_line` commands 0-6, stored totals and generic `create`/`write`/`copy`/`unlink`/`web_save`/`default_get`/safe-echo `onchange` are served; see [Web write surface](#web-write-surface-purchaseorder-header--order_line). Sequence generation, approval checks, onchange handlers and the cancel-before-unlink guard are not ported. |
+| `create`, `write`, `copy`, `onchange`, `_unlink_if_cancelled`, `_must_delete_date_planned`, `onchange_date_planned`, `onchange_partner_id`, `_compute_tax_id` | `424-553` | `web.writes.purchase-order.ts` (generic engine) | **Partial**: header values and `order_line` commands 0-6, stored totals, generic `create`/`write`/`copy`/`unlink`/`web_save`/`default_get`/safe-echo `onchange`, and the `_unlink_if_cancelled` (`476-479`) stored-state guard are served; see [Web write surface](#web-write-surface-purchaseorder-header--order_line). Sequence generation, approval checks, onchange handlers and the cancellation workflow are not ported. |
 | `action_open_business_doc`, `_search_is_late`, `_get_domain_is_late`, `_get_report_base_filename` | `421-453`, `507-510` | none | **Out of scope**: actions, search domains and report naming. |
 | `message_post`, `_message_mail_after_hook`, `_notify_get_recipients_groups`, `_notify_by_email_prepare_rendering_context`, `_track_log_get_default_subtype`, `action_rfq_send`, `_send_reminder_mail`, `send_reminder_preview`, `_send_reminder_open_composer`, `_get_orders_to_remind` | `553-621`, `623-676`, `1128-1209` | none | **Out of scope**: mail thread, notifications, RFQ mail and reminders. |
 | `action_acknowledge`, `action_purchase_comparison`, `action_receive`, `_mark_rfqs_as_sent`, `button_approve`, `button_draft`, `button_confirm`, `button_cancel`, `button_lock`, `button_unlock`, `button_reset_date_order`, `_confirmation_error_message`, `_approval_allowed`, `_check_approval_allowed` | `678-768`, `1338-1351` | none | **Out of scope**: the order state machine, receipts and approval/authorization (#150). |
@@ -131,6 +131,28 @@ differential against a running Odoo 20.
   `pos_receipt_label`), with a synthetic group when a tax has no group row.
   `document_tax_mode` is stored on `PurchaseOrder` (NOT NULL, defaulted to
   `'tax_excluded'` on create); it is not writable through the header write.
+- **Parent deletion guard** (`purchase_order.py:475-479`, `_unlink_if_cancelled`):
+  `beforeUnlink: assertPurchaseOrderUnlinkable` (`web.writes.order-unlink.ts`)
+  reads each target's stored `state` inside the unlink transaction, before
+  `deleteMany`, and rejects the whole batch when any id is missing or its
+  state is not `cancel` (`draft`, `sent`, `to approve` and `purchase` are
+  refused). Odoo's message,
+  `"In order to delete a purchase order, you must cancel it first."`,
+  is returned as HTTP 400 `BadRequestException` with a
+  ` (purchase.order <id>)` suffix; a missing row returns 400
+  `"purchase.order record <id> not found"`. Empty id lists remain a no-op
+  and duplicate ids do not cause false rejection. Missing/null/unknown stored
+  state fails closed; Odoo's behavior for such rows is not verified here.
+  Create still defaults to `draft` and the cancellation workflow is not
+  available in the generic surface, so a stored cancelled fixture is required
+  for valid deletion. Evidence:
+  `apps/api/src/web/web.writes.purchase-order.unlink.spec.ts`
+  (fake-delegate transactional `callModel` specs over both `unlink` and
+  `web_unlink`, checking that rejected batches leave parents and lines
+  untouched). Those specs alone are not a real-PostgreSQL cascade or
+  concurrency check. A separate coordinator smoke run verified the state
+  matrix, batch rollback and own-line cascades with real PostgreSQL and HTTP;
+  see [wave 91 smoke evidence](web-write.md#coordinator-postgresql-and-http-smoke-wave-91).
 - **Unknown**: differential amounts against a live Odoo 20 for multi-currency,
   cash rounding, `round_globally`, tax groups with preceding subtotals and
   locale-specific rounding; the ORM recompute dependency graph

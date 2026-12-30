@@ -1,5 +1,6 @@
 import { BadRequestException } from '@nestjs/common';
 
+import { assertPurchaseOrderUnlinkable } from './web.writes.order-unlink';
 import { syncPurchaseOrderTotals } from './web.writes.purchase-order.totals';
 
 import type { FieldMap } from './web.fields';
@@ -158,6 +159,7 @@ export const purchaseOrderWrites: ModelWrites = {
     documentTaxMode: 'tax_excluded',
   },
   validateValues: validatePurchaseOrderValues,
+  beforeUnlink: assertPurchaseOrderUnlinkable,
   one2many: {
     order_line: {
       comodel: 'purchaseOrderLine',

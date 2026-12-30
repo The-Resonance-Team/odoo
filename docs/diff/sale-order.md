@@ -1191,3 +1191,40 @@ Local evidence under `/tmp/opencode/`: `w100-integration-proof.json`,
 `wave100-independent-runtime.log`, `wave100-http-after-*.log` and
 `wave100-session-cleanup.log`. Live Odoo and browser comparisons, full sales
 workflows, company access rules and concurrency remain unverified.
+
+## Delivery progress and service overage (Wave 101)
+
+**Partial, read-only.** At `67611077d3eee3553491e6e6a8afe5d538dbeb7b`,
+`addons/sale/models/sale_order_line.py:153-162,272-297,1111-1169,1251-1258`
+defines the inputs and computes. `qty_delivered_percent` (Delivered (%)) is
+signed delivered quantity divided by ordered quantity, without scaling or
+clamping. Zero ordered quantity gives 1 without converting delivered quantity.
+`qty_overage` (Qty Overage) is the positive part of delivered minus ordered
+only for services invoiced on order. Other types or policies, missing products
+and missing sales sidecars give 0 without converting either quantity. See
+`addons/product/models/product_product.py:15-19` for template inheritance and
+`addons/sale/models/product_template.py:43-54` for invoice policy. The label
+follows `odoo/orm/fields.py:539-542` and `addons/sale/i18n/sale.pot:3820-3822`.
+
+The batched line read uses `packages/pkg-db/prisma/models/sale/sale.prisma:172-178`,
+`products.prisma:90-97,164,210-213` and `sale/sidecars.prisma:76-84`. The two
+computes use that snapshot and are never stored. Wave 100 conversion treats
+null and false as zero. Invalid inputs on evaluated branches and nonfinite
+quotients or differences fail with 400, including overflow before clamping.
+Odoo applies Product Unit rounding to quantities and overage when configured
+(`odoo/orm/fields_numeric.py:159-176`). The rewrite retains JavaScript number
+precision without that rounding. Stored inputs can be stale.
+
+`qty_delivered_method` (Method to update delivered qty) returns false for null
+and preserves stored codes, including unknown extensions. Metadata lists
+manual and analytic plus stock_move, milestones and timesheet from
+`addons/{sale_stock,sale_project,sale_timesheet}/models/sale_order_line.py`
+(lines 15, 11 and 10 respectively). The list is static. There is no installed
+addon resolution, selection validation or method recomputation here. Compare
+`odoo/orm/fields.py:1188-1204` and `fields_selection.py:225-233`.
+
+`apps/api/src/web/web.reads.sale-delivery.spec.ts` uses `callModel` and
+persistence doubles for direct and nested reads, field filtering, skipped
+rows and [save responses](web-write.md#delivery-progress-in-save-responses-wave-101).
+Independent PostgreSQL and HTTP verification is pending. Live Odoo, browser,
+workflow and access-rule behavior remain unverified.

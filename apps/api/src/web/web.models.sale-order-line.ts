@@ -1,3 +1,4 @@
+import { BadRequestException } from '@nestjs/common';
 import { PrismaService } from '@odoo/pkg-db';
 
 import { resolveTranslatedText } from '../common/translated-text';
@@ -20,10 +21,17 @@ function toNumber(value: unknown): number | false {
   return Number(value);
 }
 
+function finiteDelivery(value: number): number {
+  if (!Number.isFinite(value)) {
+    throw new BadRequestException('sale.order.line: nonfinite delivery result');
+  }
+  return value;
+}
+
 /**
  * sale.order.line (sale/models/sale_order_line.py), minimal read descriptor for
  * the comodel of sale.order.order_line, served from the SaleOrderLine table.
- * Projects command fields, editability flags and their stored line inputs;
+ * Projects command fields, editability flags, delivery progress and their inputs;
  * tax ids and the other stored computes are not exposed here.
  */
 export const saleOrderLineModel: ModelDescriptor = {
@@ -39,7 +47,19 @@ export const saleOrderLineModel: ModelDescriptor = {
         isDownpayment: true,
         qtyInvoiced: true,
         qtyDelivered: true,
-        product: { select: { id: true, template: { select: { name: true } } } },
+        qtyDeliveredMethod: true,
+        product: {
+          select: {
+            id: true,
+            template: {
+              select: {
+                name: true,
+                type: true,
+                productTemplateSale: { select: { invoicePolicy: true } },
+              },
+            },
+          },
+        },
         name: true,
         productUomQty: true,
         priceUnit: true,
@@ -60,7 +80,9 @@ export const saleOrderLineModel: ModelDescriptor = {
             ? [Number(row.product.id), resolveTranslatedText(row.product.template.name) ?? '']
             : false,
           name: row.name ?? false,
-          product_uom_qty: toNumber(row.productUomQty),
+          get product_uom_qty() {
+            return toNumber(row.productUomQty);
+          },
           price_unit: toNumber(row.priceUnit),
           discount: toNumber(row.discount),
           price_subtotal: toNumber(row.priceSubtotal),
@@ -74,6 +96,24 @@ export const saleOrderLineModel: ModelDescriptor = {
           },
           get qty_delivered() {
             return saleQuantity(row.qtyDelivered, 'sale.order.line');
+          },
+          qty_delivered_method: row.qtyDeliveredMethod ?? false,
+          get qty_delivered_percent() {
+            const ordered = saleQuantity(row.productUomQty, 'sale.order.line');
+            if (ordered === 0) return 1;
+            return finiteDelivery(saleQuantity(row.qtyDelivered, 'sale.order.line') / ordered);
+          },
+          get qty_overage() {
+            const template = row.product?.template;
+            if (
+              template?.type !== 'service' ||
+              template.productTemplateSale?.invoicePolicy !== 'order'
+            ) {
+              return 0;
+            }
+            const delivered = saleQuantity(row.qtyDelivered, 'sale.order.line');
+            const ordered = saleQuantity(row.productUomQty, 'sale.order.line');
+            return Math.max(finiteDelivery(delivered - ordered), 0);
           },
           get qty_invoiced() {
             return saleQuantity(row.qtyInvoiced, 'sale.order.line');

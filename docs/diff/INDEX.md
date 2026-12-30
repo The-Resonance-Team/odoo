@@ -7,7 +7,9 @@ This index points to the canonical, evidence-backed differences and current impl
 Wave 100: [stored sales line facts](sale-order.md#stored-sales-line-facts-wave-100)
 exposes `is_downpayment`, `qty_delivered` and `qty_invoiced` as read-only fields,
 including in [save responses](web-write.md#stored-sales-line-facts-in-save-responses-wave-100).
-Quantities can be stale. Independent database and HTTP checks are pending.
+Quantities can be stale. [Independent verification](sale-order.md#independent-wave-100-verification-2026-12-31)
+passed the 24-case baseline and 1,027/1,027 cases on both PostgreSQL and HTTP.
+Eight new checks confirm the field values where Wave 98 expected refusals.
 
 Wave 99: [nested sales line ordering and expansion](sale-order.md#nested-sales-line-ordering-and-expansion-wave-99)
 supports `id` and `sequence` ordering and a per-parent detail limit, including

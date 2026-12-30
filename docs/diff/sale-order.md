@@ -1136,7 +1136,58 @@ invoices (`sale_order_line.py:1151-1156,1279-1291`) or run stock or analytic
 computations. Odoo allows down payment edits and manual delivery edits under
 view conditions. All three fields stay [read-only here](web-write.md#stored-sales-line-facts-in-save-responses-wave-100).
 
-Evidence: `apps/api/src/web/web.reads.sale-facts.spec.ts` exercises `callModel`
-with persistence doubles. Wave 98 assertions rejecting `qty_delivered` are
-historical. Independent PostgreSQL, authenticated HTTP and replacement checks
-are pending. Live Odoo, browser and broader workflow parity remain unknown.
+`apps/api/src/web/web.reads.sale-facts.spec.ts` exercises `callModel` with
+persistence doubles. On the parent, 3 controls passed and 16 cases failed.
+After implementation, all 19 passed. Splitting the cases for lint preserved
+all 71 assertions in 37 passing tests. These include invalid stored values,
+skipped getters and rollback after a late quantity conversion failure.
+
+### Independent Wave 100 verification (2026-12-31)
+
+All seven worker files at `bad56e3631b374f7bcd026f6ab620ef01e7adeac` matched
+their reported hashes. Integration `895fcf3ff58f34ae0dca1da0acc5ba92af6fa223`
+has the identical tree on Wave 99 merge `45074f8eed4be76c650fb542960128f718f6dc04`.
+
+| PostgreSQL dispatch | Wave 99 | Wave 100 |
+| --- | --- | --- |
+| Stored field baseline | 11/24 | 24/24 |
+| Stored field matrix | 179/1,027 | 1,027/1,027 |
+| Wave 99 ordering and limits | 23/23 and 946/946 | 23/23 and 946/946 |
+| Wave 98 nested reads | 16/16 and 935/1,023 | 16/16 and 927/1,023 |
+| Wave 97 editability | 14/14 and 1,631/1,639 | 14/14 and 1,631/1,639 |
+| Wave 96, 95 and 94 matrices | Previously verified | 1,935/1,935, 834/834 and 692/692 |
+| Product, lock, destination and cross-path probes | Previously verified | 60/60 |
+
+Before implementation, four direct reads and six nested reads refused
+`is_downpayment`. All three metadata checks failed. The 11 controls covered
+editability, write refusals and unchanged rows. The extended matrix checks
+field subsets and complete records, display lines, nulls, signed quantities,
+stale line state, conflicting context, changes between reads, name search,
+unfolded groups, ordered detail limits and [save responses](web-write.md#stored-sales-line-facts-in-save-responses-wave-100).
+
+Across 17 PostgreSQL suites, 8,129 of 8,233 executions passed. All 104 failures
+were unchanged historical assertions. Eight Wave 98 cases expected nested
+`qty_delivered` to fail. Their replacements checked returned values in both
+structured read methods on all four routes. The 88 earlier option refusals
+and eight Wave 97 raw-id expectations also had passing replacements. Each
+replacement was matched by case name. No historical failure counts as a pass.
+
+The same 1,027 cases passed in the same order over HTTP. The four dataset
+routes handled 1,232 requests: 940 HTTP 201, 160 HTTP 400 and 132 HTTP 403.
+The 403 responses covered 48 anonymous parent mutations and 84 probes after
+logout. All 21 test sessions were revoked. All 38 fixture checks found zero
+captured residue. A separate read-only check found no new sessions or orders
+or lines with the test prefix. Two older sessions remained. All 21 API
+processes exited and port 3000 was clear.
+
+The fresh API type check covered 2,408 files. API tests passed 3,271/3,271
+and web tests 89/89. Format, lint and package boundaries passed. Workspace
+checks used 628 cached results; workspace tests used 627 of 628. A remote
+cache request returned HTTP 402 and the run completed.
+
+Local evidence under `/tmp/opencode/`: `w100-integration-proof.json`,
+`w100-before-proof.json`, `wave100-integrated-gates.log`,
+`wave100-independent-proof.json`, `wave100-wave98-mapping.json`,
+`wave100-independent-runtime.log`, `wave100-http-after-*.log` and
+`wave100-session-cleanup.log`. Live Odoo and browser comparisons, full sales
+workflows, company access rules and concurrency remain unverified.

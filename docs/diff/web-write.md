@@ -1329,4 +1329,13 @@ and UPDATE tuples cannot set `is_downpayment`, `qty_delivered` or `qty_invoiced`
 The command allowlists, immediate execution order, locks and product guard
 are unchanged. `web.reads.sale-facts.spec.ts` checks created and moved lines
 and restoration of the header, lines and totals after a late quantity error
-with a transaction double. Independent database and HTTP checks are pending.
+with a transaction double.
+
+[Independent Wave 100 verification](sale-order.md#independent-wave-100-verification-2026-12-31)
+passed 148 parent `web_save` cases on PostgreSQL and HTTP. These include
+48 moves using UPDATE, LINK or SET, with checks on both owners and totals.
+Eight late invalid product selections restored the prior rows and links.
+Eight invalid line selections left no new order. The matrix also verified
+that forged context could not authorize a product change. Across `write`
+and `web_save`, all 96 attempts to set a stored fact through a parent command
+failed without changing captured records. All 20 direct line mutations failed.

@@ -289,10 +289,15 @@ DELETE then owner UPDATE, and CREATE/LINK before CLEAR/SET can produce
 different outcomes. See the canonical [purchase line safety evidence and
 ordering limits](purchase-order.md#purchase-line-safety-wave-93) for the pinned
 source, exact outcomes and permanent red/green counts. Focused transactional
-unit coverage: **280 pass / 0 fail / 610 expects across 9 files**; not
-PostgreSQL/HTTP/Odoo differential proof. Independent coordinator verification
-is pending. Direct line DML, sales line rules, state workflows, full ACL/company
-policy and concurrency remain out of scope.
+unit coverage: **280 pass / 0 fail / 610 expects across 9 files**. Independent
+coordinator checks then passed **361/361 PostgreSQL cases**, **367/367 HTTP-suite
+cases** and **24/24 post-logout write probes**. The HTTP suite includes four
+database-only assertions; all four real dispatcher variants are covered. See
+the canonical purchase ledger for exact request counts, captured-id cleanup,
+the unchanged 201 success / late-FK 500 limits, fresh API typecheck and
+integrated gates. These are not browser or live-Odoo differential results.
+Direct line DML, sales line rules, state workflows, full ACL/company policy
+and concurrency remain out of scope.
 
 ## Stock picking mapping
 

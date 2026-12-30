@@ -85,7 +85,7 @@ Odoo.
 | `_compute_qty_invoiced_at_date`, `_compute_qty_received_at_date`, `_compute_amount_to_invoice_at_date`, `_get_qty_to_invoice_at_date`, `_get_accrual_domain`, `_search_prepaid_expense`, `_search_bill_to_receive`, `_get_accrual_line_ids`, `_date_in_the_past` | `252-259`, `308-315`, `348-421`, `882-886` | none | **Out of scope**: accrual entries and their at-date quantities. |
 | `_compute_qty_received_method`, `_compute_qty_received`, `_prepare_qty_received`, `_inverse_qty_received`, `_track_qty_received` | `292-337`, `891-902` | none | **Out of scope**: receipts (stock moves and manual received quantities). |
 | `_compute_analytic_distribution`, `_validate_analytic_distribution` | `504-515`, `904-912` | none | **Out of scope**: analytic distribution. |
-| `write`, `_unlink_except_purchase` | `446-481` | `web.writes.purchase-order.lines.ts:guardPurchaseLineCommand` | **Partial, source-backed unit evidence**: immutable normalized `display_type` and current-owner deletion checks through the parent `order_line` command path only; see [wave 93 scope and ordering limits](#purchase-line-safety-wave-93). Direct line writes/unlink remain unsupported. |
+| `write`, `_unlink_except_purchase` | `446-481` | `web.writes.purchase-order.lines.ts:guardPurchaseLineCommand` | **Partial, source-backed unit and independent PostgreSQL/HTTP evidence**: immutable normalized `display_type` and current-owner deletion checks through the parent `order_line` command path only; see [wave 93 scope and ordering limits](#purchase-line-safety-wave-93). Direct line writes/unlink remain unsupported. |
 | `create`, `_prepare_add_missing_fields`, `_prepare_purchase_order_line`, `_prepare_account_move_line` | `424-444`, `788-873` | none | **Out of scope**: direct line ORM/DML, procurement line preparation and bill creation (#150). |
 | `onchange_product_id`, `_product_id_change` | `517-545` | none | **Out of scope**: onchange handlers. |
 | `action_add_from_catalog`, `_get_quantity_field`, `_get_product_uom_field`, `_get_catalog_unit_price`, `_can_be_unlinked_from_catalog`, `_update_catalog_quantity` | `706-734` | none | **Out of scope**: product catalog UI. |
@@ -253,12 +253,74 @@ tasks (627 cached)**; the changed API check ran without type errors. Remote
 cache contact returned a non-fatal 402 warning, so this is not fresh remote-cache
 proof. API tests: **1028 pass / 0 fail / 2211 expects across 122 files**,
 including existing sales/account/partner coverage. Web tests: **89 pass /
-0 fail / 1043 expects across 12 files**. Local ignored Prisma client generation
-was required and succeeded with inert generation-only URLs; no database was
-opened, and no generated/schema/migration/dependency output is included.
+0 fail / 1043 expects across 12 files**. Worker-local ignored Prisma client generation
+was required and succeeded with inert generation-only URLs; generation did
+not open a database, and no generated/schema/migration/dependency output is included.
 
-These are not PostgreSQL, HTTP, browser or live-Odoo differential results.
-Coordinator-owned independent database/HTTP verification remains pending.
+#### Independent integration verification (wave 93)
+
+The coordinator reviewed worker commit
+`9b924c6e71fceb85a677c023c151580c4981674a` and integrated it as
+`636433333980de3e4d38254c7b92bcdabdfd8f12`. No frontend, copied client,
+package, schema, migration or dependency file changed.
+
+- The same three PostgreSQL regression checks ran against archived API
+  sources from the Wave 92 base
+  `9af22ebc543216d61b2e2f821b4a768542754961`, then the integrated backend:
+  **0/3 before, 3/3 after**. Before the fix, protected DELETE and a
+  product-to-note-then-DELETE sequence both succeeded; an unchanged `false`
+  type was rejected. The bypass payload used zero price/quantity and the
+  nullable stored UoM quantity, so it satisfied the unchanged storage checks.
+  This is evidence for the current minimal parent-command surface, not a
+  complete Odoo purchase-line creation workflow.
+- The independent PostgreSQL suite passed **361/361 cases**. It covers the
+  five stored parent states, product/null and three display types, write and
+  web_save, commands 2/3/5/6, foreign owners, mixed parents, retained SET
+  rows, moves with old/new totals, ordered create/update/link/remove
+  sequences, type changes and normalization, direct-line read-only policy,
+  anonymous writes, and late-FK/header/line rollback. Three cases check
+  storage constraints and one checks an untouched captured sentinel.
+- The HTTP suite passed **367/367 cases** in six real-login batches
+  (**70 + 70 + 70 + 70 + 70 + 17**). It made **363 dispatcher requests**
+  across plain/URL call_kw and call_button; four cases use database-only
+  constraint/sentinel assertions. It includes eight anonymous forged-uid
+  refusals. Fresh owned API processes kept each batch below the unchanged
+  rate limit; no guard, provider or response was mocked.
+- All six sessions were logged out. The same old cookies then failed
+  **24/24 write probes with 403**, covering all four dispatcher variants
+  after each logout. With these probes, the HTTP run made **387 dispatcher
+  requests**: **232 x 201**, **121 x 400**, **32 x 403** and **2 x 500**.
+  The two 500 responses are deliberately induced late missing-order FK
+  failures: rollback passed, but error translation remains an existing gap.
+  Successful dispatcher requests still return 201 rather than Odoo's 200.
+- Null stored parent states were tested through real command guards.
+  PostgreSQL refused unknown state/display values and missing owner FKs
+  without changing constraints. Missing/invalid persisted owner/type cases
+  that storage cannot represent retain unit-double evidence only; the
+  storage checks are not proof of guard behavior on corrupt rows.
+- Cleanup used captured ids and verified fixture identities before deleting
+  them. The PostgreSQL suite checked **408 captured orders / 403 line ids**;
+  the final HTTP suite checked **419 orders / 414 line ids**. No captured
+  rows remained. A final read-only name scan found **0 orders / 0 lines**
+  for this QA prefix. All six owned API PIDs exited, port 3000 was clear,
+  and the shared Docker PostgreSQL service remained healthy.
+
+Integrated gates passed: formatting, root lint, root check, API and web
+suites, format check, package boundaries and root workspace tests. API:
+**1028/1028**; web: **89/89**; focused purchase/nullable tests:
+**280/280 / 610 expects across 9 files**. A direct API `bun run check`
+reported no type errors in **2,379 files**; this was not only a Turbo cache
+replay. Root check reported **628/628 cached tasks**, workspace tests
+**628/628 successful tasks (627 cached)**, and boundaries found no violations
+across **10,640 modules / 22,982 dependencies**. The workspace test run's
+remote-cache 402 warning was non-fatal and does not establish remote-cache
+availability.
+
+The independent runners and logs are local, one-off QA resources under
+`/tmp/opencode/wave93-*`, not a new permanent database integration suite.
+The committed callModel regressions remain the repeatable CI coverage.
+These runs test this rewrite through PostgreSQL and HTTP; they are not
+browser evidence or a differential against a running Odoo instance.
 Sales line exceptions (`addons/sale/models/sale_order_line.py:1979-2014`),
 approval/cancellation workflows, full ACL/record rules, company boundaries,
 comodel domains, procurement/receipt/billing effects and concurrent state or

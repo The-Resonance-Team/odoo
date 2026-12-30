@@ -4,10 +4,17 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+Wave 99: [nested sales line ordering and expansion](sale-order.md#nested-sales-line-ordering-and-expansion-wave-99)
+supports `id` and `sequence` ordering and a per-parent detail limit, including
+[save responses](web-write.md#nested-sales-save-responses-wave-98). Trailing
+records keep `{id}`. Relation `context` remains unsupported (400).
+[Independent verification](sale-order.md#independent-wave-99-verification-2026-12-30)
+passed the 23-case baseline and 946/946 cases on both PostgreSQL and HTTP.
+All 88 replacements for earlier option refusals passed.
+
 Wave 98: [nested sales order line reads](sale-order.md#nested-sales-order-line-reads-wave-98)
 expands `order_line.fields` in structured reads and [save responses](web-write.md#nested-sales-save-responses-wave-98).
-Plain reads and `{}` retain ids. Relation `order`, `limit` and `context` are
-unsupported (400). [Independent verification](sale-order.md#independent-wave-98-verification-2026-12-30)
+Plain reads and `{}` retain ids. [Independent verification](sale-order.md#independent-wave-98-verification-2026-12-30)
 passed 16/16 baseline cases and the same 1,023/1,023 cases on PostgreSQL and
 HTTP. Eight historical Wave 97 assertions required ids for nested fields;
 all eight replacement assertions passed with the requested records.

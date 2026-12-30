@@ -1300,13 +1300,21 @@ assertions remain unchanged.
 Pinned `addons/web/models/models.py:219-232` writes or creates before returning
 `record.web_read(specification)`; `odoo/http/retrying.py:56-67,111-112` runs
 the request callback before successful commit. In the rewrite `web.writes.ts`
-passes `prismaOver(tx)` to `webRead`. The [fields-only projection](sale-order.md#nested-sales-order-line-reads-wave-98)
+passes `prismaOver(tx)` to `webRead`. The [Wave 99 projection](sale-order.md#nested-sales-line-ordering-and-expansion-wave-99)
 uses that same client for persisted lines and owners. Transactional dispatch
 tests cover new orders, renamed owners, product removal, inverse moves, and a
 late computed-field rejection rolling back header, creation, edit, deletion,
 move and affected totals. No executor, tuple ordering, product guard, lock or
-deletion rules changed. Explicit `order_line` options `order`, `limit` and
-`context` return 400. [Independent Wave 98 verification](sale-order.md#independent-wave-98-verification-2026-12-30)
+deletion rules changed. Wave 99 orders the uncommitted lines and limits
+detail per parent. Dispatch tests with doubles cover a sorted creation response
+and rollback after an invalid order, invalid limit or in-prefix flag error.
+Relation context remains unsupported. [Independent Wave 99 verification](sale-order.md#independent-wave-99-verification-2026-12-30)
+passed all 184 save cases on PostgreSQL and HTTP. These include 40 successful
+saves with previously rejected options and 80 rollback checks with invalid
+requests. Failed creates left no order and restored moved lines to their
+original owners.
+
+**Historical evidence (2026-12-30).** [Independent Wave 98 verification](sale-order.md#independent-wave-98-verification-2026-12-30)
 passed the same 1,023 cases on PostgreSQL and HTTP. These include 252 save
 cases, of which 100 had accepted invalid nested response requests before the
 change. Rejected saves preserved captured rows and links, including the

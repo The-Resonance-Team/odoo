@@ -155,6 +155,25 @@ the action load of `ir.actions.actions`, and `/web/dataset/call_kw`. The copied 
   uid/groups propagation) before the decorator change and green after. Successful dispatch
   POSTs return Nest's default 201, not Odoo's 200.
 
+## Runtime XML template registration (wave 92)
+
+- Odoo compiles XML assets into `registerTemplate` and
+  `registerTemplateExtension` calls at build time
+  (`odoo/addons/base/models/assetsbundle.py:428-537` at `67611077d3ee`).
+  The rewrite imports the copied XML raw in asset order and registers it in
+  the browser through `apps/web/src/templates-registry.js` and
+  `apps/web/src/template-registration.ts`, preserving the copied bytes.
+- Classification now matches `AssetsBundle.xml`: only direct children of the
+  XML wrapper are template blocks; `t-inherit-mode` defaults to `primary`
+  when `t-inherit` is present; only explicit `t-inherit-mode="extension"`
+  uses `registerTemplateExtension`; invalid modes and missing primary names
+  throw with the source path. Registration order and per-file idempotency are
+  kept; named primary inheritance is resolved by the unchanged copied
+  `apps/web/web/core/templates.js`.
+- Unit seam evidence, red/green counts and the remaining real-browser gap are
+  recorded in [Web session and login/logout](web-session.md). No DOMParser,
+  XPath or OWL template-resolution claim is made from unit tests.
+
 ## Unknown
 - Record rules and multi-company filtering of menus and ORM reads.
 - User-specific menu hiding beyond group restrictions.

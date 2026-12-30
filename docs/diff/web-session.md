@@ -103,6 +103,59 @@ Source: `odoo-old/addons/web/models/ir_http.py` (`session_info`),
   under `apps/web/` was changed. The temporary action and its two views were removed;
   no browser-created contact existed. Browser capture and the test tab were closed.
 
+### Wave 92 frontend template registration (2026-12-30)
+
+This supersedes the frontend blocker recorded above; the historical wave 90
+coordinator failures stay intact as the reproduction evidence.
+
+- Pinned rules (`odoo-old` at `67611077d3eee3553491e6e6a8afe5d538dbeb7b`):
+  `odoo/addons/base/models/assetsbundle.py:428-466` (`generate_xml_bundle`)
+  emits `registerTemplate` for named template blocks, including inherited
+  primary ones, and `registerTemplateExtension(inherit_from, ...)` only for
+  extension blocks. `assetsbundle.py:469-537` (`xml()`) reads the direct
+  children of the `<odoo>` or `<templates>` wrapper, defaults
+  `t-inherit-mode` to `primary` when `t-inherit` is present, rejects any
+  other mode, allows `t-name` to be absent only for extensions, and raises
+  "Template name is missing." otherwise.
+  `addons/web/static/src/core/templates.js` (and the copied
+  `apps/web/web/core/templates.js`) keeps named templates and extensions in
+  separate registries and applies primary inheritance during `getTemplate`;
+  `addons/web/static/tests/core/template.test.js:35-57` uses the same
+  `inheritMode === "extension"` split. Those client functions were unchanged.
+- Root-cause sweep of the copied XML: a Python `ElementTree` audit with the
+  pinned `AssetsBundle.xml` rules over all 275 XML files under
+  `apps/web/web` found 399 plain named templates, 14 explicit-primary
+  inherited templates, 9 default-primary inherited templates, 0 explicit
+  extensions and 0 errors (422 named templates total). The old
+  `apps/web/src/templates-registry.js` branch sent every `t-inherit` node to
+  `registerTemplateExtension`: 23 named primary templates were absent from
+  the named registry, including `web.ListCogMenu`, `web.ActionDialog` and
+  `web.ActionDialog.header`, matching the wave 90 Chrome errors.
+- Fix: `apps/web/src/template-registration.ts` now classifies each direct
+  child of the parsed document's wrapper in source order, calls
+  `registerTemplate` for named plain/default-primary/explicit-primary blocks
+  and `registerTemplateExtension` only for
+  `t-inherit-mode="extension"`, skips nested `t-name` content, throws with
+  the XML path on invalid mode or missing primary name before dispatching any
+  call, and deduplicates per path. `apps/web/src/templates-registry.js`
+  passes the real browser `DOMParser` document and
+  `@web/core/templates` functions into that seam. Copied XML bytes, source
+  ordering, runtime loading, HTTP/session/RPC contracts, styling and
+  dependencies are unchanged.
+- Regression: `apps/web/tests/template-registration.test.ts` exercises the
+  seam used by `templates-registry.js` with unit-only node/sink doubles
+  mirroring the exact failing shapes (`web.ListCogMenu` default-primary;
+  `web.ActionDialog.header` and `web.ActionDialog` explicit-primary;
+  `web.Dialog` plain), named and unnamed explicit extensions, wrapper
+  boundary, ordering/idempotency, empty `t-inherit`, invalid mode and
+  missing primary names. Red before the semantic fix: 3 pass / 4 fail / 7
+  expect() calls. Green after: 7 pass / 0 fail / 17 expect() calls.
+- Evidence limit: Bun has no `DOMParser`, XPath or OWL runtime, so the unit
+  doubles prove classification only — they are unit-only evidence, not browser
+  XML parsing or inheritance proof. Real-browser `getTemplate` and contact
+  list/form rendering after this fix remain **unknown** and are for coordinator
+  verification. No contact, accounting or global UI parity is claimed.
+
 ## Field differences
 
 - `registry_hash`: Odoo HMACs the registry sequence. The rewrite digests the latest change and size of the menu, action, view and role rows; the client keys its caches on it, so it must change when those rows do.

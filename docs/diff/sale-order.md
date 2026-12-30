@@ -241,9 +241,9 @@ cannot supply authority. Regression tests cover both methods, anonymous
 forged uid, no cross-request context leak, unchanged direct-line read-only
 policy, purchase/account guards and partner non-cascade behavior.
 
-These are unit results, not PostgreSQL, HTTP, browser or live-Odoo differential
-proof. The coordinator owns independent PostgreSQL/HTTP checks and captured-id
-cleanup. Approval/cancellation/product-changing workflows, invoice and analytic
+These worker results use unit doubles, not PostgreSQL or HTTP. Independent
+coordinator checks are recorded below; neither run is browser or live-Odoo
+differential proof. Approval/cancellation/product-changing workflows, invoice and analytic
 workflows, full ACL/record rules, company/comodel domains, procurement and
 delivery effects remain gaps. A transaction alone is not a row-locking or
 concurrent owner/state-change proof; totals retain the limits above.
@@ -257,6 +257,58 @@ tasks / 627 cached**, with a fresh API check over **2,388 files**. API tests:
 non-fatal and does not prove remote-cache availability. Approved local ignored
 Prisma generation used inert generation-only URLs; it made no database
 operation, and no generated/schema/package/dependency output is committed.
+
+### Independent PostgreSQL and HTTP verification
+
+On 2026-12-30, the coordinator verified integrated backend
+`c825bb3f7bf0a6b1bfbf13edd4b4a3bf0ad884f9`, cherry-picked from worker commit
+`98d4b37fbd1465d05312bf25c6f7aef80b4422cb` with merged Wave 93 as its exact
+parent. The same four real-PostgreSQL regressions gave **0/4 before** on
+`3901b09020839514ce0f1ae1261746e01eb4b76c` and **4/4 after**: ordinary confirmed
+deletion, section-to-note conversion, unchanged false product type, and a
+matching analytic row without the business flag.
+
+The expanded real-client matrix passed **692/692 PostgreSQL cases** and
+**692/692 HTTP-suite cases**. Coverage includes both write methods; commands
+2/3/5/6; current owners despite stale line state; actual draft/posted/cancelled
+invoice links; uninvoiced down payments despite nonzero `qty_invoiced`; the
+analytic predicate's success and false branches; Python JSON truthiness;
+null quantity normalization and distinct stored quantities; all supported
+type transitions; retained/added SET rows; foreign/mixed owners; immediate
+command order; old/new totals; and header/line/invoice/analytic rollback after
+late guards and real FK errors. No schema constraint was weakened.
+
+The HTTP suite used real local admin login in **14 isolated batches** and
+exercised body/URL forms of both `call_kw` and `call_button`. Explicit cases
+proved context flow and request isolation for write/web_save, context flow
+for create/web_save creation, and **12 anonymous forged-uid/context
+refusals**. Purchase and posted-account guards, partner noncascade unlink,
+read-only direct sales-line DML and unwritable authority fields stayed intact.
+One of the 692 cases is a database-only unchanged-sentinel assertion.
+The complete run made **757 dispatcher requests**: **302 HTTP 201**, **385
+HTTP 400**, **68 HTTP 403** and **2 HTTP 500**. The 403 count includes **56/56
+post-logout probes**, four for each revoked cookie. The two deliberately
+induced late-FK errors returned 500 while the captured state rolled back;
+successful dispatcher POSTs still return 201 rather than Odoo's 200.
+
+Final PostgreSQL run cleanup removed 749 captured orders, 707 lines, 210
+analytic rows and their sidecars, three accounting moves/lines, one journal,
+one account, two purchase orders/lines, four partners and one owned UoM.
+HTTP batches removed their captured 762 orders, 720 lines, 210 analytic rows,
+12 accounting moves/lines, six journals/accounts, two purchase orders/lines,
+four partners and 14 owned UoMs. Captured invoice links and analytic sidecars
+were checked separately. Every remaining count was zero; a final QA-name scan
+also found zero across all 11 touched models. All 14 sessions were revoked,
+all owned API PIDs exited, and port 3000 was clear. The shared PostgreSQL
+service and unrelated records were preserved.
+
+Integrated gates also passed: format, lint, root check (**628/628 cached
+tasks**), fresh API typecheck (**2,388 files**), API tests (**1396/1396**), web
+tests (**89/89**), workspace tests (**628/628 tasks**, 627 cached), format check
+and boundaries (**10,640 modules / 22,982 dependencies**). A remote-cache 402
+was non-fatal and is not remote-cache-success evidence. The immediate-order,
+quantity precision, full ACL/company, workflow and concurrency limits above
+remain; this is not full Odoo parity.
 
 ## Intentional differences
 

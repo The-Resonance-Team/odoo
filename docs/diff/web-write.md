@@ -232,9 +232,17 @@ corruption handling, red/green counts and immediate-versus-deferred command
 ordering gaps. Permanent new callModel cases: **368 pass / 0 fail / 671 expects
 across 6 files**; focused cross-path regressions: **770 pass / 0 fail / 1657
 expects across 29 files**. These use transactional doubles, including nested
-relation projections, not a real database or HTTP server. Coordinator
-PostgreSQL/HTTP verification and captured-fixture cleanup remain separate.
-No full ACL/company/concurrency or workflow parity is claimed.
+relation projections, not a real database or HTTP server. Separate coordinator
+checks passed **692/692 PostgreSQL cases**, **692/692 HTTP-suite cases** and
+**56/56 revoked-cookie probes**. The same four database regressions changed
+from **0/4 before** to **4/4 after**. Four dispatcher variants, real invoice and
+analytic sidecar queries, context propagation/isolation, anonymous forged uid,
+old/new totals and late rollback were exercised. The HTTP suite includes one
+database-only sentinel assertion; 757 actual dispatcher requests include two
+deliberately induced late-FK 500 responses with verified rollback. All captured
+fixtures, 14 sessions and 14 owned API processes were cleaned up, with port
+3000 clear. See the canonical ledger for exact counts and limits; no browser,
+live-Odoo, full ACL/company/concurrency or workflow parity is claimed.
 
 ## Purchase order mapping
 
@@ -1065,12 +1073,13 @@ proof; concurrent state changes and line-level restrictions remain gaps.
   `to approve` and `purchase` orders, but the cancellation workflow
   (`button_cancel`, `action_cancel`) and state writes are not available in the
   generic surface: only stored `cancel` fixtures can be deleted. Purchase line
-  command deletion/type guards are now covered by wave 93 unit tests, with
-  the ordering limits above; direct purchase line DML stays unsupported.
-  Sales line restrictions remain a later wave, including its down-payment
-  and services/material exceptions (`sale_order_line.py:1979-2014`), not a
-  blanket confirmed-sales rule. Wave 93 real-PostgreSQL/HTTP checks remain
-  coordinator-owned and pending; concurrency is not proven by unit doubles.
+  command deletion/type guards are covered by wave 93 unit and independent
+  PostgreSQL/HTTP checks, with the ordering limits above; direct purchase line
+  DML stays unsupported. Wave 94 adds sales deletion/type guards with its real
+  down-payment, analytic and subsection-conversion exceptions, also verified
+  independently on PostgreSQL and HTTP. Locked/product-changing sales-line
+  write rules and other workflows remain gaps. Neither suite proves concurrent
+  owner/state-change safety or full ACL/company policy.
 - onchange beyond the five `res.partner` handlers: no computed/default fields
   other than `commercial_partner_id` and `is_company`, no x2many command
   recomputation (`child_ids`, `category_id`, `tag_ids`), no required/domain/warning

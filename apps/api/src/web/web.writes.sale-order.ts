@@ -88,6 +88,8 @@ export const saleOrderLineFields: FieldMap = {
   id: { type: 'integer', string: 'ID' },
   order_id: { type: 'many2one', string: 'Order Reference', relation: 'sale.order' },
   product_id: { type: 'many2one', string: 'Product', relation: 'product.product' },
+  product_updatable: { type: 'boolean', string: 'Can Edit Product', readonly: true },
+  product_uom_readonly: { type: 'boolean', string: 'Product Uom Readonly', readonly: true },
   name: { type: 'char', string: 'Description' },
   product_uom_qty: { type: 'float', string: 'Quantity' },
   price_unit: { type: 'monetary', string: 'Unit Price' },

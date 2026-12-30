@@ -3,6 +3,12 @@ import { PrismaService } from '@odoo/pkg-db';
 import { resolveTranslatedText } from '../common/translated-text';
 
 import { saleOrderLineFields } from './web.writes.sale-order';
+import {
+  saleProductFacts,
+  saleOwnerFacts,
+  saleOwnerState,
+  saleProductUpdatable,
+} from './web.sale-editability';
 
 import type { ModelDescriptor } from './web.models';
 import type { OrmRecord } from './web.types';
@@ -15,8 +21,8 @@ function toNumber(value: unknown): number | false {
 /**
  * sale.order.line (sale/models/sale_order_line.py), minimal read descriptor for
  * the comodel of sale.order.order_line, served from the SaleOrderLine table.
- * Only the fields needed by the order-line command surface are projected; tax
- * ids and the other stored computes are not exposed here.
+ * The command fields and two persisted-line editability computes are projected;
+ * tax ids and the other stored computes are not exposed here.
  */
 export const saleOrderLineModel: ModelDescriptor = {
   model: 'sale.order.line',
@@ -27,7 +33,10 @@ export const saleOrderLineModel: ModelDescriptor = {
       where: ids === undefined ? {} : { id: { in: [...ids] } },
       select: {
         id: true,
-        order: { select: { id: true, name: true } },
+        order: { select: { id: true, name: true, state: true, locked: true } },
+        isDownpayment: true,
+        qtyInvoiced: true,
+        qtyDelivered: true,
         product: { select: { id: true, template: { select: { name: true } } } },
         name: true,
         productUomQty: true,
@@ -56,6 +65,18 @@ export const saleOrderLineModel: ModelDescriptor = {
           price_total: toNumber(row.priceTotal),
           sequence: toNumber(row.sequence),
           display_type: row.displayType ?? false,
+          // Validate only when projected: unrelated reads keep their existing boundary.
+          // Getters close over this load's stored snapshot, never caller context or a cache.
+          get product_updatable() {
+            return saleProductUpdatable(
+              saleProductFacts(row, 'sale.order.line'),
+              saleOwnerFacts(row.order, row.id, 'sale.order.line'),
+            );
+          },
+          get product_uom_readonly() {
+            const state = saleOwnerState(row.order, row.id, 'sale.order.line');
+            return state === 'sale' || state === 'cancel';
+          },
         };
         return [row.id, record] as const;
       }),

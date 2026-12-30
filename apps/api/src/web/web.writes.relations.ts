@@ -6,6 +6,7 @@ import { applyOne2ManyCommands } from './web.writes.relations.one2many';
 import { checkRelatedIds, relationDelegateOf } from './web.writes.relations.shared';
 
 import type { WriteClient } from './web.writes';
+import type { WriteContext } from './web.writes.context';
 import type { RelationMutation } from './web.writes.values';
 import type { X2ManyCommand } from './web.x2many';
 import type { Many2ManyWrites, RelatedDelegate } from './web.writes.relations.shared';
@@ -115,6 +116,7 @@ export async function applyWriteRelations(
   parentIds: readonly bigint[],
   model: string,
   relations: readonly RelationMutation[],
+  context?: WriteContext,
 ): Promise<void> {
   await relations.reduce(
     (step, { field, relation, commands }) =>
@@ -122,7 +124,7 @@ export async function applyWriteRelations(
         const label = `${model}.${field}`;
         return 'joinModel' in relation
           ? applyMany2ManyCommands(tx, parentIds, relation, commands, label)
-          : applyOne2ManyCommands(tx, parentIds, relation, commands, label);
+          : applyOne2ManyCommands(tx, parentIds, relation, commands, label, context);
       }),
     Promise.resolve(),
   );

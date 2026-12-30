@@ -127,11 +127,12 @@ describe('sale.order line read descriptor and order_line projection', () => {
 describe('sale.order writes', () => {
   test('create applies header values and line commands 0-4 in one transaction', async () => {
     const { prisma, state } = writePrisma({
+      saleOrder: [orderRow()],
       saleOrderLine: [
-        lineRow(11n, 100n, { priceUnit: 20, taxIds: [] }),
-        lineRow(12n, null, { priceUnit: 30, taxIds: [] }),
-        lineRow(13n, null, { priceUnit: 40, taxIds: [] }),
-        lineRow(14n, null, { priceUnit: 50, taxIds: [] }),
+        lineRow(11n, 10n, { priceUnit: 20, taxIds: [] }),
+        lineRow(12n, 10n, { priceUnit: 30, taxIds: [] }),
+        lineRow(13n, 10n, { priceUnit: 40, taxIds: [] }),
+        lineRow(14n, 10n, { priceUnit: 50, taxIds: [] }),
       ],
     });
     expect(
@@ -145,7 +146,7 @@ describe('sale.order writes', () => {
               ...header,
               order_line: [
                 [0, 0, { name: 'New', product_uom_qty: 2, price_unit: 100, discount: 10 }],
-                [1, 11, { price_unit: 25 }],
+                [1, 11, { price_unit: 25, order_id: 100 }],
                 [2, 12, 0],
                 [3, 13, 0],
                 [4, 14, 0],
@@ -156,8 +157,8 @@ describe('sale.order writes', () => {
         sessionUser,
       ),
     ).toBe(100);
-    expect(state.saleOrder).toHaveLength(1);
-    expect(state.saleOrder[0]).toMatchObject({
+    expect(state.saleOrder).toHaveLength(2);
+    expect(state.saleOrder.find((row) => row.id === 100n)).toMatchObject({
       id: 100n,
       name: 'S00099',
       dateOrder: new Date('2026-04-01T09:00:00Z'),

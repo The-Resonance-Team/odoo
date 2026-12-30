@@ -76,6 +76,10 @@ export const lineRow = (id: bigint, orderId: bigint | null, overrides: Row = {})
   priceTax: 0,
   sequence: 10,
   displayType: null,
+  isDownpayment: null,
+  qtyDelivered: null,
+  saleOrderLineInvoices: [],
+  accountAnalyticLineSales: [],
   customerLead: 0,
   taxIds: [],
   ...overrides,
@@ -177,6 +181,11 @@ export function writePrisma(seed: Seed = {}): {
   const makeClient = (draft: typeof state): Record<string, unknown> => {
     const lineDelegate = fakeDelegate(draft.saleOrderLine, nextId, {
       create: (data) => ({
+        displayType: null,
+        isDownpayment: null,
+        qtyDelivered: null,
+        saleOrderLineInvoices: [],
+        accountAnalyticLineSales: [],
         customerLead: 0,
         priceUnit: 0,
         productUomQty: 1,

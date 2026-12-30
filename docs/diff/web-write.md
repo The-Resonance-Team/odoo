@@ -13,7 +13,9 @@ and stored computes),
 `web.writes.product-template.ts` (the `product.template` mapping and UoM
 default),
 `web.writes.sale-order.ts` (the `sale.order` mapping and `order_line`
-relation descriptor), `web.writes.sale-order.totals.ts` (stored line/order
+relation descriptor), `web.writes.sale-order.lines.ts` (sales line type/deletion
+guards), `web.writes.context.ts` (explicit business flag normalization),
+`web.writes.sale-order.totals.ts` (stored line/order
 total recomputation),
 `web.writes.purchase-order.ts` (the `purchase.order` mapping and
 `order_line` relation descriptor), `web.writes.purchase-order.lines.ts`
@@ -206,6 +208,42 @@ duplicate ids do not falsely reject. Evidence: fake-delegate transactional
 `callModel` specs in `web.writes.sale-order.unlink.spec.ts` over `unlink` and
 `web_unlink`; no real-DB cascade or concurrency claim.
 
+### Sales line safety (wave 94)
+
+`guardCommand: guardSaleLineCommand` now guards the parent sales line path.
+The pinned source permits subsection-to-section changes, uninvoiced down
+payments, display deletions and the exact services/material analytic
+exception; it is not purchase's blanket display-type immutability. Sales
+reuses `nullableColumns` for product false/null normalization. The current
+owning order, actual invoice links and analytic sidecar data are read in the
+parent transaction for DELETE, cascade UNLINK, CLEAR and SET removals.
+Retained/added SET rows are not deletion targets.
+
+Only `kwargs.context.from_services_and_material` is normalized with Python
+JSON truthiness and passed explicitly through the dispatcher, create/write/
+web_save engine and one2many guard seam. No uid, groups, stored state or field
+authority enters that context; session authorization stays separate. Other
+guards and relation semantics are unchanged. Direct sales line DML and
+invoice/down-payment/analytic authority remain unavailable to requests.
+
+The canonical [sales line ledger](sale-order.md#sales-line-safety-wave-94)
+records exact source predicates, false/null numeric normalization, stricter
+corruption handling, red/green counts and immediate-versus-deferred command
+ordering gaps. Permanent new callModel cases: **368 pass / 0 fail / 671 expects
+across 6 files**; focused cross-path regressions: **770 pass / 0 fail / 1657
+expects across 29 files**. These use transactional doubles, including nested
+relation projections, not a real database or HTTP server. Separate coordinator
+checks passed **692/692 PostgreSQL cases**, **692/692 HTTP-suite cases** and
+**56/56 revoked-cookie probes**. The same four database regressions changed
+from **0/4 before** to **4/4 after**. Four dispatcher variants, real invoice and
+analytic sidecar queries, context propagation/isolation, anonymous forged uid,
+old/new totals and late rollback were exercised. The HTTP suite includes one
+database-only sentinel assertion; 757 actual dispatcher requests include two
+deliberately induced late-FK 500 responses with verified rollback. All captured
+fixtures, 14 sessions and 14 owned API processes were cleaned up, with port
+3000 clear. See the canonical ledger for exact counts and limits; no browser,
+live-Odoo, full ACL/company/concurrency or workflow parity is claimed.
+
 ## Purchase order mapping
 
 `web.writes.purchase-order.ts` maps the writable header fields of
@@ -276,9 +314,9 @@ lines in draft/sent/to approve/cancel. Explicit foreign-owner ids use their
 actual owners; retained/added SET lines are not deletion targets. No old-parent
 lock or blanket reparenting ban is added. UPDATE(1) rejects a true
 `display_type` change in every state and permits normalized same-type writes.
-Only purchase line `displayType` opts into non-translated scalar-selection
+Purchase line `displayType` opts into non-translated scalar-selection
 false/null normalization through `RelationTargetWrites.nullableColumns`;
-other models and fields retain their existing validation.
+sales reuses that opt-in in wave 94. Other fields retain their validation.
 
 Missing/invalid deletion-target or owner data fails closed as **stricter
 validation**, not proven Odoo behavior. Earlier header/line changes, creates,
@@ -296,7 +334,7 @@ database-only assertions; all four real dispatcher variants are covered. See
 the canonical purchase ledger for exact request counts, captured-id cleanup,
 the unchanged 201 success / late-FK 500 limits, fresh API typecheck and
 integrated gates. These are not browser or live-Odoo differential results.
-Direct line DML, sales line rules, state workflows, full ACL/company policy
+Direct line DML, state workflows, full ACL/company policy
 and concurrency remain out of scope.
 
 ## Stock picking mapping
@@ -1035,12 +1073,13 @@ proof; concurrent state changes and line-level restrictions remain gaps.
   `to approve` and `purchase` orders, but the cancellation workflow
   (`button_cancel`, `action_cancel`) and state writes are not available in the
   generic surface: only stored `cancel` fixtures can be deleted. Purchase line
-  command deletion/type guards are now covered by wave 93 unit tests, with
-  the ordering limits above; direct purchase line DML stays unsupported.
-  Sales line restrictions remain a later wave, including its down-payment
-  and services/material exceptions (`sale_order_line.py:1979-2014`), not a
-  blanket confirmed-sales rule. Wave 93 real-PostgreSQL/HTTP checks remain
-  coordinator-owned and pending; concurrency is not proven by unit doubles.
+  command deletion/type guards are covered by wave 93 unit and independent
+  PostgreSQL/HTTP checks, with the ordering limits above; direct purchase line
+  DML stays unsupported. Wave 94 adds sales deletion/type guards with its real
+  down-payment, analytic and subsection-conversion exceptions, also verified
+  independently on PostgreSQL and HTTP. Locked/product-changing sales-line
+  write rules and other workflows remain gaps. Neither suite proves concurrent
+  owner/state-change safety or full ACL/company policy.
 - onchange beyond the five `res.partner` handlers: no computed/default fields
   other than `commercial_partner_id` and `is_company`, no x2many command
   recomputation (`child_ids`, `category_id`, `tag_ids`), no required/domain/warning

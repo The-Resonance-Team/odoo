@@ -6,6 +6,8 @@
 // byte-for-byte identical to the copied source.
 import { registerTemplate, registerTemplateExtension } from '@web/core/templates';
 
+import { registerTemplateFile } from './template-registration';
+
 import assets from './generated/assets.json';
 
 const files = import.meta.glob('../web/**/*.xml', {
@@ -16,6 +18,7 @@ const files = import.meta.glob('../web/**/*.xml', {
 
 const parser = new DOMParser();
 const registered = new Set();
+const sink = { registerTemplate, registerTemplateExtension };
 
 /**
  * Registers the Odoo templates of the given app-relative XML paths, in order.
@@ -25,19 +28,10 @@ const registered = new Set();
 export function registerTemplateFiles(paths) {
   for (const path of paths) {
     if (registered.has(path)) continue;
-    registered.add(path);
     const xml = files['../' + path];
     if (xml === undefined) continue;
     const document = parser.parseFromString(xml, 'text/xml');
-    for (const node of document.querySelectorAll('t[t-name]')) {
-      const name = node.getAttribute('t-name');
-      const inherit = node.getAttribute('t-inherit');
-      if (inherit) {
-        registerTemplateExtension(inherit, path, node.outerHTML);
-      } else {
-        registerTemplate(name, path, node.outerHTML);
-      }
-    }
+    registerTemplateFile(document, path, sink, registered);
   }
 }
 

@@ -103,6 +103,116 @@ Source: `odoo-old/addons/web/models/ir_http.py` (`session_info`),
   under `apps/web/` was changed. The temporary action and its two views were removed;
   no browser-created contact existed. Browser capture and the test tab were closed.
 
+### Wave 92 frontend template registration (2026-12-30)
+
+This supersedes the frontend blocker recorded above; the historical wave 90
+coordinator failures stay intact as the reproduction evidence.
+
+- Pinned rules (`odoo-old` at `67611077d3eee3553491e6e6a8afe5d538dbeb7b`):
+  `odoo/addons/base/models/assetsbundle.py:428-466` (`generate_xml_bundle`)
+  emits `registerTemplate` for named template blocks, including inherited
+  primary ones, and `registerTemplateExtension(inherit_from, ...)` only for
+  extension blocks. `assetsbundle.py:469-537` (`xml()`) reads the direct
+  children of the `<odoo>` or `<templates>` wrapper, defaults
+  `t-inherit-mode` to `primary` when `t-inherit` is present, rejects any
+  other mode, allows `t-name` to be absent only for extensions, and raises
+  "Template name is missing." otherwise.
+  `addons/web/static/src/core/templates.js` (and the copied
+  `apps/web/web/core/templates.js`) keeps named templates and extensions in
+  separate registries and applies primary inheritance during `getTemplate`;
+  `addons/web/static/tests/core/template.test.js:35-57` uses the same
+  `inheritMode === "extension"` split. Those client functions were unchanged.
+- Root-cause sweep of the copied XML: a Python `ElementTree` audit with the
+  pinned `AssetsBundle.xml` rules over all 275 XML files under
+  `apps/web/web` found 399 plain named templates, 14 explicit-primary
+  inherited templates, 9 default-primary inherited templates, 0 explicit
+  extensions and 0 errors (422 named templates total). The old
+  `apps/web/src/templates-registry.js` branch sent every `t-inherit` node to
+  `registerTemplateExtension`: 23 named primary templates were absent from
+  the named registry, including `web.ListCogMenu`, `web.ActionDialog` and
+  `web.ActionDialog.header`, matching the wave 90 Chrome errors.
+- Fix: `apps/web/src/template-registration.ts` now classifies each direct
+  child of the parsed document's wrapper in source order, calls
+  `registerTemplate` for named plain/default-primary/explicit-primary blocks
+  and `registerTemplateExtension` only for
+  `t-inherit-mode="extension"`, skips nested `t-name` content, throws with
+  the XML path on invalid mode or missing primary name before dispatching any
+  call, and deduplicates per path. `apps/web/src/templates-registry.js`
+  passes the real browser `DOMParser` document and
+  `@web/core/templates` functions into that seam. Copied XML bytes, source
+  ordering, runtime loading, HTTP/session/RPC contracts, styling and
+  dependencies are unchanged.
+- Regression: `apps/web/tests/template-registration.test.ts` exercises the
+  seam used by `templates-registry.js` with unit-only node/sink doubles
+  mirroring the exact failing shapes (`web.ListCogMenu` default-primary;
+  `web.ActionDialog.header` and `web.ActionDialog` explicit-primary;
+  `web.Dialog` plain), named and unnamed explicit extensions, wrapper
+  boundary, ordering/idempotency, empty `t-inherit`, invalid mode and
+  missing primary names. Red before the semantic fix: 3 pass / 4 fail / 7
+  expect() calls. Green after: 7 pass / 0 fail / 17 expect() calls.
+- Evidence limit: the unit doubles prove classification only, not browser XML
+  parsing or inheritance. The coordinator checked the real browser separately
+  below. No complete contact, accounting or global UI parity is claimed.
+
+#### Coordinator browser verification
+
+- Before integration, a fresh stored action `9` with list/form views `3`/`4`
+  reproduced the navbar-only result. The same `QA Contacts` assertion timed
+  out, and Chrome reported the missing `web.ActionDialog.header`. Live
+  `getTemplate` returned null for that name, `web.ActionDialog` and
+  `web.ListCogMenu`; `web.Dialog` existed.
+- After integration, the same action rendered the two stored partners. All
+  four names resolved through the unchanged real `getTemplate`, including its
+  DOMParser/XPath inheritance path. This verifies those templates, not every
+  modal-action workflow. Only the adapter, its tests and ledgers changed;
+  copied XML, copied client code, styling, backend and schema stayed unchanged.
+- Normal `browse` input created contact `4` (`Wave92 Browser QA Contact`),
+  saved its email, changed it to `wave92-updated@example.invalid`, reloaded
+  the form and read the saved value, then deleted the contact through the
+  confirmation dialog. Captured `web_save`, `web_read` and `web_unlink` calls
+  succeeded (HTTP 201, the existing status difference); `web_search_read`
+  returned to the original two partners and PostgreSQL confirmed contact `4`
+  was absent. The fixture's `name`/`email` XML fields match the rendered list
+  and form; no golden Odoo screenshot or full visual parity is claimed.
+
+Functional coverage (`http://127.0.0.1:8069`; evidence under
+`/tmp/opencode/wave92-`, not committed browser data):
+
+| Route/control | Before → after | URL path | Evidence | Width |
+| --- | --- | --- | --- | --- |
+| Contact list | Navbar only → two stored rows | `/odoo/action-9` → `/odoo/wave92-qa-contacts` | `browser-before.json`, `after-list.png`, `before-after-diff.png` | 1248 |
+| New/form/save | No contact → saved contact `4` | `/odoo/wave92-qa-contacts/new` → `/odoo/wave92-qa-contacts/4` | `contact-created.json`, `browser-create-network.json` | 1248 |
+| Edit/save/reload | Initial email → saved changed email | `/odoo/wave92-qa-contacts/4` | `contact-updated.json`, `contact-updated.png` | 1248 |
+| Delete/confirmation | Contact `4` → absent in list and database | `/odoo/wave92-qa-contacts/4` → `/odoo/wave92-qa-contacts` | `delete-dialog.png`, `browser-delete.json`, `browser-update-delete-network.json` | 1248 |
+| Search/empty | Two rows → zero matching data rows | `/odoo/wave92-qa-contacts` | `empty-list.json`, `empty-list.png` | 1248 |
+| Narrow list/menu | Desktop layout → narrow list; Home Menu exposes Apps | `/odoo/wave92-qa-contacts` | `isolated-1280.png`, `isolated-768.png`, DevTools menu snapshot | 1280/768 |
+| Login/logout | Signed out → session uid `1` → signed out | `/` | `auth-network.json`, `logout.json`; isolated logout used the menu | 1248/768 |
+| Error/asset state | Missing-template loop → no observed template/uncaught errors; avatar failures remain | `/odoo/wave92-qa-contacts` | `browser-console.json`, `isolated-audit.json` | 1248/1280/768 |
+
+- Separate clean-context DevTools evidence: a development-server trace measured
+  LCP 2184 ms and CLS 0.00, with no CPU/network throttling. INP was not measured;
+  this is not a production or field-performance claim. The snapshot Lighthouse
+  scores were accessibility 80, best practices 100, SEO 67 and agentic browsing
+  0. Its nine failed audits include ARIA roles/attributes, checkbox labels,
+  touch targets and missing/invalid metadata endpoints; they remain outside
+  this registration fix.
+- Known limits: both avatar image paths still return 404 and show broken navbar
+  images. After a fresh login on `/`, the User control did not open in this
+  run, before or after reload; the earlier contact-page logout and isolated
+  logout worked. Final session cleanup used the logout endpoint and confirmed
+  `authenticated: false`, `uid: null`. That separate home-menu observation is
+  not resolved here. Loading-state timing, other forms/actions and full
+  responsive/accessibility behavior remain unverified.
+- Cleanup removed only captured action `9` and views `3`/`4`, verified their
+  absence and contact `4`'s absence, revoked the QA sessions, stopped captures,
+  closed both owned test tabs and stopped the owned API/Vite processes. The
+  shared PostgreSQL service and unrelated listeners were left intact.
+- Integrated gates passed in order: `bun fmt`, root lint, typecheck (628
+  successful tasks, all cached), web tests (89/89), API tests (782/782),
+  workspace tests (628 successful tasks, 627 cached), dependency boundaries
+  (10,640 modules / 22,982 dependencies) and format check. The remote-cache
+  HTTP 402 was a warning, not a test failure; no remote-cache success is claimed.
+
 ## Field differences
 
 - `registry_hash`: Odoo HMACs the registry sequence. The rewrite digests the latest change and size of the menu, action, view and role rows; the client keys its caches on it, so it must change when those rows do.

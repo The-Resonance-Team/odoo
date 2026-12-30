@@ -155,6 +155,30 @@ the action load of `ir.actions.actions`, and `/web/dataset/call_kw`. The copied 
   uid/groups propagation) before the decorator change and green after. Successful dispatch
   POSTs return Nest's default 201, not Odoo's 200.
 
+## Runtime XML template registration (wave 92)
+
+- Odoo compiles XML assets into `registerTemplate` and
+  `registerTemplateExtension` calls at build time
+  (`odoo/addons/base/models/assetsbundle.py:428-537` at `67611077d3ee`).
+  The rewrite imports the copied XML raw in asset order and registers it in
+  the browser through `apps/web/src/templates-registry.js` and
+  `apps/web/src/template-registration.ts`, preserving the copied bytes.
+- Classification now matches `AssetsBundle.xml`: only direct children of the
+  XML wrapper are template blocks; `t-inherit-mode` defaults to `primary`
+  when `t-inherit` is present; only explicit `t-inherit-mode="extension"`
+  uses `registerTemplateExtension`; invalid modes and missing primary names
+  throw with the source path. Registration order and per-file idempotency are
+  kept; named primary inheritance is resolved by the unchanged copied
+  `apps/web/web/core/templates.js`.
+- Unit seam evidence and red/green counts are recorded in
+  [Web session and login/logout](web-session.md#coordinator-browser-verification).
+  Separate coordinator Chrome checks verified real `getTemplate` resolution
+  for `web.ListCogMenu`, `web.ActionDialog`, `web.ActionDialog.header` and
+  `web.Dialog`, then contact list/form create, edit, reload/read and delete.
+  The same ledger records the coverage matrix, clean-context 1280/768px audit,
+  avatar 404s, fresh-login home User-menu observation and cleanup. These are
+  bounded fixture results, not full UI, modal-action or accessibility parity.
+
 ## Unknown
 - Record rules and multi-company filtering of menus and ORM reads.
 - User-specific menu hiding beyond group restrictions.

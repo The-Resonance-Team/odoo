@@ -35,3 +35,12 @@ export { computeSaleLinePriceUnit, computeSaleLinePricelistItemId } from './lib/
 
 export type { SaleLineAmounts } from './lib/line-amount';
 export { computeSaleLineAmount } from './lib/line-amount';
+
+export type {
+  SaleLineBaseInvoiceStatusInput,
+  SaleLineQtyToInvoiceInput,
+} from './lib/line-invoicing';
+export {
+  computeSaleLineBaseInvoiceStatus,
+  computeSaleLineQtyToInvoice,
+} from './lib/line-invoicing';

@@ -1380,3 +1380,36 @@ Local evidence under `/tmp/opencode/`: `w102-integration-proof.json`,
 `wave102-integrated-gates.log`, `wave102-independent-proof.json`,
 `wave102-wave98-mapping.json` and `w102-order-edge-proof.json`. Live Odoo,
 browser, complete workflows, company access and concurrency remain unverified.
+
+## Line invoicing reads (wave 103)
+
+Source reviewed: Odoo 20 `67611077d3ee`, `addons/sale/models/sale_order_line.py`
+42–55, 300–322, 338–348, 1260–1277 and 1363–1436; `product_template.py`
+43–54 and `res_company.py` 81–83. See `tests/test_sale_order.py` 990–1015,
+`tests/test_sale_to_invoice.py` 2180–2208, `views/sale_order_line_views.xml`
+8–19 and 93–96, and `i18n/sale.pot` for labels.
+
+`fields_get` and line reads expose three readonly fields. `invoice_policy`
+reuses the batched product template sales relation for every product type.
+For productless lines (including sections and notes), the descriptor adds
+`order.company.companySale.saleInvoicePolicy` to the batched line load, even
+for narrow reads. It ignores the line's stored company and caller defaults.
+Incomplete imports return `false` for a missing applicable sales sidecar;
+a present product never falls back to company. Extension codes pass through
+without expanding the static selection. **Search difference:** generic filters
+compare this computed policy even on productless display rows, which Odoo's
+custom domain excludes.
+
+`qty_to_invoice` reads the stored signed quantity lazily (null/false → zero,
+invalid or nonfinite selected data → HTTP 400). There is no extra Product Unit
+rounding; conversion to a JS number can lose precision. `invoice_status` reads
+the stored line code or `false` for null independently of order status.
+Both can be stale: no invalidation, quantity or status computation, combo,
+down payment, overage or upselling workflow, posted quantity, amount calculation
+for invoicing or invoice generation is implemented here. Storage: `sale/sale.prisma`
+14–15, 147–148, 155, 179–180; `sale/sidecars.prisma` 76–89, 104; `partners.prisma` 218.
+
+Evidence: `apps/api/src/web/web.reads.sale-invoicing.spec.ts` exercises real
+`callModel` dispatch with local doubles, including complete and limited nested
+reads, owner changes, missing policies, filtering and malformed data.
+Independent PostgreSQL and HTTP verification pending.

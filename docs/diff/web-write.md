@@ -1393,3 +1393,15 @@ API refused all 160 attempts to set the flags on headers or in line commands,
 including 80 anonymous requests. In a separate suite eight sequence changes
 moved an overflowing line ahead of the first overage. Each failed response
 restored the previous sequence and header on both transports.
+
+## Line invoicing in save responses (wave 103)
+
+`web_save` projects [line invoicing fields](sale-order.md#line-invoicing-reads-wave-103)
+from the transaction after commands. Product and owner changes affect policy;
+state, price, quantities, invoice links, overages, amounts, moves and caller
+context never refresh or overwrite stored `qty_to_invoice` or `invoice_status`
+here. Both may be stale. No defaults, precomputation or new writes. Direct line
+writes and nested CREATE/UPDATE of these fields remain refused; lock and product
+guards are unchanged. `web.reads.sale-invoicing.spec.ts` covers repricing and
+product changes, write refusals and rollback of the header, lines and totals on
+late quantity validation failure. Independent PostgreSQL and HTTP verification pending.

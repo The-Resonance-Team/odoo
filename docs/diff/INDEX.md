@@ -4,6 +4,11 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+Wave 103: [line invoicing reads](sale-order.md#line-invoicing-reads-wave-103)
+expose current policy and stored quantity and status, including in
+[save responses](web-write.md#line-invoicing-in-save-responses-wave-103).
+Independent verification pending.
+
 Wave 102: [order overage indicators](sale-order.md#order-overage-indicators-wave-102)
 exposes read-only overage presence and stored invoicing opt-in, including in
 [save responses](web-write.md#order-overages-in-save-responses-wave-102).

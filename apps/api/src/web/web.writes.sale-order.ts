@@ -107,6 +107,17 @@ export const saleOrderLineFields: FieldMap = {
       ['timesheet', 'Timesheets'],
     ],
   },
+  invoice_policy: {
+    type: 'selection',
+    string: 'Invoicing Policy',
+    readonly: true,
+    selection: [
+      ['order', 'Ordered quantities'],
+      ['delivery', 'Delivered quantities'],
+    ],
+  },
+  qty_to_invoice: { type: 'float', string: 'Quantity To Invoice', readonly: true },
+  invoice_status: { ...saleOrderFields.invoice_status!, readonly: true },
   qty_invoiced: { type: 'float', string: 'Invoiced Quantity', readonly: true },
   product_uom_readonly: { type: 'boolean', string: 'Product Uom Readonly', readonly: true },
   name: { type: 'char', string: 'Description' },

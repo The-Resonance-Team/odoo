@@ -725,10 +725,8 @@ These corrupt-data cases use doubles, not weakened database constraints, and
 are intentional stricter validation rather than Odoo corruption parity.
 
 Field selection preserves other values, record order and existing many2one
-pairs. A parent `sale.order` nested `order_line` specification still returns
-ids, **not expanded line records**: `projectSpecification` expands only
-many2one pairs. The two flags are supported on line dispatch, not that unsupported
-parent projection. Direct line DML stays read-only; parent UPDATE/CREATE,
+pairs. In Wave 97 parent `order_line` returned ids even with nested fields.
+Wave 98 supersedes that limitation. Direct line DML stays read-only; parent UPDATE/CREATE,
 `create` and empty-id `web_save` cannot write either field. Defaults return
 type-default false, not an unsaved-line compute; onchange cannot echo authority.
 No generic dispatcher, session/read policy, ACL/company, frontend, repricing,
@@ -857,7 +855,7 @@ Evidence: `/tmp/opencode/w97-{final-delivery,integration}-proof.json`,
 This establishes the bounded persisted read/metadata slice and regressions,
 not full Odoo feature, workflow, ACL/company, lock authorization, unsaved
 onchange/repricing/UoM/tax, browser/live-Odoo differential or concurrency/isolation
-parity. Parent nested line expansion is still unsupported.
+parity. Parent nested line expansion was unsupported in Wave 97.
 
 ## Intentional differences
 
@@ -892,3 +890,104 @@ Evidence: `odoo-old/addons/sale/models/sale_order.py`,
 `odoo-old/addons/product/models/product_pricelist.py`,
 `odoo-old/addons/sale/tests/test_sale_order.py`, and the tests under
 `packages/addon-sale/tests/`.
+
+## Nested sales order line reads (Wave 98)
+
+**Served for fields only.** In `sale.order` structured reads, `order_line: {}`
+keeps the id list. `order_line: {fields: {}}` and an id-only selection return
+`[{id: …}]`. Other selections add only requested `sale.order.line` fields,
+including either or both Wave 97 flags and the existing many2one id and
+`display_name` forms. Plain `read` and `search_read` retain ids. This supersedes
+only the Wave 97 nested-id limitation.
+
+Pinned `addons/web/models/models.py:414-424,434-463,466-504` skips an empty
+relation configuration and uses the co-model's `web_read` when `fields` is
+present. **Intentional difference:** explicit relation `order`, `limit` or
+`context` returns 400, even with a false value. Odoo can sort, apply context
+and keep id-only placeholders outside a limit. The rewrite does none of these.
+`web.orm.projection.ts` batches only the selected page or recordset's relation
+ids through the existing line descriptor, preserves sequence/id order, and
+omits missing or moved lines if ownership changes between loads. This last
+race policy is local; live Odoo behavior is unverified. No recursive traversal,
+new write authority, or changes to other relations or models.
+
+`web.orm.reads.ts` shares this projection across `web_read` and `web_search_read`.
+Consumers of `web_read` include name search, grouped record reads and
+[transactional saves](web-write.md#nested-sales-save-responses-wave-98).
+`web.reads.sale-nested.spec.ts` and `web.reads.sale-editability.spec.ts` through
+`callModel` with persistence doubles: **936 pass / 23 behavioral failures**
+before, **959 pass / 0 failures** after. The two Wave 97 parent cases now
+expect projected flags; direct line assertions remain unchanged. Source
+inspection and dispatch tests do not establish live Odoo parity.
+
+### Independent Wave 98 verification (2026-12-30)
+
+The worker delivered `771f61c3c89da4d01c5ecd4b91e32b011d579fde` on Wave 97
+merge `05ab1d0fd4a69333fe02fd965c5adbc07efbbd14`. The coordinator reviewed all
+eight paths, checked the file hashes, and verified that integration commit
+`4c1e1f3abf8c74da59f48c8d22856fd0f6cb354c` had the same tree. Source references
+below are from Odoo 20 at `67611077d3eee3553491e6e6a8afe5d538dbeb7b`.
+
+| Real PostgreSQL dispatch | Before | Integrated result |
+| --- | --- | --- |
+| Initial nested-read baseline | 4 controls passed, 12 failures | 16/16 passed |
+| Expanded Wave 98 matrix | 147 passed, 876 failures | 1,023/1,023 passed |
+| Unchanged Wave 97 baseline | Previously verified | 14/14 passed |
+| Unchanged Wave 97 matrix | 1,639 passed with the old id-only contract | 1,631/1,639 passed; 8 superseded |
+| Wave 96, 95 and 94 matrices | Previously verified | 1,935/1,935, 834/834 and 692/692 passed |
+| Product, lock, destination and cross-path probes | Previously verified | 60/60 passed |
+
+The Wave 98 matrix uses the same cases before and after integration. Of its
+876 initial failures, 608 received a line id where a record was required and
+268 expected a refusal. The latter include 100 saves that initially accepted
+an invalid nested response request. The integrated tests compare captured
+orders, lines, invoice links and analytic links before and after rejection.
+They also check that a failed new order leaves no row and restores the moved
+line's old owner. Save successes check current lock, inverse moves, product,
+name, line order and totals against storage. Parent paging, duplicate and
+missing ids, name search, opened groups and group values, existing anonymous
+read policy, write guards, purchase lines and partner children are covered.
+
+The historical Wave 97 matrix is unchanged. Its only superseded assertions
+are the eight combinations of `web_read` / `web_search_read` and four dataset
+routes that required raw ids despite `order_line.fields`. For the same draft
+case the new matrix requires `[{id, product_updatable: true,
+product_uom_readonly: false}]`. `order_line: {}` still requires `[id]`.
+Across 13 PostgreSQL runs, 6,205 of 6,213 executions passed. The eight
+old id-only assertions failed as expected. All eight replacement assertions
+passed in the Wave 98 matrix above.
+
+All 1,023 cases passed again over HTTP, in the same order across 21 fresh
+API processes. The four dataset routes handled 1,152 requests: 768 returned
+201, 296 returned 400 and 88 returned 403. Server logs showed no unexpected
+exceptions.
+
+All 34 cleanup checks found no captured fixture residue. All 21 test sessions
+were revoked and all 84 requests with revoked cookies were refused. The final
+read-only check found zero sessions in the test window and two unrelated older
+sessions, which were preserved. All 21 test processes exited and port 3000
+was clear.
+
+Formatting, lint, type checks, tests and package boundaries passed on the
+integrated tree. The fresh API type check covered 2,406 files. API tests
+passed 3,195/3,195 and web tests passed 89/89. All 628 workspace check tasks
+and 627 of 628 workspace test tasks used cache. A remote cache request
+returned HTTP 402; the workspace test run completed successfully.
+
+The preserved client and pinned Odoo source agree on the subview defaults:
+`addons/web/static/src/views/fields/field.js:306-317` supplies a fallback of
+40; `views/list/list_arch_parser.js:258-285` derives an order from a handle;
+`model/relational_model/utils.js:231-236,377-409` and
+`search/utils/order_by.js:12-33` build the specification. The sales list uses
+a sequence handle (`addons/sale/views/sale_order_views.xml:644-649,700`).
+A request with `limit: 40` or `order: "sequence ASC, id ASC"` therefore still
+receives 400 in Wave 98. Full form support needs additional fields and option
+semantics. No browser, live Odoo differential, isolation, full ACL/company,
+workflow or generic relation parity is established.
+
+The permanent regression tests are under `apps/api/src/web`. Local evidence:
+`/tmp/opencode/w98-{final-delivery,integration}-proof.json`,
+`wave98-nested-read-baseline-exact-main.log`, `wave98-matrix-before.log`,
+`wave98-integrated-gates.log`, `wave98-independent-runtime.log`,
+`wave98-independent-proof.json`, `wave98-http-after-*.log`, and
+`wave98-session-cleanup.log` in the same temporary directory.

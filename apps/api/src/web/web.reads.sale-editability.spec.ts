@@ -111,7 +111,7 @@ describe('Wave 97 persisted sales-line editability dispatch', () => {
   );
 
   test.each(['web_read', 'web_search_read'])(
-    '%s parent nested lines remain ids',
+    '%s parent nested lines project both flags',
     async (method) => {
       const { prisma } = readFixture();
       const result = await callModel(prisma, {
@@ -124,12 +124,13 @@ describe('Wave 97 persisted sales-line editability dispatch', () => {
           },
         },
       });
+      const line = (id: number) => ({ id, product_updatable: true, product_uom_readonly: false });
       expect(method === 'web_read' ? result : (result as { records: unknown }).records).toEqual(
         method === 'web_read'
-          ? [{ id: 10, order_line: [11] }]
+          ? [{ id: 10, order_line: [line(11)] }]
           : [
-              { id: 20, order_line: [21] },
-              { id: 10, order_line: [11] },
+              { id: 20, order_line: [line(21)] },
+              { id: 10, order_line: [line(11)] },
             ],
       );
     },

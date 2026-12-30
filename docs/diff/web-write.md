@@ -1287,5 +1287,10 @@ Wave 96 without changing its checks, errors or same-product lock behavior.
 Only line `read`/`search_read`/`web_read`/`web_search_read` project the flags;
 a parent nested `order_line` specification still returns ids. No write executor,
 session policy, schema, workflow, frontend or other model changes are included.
-Coordinator-owned Wave 97 PostgreSQL/HTTP proof is pending; completed Wave
-94/95/96 evidence and assertions remain unchanged.
+Independent [Wave 97 verification](sale-order.md#independent-wave-97-verification-2026-12-30)
+passed the same 1,639-case matrix on PostgreSQL and HTTP, the 14-case baseline
+and unchanged Wave 94/95/96 regressions. All 44 suite cleanup records report
+zero captured residue; 33 sessions were revoked and all owned API PIDs exited.
+Two deliberate late product-FK cases return HTTP 500 with verified rollback,
+not Odoo error-translation parity. Completed earlier-wave evidence and
+assertions remain unchanged.

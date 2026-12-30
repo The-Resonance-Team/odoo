@@ -763,12 +763,101 @@ shared-relation cross-path checks pass 2,517/2,517 with 4,390 expects across
 and 22,982 dependencies. An earlier lint run found two new test loop warnings;
 they were fixed without suppressions before the successful full ordered rerun.
 
-**Coordinator-owned Wave 97 PostgreSQL/HTTP verification: pending.** The
-independent exact-merged-base baseline is 4 projection controls passing and 10
+**Coordinator-owned Wave 97 PostgreSQL/HTTP verification: complete below.** The
+independent exact-merged-base baseline had 4 projection controls passing and 10
 feature failures across 14 PostgreSQL dispatch cases; the worker did not edit
 its scripts, expectations or logs. Completed Wave 94/95/96 evidence above stays
 complete. Worker gate details and logs are recorded in the delivery report at
 `/tmp/opencode/w97-sale-editability-report.md`.
+
+### Independent Wave 97 verification (2026-12-30)
+
+The coordinator reviewed the seven source/test files and three ledger files in
+worker commit `74b195eb3642cd2df92559b50ff9467116fe18ec`, verified its normal
+commit hook, exact parent `024e9a64b61b45735b2f2f37bcd34f5b1b6b454c`, owned
+paths and clean tree, then integrated it as
+`c91957f4a809a15dad6da527b16705cdf7f27d47`. The two trees are identical.
+All following runtime checks used that clean integrated head and the existing
+local PostgreSQL database, without a reset, weakened constraints or edits to
+prior-wave expectations.
+
+| PostgreSQL suite | Before | After |
+| --- | --- | --- |
+| Original Wave 97 read/metadata baseline | 4 projection controls pass; 10 feature failures | 14/14 |
+| Expanded Wave 97 read/metadata/authority/freshness matrix | Enumeration/setup only, not a behavioral before-run | 1,639/1,639 |
+| Unchanged Wave 96 product probes and controls | Completed Wave 96 evidence above | 8/8 and 12/12 |
+| Unchanged Wave 96 matrix | Completed Wave 96 evidence above | 1,935/1,935 |
+| Unchanged original Wave 95 probes and controls | Completed Wave 95 evidence above | 16/16 and 4/4 |
+| Unchanged sales destination and cross-path totals probes | Completed Wave 95 evidence above | 4/4 and 16/16 |
+| Unchanged Wave 95 matrix | Completed Wave 95 evidence above | 834/834 |
+| Unchanged Wave 94 matrix | Completed Wave 94 evidence above | 692/692 |
+
+These eleven suite runs total **5,174/5,174 passing PostgreSQL cases** and
+include overlapping prior-wave coverage, not 5,174 distinct features. Checksums
+confirm the coordinator matrix, original baseline and prior-wave scripts stayed
+unchanged during integration and execution. Before integration, 40 readonly
+authority controls passed separately; enumeration of 1,639 cases was not counted
+as behavioral proof. A separate four-case setup check confirmed that PostgreSQL
+retains positive/negative `1e-12` quantities and SQL null before the feature
+assertions use them. The QA fixture/import typecheck passed over 2,082 files;
+missing opt-in and wrong integrated-head guards were exercised negatively.
+
+The full matrix asserts real Boolean values from `read`, `search_read`,
+`web_read` and `web_search_read`, all four owner states, nullable locks and
+down-payment flags, zero/negative/strictly positive/tiny-positive/null quantities,
+productless/display lines, invoice-link independence and stale line state.
+It covers positional/kwargs projection, metadata attribute filtering, requested
+record order, unchanged other values, empty/missing records, unknown fields,
+all-fields serialization, and the existing parent nested-id limitation.
+Forged context cannot replace stored authority; anonymous reads retain the
+existing coarse read policy, which is **not an ACL/company parity claim**.
+Readonly fields remain refused in header and line UPDATE/CREATE, parent creation
+and direct-line DML. Fresh reads follow persisted product changes, supported
+Boolean header-lock writes and inverse UPDATE/LINK/SET owner changes in both
+directions. A null header-lock write is refused and leaves storage unchanged;
+no generic state-write or lock-authorization workflow was invented. Late
+business/FK refusals preserve both stored values and subsequent computed reads.
+
+**HTTP evidence**: the same **1,639/1,639 cases**, with identical names and
+order, passed in **33 fresh owned API batches** (32 batches of 50, then 39).
+Bare and model/method URL forms of `call_kw` and `call_button` are all covered;
+this is not four full repetitions of every matrix case. The **2,142 dataset
+requests** comprise **1,954 HTTP 201**, **54 HTTP 400**, **132 HTTP 403** and
+**two HTTP 500** responses. All 132 forbidden responses are old-cookie probes
+after 33 logouts, one per dispatcher variant. Login/logout/readiness requests
+are outside the dataset totals. Both 500s deliberately hit a late product-FK
+failure, confirmed by API exception events and rollback assertions. HTTP 201
+success and untranslated FK 500s remain response/status differences, not Odoo
+wire-error parity. Strict corrupt-data branches retain unit-double evidence
+only; no database constraints were weakened to create invalid rows.
+
+**Cleanup**: all **44 suite cleanup records** (eleven PostgreSQL, 33 HTTP)
+show zero captured fixture residue, including headers, lines, products, units,
+invoice links, accounting rows and analytic sidecars. All 33 QA sessions were
+logged out and rejected on reuse. A separate read-only query found no session
+in the owned HTTP window, preserved the two older unrelated sessions, and found
+no Wave 97 order/line prefix residue; that query deleted no rows. All 33 recorded
+owned API PIDs are absent and port 3000 has no listener. The completed worker's
+Mini process was separately closed after outcome/model/idle checks; its commit
+and clean worktree remain preserved.
+
+**Coordinator gates**, all exit **0** in order: format, lint, root check
+(628/628 tasks, all cached), forced fresh API typecheck (2,404 files), API tests
+(3,168/3,168), web tests (89/89), workspace tests (628/628 tasks, 627 cached),
+format check and dependency boundaries (zero violations, 10,640 modules /
+22,982 dependencies). The workspace run's non-fatal remote-cache HTTP 402 does
+not prove remote-cache availability; cached tasks are not fresh execution.
+
+Evidence: `/tmp/opencode/w97-{final-delivery,integration}-proof.json`,
+`/tmp/opencode/wave97-integrated-gates.log`,
+`/tmp/opencode/wave97-independent-runtime.log`,
+`/tmp/opencode/wave97-independent-proof.json`,
+`/tmp/opencode/wave97-session-cleanup.log`, and
+`/tmp/opencode/wave97-http-after-{0..32}.log` with owned API logs/PID files.
+This establishes the bounded persisted read/metadata slice and regressions,
+not full Odoo feature, workflow, ACL/company, lock authorization, unsaved
+onchange/repricing/UoM/tax, browser/live-Odoo differential or concurrency/isolation
+parity. Parent nested line expansion is still unsupported.
 
 ## Intentional differences
 

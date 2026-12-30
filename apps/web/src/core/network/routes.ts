@@ -67,6 +67,7 @@ export const ROUTED_MODELS: readonly string[] = [
  * The API still enforces per-model support; this keeps the frontend explicit.
  */
 export const WRITABLE_MODELS: readonly string[] = [
+  'account.move',
   'clearing.label',
   'crm.lead',
   'product.template',

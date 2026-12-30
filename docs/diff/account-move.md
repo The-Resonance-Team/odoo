@@ -67,6 +67,34 @@ Focused evidence: `apps/api/src/web/web.account-move.spec-support.ts`, the
 `web.writes.relations.parents.spec.ts` use transactional fake Prisma delegates;
 they do not claim real PostgreSQL constraint, cascade or isolation behavior,
 nor database-backed or browser-level accounting parity.
-Frontend routing is unchanged (`apps/web/src/core/network/routes.ts`):
-`account.move` is not in `WRITABLE_MODELS`, so its write calls stay on the
-legacy transport. See [Web write surface](web-write.md) for the full mapping.
+The frontend routes supported `account.move` write methods to the guarded
+rewrite dispatcher (`apps/web/src/core/network/routes.ts:WRITABLE_MODELS`).
+Direct `account.move.line` writes remain unsupported. Evidence:
+`apps/web/src/core/network/routes.spec.ts` failed before the route entry and
+passes after it. See [Web write surface](web-write.md) for the full mapping.
+
+### PostgreSQL smoke evidence (2026-12-30)
+
+A coordinator-run local smoke check used the migrated PostgreSQL database,
+real Prisma delegates and `callModel`, with an isolated QA journal and account.
+Before the stored-numeric fix, 10 of 12 cases passed: the two failures erased
+the opposite stored debit/credit when its value was a Prisma `Decimal2`.
+After the fix (`d5289f3b4`, integrated as `c6e0b4fcb`), all 12 cases passed:
+
+- Missing required date is rejected; stored journal company/currency defaults
+  and CREATE(0) line creation succeed.
+- UPDATE(1) preserves debit intent, explicit balance zero and the opposite
+  stored Decimal amount when debit or credit is cleared.
+- Header date/ref changes refresh existing lines.
+- A late foreign-key failure rolls back the earlier header and line changes.
+- LINK(4) refreshes old and new parent totals and the line's related date.
+- Posted moves reject write, web_save, unlink and web_unlink; a draft cannot
+  take a posted move's line.
+- Draft unlink cascades its own accounting lines.
+
+The check removed only its captured QA journal/account and their moves.
+This is database-backed smoke evidence, not a differential Odoo run, a
+concurrency/isolation proof or complete browser accounting parity. The HTTP
+dispatcher still loses the signed-in user on its public RPC routes; a valid
+login followed by an empty write returns 403. Session propagation is the next
+wave, and a complete browser accounting flow remains unverified.

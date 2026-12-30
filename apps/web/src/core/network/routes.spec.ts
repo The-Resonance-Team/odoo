@@ -56,6 +56,37 @@ describe('web routes', () => {
     });
   });
 
+  it('routes account.move write methods to the guarded rewrite dispatcher', () => {
+    for (const method of ['create', 'write', 'unlink', 'web_unlink', 'web_save', 'copy']) {
+      const call: RpcCall = {
+        url: `/web/dataset/call_kw/account.move/${method}`,
+        model: 'account.move',
+        method,
+        args: [],
+        kwargs: {},
+        params: {},
+      };
+      expect(findRoute(call)?.request(call)).toEqual({
+        path: '/web/dataset/call_kw',
+        method: 'POST',
+        body: { model: 'account.move', method, args: [], kwargs: {} },
+      });
+    }
+  });
+
+  it('does not route direct account.move.line writes', () => {
+    expect(
+      findRoute({
+        url: '/web/dataset/call_kw/account.move.line/write',
+        model: 'account.move.line',
+        method: 'write',
+        args: [[1], { debit: 1 }],
+        kwargs: {},
+        params: {},
+      }),
+    ).toBeUndefined();
+  });
+
   it('routes onchange to call_kw', () => {
     const call: RpcCall = {
       url: '/web/dataset/call_kw/res.company/onchange',

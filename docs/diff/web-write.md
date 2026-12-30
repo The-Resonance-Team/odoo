@@ -464,9 +464,12 @@ totals; it does not duplicate `line_ids` like Odoo's `copy_data`
 `onchange` stays the generic safe echo (`{ value, warning: false }`), not
 Odoo's account.move onchange handlers.
 The frontend `WRITABLE_MODELS` list in `apps/web/src/core/network/routes.ts`
-is unchanged, so account.move write calls stay on the legacy transport until
-the webclient route is migrated; the API serves them through
-`/web/dataset/call_kw`.
+includes `account.move`, routing its supported write methods to the guarded
+rewrite dispatcher. Direct `account.move.line` writes remain unsupported.
+Routing tests cover the six supported create/write/save/copy/delete methods
+and the direct-line rejection. The HTTP dispatcher session-propagation gap
+still blocks authenticated writes until the next wave; see the database
+smoke evidence and limits in [Account move behavior](account-move.md).
 
 ## Verified against Odoo 20
 - Values are validated before any SQL: an unknown field, a field that is not

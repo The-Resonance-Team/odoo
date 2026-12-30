@@ -103,7 +103,7 @@ export class WebController {
     return this.web.runAction(body.action_id ?? '', body.context);
   }
 
-  @Public()
+  @Authenticate({ optional: true })
   @Can.Anyone()
   @Post('dataset/call_kw')
   @ApiOperation({ summary: 'Odoo call_kw dispatcher' })
@@ -111,7 +111,7 @@ export class WebController {
     return this.web.callKw(body, userIdOf(user));
   }
 
-  @Public()
+  @Authenticate({ optional: true })
   @Can.Anyone()
   @Post('dataset/call_kw/:model/:method')
   @ApiOperation({ summary: 'Odoo call_kw dispatcher (url form)' })
@@ -124,7 +124,7 @@ export class WebController {
     return this.web.callKw({ ...body, model, method }, userIdOf(user));
   }
 
-  @Public()
+  @Authenticate({ optional: true })
   @Can.Anyone()
   @Post('dataset/call_button')
   @ApiOperation({ summary: 'Odoo call_button dispatcher' })
@@ -132,7 +132,7 @@ export class WebController {
     return this.web.callButton(body, userIdOf(user));
   }
 
-  @Public()
+  @Authenticate({ optional: true })
   @Can.Anyone()
   @Post('dataset/call_button/:model/:method')
   @ApiOperation({ summary: 'Odoo call_button dispatcher (url form)' })

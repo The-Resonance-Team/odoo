@@ -4,6 +4,8 @@ import { resolveTranslatedText } from '../common/translated-text';
 
 import { saleOrderLineFields } from './web.writes.sale-order';
 import {
+  saleDownpayment,
+  saleQuantity,
   saleProductFacts,
   saleOwnerFacts,
   saleOwnerState,
@@ -21,7 +23,7 @@ function toNumber(value: unknown): number | false {
 /**
  * sale.order.line (sale/models/sale_order_line.py), minimal read descriptor for
  * the comodel of sale.order.order_line, served from the SaleOrderLine table.
- * The command fields and two persisted-line editability computes are projected;
+ * Projects command fields, editability flags and their stored line inputs;
  * tax ids and the other stored computes are not exposed here.
  */
 export const saleOrderLineModel: ModelDescriptor = {
@@ -67,6 +69,15 @@ export const saleOrderLineModel: ModelDescriptor = {
           display_type: row.displayType ?? false,
           // Validate only when projected: unrelated reads keep their existing boundary.
           // Getters close over this load's stored snapshot, never caller context or a cache.
+          get is_downpayment() {
+            return saleDownpayment(row.isDownpayment, 'sale.order.line');
+          },
+          get qty_delivered() {
+            return saleQuantity(row.qtyDelivered, 'sale.order.line');
+          },
+          get qty_invoiced() {
+            return saleQuantity(row.qtyInvoiced, 'sale.order.line');
+          },
           get product_updatable() {
             return saleProductUpdatable(
               saleProductFacts(row, 'sale.order.line'),

@@ -1107,3 +1107,87 @@ The permanent regression tests are under `apps/api/src/web`. Local evidence:
 `wave98-integrated-gates.log`, `wave98-independent-runtime.log`,
 `wave98-independent-proof.json`, `wave98-http-after-*.log`, and
 `wave98-session-cleanup.log` in the same temporary directory.
+
+## Stored sales line facts (Wave 100)
+
+**Partial, read-only.** At `67611077d3eee3553491e6e6a8afe5d538dbeb7b`,
+`addons/sale/models/sale_order_line.py:87-91,285-293,306-311` defines
+`is_downpayment` (Boolean, Is a down payment), `qty_delivered` (Float, Delivery
+Quantity) and `qty_invoiced` (Float, Invoiced Quantity). The line view
+(`addons/sale/views/sale_order_views.xml:706-842`) uses them in display and
+editing rules. Product editability uses all three; persisted unit editability
+uses state (`sale_order_line.py:1688-1706`). Both decisions remain unchanged.
+
+The descriptor already selects the nullable columns in
+`packages/pkg-db/prisma/models/sale/sale.prisma:156,177,179`. Each getter
+checks only its own stored value. Direct and nested projections ignore caller
+context and invoice links. Off-page records and lines beyond the Wave 99
+expansion limit skip these getters. A null flag becomes false; null or false
+quantities become numeric zero (`odoo/orm/fields.py:1188-1204`,
+`fields_misc.py:21-35`, `fields_numeric.py:159-176`). The rewrite rejects
+invalid stored flags and malformed or nonfinite quantities. It preserves the
+existing finite JavaScript number conversion, including negative and small
+fractional values. Odoo can round to Product Unit precision on column and
+cache conversion. The rewrite applies no such rounding; decimal precision
+beyond JavaScript number precision can be lost.
+
+Stored quantities can be stale. Reads do not recalculate deliveries or
+invoices (`sale_order_line.py:1151-1156,1279-1291`) or run stock or analytic
+computations. Odoo allows down payment edits and manual delivery edits under
+view conditions. All three fields stay [read-only here](web-write.md#stored-sales-line-facts-in-save-responses-wave-100).
+
+`apps/api/src/web/web.reads.sale-facts.spec.ts` exercises `callModel` with
+persistence doubles. On the parent, 3 controls passed and 16 cases failed.
+After implementation, all 19 passed. Splitting the cases for lint preserved
+all 71 assertions in 37 passing tests. These include invalid stored values,
+skipped getters and rollback after a late quantity conversion failure.
+
+### Independent Wave 100 verification (2026-12-31)
+
+All seven worker files at `bad56e3631b374f7bcd026f6ab620ef01e7adeac` matched
+their reported hashes. Integration `895fcf3ff58f34ae0dca1da0acc5ba92af6fa223`
+has the identical tree on Wave 99 merge `45074f8eed4be76c650fb542960128f718f6dc04`.
+
+| PostgreSQL dispatch | Wave 99 | Wave 100 |
+| --- | --- | --- |
+| Stored field baseline | 11/24 | 24/24 |
+| Stored field matrix | 179/1,027 | 1,027/1,027 |
+| Wave 99 ordering and limits | 23/23 and 946/946 | 23/23 and 946/946 |
+| Wave 98 nested reads | 16/16 and 935/1,023 | 16/16 and 927/1,023 |
+| Wave 97 editability | 14/14 and 1,631/1,639 | 14/14 and 1,631/1,639 |
+| Wave 96, 95 and 94 matrices | Previously verified | 1,935/1,935, 834/834 and 692/692 |
+| Product, lock, destination and cross-path probes | Previously verified | 60/60 |
+
+Before implementation, four direct reads and six nested reads refused
+`is_downpayment`. All three metadata checks failed. The 11 controls covered
+editability, write refusals and unchanged rows. The extended matrix checks
+field subsets and complete records, display lines, nulls, signed quantities,
+stale line state, conflicting context, changes between reads, name search,
+unfolded groups, ordered detail limits and [save responses](web-write.md#stored-sales-line-facts-in-save-responses-wave-100).
+
+Across 17 PostgreSQL suites, 8,129 of 8,233 executions passed. All 104 failures
+were unchanged historical assertions. Eight Wave 98 cases expected nested
+`qty_delivered` to fail. Their replacements checked returned values in both
+structured read methods on all four routes. The 88 earlier option refusals
+and eight Wave 97 raw-id expectations also had passing replacements. Each
+replacement was matched by case name. No historical failure counts as a pass.
+
+The same 1,027 cases passed in the same order over HTTP. The four dataset
+routes handled 1,232 requests: 940 HTTP 201, 160 HTTP 400 and 132 HTTP 403.
+The 403 responses covered 48 anonymous parent mutations and 84 probes after
+logout. All 21 test sessions were revoked. All 38 fixture checks found zero
+captured residue. A separate read-only check found no new sessions or orders
+or lines with the test prefix. Two older sessions remained. All 21 API
+processes exited and port 3000 was clear.
+
+The fresh API type check covered 2,408 files. API tests passed 3,271/3,271
+and web tests 89/89. Format, lint and package boundaries passed. Workspace
+checks used 628 cached results; workspace tests used 627 of 628. A remote
+cache request returned HTTP 402 and the run completed.
+
+Local evidence under `/tmp/opencode/`: `w100-integration-proof.json`,
+`w100-before-proof.json`, `wave100-integrated-gates.log`,
+`wave100-independent-proof.json`, `wave100-wave98-mapping.json`,
+`wave100-independent-runtime.log`, `wave100-http-after-*.log` and
+`wave100-session-cleanup.log`. Live Odoo and browser comparisons, full sales
+workflows, company access rules and concurrency remain unverified.

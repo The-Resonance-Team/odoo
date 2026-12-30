@@ -16,7 +16,8 @@ default),
 relation descriptor), `web.writes.sale-order.totals.ts` (stored line/order
 total recomputation),
 `web.writes.purchase-order.ts` (the `purchase.order` mapping and
-`order_line` relation descriptor), `web.writes.purchase-order.totals.ts`
+`order_line` relation descriptor), `web.writes.purchase-order.lines.ts`
+(purchase line deletion and display-type command guards), `web.writes.purchase-order.totals.ts`
 (stored purchase line/order total recomputation),
 `web.writes.stock-picking.ts` (the `stock.picking` mapping, operation-type
 defaults and `move_line_ids` relation descriptor),
@@ -80,6 +81,7 @@ documented in [Web client bootstrap](web-bootstrap.md).
 | `commands.py:Command` + `fields_relational.py:One2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `account.move.line_ids`: commands 0-6 applied in the parent write transaction over `AccountMoveLine.moveId` (cascade), with old-parent immutability guards and amount-intent resolution |
 | `sale_order.py:1457 create`, `:1501 write`, `:1477 copy_data`, `:1491 _unlink_except_draft_or_cancel` | `web.writes.ts` + `web.writes.sale-order.ts` + `web.writes.order-unlink.ts` | Served through the generic engine (header values, `order_line` commands and the stored draft/cancel unlink guard); sequence generation, confirmed-order pricelist guard and line duplication on copy are not ported |
 | `purchase_order.py:424 create`, `:499 write`, `:470 copy`, `:476 _unlink_if_cancelled` | `web.writes.ts` + `web.writes.purchase-order.ts` + `web.writes.order-unlink.ts` | Served through the generic engine (header values, `order_line` commands and the stored cancel-before-unlink guard); sequence generation, approval checks and line date-planning recomputation on copy are not ported |
+| `purchase_order_line.py:446-449 write`, `:476-481 _unlink_except_purchase` | `web.writes.purchase-order.lines.ts:guardPurchaseLineCommand` | Parent `purchase.order.order_line` path only: normalized immutable display type and actual current-owner deletion guard; source-backed unit evidence with explicit batching/corruption limits, not direct line DML or end-to-end Odoo parity |
 | `web/models.py:192 web_save` | `web.writes.webSave` | Served: creates when ids is empty, writes otherwise, then projects `web_read(specification)` in the same transaction |
 | `web/models.py:2236 onchange` | `web.onchange.dispatchOnchange` | Served: Odoo-faithful `res.partner` recomputation of the five `@api.onchange` handlers and computed commercial fields; safe echo `{ value, warning: false }` on the other allow-listed models |
 | `project_task.py:1182 create`, `:1288 write`, `:1485 unlink`, `:870 copy_data`, `:1005 copy` | `web.writes.ts` + `web.writes.project-task.ts` | Served through the generic engine (header values and `tag_ids` commands, stored stage/state defaults); recurrence creation, date_end/date_last_stage_update, sub-task computes, milestone propagation, timesheets, mail followers and ACLs are not ported |
@@ -226,7 +228,8 @@ date (purchase_order.py:260-269) is not ported.
 
 `order_line` is declared in `ModelWrites.one2many` with comodel
 `PurchaseOrderLine`, inverse `orderId`, `onDeleteCascade: true` and
-`afterCommands: syncPurchaseOrderTotals`. Odoo 20:
+`afterCommands: syncPurchaseOrderTotals`, plus the wave 93
+`guardCommand: guardPurchaseLineCommand`. Odoo 20:
 `purchase_order.py:121` (`order_line = fields.One2many(
 'purchase.order.line', 'order_id', string='Order Lines', copy=True)`) and
 `purchase_order_line.py:66` (`order_id = fields.Many2one('purchase.order',
@@ -261,6 +264,40 @@ Create still defaults to `draft` and no cancellation workflow is exposed, so
 valid deletion requires a stored cancelled fixture. Evidence: fake-delegate
 transactional `callModel` specs in `web.writes.purchase-order.unlink.spec.ts`
 over `unlink` and `web_unlink`; no real-DB cascade or concurrency claim.
+
+### Purchase line safety (wave 93)
+
+The narrow guard runs before each command inside the existing interactive
+transaction. DELETE(2), cascade UNLINK(3), CLEAR(5) and the removal side of
+SET(6) read the actual deletion rows and their stored owning-order states.
+Non-display lines currently owned by a `purchase` order reject the entire
+operation with 400; the three display types remain deletable, as do normal
+lines in draft/sent/to approve/cancel. Explicit foreign-owner ids use their
+actual owners; retained/added SET lines are not deletion targets. No old-parent
+lock or blanket reparenting ban is added. UPDATE(1) rejects a true
+`display_type` change in every state and permits normalized same-type writes.
+Only purchase line `displayType` opts into non-translated scalar-selection
+false/null normalization through `RelationTargetWrites.nullableColumns`;
+other models and fields retain their existing validation.
+
+Missing/invalid deletion-target or owner data fails closed as **stricter
+validation**, not proven Odoo behavior. Earlier header/line changes, creates,
+moves and allowed deletions roll back on rejection. The guard reads current
+transaction state after earlier commands; the generic executor still differs
+from Odoo's deferred `One2many.write_batch`. In particular LINK then DELETE,
+DELETE then owner UPDATE, and CREATE/LINK before CLEAR/SET can produce
+different outcomes. See the canonical [purchase line safety evidence and
+ordering limits](purchase-order.md#purchase-line-safety-wave-93) for the pinned
+source, exact outcomes and permanent red/green counts. Focused transactional
+unit coverage: **280 pass / 0 fail / 610 expects across 9 files**. Independent
+coordinator checks then passed **361/361 PostgreSQL cases**, **367/367 HTTP-suite
+cases** and **24/24 post-logout write probes**. The HTTP suite includes four
+database-only assertions; all four real dispatcher variants are covered. See
+the canonical purchase ledger for exact request counts, captured-id cleanup,
+the unchanged 201 success / late-FK 500 limits, fresh API typecheck and
+integrated gates. These are not browser or live-Odoo differential results.
+Direct line DML, sales line rules, state workflows, full ACL/company policy
+and concurrency remain out of scope.
 
 ## Stock picking mapping
 
@@ -534,6 +571,10 @@ smoke evidence, not an Odoo differential, browser-flow check or concurrency
 proof; concurrent state changes and line-level restrictions remain gaps.
 
 ## Verified against Odoo 20
+- Purchase line display-type immutability and current-owner deletion checks
+  through the parent command path now have source-backed `callModel` unit
+  regressions over write/web_save. See [wave 93 scope, evidence and known
+  command-ordering differences](purchase-order.md#purchase-line-safety-wave-93).
 - Source-backed parent deletion guards on `sale.order` (`sale_order.py:1490-1499`)
   and `purchase.order` (`purchase_order.py:475-479`) run inside the generic
   unlink transaction before `deleteMany`. Evidence: unit/fake-delegate
@@ -868,7 +909,8 @@ proof; concurrent state changes and line-level restrictions remain gaps.
   `'draft'`, because those create defaults are unmapped columns.
 - `date`/`datetime` writes accept only Odoo wire UTC strings and false/null;
   timezone offsets, JS `Date` instances and `false` to clear a selection field
-  are rejected with 400. `name_create` on `sale.order` and `purchase.order`
+  are rejected with 400, except the explicit purchase line `displayType`
+  nullable-selection opt-in described above. `name_create` on `sale.order` and `purchase.order`
   fails with 400 because their required header fields are absent.
 
 - `purchase.order.line` command values accept only the minimal descriptor
@@ -884,7 +926,10 @@ proof; concurrent state changes and line-level restrictions remain gaps.
 - `purchase.order.order_line` writes execute sequentially in the transaction,
   whereas Odoo's `One2many.write_batch` defers comodel `create`/`delete`/link
   writes until `flush()` and skips CLEAR(5)/SET(6) unlinking in creation mode
-  (`allow_full_delete = not create`, `fields_relational.py:1049-1118`).
+  and after CREATE/LINK in the same batch
+  (`allow_full_delete`, `fields_relational.py:1049-1118`). The guard preserves
+  the rewrite's current ownership at each command, not Odoo's deferred order;
+  see [the exact known differences](purchase-order.md#purchase-line-safety-wave-93).
   Comodel domains, access rights and onchange recomputation are absent.
 - `purchase.order` `name` sequence generation (`purchase_order.py:440-445`),
   `date_order` default `fields.Datetime.now` (:91), currency/partner defaults
@@ -989,10 +1034,13 @@ proof; concurrent state changes and line-level restrictions remain gaps.
 - `purchase.order` parent deletion now correctly refuses `draft`, `sent`,
   `to approve` and `purchase` orders, but the cancellation workflow
   (`button_cancel`, `action_cancel`) and state writes are not available in the
-  generic surface: only stored `cancel` fixtures can be deleted. `sale.order`
-  and `purchase.order` line commands and direct line deletion restrictions
-  remain out of this narrow parent-deletion wave, and real-PostgreSQL cascade
-  and concurrency behavior are unverified by the fake-delegate specs.
+  generic surface: only stored `cancel` fixtures can be deleted. Purchase line
+  command deletion/type guards are now covered by wave 93 unit tests, with
+  the ordering limits above; direct purchase line DML stays unsupported.
+  Sales line restrictions remain a later wave, including its down-payment
+  and services/material exceptions (`sale_order_line.py:1979-2014`), not a
+  blanket confirmed-sales rule. Wave 93 real-PostgreSQL/HTTP checks remain
+  coordinator-owned and pending; concurrency is not proven by unit doubles.
 - onchange beyond the five `res.partner` handlers: no computed/default fields
   other than `commercial_partner_id` and `is_company`, no x2many command
   recomputation (`child_ids`, `category_id`, `tag_ids`), no required/domain/warning

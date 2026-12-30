@@ -130,19 +130,22 @@ export function relatedWriteData(
     if (column === undefined) {
       throw new BadRequestException(`${label}.${name} is not writable by the rewrite model API`);
     }
+    const emptySelection =
+      field.type === 'selection' &&
+      target.nullableColumns?.includes(column) &&
+      (value === false || value === null);
     const converted =
       translatedColumn !== undefined
         ? { en_US: scalarValue(label, name, field, value) }
-        : field.type === 'many2one'
-          ? many2oneValue(label, name, value)
-          : scalarValue(label, name, field, value);
+        : emptySelection
+          ? null
+          : field.type === 'many2one'
+            ? many2oneValue(label, name, value)
+            : scalarValue(label, name, field, value);
     if (target.requiredColumns?.includes(column) && converted === null) {
       throw new BadRequestException(`${label}.${name} is required`);
     }
-    data[column] =
-      translatedColumn !== undefined
-        ? { en_US: scalarValue(label, name, field, value) }
-        : converted;
+    data[column] = converted;
   }
   target.validateValues?.(data, values, label);
   return data;
@@ -182,10 +185,7 @@ export function writableColumnOf(writes: ModelWrites, name: string): string | un
   return writes.translatedColumns?.[name] ?? writes.columns[name] ?? writes.many2one[name];
 }
 
-/**
- * Validates Odoo values and converts them to Prisma column values plus
- * many2many relation mutations. All validation happens before any SQL.
- */
+/** Validates and converts values plus relation commands before any SQL. */
 export function splitWriteValues(
   descriptor: ModelDescriptor,
   writes: ModelWrites,

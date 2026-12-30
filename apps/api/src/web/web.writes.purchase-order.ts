@@ -1,6 +1,7 @@
 import { BadRequestException } from '@nestjs/common';
 
 import { assertPurchaseOrderUnlinkable } from './web.writes.order-unlink';
+import { guardPurchaseLineCommand } from './web.writes.purchase-order.lines';
 import { syncPurchaseOrderTotals } from './web.writes.purchase-order.totals';
 
 import type { FieldMap } from './web.fields';
@@ -116,6 +117,7 @@ const purchaseOrderLineTarget: RelationTargetWrites = {
   columns: purchaseOrderLineColumns,
   many2one: purchaseOrderLineMany2one,
   defaults: purchaseOrderLineDefaults,
+  nullableColumns: ['displayType'],
 };
 
 /** Non-nullable purchase.order fields must not be cleared by an explicit write. */
@@ -166,6 +168,7 @@ export const purchaseOrderWrites: ModelWrites = {
       inverseColumn: 'orderId',
       target: purchaseOrderLineTarget,
       onDeleteCascade: true,
+      guardCommand: guardPurchaseLineCommand,
       afterCommands: syncPurchaseOrderTotals,
     },
   },

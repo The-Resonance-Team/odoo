@@ -23,6 +23,8 @@ export interface RelationTargetWrites {
   readonly defaults?: Readonly<Record<string, unknown>>;
   /** Prisma columns that cannot be cleared with false/null by command values. */
   readonly requiredColumns?: readonly string[];
+  /** Nullable non-translated scalar selections: normalize explicit false/null to null. */
+  readonly nullableColumns?: readonly string[];
   /**
    * Odoo fields supplied automatically by the relation engine (inverse FK,
    * createDefaults or target defaults); they are not required in CREATE(0)

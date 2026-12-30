@@ -23,6 +23,21 @@ export interface RelationTargetWrites {
   readonly defaults?: Readonly<Record<string, unknown>>;
   /** Prisma columns that cannot be cleared with false/null by command values. */
   readonly requiredColumns?: readonly string[];
+  /**
+   * Odoo fields supplied automatically by the relation engine (inverse FK,
+   * createDefaults or target defaults); they are not required in CREATE(0)
+   * command values even when field metadata marks them required.
+   */
+  readonly autoFilledFields?: readonly string[];
+  /**
+   * Extra validation of one converted command values dict, before any SQL.
+   * Receives the converted Prisma columns and the raw Odoo command values.
+   */
+  readonly validateValues?: (
+    data: Record<string, unknown>,
+    values: Record<string, unknown>,
+    label: string,
+  ) => void;
 }
 
 /** Declarative many2many relation: the join table and the comodel to write. */
@@ -36,6 +51,9 @@ export interface Many2ManyWrites {
   /** The comodel table and the fields its commands may write. */
   readonly target: RelationTargetWrites;
 }
+
+/** Columns explicitly written by one2many commands on comodel rows in one call. */
+export type RelationCommandOverrides = ReadonlyMap<bigint, ReadonlySet<string>>;
 
 /** Declarative one2many relation: a comodel with an inverse foreign key to the parent. */
 export interface One2ManyWrites {
@@ -61,8 +79,32 @@ export interface One2ManyWrites {
     parentId: bigint,
     values: Record<string, unknown>,
   ) => Promise<Record<string, unknown>>;
-  /** Refreshes stored computes after every command has run, in the same transaction. */
-  readonly afterCommands?: (tx: WriteClient, parentIds: readonly bigint[]) => Promise<void>;
+  /**
+   * Guards one command before SQL, after its referenced rows are known to exist.
+   * Use this to check the OLD parent state before a mutation or reparenting.
+   */
+  readonly guardCommand?: (
+    tx: WriteClient,
+    command: X2ManyCommand,
+    parentIds: readonly bigint[],
+    label: string,
+  ) => Promise<void>;
+  /** Resolves the converted CREATE(0)/UPDATE(1) column values before SQL. */
+  readonly resolveCommandData?: (
+    tx: WriteClient,
+    command: X2ManyCommand,
+    data: Record<string, unknown>,
+    label: string,
+  ) => Promise<Record<string, unknown>>;
+  /**
+   * Refreshes stored computes after every command has run, in the same transaction.
+   * Receives both the written parent ids and every old parent touched by commands.
+   */
+  readonly afterCommands?: (
+    tx: WriteClient,
+    parentIds: readonly bigint[],
+    overrides?: RelationCommandOverrides,
+  ) => Promise<void>;
 }
 
 /** Either x2many relation shape supported by the declarative engine. */
@@ -72,8 +114,8 @@ export type RelationWrites = Many2ManyWrites | One2ManyWrites;
 export interface RelationDelegate {
   findMany(args: {
     readonly where: Record<string, unknown>;
-    readonly select: { readonly id: true };
-  }): Promise<readonly { readonly id: bigint }[]>;
+    readonly select: Record<string, unknown>;
+  }): Promise<readonly ({ readonly id: bigint } & Record<string, unknown>)[]>;
   createMany(args: {
     readonly data: readonly Record<string, unknown>[];
   }): Promise<{ count: number }>;

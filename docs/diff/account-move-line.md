@@ -48,7 +48,9 @@ No tax math is reimplemented. The port calls these pkg-tax entry points:
 Reconciliation, matching, payment links, analytic distribution writes and the
 ORM compute/store wiring, as the slice ticket says. Also unported:
 `_sync_tax_lines`' written journal items, the non-deductible tax line, and the
-cash-rounding line synchronization.
+cash-rounding line synchronization. Minimal journal-item creation/update/deletion
+through `account.move.line_ids` commands is described in the
+[Web write surface](web-write.md) and the table above.
 
 ## Unknown
 
@@ -90,7 +92,7 @@ The adapter is `apps/api/src/web/web.models.account-move-line.ts`.
 | Relation labels | Intentional difference | Uses stored move, company and partner names, translated journal/account names through the existing English-first resolver, and currency codes. Odoo's account-code/company context, partner commercial formatting and other co-model display-name overrides are not applied. |
 | Metadata | Partial | Source field types, core state/display-type selections and required flags are exposed through `fields_get`; inherited fields, addon selections and full monetary metadata are not covered. |
 | Generic web methods | Partial | The existing read/search/field/specification/group engines serve this descriptor. The focused tests cover `read`, `fields_get`, `search_read` and nested `web_read`; they do not verify every generic method against a running Odoo instance. |
-| Writes | Intentionally not served | No `writes` descriptor. Direct generic writes fail as read-only; frontend write calls stay on the legacy transport. |
+| Writes | Partial (comodel target only) | No `writes` descriptor on the descriptor itself: direct generic writes fail as read-only. `accountMoveLineTarget` in `web.writes.account-move-line.ts` serves `account.move.line_ids` CREATE(0)/UPDATE(1) commands for `name`, `date`, `ref`, `date_maturity`, `sequence`, `display_type`, `debit`, `credit`, `balance`, `amount_currency`, `account_id` and `partner_id`, rejecting non-finite amounts, bad dates, negative `debit`/`credit` (no storno), nonzero amounts on note/section lines, ambiguous simultaneous debit/credit/balance combinations and writes to parent-related readonly or computed residual fields (`web.writes.account-move.line-amounts.ts`). CREATE(0) derives `currencyId`, `date`, `journalId`, `companyId`, `companyCurrencyId`, `moveName`, `parentState`, `invoiceDate` and `ref` from the parent `AccountMove` row (`account_move_line.py:48-98, 643-651`), returning 400 when a reference is missing. `resolveLineCommandAmounts` records the command's amount intent using `_inverse_debit`/`_inverse_credit` (`:1800-1814`) and `_compute_balance`/`_compute_debit_credit` (`:841-860`), so an explicit `debit`, `credit` or zero `balance` is never overwritten by a previous nonzero stored balance. Stored opposite-side amounts are normalized from Prisma `runtime.Decimal` objects or numeric strings with `storedAmountNumber`, while raw wire values stay strict finite numbers and malformed stored amounts fail closed (400). `refreshAccountMoveLineRelated` refreshes the stored related columns on existing lines after header edits and reparenting; command `date`/`ref` overrides win only when the header does not set the same field in the same call, and both together are 400. Commands touching a line whose OLD parent is posted/cancelled are rejected by the public `checkMoveEdit` policy (ADR 0016), and affected-parent sets refresh totals on both old and new moves. No currency rate, `amount_currency` recompute, tax/fiscal-position/cash-rounding effects or inverse propagation of line `date`/`ref` to the parent move. Evidence: `web.writes.account-move.hardening*.spec.ts`, `web.writes.relations.parents.spec.ts`, `web.writes.account-move.spec.ts` and `web.writes.account-move.validation.spec.ts` and [Web write surface](web-write.md). |
 
 `apps/web/src/core/network/routes.ts` adds only this model to `ROUTED_MODELS`;
 it does not expose `account.move`, `account.account` or `account.journal` as
@@ -102,6 +104,8 @@ in memory after loading rows; there are no Odoo ACL or multi-company record
 rules here. Complete account views, product/tax/x2many fields and accounting
 actions are out of scope. Full runtime and authorization parity remain unknown.
 
-Focused evidence: `apps/api/src/web/web.models.account-move-line.spec.ts`
-and `apps/web/tests/routes.test.ts`. These tests use a fake Prisma delegate;
-they do not claim a database-backed or browser-level accounting workflow.
+Focused evidence: `apps/api/src/web/web.models.account-move-line.spec.ts`,
+`apps/web/tests/routes.test.ts`, `web.writes.account-move.hardening*.spec.ts`
+and `web.writes.relations.parents.spec.ts`. These tests use transactional fake
+Prisma delegates; they do not claim real PostgreSQL semantics, a
+database-backed or a browser-level accounting workflow.

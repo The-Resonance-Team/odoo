@@ -1,6 +1,8 @@
-import type { PrismaService } from '@odoo/pkg-db';
+import { PrismaService } from '@odoo/pkg-db';
 
 import { resolveTranslatedText } from '../common/translated-text';
+
+import { accountMoveLineFields } from './web.writes.account-move-line';
 
 import type { ModelDescriptor } from './web.models';
 import type { OrmRecord } from './web.types';
@@ -20,88 +22,16 @@ function displayName(name: string | null, ref: string | null, moveName: string |
 }
 
 /**
- * Stored account.move.line values only: no accounting recomputation or writes.
+ * Stored account.move.line values only: no accounting recomputation or direct
+ * generic writes. The exported field map is shared with the minimal line_ids
+ * comodel write target in web.writes.account-move-line.ts.
  * Odoo 20: addons/account/models/account_move_line.py at 67611077d3ee.
  * Gaps and relation-label limits: docs/diff/account-move-line.md.
  */
 export const accountMoveLineModel: ModelDescriptor = {
   model: 'account.move.line',
   order: 'date desc, move_name desc, id',
-  fields: {
-    id: { type: 'integer', string: 'ID' },
-    name: { type: 'text', string: 'Description' },
-    display_name: { type: 'char', string: 'Display Name', readonly: true },
-    move_id: {
-      type: 'many2one',
-      string: 'Journal Entry',
-      relation: 'account.move',
-      required: true,
-      readonly: true,
-    },
-    move_name: { type: 'char', string: 'Number', readonly: true },
-    journal_id: {
-      type: 'many2one',
-      string: 'Journal',
-      relation: 'account.journal',
-      readonly: true,
-    },
-    company_id: { type: 'many2one', string: 'Company', relation: 'res.company', readonly: true },
-    company_currency_id: {
-      type: 'many2one',
-      string: 'Company Currency',
-      relation: 'res.currency',
-      readonly: true,
-    },
-    currency_id: { type: 'many2one', string: 'Currency', relation: 'res.currency', required: true },
-    account_id: { type: 'many2one', string: 'Account', relation: 'account.account' },
-    partner_id: { type: 'many2one', string: 'Partner', relation: 'res.partner' },
-    date: { type: 'date', string: 'Date', readonly: true },
-    invoice_date: { type: 'date', string: 'Invoice/Bill Date', readonly: true },
-    date_maturity: { type: 'date', string: 'Due Date' },
-    ref: { type: 'char', string: 'Reference', readonly: true },
-    sequence: { type: 'integer', string: 'Sequence' },
-    parent_state: {
-      type: 'selection',
-      string: 'Status',
-      readonly: true,
-      selection: [
-        ['draft', 'Draft'],
-        ['posted', 'Posted'],
-        ['cancel', 'Cancelled'],
-      ],
-    },
-    display_type: {
-      type: 'selection',
-      string: 'Display Type',
-      required: true,
-      selection: [
-        ['product', 'Product'],
-        ['cogs', 'Cost of Goods Sold'],
-        ['tax', 'Tax'],
-        ['discount', 'Discount'],
-        ['rounding', 'Rounding'],
-        ['payment_term', 'Payment Term'],
-        ['line_section', 'Section'],
-        ['line_subsection', 'Subsection'],
-        ['line_note', 'Note'],
-        ['epd', 'Early Payment Discount'],
-        ['non_deductible_product_total', 'Non Deductible Products Total'],
-        ['non_deductible_product', 'Non Deductible Products'],
-        ['non_deductible_tax', 'Non Deductible Tax'],
-      ],
-    },
-    debit: { type: 'monetary', string: 'Debit' },
-    credit: { type: 'monetary', string: 'Credit' },
-    balance: { type: 'monetary', string: 'Balance' },
-    amount_currency: { type: 'monetary', string: 'Amount in Currency' },
-    amount_residual: { type: 'monetary', string: 'Residual Amount', readonly: true },
-    amount_residual_currency: {
-      type: 'monetary',
-      string: 'Residual Amount in Currency',
-      readonly: true,
-    },
-    reconciled: { type: 'boolean', string: 'Reconciled', readonly: true },
-  },
+  fields: accountMoveLineFields,
   async load(prisma: PrismaService, ids?: readonly bigint[]): Promise<Map<bigint, OrmRecord>> {
     const rows = await prisma.client.accountMoveLine.findMany({
       where: ids === undefined ? {} : { id: { in: [...ids] } },

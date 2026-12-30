@@ -192,7 +192,7 @@ describe('routes', () => {
   test('a write method has no route on a non-writable model, so it stays on the legacy transport', () => {
     const { client } = recordingClient();
     for (const method of ['create', 'write', 'unlink', 'web_save']) {
-      expect(client.routeFor(callKwCall('account.move', method))).toBeUndefined();
+      expect(client.routeFor(callKwCall('account.move.line', method))).toBeUndefined();
     }
   });
 

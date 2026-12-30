@@ -11,6 +11,7 @@ import type { X2ManyCommand } from './web.x2many';
 import type { Many2ManyWrites, RelatedDelegate } from './web.writes.relations.shared';
 
 export type {
+  RelationCommandOverrides,
   Many2ManyWrites,
   One2ManyWrites,
   RelationTargetWrites,

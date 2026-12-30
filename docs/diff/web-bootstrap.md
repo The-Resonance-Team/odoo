@@ -25,6 +25,9 @@ the action load of `ir.actions.actions`, and `/web/dataset/call_kw`. The copied 
 - `web_read(specification)` projects each record per specification (id always included),
   keeps Odoo's id-only shortcut, and resolves a many2one `fields` sub-spec from the
   stored `[id, display_name]` pair (`addons/web/models/models.py:362`).
+  For `sale.order`, [nested line fields](sale-order.md#nested-sales-order-line-reads-wave-98)
+  return records in both `web_read` and `web_search_read`. An empty relation
+  configuration keeps the id list.
 - `web_search_read(domain, specification, offset, limit, order, count_limit)` searches,
   orders, pages and projects like Odoo, and computes `length` with Odoo's algorithm:
   an empty page is length 0; a full page counts the domain (capped by `count_limit`);
@@ -112,9 +115,9 @@ the action load of `ir.actions.actions`, and `/web/dataset/call_kw`. The copied 
   the object key.
 - `web_read`/`web_search_read` nested many2one specifications are served only for `id`
   and `display_name`; asking for other co-model fields is a 400 instead of a co-model
-  read. Nested one2many/many2many/properties specifications are not served (no
-  allow-listed model exposes those field types yet), and x2many `limit`/`order`
-  options are ignored.
+  read. `sale.order.order_line` supports one2many `fields` and rejects explicit
+  `limit`, `order` and `context` with 400. Other one2many, many2many and
+  properties fields have no general nested projection support.
 - `web_search_read` evaluates domains in memory over the model's loaded records, like
   the other search methods; it is not a database query.
 - `web_read_group` has no `__fold` (no allow-listed model exposes a comodel fold name),

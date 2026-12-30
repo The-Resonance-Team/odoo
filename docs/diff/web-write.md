@@ -1367,7 +1367,7 @@ header change and line creation when the nested response failed.
 
 ## Order overages in save responses (Wave 102)
 
-**Partial. Independent verification pending.** `sale.order.web_save` reads the
+**Partial.** `sale.order.web_save` reads the
 [order indicators](sale-order.md#order-overage-indicators-wave-102) from the
 transaction's current order and line relation after commands. The local
 `callModel` tests in `apps/api/src/web/web.reads.sale-overages.spec.ts` cover
@@ -1383,3 +1383,13 @@ it back (`wizard/sale_make_invoice_advance.py:31-34,77-89`). Compare
 `tests/test_sale_to_invoice.py:2063-2128` for invoicing scenarios. This wave
 adds no wizard, invoicing, recomputation, onchange, action authorization or
 access changes. Those behaviors and live transaction parity are unverified.
+
+[Independent Wave 102 verification](sale-order.md#independent-wave-102-verification-2026-12-31)
+passed 148 parent `web_save` cases on PostgreSQL and HTTP. They included
+48 moves, 32 removals of the last overage and 32 changes to products or
+quantities. Sixteen late projection failures rolled back existing or new
+orders. Four more restored writes after invalid stored quantities. The
+API refused all 160 attempts to set the flags on headers or in line commands,
+including 80 anonymous requests. In a separate suite eight sequence changes
+moved an overflowing line ahead of the first overage. Each failed response
+restored the previous sequence and header on both transports.

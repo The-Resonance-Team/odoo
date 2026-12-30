@@ -7,7 +7,9 @@ This index points to the canonical, evidence-backed differences and current impl
 Wave 102: [order overage indicators](sale-order.md#order-overage-indicators-wave-102)
 exposes read-only overage presence and stored invoicing opt-in, including in
 [save responses](web-write.md#order-overages-in-save-responses-wave-102).
-Independent verification is pending.
+[Independent verification](sale-order.md#independent-wave-102-verification-2026-12-31)
+passed 36/36 baseline cases on PostgreSQL. The same 939 main and 204 extra
+cases passed on both PostgreSQL and HTTP.
 
 Wave 101: [delivery progress and service overage](sale-order.md#delivery-progress-and-service-overage-wave-101)
 adds the delivered fraction, service overage and stored delivery method to

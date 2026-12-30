@@ -1285,7 +1285,7 @@ browser, full workflow, company access and concurrency remain unverified.
 
 ## Order overage indicators (Wave 102)
 
-**Partial, read-only. Independent verification pending.** At Odoo 20
+**Partial, read-only.** At Odoo 20
 `67611077d3eee3553491e6e6a8afe5d538dbeb7b`, `addons/sale/models/sale_order.py:486-487,1250-1253`
 defines `has_overages` as any nonzero line overage and `invoice_overages` as
 an independent stored Boolean. Labels follow `addons/sale/i18n/sale.pot:2383-2384,2600-2601`.
@@ -1307,10 +1307,76 @@ Storage: `packages/pkg-db/prisma/models/sale/sale.prisma:25,172-178`,
 `products.prisma:90-97,164,210-213` and `sale/sidecars.prisma:76-84`.
 The parent descriptor adds quantities and template type and policy to its
 existing batched line relation. This increases data transfer and memory for
-all loaded orders, even off-page orders and id-only reads. Prisma can issue
-multiple SQL statements. There is no per-order lookup. Unselected and off-page
-orders skip the computation. Raw line ids retain their order and membership.
+all orders the descriptor loads, even for narrow projections and off-page
+orders. An id-only `web_read` still bypasses loading. Prisma can issue
+multiple SQL statements. There is no per-order lookup. Projection skips the
+calculation for unselected fields and off-page orders. Filters and sort keys
+can evaluate fields before pagination. Raw line ids retain their order and
+membership.
 
 `apps/api/src/web/web.reads.sale-overages.spec.ts` tests `callModel` metadata,
 reads, pagination, malformed inputs, short-circuiting and transactional saves
-with local doubles. Database and HTTP behavior remain unverified for this wave.
+with local doubles.
+
+### Independent Wave 102 verification (2026-12-31)
+
+The nine files at `ca39a8b4d0a7904c2f3416173023fb17c4b9b051` matched their
+reported hashes. Integration `13b890f90f707234543809b848677e08e9789729` has
+the same tree on Wave 101 merge `9aef3406cd7ff07fe92a5cc1ff5e5f0bc52175fe`.
+The pinned Odoo methods produced the expected results for 136 orders and
+280 lines on record doubles. A separate probe verified that `any` stopped
+at the first overage. ORM prefetch and rounding were outside that exercise.
+
+| PostgreSQL dispatch | Wave 101 | Wave 102 |
+| --- | --- | --- |
+| Order overage baseline | 13/36 | 36/36 |
+| Order overage matrix | 195/939 | 939/939 |
+| Delivery progress | 32/32 and 1,135/1,135 | 32/32 and 1,135/1,135 |
+| Line overflow | 175/175 | 175/175 |
+| Stored line facts | 24/24 and 1,027/1,027 | 24/24 and 1,027/1,027 |
+| Ordering and expansion | 23/23 and 946/946 | 23/23 and 946/946 |
+| Wave 98 nested reads | 16/16 and 927/1,023 | 16/16 and 927/1,023 |
+| Wave 97 editability | 14/14 and 1,631/1,639 | 14/14 and 1,631/1,639 |
+| Wave 96, 95 and 94 matrices | Previously verified | 1,935/1,935, 834/834 and 692/692 |
+| Other product, lock, destination and cross-path probes | Previously verified | 60/60 |
+
+Before implementation, 16 baseline requests failed on `has_overages` and
+four on `invoice_overages`. The other three failures covered missing metadata
+and an earlier error that masked an invalid nested field. The 13 controls
+passed. Across 22 PostgreSQL suites after integration, 10,446 of 10,550
+executions passed. All 104 historical failures retained their original
+assertions and had passing replacements: 88 order or limit refusals, eight
+`qty_delivered` refusals and eight raw-id expectations.
+
+The same 939 cases passed in the same order over HTTP. They include 160
+nested limit and ordering cases, 192 checks across state and independent
+opt-in values, empty orders, missing policies, complete records, invalid
+quantities, name search, unfolded groups and save responses. In 19 batches
+the four dataset routes handled 1,172 requests: 864 HTTP 201, 152 HTTP 400
+and 156 HTTP 403.
+
+A separate 204/204 checks passed on each transport. They put a line with a
+positive or negative overflowing difference before or after a valid overage.
+The test used sequence values that differed from id order. The order getter
+stopped at the first positive result or rejected overflow if it reached it
+first. The checks included 32 complete record serializations, 32 nested
+reads with zero details, 64 opt-in reads and eight save rollbacks. Five
+additional batches handled 220 requests: 128 HTTP 201, 72 HTTP 400 and 20
+HTTP 403.
+
+All 47 fixture checks found zero captured residue. The API revoked all 24
+test sessions and refused 96 probes after logout. Read-only checks found no
+new sessions or prefixed orders or lines. Two older sessions remained.
+All 24 API processes exited and port 3000 was clear.
+
+The two focused files passed 75/75 tests. Fresh API checks covered 2,411
+files and 3,346/3,346 tests. Web tests passed 89/89. Format, lint and
+package boundaries passed. Workspace checks used 628 cached results and
+workspace tests used 627 of 628. A remote cache request returned HTTP 402.
+The run completed.
+
+Local evidence under `/tmp/opencode/`: `w102-integration-proof.json`,
+`w102-order-source-check.log`, `w102-before-proof.json`,
+`wave102-integrated-gates.log`, `wave102-independent-proof.json`,
+`wave102-wave98-mapping.json` and `w102-order-edge-proof.json`. Live Odoo,
+browser, complete workflows, company access and concurrency remain unverified.

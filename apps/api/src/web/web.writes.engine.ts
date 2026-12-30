@@ -5,6 +5,7 @@ import { checkRequired, createValues, recordValues, splitWriteValues } from './w
 
 import type { ModelDescriptor } from './web.models';
 import type { ModelWrites, WriteClient } from './web.writes';
+import type { WriteContext } from './web.writes.context';
 
 /** The subset of a Prisma delegate the generic engine calls. */
 export interface WriteDelegate {
@@ -47,6 +48,7 @@ export async function createIn(
   writes: ModelWrites,
   values: unknown,
   sessionUserId?: bigint,
+  context?: WriteContext,
 ): Promise<bigint> {
   const raw = createValues(values);
   const dynamic = writes.defaultValues
@@ -67,7 +69,7 @@ export async function createIn(
     select: { id: true },
   });
   if (writes.afterCreate !== undefined) await writes.afterCreate(tx, row.id, raw);
-  await applyWriteRelations(tx, [row.id], descriptor.model, relations);
+  await applyWriteRelations(tx, [row.id], descriptor.model, relations, context);
   return row.id;
 }
 
@@ -77,6 +79,7 @@ export async function writeIn(
   writes: ModelWrites,
   ids: readonly bigint[],
   values: unknown,
+  context?: WriteContext,
 ): Promise<void> {
   const raw = recordValues(values);
   const { data, relations } = splitWriteValues(descriptor, writes, raw);
@@ -87,5 +90,5 @@ export async function writeIn(
   if (hasData)
     await delegateOf(tx, writes).updateMany({ where: { id: { in: [...ids] } }, data: updateData });
   if (writes.afterWrite !== undefined) await writes.afterWrite(tx, ids, raw);
-  await applyWriteRelations(tx, ids, descriptor.model, relations);
+  await applyWriteRelations(tx, ids, descriptor.model, relations, context);
 }

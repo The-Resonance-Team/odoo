@@ -2,6 +2,7 @@ import { BadRequestException } from '@nestjs/common';
 
 import type { FieldMap } from './web.fields';
 import type { WriteClient } from './web.writes';
+import type { WriteContext } from './web.writes.context';
 import type { X2ManyCommand } from './web.x2many';
 
 /**
@@ -90,6 +91,7 @@ export interface One2ManyWrites {
     command: X2ManyCommand,
     parentIds: readonly bigint[],
     label: string,
+    context?: WriteContext,
   ) => Promise<void>;
   /** Resolves the converted CREATE(0)/UPDATE(1) column values before SQL. */
   readonly resolveCommandData?: (

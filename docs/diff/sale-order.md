@@ -157,6 +157,107 @@ against a running Odoo 20.
   cash rounding, `round_globally`, tax groups with preceding subtotals and
   locale-specific rounding; the ORM recompute dependency graph
   (`@api.depends`) is replaced by the synchronous transaction hooks.
+## Sales line safety (wave 94)
+
+This is the parent `sale.order.order_line` command path only, based on clean
+`odoo-old` commit `67611077d3eee3553491e6e6a8afe5d538dbeb7b`. The required
+rewrite base is Wave 93 merge `3901b09020839514ce0f1ae1261746e01eb4b76c`.
+`web.writes.sale-order.lines.ts:guardSaleLineCommand` runs inside the existing
+parent transaction before each command. No direct line DML is exposed.
+
+**Verified against source, with transactional unit doubles**:
+
+- `sale_order_line.py:1869-1887`: real `display_type` changes reject in every
+  state, **except `line_subsection` to `line_section`**. The reverse rejects.
+  Unchanged product false/null and unchanged display types remain writable.
+  Sales opts into Wave 93's `nullableColumns: ['displayType']`; no new
+  conversion framework is added. Product-to-display then delete cannot bypass
+  the guard. The neighbouring product, locked-order and quantity side effects
+  are not implemented by this rule.
+- `:1979-2014`: deletion is refused only for a non-display line whose current
+  owner is `sale`, when it has invoice links or is not a down payment, unless
+  the analytic exemption holds. Draft/sent/cancel, all three display types,
+  and uninvoiced down payments remain deletable. `:68-70` makes line state
+  stored-related to its owner: the guard reads current `SaleOrder.state`, not
+  the stale line state, outer parent state or request context.
+- Invoice existence comes from `SaleOrderLine.saleOrderLineInvoices` over
+  `SaleOrderLineInvoice.orderLineId/invoiceLineId`. Neither `qtyInvoiced`,
+  invoice status nor invoice move state substitutes for a link. A link to a
+  draft or cancelled invoice line still protects a down payment.
+- The analytic exemption is exactly a Python-truthy JSON
+  `kwargs.context.from_services_and_material`, zero ordered quantity, exactly
+  one `accountAnalyticLineSales` row, and its
+  `accountAnalyticLine.unitAmount == qtyDelivered`. The inverse sidecar is
+  `AccountAnalyticLineSale.soLine` (`:324-337`). No expense-policy condition
+  is added: the executable source does not test the docstring's policy.
+- `fields_numeric.py:159-176` normalizes Float false/null to zero on record
+  access. The guard converts stored Decimal values to JS numbers, normalizes
+  null/false to zero, and uses exact numeric equality, not an epsilon or UoM
+  comparison helper. Source writes/cache conversion can round quantities to
+  their configured digits; this wave does not add that write-side precision
+  workflow. Existing numeric command input still requires finite numbers
+  (send `0`, not `false`); the display selection normalization is separate.
+- DELETE(2), cascade UNLINK(3), CLEAR(5) and SET(6)'s removal side use the
+  actual current deletion rows. Retained/added SET rows are not deletions.
+  Explicit foreign ids use their actual owners. Earlier moves/creates and
+  edits are visible; late failures roll back header, line, create, move and
+  allowed-delete work, including old/new totals. No membership requirement,
+  old-parent lock or blanket reparenting ban is introduced.
+
+Missing deletion targets, invalid/missing owner ids/states, invalid display
+types and malformed exemption data fail closed. This is **stricter corruption
+validation**, not proven Odoo behavior. Some cases exist only in unit doubles:
+no storage CHECK or FK is weakened to construct them. The fake supplies nested
+invoice/analytic read projections; it does not prove real sidecar query or
+cascade execution. Its create defaults now include real nullable values, and
+the old create-command fixture uses an existing draft owner instead of null
+ownership.
+
+**Command-order limits remain intentional** (`commands.py`,
+`fields_relational.py:1029-1118`, `sale_order.py:339-346`,
+`sale_order_line.py:42-49`): this executor runs immediately in tuple order.
+Odoo defers CREATE/DELETE/LINK. LINK from sale to draft then DELETE can pass
+here while Odoo checks the old sale owner before its pending link. DELETE or
+UNLINK before an UPDATE away from sale rejects here; Odoo can apply the UPDATE
+before flushing deletion. CREATE/LINK also sets Odoo's `allow_full_delete`
+false, so later CLEAR/SET skips removal; here it still removes current rows,
+including earlier creates/moves. A new ordinary line on sale is protected; a
+new display line can be removed. Generic batching is unchanged.
+
+**Permanent red/green evidence**: real `callModel` write/web_save tests in
+`web.writes.sale-order.{lines,line-types,analytic}.spec.ts` first produced
+**76 pass / 175 fail / 277 expects across 3 files**, with resolved protected
+deletions, accepted forbidden type changes and rejected normalized same types
+(not client-generation/type/setup failures). The same initial suite then gave
+**251 pass / 0 fail / 455 expects**. Expanded permanent coverage in those files
+plus `{owners,sequence,context}.spec.ts` gives **368 pass / 0 fail / 671 expects
+across 6 files**. The focused sales/purchase/nullable/account/partner/child-id
+run gives **770 pass / 0 fail / 1657 expects across 29 files**.
+
+Only the normalized business flag crosses explicit dispatcher, write engine
+and relation-guard parameters. Session identity still comes from the separate
+authenticated argument; forged uid/groups/state/type/invoice/analytic context
+cannot supply authority. Regression tests cover both methods, anonymous
+forged uid, no cross-request context leak, unchanged direct-line read-only
+policy, purchase/account guards and partner non-cascade behavior.
+
+These are unit results, not PostgreSQL, HTTP, browser or live-Odoo differential
+proof. The coordinator owns independent PostgreSQL/HTTP checks and captured-id
+cleanup. Approval/cancellation/product-changing workflows, invoice and analytic
+workflows, full ACL/record rules, company/comodel domains, procurement and
+delivery effects remain gaps. A transaction alone is not a row-locking or
+concurrent owner/state-change proof; totals retain the limits above.
+
+Worker gates ran in the required order and each exited **0**: `bun fmt`, root
+`bun run lint`, root `bun run check`, `apps/api` `bun run test`, `apps/web`
+`bun run test`, root `bun run format:check`. Root check reported **628 successful
+tasks / 627 cached**, with a fresh API check over **2,388 files**. API tests:
+**1396 pass / 0 fail / 2882 expects across 128 files**. Web tests: **89 pass /
+0 fail / 1043 expects across 12 files**. The remote-cache 402 warning was
+non-fatal and does not prove remote-cache availability. Approved local ignored
+Prisma generation used inert generation-only URLs; it made no database
+operation, and no generated/schema/package/dependency output is committed.
+
 ## Intentional differences
 
 - Odoo's empty recordset (`False`) is `null` for many2one-like values, and

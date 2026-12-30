@@ -1,4 +1,5 @@
 import { BadRequestException } from '@nestjs/common';
+import { writeContext } from './web.writes.context';
 import type { PrismaService } from '@odoo/pkg-db';
 
 import { dispatchOnchange } from './web.onchange';
@@ -66,9 +67,16 @@ export async function dispatchWrite(
   }
   switch (method) {
     case 'create':
-      return await create(prisma, descriptor, args[0], sessionUserId);
+      return await create(prisma, descriptor, args[0], sessionUserId, writeContext(kwargs.context));
     case 'write':
-      return await write(prisma, descriptor, args[0], args[1], sessionUserId);
+      return await write(
+        prisma,
+        descriptor,
+        args[0],
+        args[1],
+        sessionUserId,
+        writeContext(kwargs.context),
+      );
     case 'unlink':
     case 'web_unlink':
       return await unlink(prisma, descriptor, args[0], sessionUserId);
@@ -85,6 +93,7 @@ export async function dispatchWrite(
         kwargs.specification ?? args[2],
         sessionUserId,
         kwargs.next_id ?? args[3],
+        writeContext(kwargs.context),
       );
     case 'action_archive':
       return await write(

@@ -11,6 +11,7 @@ import type { ModelDescriptor } from './web.models';
 import type { OrmRecord } from './web.types';
 import type { Many2ManyWrites, One2ManyWrites } from './web.writes.relations';
 import type { WritePolicy } from './web.writes.policy';
+import type { WriteContext } from './web.writes.context';
 export type { WritePolicy } from './web.writes.policy';
 
 /** A Prisma client or transaction client, addressed by delegate name. */
@@ -83,11 +84,14 @@ export async function create(
   descriptor: ModelDescriptor,
   values: unknown,
   sessionUserId?: bigint,
+  context?: WriteContext,
 ): Promise<number> {
   const writes = writesOf(descriptor);
   await authorizeWriteAccess(prisma, writes.policy, sessionUserId);
   return Number(
-    await inTransaction(prisma, (tx) => createIn(tx, descriptor, writes, values, sessionUserId)),
+    await inTransaction(prisma, (tx) =>
+      createIn(tx, descriptor, writes, values, sessionUserId, context),
+    ),
   );
 }
 
@@ -98,12 +102,13 @@ export async function write(
   idsValue: unknown,
   values: unknown,
   sessionUserId?: bigint,
+  context?: WriteContext,
 ): Promise<true> {
   const writes = writesOf(descriptor);
   await authorizeWriteAccess(prisma, writes.policy, sessionUserId);
   const ids = idList(idsValue);
   if (ids.length > 0) {
-    await inTransaction(prisma, (tx) => writeIn(tx, descriptor, writes, ids, values));
+    await inTransaction(prisma, (tx) => writeIn(tx, descriptor, writes, ids, values, context));
   }
   return true;
 }
@@ -195,6 +200,7 @@ export async function webSave(
   specification: unknown,
   sessionUserId?: bigint,
   _nextId?: unknown,
+  context?: WriteContext,
 ): Promise<OrmRecord[]> {
   const writes = writesOf(descriptor);
   await authorizeWriteAccess(prisma, writes.policy, sessionUserId);
@@ -203,9 +209,9 @@ export async function webSave(
   return inTransaction(prisma, async (tx) => {
     let savedIds: readonly bigint[] = ids;
     if (ids.length === 0) {
-      savedIds = [await createIn(tx, descriptor, writes, values, sessionUserId)];
+      savedIds = [await createIn(tx, descriptor, writes, values, sessionUserId, context)];
     } else {
-      await writeIn(tx, descriptor, writes, ids, values);
+      await writeIn(tx, descriptor, writes, ids, values, context);
     }
     return webRead(prismaOver(tx), descriptor, savedIds, specification);
   });

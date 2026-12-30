@@ -5,6 +5,7 @@ import { relatedWriteData } from './web.writes.values';
 import { checkRelatedIds, relationDelegateOf } from './web.writes.relations.shared';
 
 import type { WriteClient } from './web.writes';
+import type { WriteContext } from './web.writes.context';
 import type { One2ManyWrites, RelatedDelegate } from './web.writes.relations.shared';
 import type { X2ManyCommand } from './web.x2many';
 
@@ -39,6 +40,7 @@ export async function applyOne2ManyCommands(
   relation: One2ManyWrites,
   commands: readonly X2ManyCommand[],
   label: string,
+  context?: WriteContext,
 ): Promise<void> {
   if (parentIds.length === 0 || commands.length === 0) return;
   const target = relationDelegateOf(tx, relation.comodel, label) as RelatedDelegate;
@@ -93,7 +95,7 @@ export async function applyOne2ManyCommands(
 
   const applyOne = async (command: X2ManyCommand): Promise<void> => {
     if (relation.guardCommand !== undefined) {
-      await relation.guardCommand(tx, command, parentIds, label);
+      await relation.guardCommand(tx, command, parentIds, label, context);
     }
     await collectOldParents(command);
     switch (command.type) {

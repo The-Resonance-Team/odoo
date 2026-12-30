@@ -87,8 +87,10 @@ defect was reachable through accounting's readonly command surface.
 Exact shared red/green counts and limits are recorded in
 [the web-write correction](web-write.md#inverse-update-affected-parent-correction-wave-95-follow-up).
 These tests use transactional doubles; the injected FK error is not database
-constraint evidence. Coordinator-owned Wave 95 PostgreSQL/HTTP verification
-remains pending after integration. No live-Odoo differential is claimed.
+constraint evidence. Separate coordinator-owned Wave 95 PostgreSQL/HTTP checks
+also verify readonly `move_id` rejection and unchanged captured header/line state;
+the [canonical runtime evidence](sale-order.md#independent-verification-after-the-correction-2026-12-30)
+records exact counts, cleanup and limits. No live-Odoo differential is claimed.
 
 ### PostgreSQL smoke evidence (2026-12-30)
 

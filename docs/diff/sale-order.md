@@ -393,8 +393,8 @@ purchase/account/partner guards and direct-line read-only policy.
 
 These worker results use transactional doubles, not real PostgreSQL isolation,
 constraints, HTTP, browser or live-Odoo differential proof. Wave 94's independent
-verification above is complete. Wave 95 real PostgreSQL/HTTP verification is
-coordinator-owned after integration. Its unchanged-Wave-94 baseline reproduced
+verification above is complete. Separate coordinator-owned Wave 95 verification
+on the corrected integration tree is recorded below. Its unchanged-Wave-94 baseline reproduced
 **16/16** missing protections (**0/16** intended refusal assertions), with
 **4/4** positive controls; this worker did not run or edit those DB scripts.
 
@@ -425,9 +425,84 @@ This shared fix also covers purchase totals; accounting keeps `move_id` readonly
 and has compatibility regressions for its actual LINK/UPDATE surface. Exact
 cross-path red/green counts and evidence limits are canonical in
 [the web-write correction](web-write.md#inverse-update-affected-parent-correction-wave-95-follow-up).
-These are transactional-double results only. Coordinator-owned Wave 95 real
-PostgreSQL/HTTP verification remains pending after correction integration;
-Wave 94 verification is complete and unchanged.
+The tests above use transactional doubles. Separate coordinator-owned real
+PostgreSQL/HTTP verification is complete below; Wave 94 evidence is unchanged.
+
+### Independent verification after the correction (2026-12-30)
+
+The coordinator verified the correction's exact source parent and ten owned
+paths, then cherry-picked only the correction over the integrated lock guards.
+All runtime checks below ran against corrected code commit
+`1c0af2d427997511926c4a52a7fbebd1690f42da`, using the existing migrated local
+PostgreSQL database, real Prisma delegates and production dispatcher/transaction
+paths. No schema constraint was changed and no database reset was used.
+
+| Independent check | Before | Corrected result |
+| --- | --- | --- |
+| Original missing locked-line protections | 0/16 intended refusal assertions | 16/16 |
+| Allowed down-payment-name and sequence controls | 4/4 | 4/4 |
+| Minimized sales source/destination selection probe | 2/4; source-only destination totals stayed zero | 4/4; old total zero, destination and stored line total 12 |
+| Purchase destination totals plus accounting/partner compatibility | 8/16; eight source/unrelated-selected purchase failures | 16/16 |
+| Expanded Wave 95 PostgreSQL matrix | Earlier 818-case run: 814/818, four sales destination failures | 834/834 after adding the 16 cross-path cases |
+| Prior Wave 94 PostgreSQL matrix | 692/692 | 692/692 |
+| Same Wave 95 matrix through authenticated HTTP | Not claimed before the correction | 834/834 suite cases in 17 batches |
+
+The sales and cross-path probes kept the same assertions before and after the
+correction. The cross-path cases include one- and two-hop purchase transfers
+with source, destination or unrelated selected orders; readonly accounting
+`move_id` rejection with header rollback; and partner external-parent UPDATE
+followed by nullable detach without cascade deletion. The full matrix covers
+stored true/false/null locks, all four owner states, protected-field presence,
+stored-down-payment names, display-type precedence, actual old/current owners,
+retained LINK versus SET, tuple/parent/header order, creation command propagation,
+forged context and anonymous identity, neighboring guards, old/new totals and
+late rollback, including real invoice/analytic relations and foreign keys.
+
+HTTP used both `write` and `web_save` through body and URL forms of `call_kw`
+and `call_button`. The 834-case suite includes one database-only unchanged
+sentinel assertion: **833 cases execute dispatcher HTTP requests**. The logs
+record **913 actual dispatcher POSTs**, including **68 revoked-cookie probes**:
+498 returned 201, 333 returned 400, 80 returned 403 and two deliberately induced
+late-FK failures returned 500 with verified rollback. Thus 201 success and the
+existing untranslated 500 FK error boundary remain known differences, not a
+claim of Odoo response parity. Login, readiness and logout calls are separate
+from that dispatcher request count. All 17 real sessions were logged out; each
+old cookie was refused on all four dispatcher variants.
+
+Captured-resource checks passed after every run. The main PostgreSQL matrix
+captured 1,021 sales orders/835 lines, two analytic rows, three accounting
+moves/lines, one journal/account, 50 purchase orders/14 lines, ten partners,
+one unit and two product templates/variants. The HTTP batches captured 1,037
+sales orders/851 lines, two analytic rows, ten accounting moves/lines, five
+journals/accounts, 50 purchase orders/14 lines, ten partners, 17 units and 34
+product templates/variants. Every captured parent, line, invoice link, analytic
+sidecar and master-data count was zero after cleanup; separately repeated probes
+and the prior Wave 94 matrix also reported zero captured residue. All 17 owned
+API PIDs were confirmed absent and port 3000 was clear. A read-only session
+postflight found zero rows created during the HTTP test window; two older,
+unrelated session rows were preserved. No broad session deletion was performed.
+
+The coordinator reran ordered gates on the corrected integration tree: format,
+root lint, root check, fresh API typecheck, API tests, web tests, full workspace
+tests, format check and boundaries all exited **0**. Root check: **628/628
+tasks**, all cached, supplemented by the fresh API check over **2,396 files**.
+API: **1,779/1,779 tests, 3,824 expects, 134 files**. Web: **89/89 tests,
+1,043 expects, 12 files**. Workspace tests: **628/628 tasks**, 627 cached.
+Boundaries: zero violations across **10,640 modules / 22,982 dependencies**.
+Formatting checked 12,100 files. The repository's two `ponytail:` markers have
+zero missing upgrade triggers. A non-fatal remote-cache 402 is not evidence of
+remote-cache availability. No frontend, generated, schema, dependency or
+lockfile change is included.
+
+Evidence was retained under `/tmp/opencode/`: `wave95-corrected-*.log`,
+`wave95-http-after-{0..16}.log`, `w95-independent-runtime-proof.json` and
+`w95-postflight-scope.log`; the pre-correction destination, cross-path and
+814/818 logs remain separate. The permanent regression files above remain the
+checked-in reproduction surface. This is independent PostgreSQL and HTTP
+evidence, **not browser or live-Odoo differential proof**. Destination-compute
+fault injection remains unit-double evidence only. Full ACL/company policy,
+lock/unlock authorization, product-updatability, quantity tracking, deferred
+batching and concurrency/isolation parity remain incomplete or unverified.
 
 ## Intentional differences
 

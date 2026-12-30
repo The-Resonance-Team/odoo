@@ -8,8 +8,9 @@ Wave 95 follow-up: [inverse UPDATE affected-parent correction](web-write.md#inve
 records the pre-existing unselected-destination totals gap, shared fix and exact
 permanent unit evidence. Sales and purchase expose the affected inverse UPDATE;
 accounting retains readonly `move_id` with compatibility coverage. Independent
-Wave 95 PostgreSQL/HTTP correction verification remains coordinator-owned and
-pending; completed Wave 94 evidence is unchanged.
+[Wave 95 PostgreSQL/HTTP verification](sale-order.md#independent-verification-after-the-correction-2026-12-30)
+is complete on the corrected integration tree, including cross-path checks and
+captured-resource cleanup. Completed Wave 94 evidence is unchanged.
 
 | File | Scope |
 | --- | --- |

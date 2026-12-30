@@ -264,12 +264,14 @@ Wave 94's predicate; destination locks do not create a blanket move ban.
 Existing header lock writes are not a lock/unlock authorization workflow.
 Initial permanent callModel evidence: **134 pass / 115 behavioral fail**, then
 **249/249 green** on the same cases; expanded sales coverage passes **670/670**.
-These are unit doubles only. Coordinator-owned Wave 95 real PostgreSQL/HTTP
-checks follow integration; Wave 94's completed checks above are not pending.
+Those permanent tests use unit doubles. Separate coordinator-owned Wave 95
+PostgreSQL/HTTP checks are complete in the
+[canonical runtime evidence](sale-order.md#independent-verification-after-the-correction-2026-12-30);
+Wave 94's completed checks above are unchanged.
 
 ### Inverse UPDATE affected-parent correction (wave 95 follow-up)
 
-**Fixed, unit-verified pre-existing gap** on original Wave 95 commit
+**Fixed, unit- and independently runtime-verified pre-existing gap** reproduced on original Wave 95 commit
 `926737a35d82397a6bba2634463218fbc79d6398`: the shared one2many executor
 previously seeded affected parents from selected ids and read old owners before
 each referenced command. UPDATE(1) could write an inverse to an unselected
@@ -316,9 +318,11 @@ writes are preserved. Odoo's deferred batching differences documented below and
 in the sales/purchase ledgers remain; this is not a batching rewrite or live-Odoo
 differential proof. The source reference remains clean at
 `67611077d3eee3553491e6e6a8afe5d538dbeb7b`. Independent Wave 95 PostgreSQL/HTTP
-verification is coordinator-owned and pending after integration; completed Wave
-94 evidence is unchanged. Unit doubles do not prove database constraints,
-isolation, HTTP behavior or concurrency.
+verification is complete on corrected integration code, with exact red/green
+probes, matrix coverage, transport counts, captured cleanup and limits in the
+[canonical runtime evidence](sale-order.md#independent-verification-after-the-correction-2026-12-30).
+Completed Wave 94 evidence is unchanged. Unit doubles alone do not prove
+database constraints, isolation, HTTP behavior or concurrency.
 
 Correction gates ran in the required order with exit **0** for each: `bun fmt`,
 root `bun run lint`, root `bun run check`, API `bun run test`, web `bun run test`,

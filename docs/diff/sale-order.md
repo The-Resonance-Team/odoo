@@ -172,8 +172,8 @@ parent transaction before each command. No direct line DML is exposed.
   Unchanged product false/null and unchanged display types remain writable.
   Sales opts into Wave 93's `nullableColumns: ['displayType']`; no new
   conversion framework is added. Product-to-display then delete cannot bypass
-  the guard. The neighbouring product, locked-order and quantity side effects
-  are not implemented by this rule.
+  the guard. The neighbouring product and quantity side effects
+  are not implemented by this rule; locked writes are addressed in wave 95 below.
 - `:1979-2014`: deletion is refused only for a non-display line whose current
   owner is `sale`, when it has invoice links or is not a down payment, unless
   the analytic exemption holds. Draft/sent/cancel, all three display types,
@@ -309,6 +309,200 @@ and boundaries (**10,640 modules / 22,982 dependencies**). A remote-cache 402
 was non-fatal and is not remote-cache-success evidence. The immediate-order,
 quantity precision, full ACL/company, workflow and concurrency limits above
 remain; this is not full Odoo parity.
+
+## Locked sales line writes (wave 95)
+
+**Partially ported, source-backed** on required Wave 94 merge
+`c6681885cad0b2052b3fe055438dc67a5e4e9e08`, without changing that base.
+The reference remains clean `odoo-old`
+`67611077d3eee3553491e6e6a8afe5d538dbeb7b`.
+`web.writes.sale-order.locks.ts` guards the existing parent-command surface;
+direct `sale.order.line` DML stays read-only.
+
+- `sale_order_line.py:1910-1936` tests protected-field **presence**, not changed
+  values, when any current owner is locked. This includes same-value writes
+  and display lines in every owner state. Of nine fields in `:1938-1957`, only
+  the six already exposed are implemented: `product_id`, `name`, `price_unit`,
+  `product_uom_qty`, `discount`, `order_id`. `product_uom_id`, `tax_ids` and
+  `analytic_distribution` stay unwritable.
+- The name exemption removes **only name**, only when all actual write targets
+  have stored `isDownpayment === true`. Name plus sequence is allowed; name
+  plus another protected field is not. Invoice existence is irrelevant here;
+  Wave 94's uninvoiced-down-payment deletion exception is separate.
+- Actual `SaleOrder.locked` is read in the transaction, after earlier header,
+  tuple and parent-visit mutations. Stale line flags/state, outer selected
+  parent, forged uid/groups/context and `from_services_and_material` do not
+  supply lock authority. SQL null is false (`fields.py:1188-1193` record
+  conversion; `fields_misc.py:21-35` Boolean conversion). For protected writes,
+  missing/invalid owner ids, owner rows and lock flags fail closed; corrupt down-payment flags cannot
+  exempt name. This is **stricter corruption validation**, tested only with
+  unit doubles. No DB CHECK or FK was weakened.
+- UPDATE(1) keeps display-type error precedence (`:1869-1887`), then checks
+  locks instead of returning early. Same display types and subsection-to-section
+  conversion cannot hide protected fields. Existing input validation remains.
+  `models.py:6210-6213` delegates field assignment to `Field.__set__`, whose
+  existing-record branch (`fields.py:1994-2034`) calls business `write` even for
+  same values. Explicit UPDATE `order_id` is therefore always protected.
+- LINK(4) source flush (`fields_relational.py:1062-1083`) subtracts destination
+  rows captured in `before` from queued ids. Retained LINK is a no-op. Sales
+  alone uses the optional `resolveLinkIds` seam before each inverse write to
+  omit retained LINK ids and check actual old owners. Ordinary SET(6)
+  (`:1100-1116`, `allow_full_delete` true) instead assigns **all** retained ids;
+  retained SET still writes. A batch with any locked source owner is refused.
+- A destination lock alone does not block an unlocked-owner move. A later
+  protected edit or move out sees the new locked owner. DELETE(2), cascade
+  UNLINK(3), CLEAR(5) and SET removals keep Wave 94's deletion predicate, not a
+  blanket lock rule. CREATE, sequence edits and empty SET remain allowed.
+
+**Intentional executor differences**: tuple order and visits to every selected
+parent remain immediate. Odoo queues LINK only for `recs[-1]` and subtracts
+its captured current rows at flush; ordinary SET also assigns only to
+`recs[-1]`. Here `[locked A, unlocked B]` moving a B line visits A, then rejects
+moving out of A and rolls back; `[B, A]` succeeds and ends in A. Odoo can leave
+the first case untouched. LINK/SET followed by protected UPDATE sees the new
+owner here; source deferred LINK may leave UPDATE seeing the old owner.
+UPDATE before a move sees the old owner here. No blanket reparenting ban or
+deferred batching was added. Source CREATE/LINK sets `allow_full_delete` false,
+making later SET queue LINK and skip removal. This executor still removes
+excluded current rows and writes retained SET ids: retained locked SET after
+retained LINK can reject here while source deferred subtraction is harmless.
+Wave 94's deletion-order differences remain, now subject to the protected
+inverse guard. Old/new totals still refresh together.
+
+The error keeps Odoo's English locked-order prefix as HTTP 400 but lists wire
+field names, not translated `ir.model.fields` descriptions. Product-updatability
+(`:1688-1700`, `:1889-1893`), quantity tracking, stock/project extensions, full
+ACL/company rules and concurrent owner/lock changes remain future work. Header
+`locked` remains writable under the existing session policy and is applied
+before commands: this is **not** a lock/unlock authorization workflow.
+
+**Permanent unit evidence**: initial real-dispatch `callModel` suites
+`web.writes.sale-order.{locked,lock-links,lock-order}.spec.ts` ran before the
+production guard: **134 pass / 115 behavioral fail / 281 expects** across 249
+cases, not setup/type/client errors. The same cases passed **249/249 / 397
+expects** afterward. Expanded changed-value, down-payment-name and subsection
+coverage passes **275/275 / 445 expects** across the three new files;
+all sales tests pass **670/670 / 1241 expects across 13 files**.
+Fixtures now use valid old owners and SQL-null lock defaults instead of orphan/
+null owners or omitted columns. Tests cover both methods, true/false/null,
+all owner states, same-value fields, display/down-payment lines, foreign/mixed
+owners, real versus retained inverse writes, both tuple orders, header ordering,
+forged context/anonymous identity, and late rollback of header/create/edit/
+allowed-delete/move work and both old/new totals. Existing context tests retain
+purchase/account/partner guards and direct-line read-only policy.
+
+These worker results use transactional doubles, not real PostgreSQL isolation,
+constraints, HTTP, browser or live-Odoo differential proof. Wave 94's independent
+verification above is complete. Separate coordinator-owned Wave 95 verification
+on the corrected integration tree is recorded below. Its unchanged-Wave-94 baseline reproduced
+**16/16** missing protections (**0/16** intended refusal assertions), with
+**4/4** positive controls; this worker did not run or edit those DB scripts.
+
+Worker gates ran locally in the required order, all with exit **0**: `bun fmt`,
+root `bun run lint`, root `bun run check`, `apps/api` `bun run test`,
+`apps/web` `bun run test`, root `bun run format:check`. Root check completed
+**628/628 tasks**, 627 cached, with a fresh API check over **2,392 files**.
+API: **1671 pass / 0 fail / 3328 expects across 131 files**. Web: **89 pass /
+0 fail / 1043 expects across 12 files**. A non-fatal remote-cache 402 is not
+proof of remote-cache availability. Local ignored client generation used the
+existing script after frozen dependency installation, with inert generation-only
+URLs and no DB operation. No generated, schema, package or lockfile output is
+committed; all touched source/test files remain at most 300 formatted lines.
+
+### Inverse UPDATE destination totals correction
+
+The Wave 95 follow-up fixes a pre-existing shared affected-parent gap: UPDATE(1)
+`order_id` could move a line to an unselected order while leaving its totals
+stale. The executor now collects the actual stored inverse after a successful
+inverse UPDATE, keeping selected, old, intermediate and final owners inside the
+same atomic totals transaction. Lock predicates, arithmetic, retained LINK/SET
+semantics and the immediate-versus-deferred differences above are unchanged.
+
+`web.writes.relations.destinations.spec.ts` covers both dispatcher methods,
+source-only/mixed/unrelated selections, A->B->C, unchanged inverses, intermediate
+checkpoints, late current-owner refusal and destination-compute rollback.
+This shared fix also covers purchase totals; accounting keeps `move_id` readonly
+and has compatibility regressions for its actual LINK/UPDATE surface. Exact
+cross-path red/green counts and evidence limits are canonical in
+[the web-write correction](web-write.md#inverse-update-affected-parent-correction-wave-95-follow-up).
+The tests above use transactional doubles. Separate coordinator-owned real
+PostgreSQL/HTTP verification is complete below; Wave 94 evidence is unchanged.
+
+### Independent verification after the correction (2026-12-30)
+
+The coordinator verified the correction's exact source parent and ten owned
+paths, then cherry-picked only the correction over the integrated lock guards.
+All runtime checks below ran against corrected code commit
+`1c0af2d427997511926c4a52a7fbebd1690f42da`, using the existing migrated local
+PostgreSQL database, real Prisma delegates and production dispatcher/transaction
+paths. No schema constraint was changed and no database reset was used.
+
+| Independent check | Before | Corrected result |
+| --- | --- | --- |
+| Original missing locked-line protections | 0/16 intended refusal assertions | 16/16 |
+| Allowed down-payment-name and sequence controls | 4/4 | 4/4 |
+| Minimized sales source/destination selection probe | 2/4; source-only destination totals stayed zero | 4/4; old total zero, destination and stored line total 12 |
+| Purchase destination totals plus accounting/partner compatibility | 8/16; eight source/unrelated-selected purchase failures | 16/16 |
+| Expanded Wave 95 PostgreSQL matrix | Earlier 818-case run: 814/818, four sales destination failures | 834/834 after adding the 16 cross-path cases |
+| Prior Wave 94 PostgreSQL matrix | 692/692 | 692/692 |
+| Same Wave 95 matrix through authenticated HTTP | Not claimed before the correction | 834/834 suite cases in 17 batches |
+
+The sales and cross-path probes kept the same assertions before and after the
+correction. The cross-path cases include one- and two-hop purchase transfers
+with source, destination or unrelated selected orders; readonly accounting
+`move_id` rejection with header rollback; and partner external-parent UPDATE
+followed by nullable detach without cascade deletion. The full matrix covers
+stored true/false/null locks, all four owner states, protected-field presence,
+stored-down-payment names, display-type precedence, actual old/current owners,
+retained LINK versus SET, tuple/parent/header order, creation command propagation,
+forged context and anonymous identity, neighboring guards, old/new totals and
+late rollback, including real invoice/analytic relations and foreign keys.
+
+HTTP used both `write` and `web_save` through body and URL forms of `call_kw`
+and `call_button`. The 834-case suite includes one database-only unchanged
+sentinel assertion: **833 cases execute dispatcher HTTP requests**. The logs
+record **913 actual dispatcher POSTs**, including **68 revoked-cookie probes**:
+498 returned 201, 333 returned 400, 80 returned 403 and two deliberately induced
+late-FK failures returned 500 with verified rollback. Thus 201 success and the
+existing untranslated 500 FK error boundary remain known differences, not a
+claim of Odoo response parity. Login, readiness and logout calls are separate
+from that dispatcher request count. All 17 real sessions were logged out; each
+old cookie was refused on all four dispatcher variants.
+
+Captured-resource checks passed after every run. The main PostgreSQL matrix
+captured 1,021 sales orders/835 lines, two analytic rows, three accounting
+moves/lines, one journal/account, 50 purchase orders/14 lines, ten partners,
+one unit and two product templates/variants. The HTTP batches captured 1,037
+sales orders/851 lines, two analytic rows, ten accounting moves/lines, five
+journals/accounts, 50 purchase orders/14 lines, ten partners, 17 units and 34
+product templates/variants. Every captured parent, line, invoice link, analytic
+sidecar and master-data count was zero after cleanup; separately repeated probes
+and the prior Wave 94 matrix also reported zero captured residue. All 17 owned
+API PIDs were confirmed absent and port 3000 was clear. A read-only session
+postflight found zero rows created during the HTTP test window; two older,
+unrelated session rows were preserved. No broad session deletion was performed.
+
+The coordinator reran ordered gates on the corrected integration tree: format,
+root lint, root check, fresh API typecheck, API tests, web tests, full workspace
+tests, format check and boundaries all exited **0**. Root check: **628/628
+tasks**, all cached, supplemented by the fresh API check over **2,396 files**.
+API: **1,779/1,779 tests, 3,824 expects, 134 files**. Web: **89/89 tests,
+1,043 expects, 12 files**. Workspace tests: **628/628 tasks**, 627 cached.
+Boundaries: zero violations across **10,640 modules / 22,982 dependencies**.
+Formatting checked 12,100 files. The repository's two `ponytail:` markers have
+zero missing upgrade triggers. A non-fatal remote-cache 402 is not evidence of
+remote-cache availability. No frontend, generated, schema, dependency or
+lockfile change is included.
+
+Evidence was retained under `/tmp/opencode/`: `wave95-corrected-*.log`,
+`wave95-http-after-{0..16}.log`, `w95-independent-runtime-proof.json` and
+`w95-postflight-scope.log`; the pre-correction destination, cross-path and
+814/818 logs remain separate. The permanent regression files above remain the
+checked-in reproduction surface. This is independent PostgreSQL and HTTP
+evidence, **not browser or live-Odoo differential proof**. Destination-compute
+fault injection remains unit-double evidence only. Full ACL/company policy,
+lock/unlock authorization, product-updatability, quantity tracking, deferred
+batching and concurrency/isolation parity remain incomplete or unverified.
 
 ## Intentional differences
 

@@ -217,7 +217,7 @@ describe('sale.order writes', () => {
   test('write applies CLEAR(5) and SET(6) with cascade unlink and recomputes totals', async () => {
     const tax = percentTax(9n, 10);
     const { prisma, state } = writePrisma({
-      saleOrder: [orderRow()],
+      saleOrder: [orderRow(), orderRow({ id: 99n })],
       saleOrderLine: [
         lineRow(11n, 10n, { taxIds: [] }),
         lineRow(12n, 10n, { taxIds: [] }),

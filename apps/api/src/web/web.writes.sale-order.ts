@@ -2,6 +2,7 @@ import { BadRequestException } from '@nestjs/common';
 
 import { assertSaleOrderUnlinkable } from './web.writes.order-unlink';
 import { guardSaleLineCommand } from './web.writes.sale-order.lines';
+import { resolveSaleLineLinks } from './web.writes.sale-order.locks';
 import { syncSaleOrderTotals } from './web.writes.sale-order.totals';
 
 import type { FieldMap } from './web.fields';
@@ -205,6 +206,7 @@ export const saleOrderWrites: ModelWrites = {
       target: saleOrderLineTarget,
       onDeleteCascade: true,
       guardCommand: guardSaleLineCommand,
+      resolveLinkIds: resolveSaleLineLinks,
       afterCommands: syncSaleOrderTotals,
     },
   },

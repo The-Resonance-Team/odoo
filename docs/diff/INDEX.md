@@ -4,6 +4,14 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+Wave 95 follow-up: [inverse UPDATE affected-parent correction](web-write.md#inverse-update-affected-parent-correction-wave-95-follow-up)
+records the pre-existing unselected-destination totals gap, shared fix and exact
+permanent unit evidence. Sales and purchase expose the affected inverse UPDATE;
+accounting retains readonly `move_id` with compatibility coverage. Independent
+[Wave 95 PostgreSQL/HTTP verification](sale-order.md#independent-verification-after-the-correction-2026-12-30)
+is complete on the corrected integration tree, including cross-path checks and
+captured-resource cleanup. Completed Wave 94 evidence is unchanged.
+
 | File | Scope |
 | --- | --- |
 | [Foundation storage](foundation-storage.md) | Base, UI, mail, sales-team, UTM, stock, product and metadata storage |
@@ -23,7 +31,7 @@ This index points to the canonical, evidence-backed differences and current impl
 | [Product master data](base-product.md) | Product template/variant fields, UoM selection, price fields and pure pricelist arithmetic |
 | [Stock master data](stock-master.md) | Location hierarchy and constraints, warehouse assignment, group/resupply rules, picking move/state/date and availability |
 | [Stock picking web write](stock-picking.md) | `stock.picking` header defaults from the operation type, `move_line_ids` one2many commands 0-6 over `StockMoveLine.pickingId`, minimal `stock.move.line` descriptor, and no reservation/quant/lot/workflow effects |
-| [Sale order behavior](sale-order.md) | Sale order and line computes, web write totals and parent deletion state guard; wave 94 parent-command line safety with subsection-to-section, down-payment/invoice-link and exact analytic/context exceptions, unit and independent PostgreSQL/HTTP evidence, captured-fixture cleanup, stricter corruption checks and deferred-command ordering limits |
+| [Sale order behavior](sale-order.md) | Sale order and line computes, web write totals and parent deletion state guard; wave 94 parent-command line safety with subsection-to-section, down-payment/invoice-link and exact analytic/context exceptions, unit and independent PostgreSQL/HTTP evidence, captured-fixture cleanup; wave 95 protected locked-line writes with stored-down-payment name exemption, LINK/SET inverse-write semantics, unit red/green evidence and explicit immediate-order/corruption limits |
 | [Purchase order behavior](purchase-order.md) | Purchase order and line amounts, company-currency total, invoice status, bill matching, tax ids, UoM and price unit computes; web write totals and parent deletion guard; wave 93 parent-command purchase line deletion/display-type guards with unit and independent PostgreSQL/HTTP evidence, captured-fixture cleanup, stricter corruption validation and known deferred-command ordering gaps |
 | [Account master data](account-master.md) | Account and journal codes, constraints, placeholder and parent paths, accounting date |
 | [Account move line](account-move-line.md) | Currency, name, account, balance and amount-currency computes, tax lines and tax totals; minimal `account.move.line_ids` comodel command target, command amount intent, related parent-field refresh and old-parent immutability guards |

@@ -100,6 +100,14 @@ export interface One2ManyWrites {
     data: Record<string, unknown>,
     label: string,
   ) => Promise<Record<string, unknown>>;
+  /** Checks each actual inverse write; may omit source-proven retained LINK no-ops. */
+  readonly resolveLinkIds?: (
+    tx: WriteClient,
+    ids: readonly bigint[],
+    parentId: bigint,
+    command: X2ManyCommand,
+    label: string,
+  ) => Promise<readonly bigint[]>;
   /**
    * Refreshes stored computes after every command has run, in the same transaction.
    * Receives both the written parent ids and every old parent touched by commands.

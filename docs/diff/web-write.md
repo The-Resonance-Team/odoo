@@ -14,7 +14,8 @@ and stored computes),
 default),
 `web.writes.sale-order.ts` (the `sale.order` mapping and `order_line`
 relation descriptor), `web.writes.sale-order.lines.ts` (sales line type/deletion
-guards), `web.writes.context.ts` (explicit business flag normalization),
+guards), `web.writes.sale-order.locks.ts` (protected locked-line writes),
+`web.writes.context.ts` (explicit business flag normalization),
 `web.writes.sale-order.totals.ts` (stored line/order
 total recomputation),
 `web.writes.purchase-order.ts` (the `purchase.order` mapping and
@@ -243,6 +244,100 @@ deliberately induced late-FK 500 responses with verified rollback. All captured
 fixtures, 14 sessions and 14 owned API processes were cleaned up, with port
 3000 clear. See the canonical ledger for exact counts and limits; no browser,
 live-Odoo, full ACL/company/concurrency or workflow parity is claimed.
+
+### Locked sales line writes (wave 95)
+
+The [canonical locked-write ledger](sale-order.md#locked-sales-line-writes-wave-95)
+records `sale_order_line.py:1910-1957`: protected-field presence on current
+locked owners, stored-down-payment name-only exemption, SQL-null booleans,
+display-type error precedence and stricter corrupt-data checks. UPDATE(1),
+LINK(4) and SET(6) cannot bypass protected inverse writes. The small optional
+`resolveLinkIds` seam runs at each actual inverse-write parent visit; only
+sales uses it. Retained LINK is omitted as source proves, while ordinary
+retained SET is a protected write. Other relation policies, immediate tuple
+order and selected-parent visits remain unchanged.
+
+Odoo defers LINK to the last parent and conditionally turns SET into LINK
+after CREATE/LINK; this executor does neither. The canonical ledger gives
+exact multi-parent, retained-id and tuple-order differences. Deletion keeps
+Wave 94's predicate; destination locks do not create a blanket move ban.
+Existing header lock writes are not a lock/unlock authorization workflow.
+Initial permanent callModel evidence: **134 pass / 115 behavioral fail**, then
+**249/249 green** on the same cases; expanded sales coverage passes **670/670**.
+Those permanent tests use unit doubles. Separate coordinator-owned Wave 95
+PostgreSQL/HTTP checks are complete in the
+[canonical runtime evidence](sale-order.md#independent-verification-after-the-correction-2026-12-30);
+Wave 94's completed checks above are unchanged.
+
+### Inverse UPDATE affected-parent correction (wave 95 follow-up)
+
+**Fixed, unit- and independently runtime-verified pre-existing gap** reproduced on original Wave 95 commit
+`926737a35d82397a6bba2634463218fbc79d6398`: the shared one2many executor
+previously seeded affected parents from selected ids and read old owners before
+each referenced command. UPDATE(1) could write an inverse to an unselected
+destination without adding it. The owner changed, but destination totals stayed
+stale; a later command could incidentally collect that owner and hide the gap.
+This was not introduced by the Wave 95 lock guard.
+
+`applyOne2ManyCommands` now reads the actual stored owner after a successful
+UPDATE whose converted/resolved data contains the inverse column. It adds that
+owner to the existing transaction-local set before the next command. Selected,
+old, intermediate and final owners reach `afterCommands` in the same transaction;
+no post-commit compute, totals arithmetic, ownership rule or guard changes.
+
+The consumer sweep covers `syncSaleOrderTotals`, `syncPurchaseOrderTotals` and
+`syncAccountMoveState`. Sales and purchase expose writable `order_id` and have
+direct external-destination regressions. Accounting's `move_id` remains readonly
+in command values: no new UPDATE transfer API is claimed or added. Its existing
+LINK/SET affected-parent behavior, UPDATE amount intent, stored related-field
+overrides and posted-old-owner protection remain covered. Partner noncascade
+UNLINK/CLEAR semantics remain unchanged; it has no `afterCommands` totals hook.
+
+Permanent evidence uses real `callModel` write and web_save dispatch with existing
+transactional doubles. Before the production fix,
+`web.writes.relations.{destinations,account-parents}.spec.ts` ran **64 pass /
+36 behavioral fail / 332 expects across 100 tests**: 32 stale destination-total
+assertions and four missing destination-compute rejections. The identical cases
+then ran **100 pass / 0 fail / 480 expects**. Preliminary invalid-input fixture
+attempts are excluded from these red counts. Expanded permanent evidence adds
+intermediate checkpoints and `web.writes.relations.partner-parents.spec.ts`:
+**108 pass / 0 fail / 496 expects across three files**.
+
+Coverage includes source-only, mixed, destination-selected and unrelated-selected
+ids; numeric and many2one-pair inverse conversion; A->B->C in one list and across
+calls; unchanged/omitted inverses; source/intermediate/final totals; purchase
+company-currency totals; late current-owner guards; newly included destination
+compute failure after source recomputation; header/line/totals rollback; accounting
+late injected FK failure and posted-owner immutability; partner noncascade moves.
+The FK error is an injected transactional-double failure, not real constraint
+proof. No corrupt database fixture or weakened constraint is used.
+
+Immediate tuple/parent order, Wave 94 down-payment/analytic/display-type exceptions,
+Wave 95 current-owner locks and retained LINK no-op versus ordinary retained SET
+writes are preserved. Odoo's deferred batching differences documented below and
+in the sales/purchase ledgers remain; this is not a batching rewrite or live-Odoo
+differential proof. The source reference remains clean at
+`67611077d3eee3553491e6e6a8afe5d538dbeb7b`. Independent Wave 95 PostgreSQL/HTTP
+verification is complete on corrected integration code, with exact red/green
+probes, matrix coverage, transport counts, captured cleanup and limits in the
+[canonical runtime evidence](sale-order.md#independent-verification-after-the-correction-2026-12-30).
+Completed Wave 94 evidence is unchanged. Unit doubles alone do not prove
+database constraints, isolation, HTTP behavior or concurrency.
+
+Correction gates ran in the required order with exit **0** for each: `bun fmt`,
+root `bun run lint`, root `bun run check`, API `bun run test`, web `bun run test`,
+root `bun run format:check`. Root check completed **628/628 tasks**, 627 cached,
+with a fresh API check over **2,396 files**. API: **1779 pass / 0 fail / 3824
+expects across 134 files**. Web: **89 pass / 0 fail / 1043 expects across 12
+files**. Focused sales/purchase/accounting/partner affected-parent and existing
+safety sweep: **1153 pass / 0 fail / 2605 expects across 35 files**. The first
+ordered attempt stopped at check (exit 1) on three test-only readonly-array
+matcher type errors; after correction the full ordered sequence above passed.
+That type failure is not included in behavioral red counts. A non-fatal remote
+cache 402 is not remote-cache availability proof. Frozen dependency installation
+and ignored client generation used the existing script with inert generation-only
+URLs, without a database operation; no generated/package/lockfile change is
+included. All touched source/test files remain below 300 formatted lines.
 
 ## Purchase order mapping
 
@@ -1077,8 +1172,9 @@ proof; concurrent state changes and line-level restrictions remain gaps.
   PostgreSQL/HTTP checks, with the ordering limits above; direct purchase line
   DML stays unsupported. Wave 94 adds sales deletion/type guards with its real
   down-payment, analytic and subsection-conversion exceptions, also verified
-  independently on PostgreSQL and HTTP. Locked/product-changing sales-line
-  write rules and other workflows remain gaps. Neither suite proves concurrent
+  independently on PostgreSQL and HTTP. Wave 95 guards exposed locked
+  sales-line writes through commands 1/4/6 with explicit LINK/SET and ordering limits; product-updatability
+  restrictions and other workflows remain gaps. Neither suite proves concurrent
   owner/state-change safety or full ACL/company policy.
 - onchange beyond the five `res.partner` handlers: no computed/default fields
   other than `commercial_partner_id` and `is_company`, no x2many command

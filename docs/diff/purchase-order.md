@@ -327,6 +327,27 @@ comodel domains, procurement/receipt/billing effects and concurrent state or
 ownership changes remain outside this wave. The existing transaction alone
 is not a row-locking or concurrency proof.
 
+### Inverse UPDATE destination totals correction (wave 95 follow-up)
+
+**Fixed, unit- and independently runtime-verified pre-existing gap**: parent-command UPDATE(1) `order_id`
+could move a line outside the selected orders while omitting its destination
+from `syncPurchaseOrderTotals`. The shared executor now collects the stored
+inverse after successful inverse UPDATEs, retaining old/intermediate/final owners
+for same-transaction line, order and company-currency totals. No purchase guard,
+tax arithmetic, command ownership or immediate command ordering changed.
+
+`web.writes.relations.destinations.spec.ts` exercises both dispatcher methods,
+external destinations, source-only/mixed/unrelated selections, A->B->C,
+unchanged/omitted inverses, intermediate totals, late purchase-owner deletion
+refusal and destination-compute rollback. Cross-path exact counts and unit-only
+limits are recorded in [the web-write correction](web-write.md#inverse-update-affected-parent-correction-wave-95-follow-up).
+Odoo deferred-batching differences above remain intentional. Independent Wave
+95 PostgreSQL/HTTP correction checks now verify external purchase destinations
+with source/destination/unrelated selections and one-/two-hop transfers. Exact
+before/after counts, captured cleanup and limits are in the
+[canonical runtime evidence](sale-order.md#independent-verification-after-the-correction-2026-12-30).
+The completed purchase wave 93 and sales wave 94 evidence is unchanged.
+
 ## Intentional differences
 
 - Odoo's `False` is `null` for many2one-like and nullable values (the

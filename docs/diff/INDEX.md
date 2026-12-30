@@ -4,6 +4,10 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+Wave 105: [linked invoice quantities](sale-order.md#linked-invoice-quantities-wave-105)
+computes ordinary, posted and at-date quantities from supplied links. Stored
+web projections are unchanged. Independent checks are pending.
+
 Wave 104: [base line invoicing](sale-order.md#base-line-invoicing-wave-104)
 computes quantity and status from supplied values. Web reads still use stored
 fields. [Independent checks](sale-order.md#independent-wave-104-verification-2026-12-31)

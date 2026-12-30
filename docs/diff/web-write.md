@@ -1415,3 +1415,40 @@ rolled back. Eight additional sequence changes brought an invalid stored
 quantity into the expanded lines. Those saves also rolled back. The API refused
 96 nested writes (48 anonymous), 20 direct line mutations and four protected
 product changes. Snapshots of the affected data matched after each refusal.
+
+## Sale invoicing actions (Wave 106)
+
+**Partially ported; independent verification pending.** Only `sale.order`
+serves `action_close_invoicing` and `action_reopen_order`. Both dataset
+families return `false` on success, including authorized empty lists. Odoo
+`addons/web/controllers/dataset.py:28–41` returns `False` for these buttons
+and passes through `None` for `call_kw`. The API requires one positional ID
+list and rejects missing records. Raw create, write, web_save and copy defaults
+cannot set the flag or status; copies omit both. The flag is readonly here
+although Odoo declares a regular boolean with `copy=False`.
+
+The session writer must be active, internal, nonpublic and non-shared (null
+share accepted), with default or explicit company membership for every order.
+Inherited `res.groups` identifiers grant managers, all-leads salespeople and
+account invoicing users access across owners; personal salespeople can act on
+own or unassigned orders. Only internal system user 1 gets the additional
+administrator path, still company restricted. The reference seed lacks sales
+role identifiers. This bounded policy differs from the full record-rule engine,
+context-selected companies and Odoo superuser mode (`addons/sale/security/ir.access.csv:29–41`,
+`odoo/orm/utils.py:23`, `environments.py:64–67`). No UI changes: Odoo shows
+reopen to sales managers for closed confirmed orders and binds close to a
+form/list server action (`addons/sale/views/sale_order_views.xml:392–397,1413–1419`).
+
+One transaction validates the selection and updates in ID order, checking
+observed owner, company, state, status and flag. A lost update returns 409;
+a note failure rolls back the batch. No locks protect concurrent changes to
+roles, memberships, lines, sidecars, company settings or skipped orders. Changes
+that restore all observed values before the update are undetectable.
+
+Each actual transition inserts one internal `mail.message` notification with
+order ID, session partner, English body, date and signature disabled. A missing
+or wrong-model `mail.mt_note` leaves the subtype null (absent in the reference
+seed). Compared with `addons/mail/models/mail_thread.py:3030–3101`, this omits
+mail threading identifiers, sender and reply addresses, translation, tracking,
+recipients, notifications and delivery. See `web.sale-invoicing*.spec.ts` and
+[status behavior](sale-order.md#manual-invoicing-wave-106).

@@ -10,7 +10,8 @@
 export type SaleInvoiceStatus = 'no' | 'to invoice' | 'invoiced' | 'upselling';
 
 export interface SaleOrderInvoiceLine {
-  readonly invoiceStatus: SaleInvoiceStatus;
+  /** Unset Odoo selections group as false, distinct from 'no'. */
+  readonly invoiceStatus: SaleInvoiceStatus | false;
   readonly isDownpayment?: boolean;
   readonly displayType?: string | false | null;
   /** _can_be_invoiced_alone(); Odoo's default for a non-discount line is true. */

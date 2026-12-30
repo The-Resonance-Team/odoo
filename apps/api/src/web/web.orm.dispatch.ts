@@ -1,4 +1,5 @@
 import { BadRequestException } from '@nestjs/common';
+import { changeInvoicing } from './web.writes.sale-invoicing';
 import { writeContext } from './web.writes.context';
 import type { PrismaService } from '@odoo/pkg-db';
 
@@ -23,6 +24,8 @@ export const WRITE_METHODS = new Set([
   'name_create',
   'toggle_active',
   'web_resequence',
+  'action_close_invoicing',
+  'action_reopen_order',
 ]);
 
 /** The write methods served on a model whose descriptor has a write surface. */
@@ -59,6 +62,12 @@ export async function dispatchWrite(
     throw new BadRequestException(
       `${model}.${method} writes data; ${model} is read-only in the rewrite model API`,
     );
+  }
+  if (
+    model === 'sale.order' &&
+    (method === 'action_close_invoicing' || method === 'action_reopen_order')
+  ) {
+    return changeInvoicing(prisma, sessionUserId, args, method === 'action_close_invoicing');
   }
   if (!SERVED_WRITE_METHODS.has(method)) {
     throw new BadRequestException(

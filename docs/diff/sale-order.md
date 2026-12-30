@@ -1640,3 +1640,31 @@ All 21 local checks passed, including 32 focused tests, 81 sales tests,
 tests, 3,373 API tests and 89 web tests. The workspace test run completed
 all 628 tasks despite remote cache warnings. Live Odoo, browser behavior
 and automatic refresh of stored quantities remain unverified.
+
+## Manual invoicing (Wave 106)
+
+**Partially ported; independent verification pending.** Odoo 20
+`sale_order.py:98–102,367–373,865–917,1764–1787` and
+`addons/sale/tests/test_sale_order.py:921–989` define the flag, stored status,
+order aggregation and actions. Close rejects the whole selection if any state
+is outside `sale`, listing invalid names in request order. Locked orders are
+eligible. Close sets `invoiced` and can repair a stale status on repeat.
+Reopen clears only true flags, even outside `sale`, and leaves state and lock
+unchanged. Non-sale orders reopen to `no`.
+
+Reopen uses `computeSaleOrderInvoiceStatus` on stored line selections. An unset
+selection groups as `false`: it prevents all-invoiced and upselling results
+and does not count as `no` for the special-line check. Display and down-payment
+lines are excluded. The order's current company supplies the discount product
+(even two absent IDs compare equal); missing delivery and loyalty sidecars mean
+ordinary lines. See `sale_order_line.py:53–62,338–345,1438–1446` and the
+`addons/delivery` and `addons/sale_loyalty` overrides in `models/sale_order_line.py`
+at 16–17 and 28–31,67–68 respectively. This uses the public delivery and loyalty
+hooks. Other addon overrides remain unknown.
+
+The web API returns the stored status and a readonly `invoicing_closed` (null
+reads as false). Ordinary saves do not schedule status updates. These actions
+leave lines, quantities and totals untouched. There is no ORM dependency
+invalidation or deferred recompute, so stale inputs can produce stale results.
+Evidence: `packages/addon-sale/tests/order-invoice-status.test.ts` and
+`apps/api/src/web/web.sale-invoicing*.spec.ts`. See [write limits](web-write.md#sale-invoicing-actions-wave-106).

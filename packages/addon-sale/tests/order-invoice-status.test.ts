@@ -177,3 +177,10 @@ describe('computeSaleOrderInvoiceStatus (_compute_invoice_status, sale_order.py:
     ).toBe('no');
   });
 });
+
+test('unset grouped status is distinct from the selection no', () => {
+  const status = (line: SaleOrderInvoiceLine) =>
+    computeSaleOrderInvoiceStatus({ state: 'sale', lines: [{ invoiceStatus: false }, line] });
+  expect(status({ invoiceStatus: 'invoiced' })).toBe('no');
+  expect(status({ invoiceStatus: 'to invoice', canBeInvoicedAlone: false })).toBe('to invoice');
+});

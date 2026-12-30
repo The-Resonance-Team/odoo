@@ -4,6 +4,10 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+Wave 104: [base line invoicing](sale-order.md#base-line-invoicing-wave-104)
+computes quantity and status from supplied values. Web reads still use stored
+fields. Independent verification pending.
+
 Wave 103: [line invoicing reads](sale-order.md#line-invoicing-reads-wave-103)
 expose current policy and stored quantity and status, including in
 [save responses](web-write.md#line-invoicing-in-save-responses-wave-103).

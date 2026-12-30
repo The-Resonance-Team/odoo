@@ -4,9 +4,13 @@
 // invoicing).
 import { describe, expect, test } from 'bun:test';
 
-import { computeSaleOrderInvoiceStatus } from '../index';
+import {
+  computeSaleLineBaseInvoiceStatus,
+  computeSaleLineQtyToInvoice,
+  computeSaleOrderInvoiceStatus,
+} from '../index';
 
-import type { SaleInvoiceStatus, SaleOrderInvoiceLine } from '../index';
+import type { SaleOrderInvoiceLine } from '../index';
 
 interface LineFromQuantities {
   readonly ordered: number;
@@ -18,26 +22,31 @@ interface LineFromQuantities {
   readonly canBeInvoicedAlone?: boolean;
 }
 
-/**
- * sale_order_line.py:1398-1437 for the simple cases: qty_to_invoice is
- * delivered - invoiced (delivery policy) or ordered - invoiced (order policy),
- * upselling is an order-policy line delivered beyond the ordered quantity.
- */
 function lineFromQuantities(input: LineFromQuantities): SaleOrderInvoiceLine {
-  const delivered = input.delivered ?? 0;
-  const invoiced = input.invoiced ?? 0;
   const policy = input.policy ?? 'delivery';
-  const qtyToInvoice = (policy === 'order' ? input.ordered : delivered) - invoiced;
-  let invoiceStatus: SaleInvoiceStatus;
-  if (qtyToInvoice !== 0) {
-    invoiceStatus = 'to invoice';
-  } else if (policy === 'order' && input.ordered >= 0 && delivered > input.ordered) {
-    invoiceStatus = 'upselling';
-  } else if (invoiced >= input.ordered) {
-    invoiceStatus = 'invoiced';
-  } else {
-    invoiceStatus = 'no';
-  }
+  const line = {
+    state: 'sale',
+    productUomQty: input.ordered,
+    qtyDelivered: input.delivered ?? 0,
+    qtyInvoiced: input.invoiced ?? 0,
+    qtyOverage: 0,
+    invoiceOverages: false,
+  };
+  const qtyToInvoice = computeSaleLineQtyToInvoice({
+    ...line,
+    displayType: input.displayType ?? false,
+    productType: 'consu',
+    invoicePolicy: policy,
+    linkedLines: [],
+  });
+  const invoiceStatus = computeSaleLineBaseInvoiceStatus({
+    ...line,
+    productInvoicePolicy: policy,
+    qtyToInvoice,
+    digits: 2,
+    isDownpayment: input.isDownpayment ?? false,
+    untaxedAmountToInvoice: 0,
+  });
   return {
     invoiceStatus,
     isDownpayment: input.isDownpayment,

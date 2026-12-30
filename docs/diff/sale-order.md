@@ -51,7 +51,7 @@ Odoo.
 | `_get_display_price_ignore_combo` | `870-890` | inside `computeSaleLinePriceUnit` | **Partially ported**: the pricelist price, the `_show_discount` test (sale `product_pricelist_item.py:9-14`, plain discount at `product_pricelist_item.py:312-320`) and `max(base_price, pricelist_price)`. Gap: `_compute_price_before_discount` (an `addon-product` gap) is an input. |
 | `_compute_amount` | `1079-1089` | `computeSaleLineAmount` | **Ported**: `price_subtotal`, `price_total` and `price_tax` from pkg-tax's rounded base line. Evidence: `tests/line-amount.test.ts`. |
 | `_compute_discount` | `1015-1048` | none | **Out of scope**: discount derivation is an onchange/UI field, not in this slice. |
-| `_compute_invoice_status` | `1398-1437` | none; line statuses are an input of the order compute | **Gap**: the line status follows `qty_to_invoice` (`:1360-1396`) from delivered and invoiced quantities; this slice consumes it but does not port it. |
+| `_compute_qty_to_invoice`, `_compute_invoice_status` | `1363-1436` | `computeSaleLineQtyToInvoice`, `computeSaleLineBaseInvoiceStatus` | **Ported** for supplied values in [Wave 104](#base-line-invoicing-wave-104). The order compute still accepts line statuses. |
 | `_can_be_invoiced_alone` | `1439-1449` | `canBeInvoicedAlone` input | **Gap**: the caller resolves the discount product. |
 | `_prepare_base_line_for_taxes_computation` | `1063-1095` | none | **Gap**: the caller prepares pkg-tax base lines (tax records, partner, rate, document tax mode, special type). |
 
@@ -1469,3 +1469,35 @@ Local evidence under `/tmp/opencode/`: `w103-integration-proof.json`,
 `wave103-wave98-mapping.json` and `w103-invoice-edge-proof.json`.
 Live Odoo, browser behavior, full invoicing workflows, company access rules
 and concurrent changes remain unverified.
+
+
+## Base line invoicing (Wave 104)
+
+**Ported for supplied values; independent verification pending.** Odoo 20
+`addons/sale/models/sale_order_line.py:297–322,338–348,1252–1277,1363–1436`
+defines the fields, overage and policy inputs, quantity and base status.
+`@odoo/addon-sale` takes normalized finite numbers. `computeSaleLineQtyToInvoice`
+uses the effective policy (including company fallback). Only confirmed,
+non-display lines qualify. An ordered line uses delivery when the supplied
+nonzero overage is opted in. A combo uses its ordered balance if any linked
+combo item has a nonzero computed quantity, even a tiny negative one.
+Subtraction preserves signed JS number differences without field coercion
+or extra rounding; binary floating-point precision applies.
+
+`computeSaleLineBaseInvoiceStatus` checks state, exact zero down payment
+balance, then quantity at Product Unit precision. Upselling uses the product
+policy alone, a nonnegative order and the same overage exclusion. Delivery
+and invoiced comparisons round each operand separately (`odoo/tools/float_utils.py`,
+`float_is_zero` and `float_compare`). There is no display filter in base status.
+
+Callers resolve inputs, compute children first and refresh parents. No ORM
+scheduling, invalidation, automatic refresh of stored values, invoice creation
+or new access. Wave 103 web reads still serve potentially stale stored values.
+No stock adaptation here: `addons/sale_stock/models/sale_order_line.py:212–238`
+remains separate in `packages/addon-sale-stock/lib/sale-order-line.ts:215–254`.
+
+Evidence: `packages/addon-sale/tests/line-invoicing.test.ts` and the existing
+order assertions in `tests/order-invoice-status.test.ts` now using both computes.
+Source scenarios: `addons/sale/tests/test_sale_to_invoice.py:811–882,2063–2130,2180–2208`
+and `addons/sale/tests/test_sale_order.py:554–594`. These unit tests exercise
+calculations only; wizard and database workflows remain unverified here.

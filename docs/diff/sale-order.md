@@ -942,8 +942,71 @@ remain unsupported.
 refusal, then 66 passed. Coverage includes ordered ids, stale ownership, a
 bounded page batch, lazy flags, name search, unfolded groups and
 [transactional saves](web-write.md#nested-sales-save-responses-wave-98).
-Independent Wave 99 PostgreSQL and HTTP verification is pending. No live Odoo,
-full UI, general relation or access-control parity claim.
+
+### Independent Wave 99 verification (2026-12-30)
+
+The coordinator checked the seven paths in `da2bf30f8d6ecafdf3a4257fc8f72c99a060356d`
+against the worker's hashes. Integration `1544c76849917624ddd5cfe8959a1fa823445588`
+has the same tree on Wave 98 merge `fddb12e8ea241214fbaff869f9490d98a9f58ba5`.
+
+| PostgreSQL dispatch | Wave 98 | Wave 99 |
+| --- | --- | --- |
+| Initial baseline | 5/23; 12 order and 6 limit refusals | 23/23 |
+| Extended ordering and expansion matrix | 286/946 | 946/946 |
+| Wave 98 nested fields baseline | 16/16 | 16/16 |
+| Wave 98 historical matrix | 1,023/1,023 | 935/1,023; 88 superseded |
+| Wave 97 baseline and historical matrix | 14/14 and 1,631/1,639 | 14/14 and 1,631/1,639; 8 superseded |
+| Wave 96, 95 and 94 matrices | Previously verified | 1,935/1,935, 834/834 and 692/692 |
+| Product, lock, destination and cross-path probes | Previously verified | 60/60 |
+
+Of the 660 initial failures in the extended matrix, 492 calls refused `order`
+and 92 refused `limit`. In 76 other cases an early option refusal masked the
+expected diagnostic. The matrix checks both order directions, ties, nulls,
+zero, negatives, raw ids and requested fields. It includes two orders with 42
+and 41 lines. With the client limit of 40, each order keeps 40 expanded rows,
+followed by two and one id-only records respectively. Zero keeps every id.
+Parent paging and counts, duplicate and absent parents, name search, grouped
+reads and lazy evaluation are checked separately.
+
+Across 15 PostgreSQL suites, 7,086 of 7,182 executions passed. The 96 failures
+were historical assertions kept unchanged. Wave 98 had expected 48 reads and
+40 saves to reject options now supported. All 88 corresponding Wave 99 cases
+passed with ordered or limited results. The eight Wave 97 raw-id assertions
+still conflict with requested nested fields. Their Wave 98 replacement cases
+passed again. The historical failures are excluded from the passing count.
+
+The 184 save cases include 80 rollback checks. They exercise invalid orders,
+negative limits, unsupported context and a bad nested product selection after
+writes. The checks compare header, line, invoice and analytic link snapshots,
+verify restored ownership and verify that a rejected new order leaves no row.
+Successful saves compare returned data with persisted totals, line edits,
+new owners, lock state and subsequent reads. Anonymous writes remain denied.
+
+All 946 cases passed over HTTP in the same order as on PostgreSQL. Across 19
+fresh API processes the four dataset routes handled 1,092 requests: 680 HTTP
+201, 328 HTTP 400 and 84 HTTP 403. Eight forbidden responses were anonymous
+save checks and 76 were probes with revoked cookies. Server logs showed no
+unexpected exceptions.
+
+All 34 cleanup records showed zero captured residue. All 19 sessions were
+revoked and all 19 API processes exited. Port 3000 was clear. A separate
+read-only check found no sessions in the test window or orders or lines with
+the test prefix. It preserved two older unrelated sessions.
+
+Formatting, lint, type checks, tests and package boundaries passed. The fresh
+API type check covered 2,407 files. API tests passed 3,234/3,234 and web
+tests passed 89/89. All 628 workspace check tasks and 627 of 628 workspace
+test tasks used cache. A remote cache request returned HTTP 402 and the test
+run completed successfully.
+
+Permanent dispatch tests are in `apps/api/src/web/web.reads.sale-options.spec.ts`
+and `web.reads.sale-nested.spec.ts`. Local records in `/tmp/opencode/`:
+`w99-integration-proof.json`, `wave99-options-baseline-merged.log`,
+`wave99-matrix-before.log`, `wave99-integrated-gates.log`,
+`wave99-independent-proof.json`, `wave99-wave98-mapping.json`,
+`wave99-independent-runtime.log`, `wave99-http-after-*.log` and
+`wave99-session-cleanup.log`. Live Odoo comparisons, concurrent updates,
+full form support and general access controls remain unverified.
 
 ## Nested sales order line reads (Wave 98)
 
@@ -1033,8 +1096,9 @@ The preserved client and pinned Odoo source agree on the subview defaults:
 `search/utils/order_by.js:12-33` build the specification. The sales list uses
 a sequence handle (`addons/sale/views/sale_order_views.xml:644-649,700`).
 A request with `limit: 40` or `order: "sequence ASC, id ASC"`
-received 400 in Wave 98. Wave 99 serves these options. Full form support needs additional fields and option
-semantics. No browser, live Odoo differential, isolation, full ACL/company,
+received 400 in Wave 98. Wave 99 serves these options. Full form support
+needs additional fields and option semantics. No browser, live Odoo
+differential, isolation, full ACL/company,
 workflow or generic relation parity is established.
 
 The permanent regression tests are under `apps/api/src/web`. Local evidence:

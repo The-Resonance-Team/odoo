@@ -118,9 +118,10 @@ the action load of `ir.actions.actions`, and `/web/dataset/call_kw`. The copied 
   read. `sale.order.order_line` supports [ordered line expansion](sale-order.md#nested-sales-line-ordering-and-expansion-wave-99)
   by id or sequence. A per-parent limit keeps trailing id objects with `fields`;
   without `fields` all ids remain numeric. Invalid orders, invalid limits and
-  explicit relation context return 400. Independent Wave 99 runtime checks
-  are pending. Other one2many, many2many and
-  properties fields have no general nested projection support.
+  explicit relation context return 400. [Wave 99 checks](sale-order.md#independent-wave-99-verification-2026-12-30)
+  confirmed that the client's default limit of 40 applies separately to each
+  order. Other one2many, many2many and properties fields have no general
+  nested projection support.
 - `web_search_read` evaluates domains in memory over the model's loaded records, like
   the other search methods; it is not a database query.
 - `web_read_group` has no `__fold` (no allow-listed model exposes a comodel fold name),

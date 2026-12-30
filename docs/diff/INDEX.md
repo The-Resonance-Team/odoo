@@ -7,8 +7,10 @@ This index points to the canonical, evidence-backed differences and current impl
 Wave 99: [nested sales line ordering and expansion](sale-order.md#nested-sales-line-ordering-and-expansion-wave-99)
 supports `id` and `sequence` ordering and a per-parent detail limit, including
 [save responses](web-write.md#nested-sales-save-responses-wave-98). Trailing
-records keep `{id}`. Relation `context` remains unsupported (400). Independent
-Wave 99 PostgreSQL and HTTP verification is pending.
+records keep `{id}`. Relation `context` remains unsupported (400).
+[Independent verification](sale-order.md#independent-wave-99-verification-2026-12-30)
+passed the 23-case baseline and 946/946 cases on both PostgreSQL and HTTP.
+All 88 replacements for earlier option refusals passed.
 
 Wave 98: [nested sales order line reads](sale-order.md#nested-sales-order-line-reads-wave-98)
 expands `order_line.fields` in structured reads and [save responses](web-write.md#nested-sales-save-responses-wave-98).

@@ -1305,11 +1305,14 @@ uses that same client for persisted lines and owners. Transactional dispatch
 tests cover new orders, renamed owners, product removal, inverse moves, and a
 late computed-field rejection rolling back header, creation, edit, deletion,
 move and affected totals. No executor, tuple ordering, product guard, lock or
-deletion rules changed. Wave 99 also orders the uncommitted lines and limits detail per parent before
-commit. Dispatch tests with doubles cover a sorted, limited creation response
+deletion rules changed. Wave 99 orders the uncommitted lines and limits
+detail per parent. Dispatch tests with doubles cover a sorted creation response
 and rollback after an invalid order, invalid limit or in-prefix flag error.
-Relation context remains unsupported. Independent Wave 99 runtime verification
-is pending.
+Relation context remains unsupported. [Independent Wave 99 verification](sale-order.md#independent-wave-99-verification-2026-12-30)
+passed all 184 save cases on PostgreSQL and HTTP. These include 40 successful
+saves with previously rejected options and 80 rollback checks with invalid
+requests. Failed creates left no order and restored moved lines to their
+original owners.
 
 **Historical evidence (2026-12-30).** [Independent Wave 98 verification](sale-order.md#independent-wave-98-verification-2026-12-30)
 passed the same 1,023 cases on PostgreSQL and HTTP. These include 252 save

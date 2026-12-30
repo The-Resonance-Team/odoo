@@ -1282,3 +1282,35 @@ Local evidence under `/tmp/opencode/`: `w101-integration-proof.json`,
 `wave101-integrated-gates.log`, `wave101-independent-proof.json`,
 `wave101-wave98-mapping.json` and `w101-overflow-proof.json`. Live Odoo,
 browser, full workflow, company access and concurrency remain unverified.
+
+## Order overage indicators (Wave 102)
+
+**Partial, read-only. Independent verification pending.** At Odoo 20
+`67611077d3eee3553491e6e6a8afe5d538dbeb7b`, `addons/sale/models/sale_order.py:486-487,1250-1253`
+defines `has_overages` as any nonzero line overage and `invoice_overages` as
+an independent stored Boolean. Labels follow `addons/sale/i18n/sale.pot:2383-2384,2600-2601`.
+Odoo permits writing the latter; this API intentionally exposes both as
+read-only, including in [save responses](web-write.md#order-overages-in-save-responses-wave-102).
+Null opt-in reads as false. Selecting any other non-Boolean value returns 400.
+
+The order getter scans owned lines in sequence and id order until the first
+positive [Wave 101 overage](#delivery-progress-and-service-overage-wave-101)
+(`addons/sale/models/sale_order_line.py:1251-1258`). Empty orders return false.
+Only services invoiced on order require quantity conversion. Missing products
+or sidecars and other policies or types contribute zero. Invalid quantities
+and nonfinite differences fail with 400 before clamping on evaluated lines.
+JavaScript number precision, lack of Product Unit rounding and potentially
+stale stored inputs still apply. State, locks, invoiced quantities, context,
+opt-in and nested line ordering or limits do not change this decision.
+
+Storage: `packages/pkg-db/prisma/models/sale/sale.prisma:25,172-178`,
+`products.prisma:90-97,164,210-213` and `sale/sidecars.prisma:76-84`.
+The parent descriptor adds quantities and template type and policy to its
+existing batched line relation. This increases data transfer and memory for
+all loaded orders, even off-page orders and id-only reads. Prisma can issue
+multiple SQL statements. There is no per-order lookup. Unselected and off-page
+orders skip the computation. Raw line ids retain their order and membership.
+
+`apps/api/src/web/web.reads.sale-overages.spec.ts` tests `callModel` metadata,
+reads, pagination, malformed inputs, short-circuiting and transactional saves
+with local doubles. Database and HTTP behavior remain unverified for this wave.

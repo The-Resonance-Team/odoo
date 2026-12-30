@@ -4,6 +4,11 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+Wave 102: [order overage indicators](sale-order.md#order-overage-indicators-wave-102)
+exposes read-only overage presence and stored invoicing opt-in, including in
+[save responses](web-write.md#order-overages-in-save-responses-wave-102).
+Independent verification is pending.
+
 Wave 101: [delivery progress and service overage](sale-order.md#delivery-progress-and-service-overage-wave-101)
 adds the delivered fraction, service overage and stored delivery method to
 read-only sales line projections and [save responses](web-write.md#delivery-progress-in-save-responses-wave-101).

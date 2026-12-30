@@ -1364,3 +1364,22 @@ Eight prevented creation of a new order. All 96 attempts to set the three
 fields via parent commands and all 20 direct line mutations were refused.
 Four additional quotient overflow cases on each transport rolled back the
 header change and line creation when the nested response failed.
+
+## Order overages in save responses (Wave 102)
+
+**Partial. Independent verification pending.** `sale.order.web_save` reads the
+[order indicators](sale-order.md#order-overage-indicators-wave-102) from the
+transaction's current order and line relation after commands. The local
+`callModel` tests in `apps/api/src/web/web.reads.sale-overages.spec.ts` cover
+product and quantity changes, deletion, rollback on late projection failure
+and refusal of both fields on create, write and save. Odoo's stored
+`invoice_overages` is writable; this API deliberately keeps it read-only.
+
+At `67611077d3eee3553491e6e6a8afe5d538dbeb7b` under `addons/sale/`, the
+wizard separately checks selected orders, defaults its own flag and writes
+it back (`wizard/sale_make_invoice_advance.py:31-34,77-89`). Compare
+`models/sale_order_line.py:1363-1395` for invoiceable quantities,
+`views/sale_order_views.xml:280-287` for button visibility and
+`tests/test_sale_to_invoice.py:2063-2128` for invoicing scenarios. This wave
+adds no wizard, invoicing, recomputation, onchange, action authorization or
+access changes. Those behaviors and live transaction parity are unverified.

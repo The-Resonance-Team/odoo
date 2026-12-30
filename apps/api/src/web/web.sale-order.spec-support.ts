@@ -4,7 +4,6 @@ import type { PrismaService } from '@odoo/pkg-db';
 
 export const sessionUser = 7n;
 type Row = Record<string, unknown>;
-
 interface Seed {
   products?: ReadonlyMap<unknown, Row>;
   saleOrder?: Row[];
@@ -178,7 +177,7 @@ export function writePrisma(seed: Seed = {}): {
     saleOrderLineTax: [] as Row[],
   };
   const nextId = { value: 100 };
-
+  const productFor = (id: unknown) => (id === null ? null : (seed.products?.get(id) ?? product));
   const makeClient = (draft: typeof state): Record<string, unknown> => {
     const lineDelegate = fakeDelegate(draft.saleOrderLine, nextId, {
       create: (data) => ({
@@ -215,7 +214,6 @@ export function writePrisma(seed: Seed = {}): {
     const taxById = new Map(draft.accountTax.map((tax) => [tax.id, tax]));
     const companyById = new Map(draft.company.map((c) => [c.id, c]));
     const currencyById = new Map(draft.currency.map((c) => [c.id, c]));
-
     return {
       userRole: { findMany: async () => [] },
       roleInheritance: { findMany: async () => [] },
@@ -234,7 +232,7 @@ export function writePrisma(seed: Seed = {}): {
           const rows = await lineDelegate.findMany(args);
           return rows.map((row) => ({
             order: draft.saleOrder.find((o) => o.id === row.orderId),
-            product: row.productId === null ? null : (seed.products?.get(row.productId) ?? product),
+            product: productFor(row.productId),
             ...row,
           }));
         },
@@ -248,6 +246,7 @@ export function writePrisma(seed: Seed = {}): {
             const orderCurrency =
               currencyById.get((row.currencyId as bigint | null) ?? 2n) ?? company.currency;
             return {
+              invoiceOverages: null,
               partner,
               partnerInvoice: partner,
               partnerShipping: partner,
@@ -267,6 +266,7 @@ export function writePrisma(seed: Seed = {}): {
                     Number(a.id) - Number(b.id),
                 )
                 .map((line) => ({
+                  product: productFor(line.productId),
                   ...line,
                   taxes: ((line.taxIds as bigint[] | undefined) ?? []).map((taxId) => ({
                     tax: taxById.get(taxId) ?? null,
@@ -279,7 +279,6 @@ export function writePrisma(seed: Seed = {}): {
       },
     };
   };
-
   const client = makeClient(state);
   client.$transaction = async (work: (tx: unknown) => Promise<unknown>) => {
     const draft = structuredClone(state);

@@ -3,13 +3,11 @@ import type { PrismaService } from '@odoo/pkg-db';
 
 import { checkFields } from './web.fields';
 import { matchesDomain, toIdList } from './web.mappers';
+import { projectRecords, validateSpecification } from './web.orm.projection';
 import { orderRecords, paginate } from './web.records';
 
 import type { ModelDescriptor } from './web.models';
 import type { OrmRecord } from './web.types';
-
-/** One field's read configuration: web_read/web_search_read specification values. */
-type FieldSpec = Readonly<Record<string, unknown>>;
 
 /** The domain argument: args[0] for search-like calls, kwargs.domain for orm_plugin. */
 export function domainOf(
@@ -70,67 +68,6 @@ export async function matchingRecords(
 }
 
 /**
- * The specification argument of web_read/web_search_read: a dict of field
- * name to a (possibly empty) configuration dict.
- * Odoo 20: addons/web/models/models.py, web_read() docstring (specification).
- */
-function validateSpecification(value: unknown): Record<string, FieldSpec> {
-  if (value === undefined || value === null || value === false) {
-    throw new BadRequestException('specification is required');
-  }
-  if (typeof value !== 'object' || Array.isArray(value)) {
-    throw new BadRequestException('specification must be an object');
-  }
-  for (const [name, config] of Object.entries(value)) {
-    if (config === null || typeof config !== 'object' || Array.isArray(config)) {
-      throw new BadRequestException(`specification for ${name} must be an object`);
-    }
-  }
-  return value as Record<string, FieldSpec>;
-}
-
-/**
- * The many2one branch of web_read: a nested 'fields' spec is answered from the
- * stored [id, display_name] pair; deeper reads of the co-model are not served.
- * Odoo 20: addons/web/models/models.py, web_read() many2one branch (lines 434-463).
- */
-function nestedMany2one(value: unknown, config: FieldSpec, model: string, name: string): unknown {
-  if (value === false || value === null || value === undefined) return false;
-  const id = Array.isArray(value) ? Number(value[0]) : Number(value);
-  const displayName = Array.isArray(value) ? value[1] : '';
-  const nested = validateSpecification(config.fields);
-  const names = Object.keys(nested);
-  const unsupported = names.filter((field) => field !== 'id' && field !== 'display_name');
-  if (unsupported.length > 0) {
-    throw new BadRequestException(
-      `${model}.${name}: nested reads of ${unsupported.join(', ')} are not served by the rewrite model API`,
-    );
-  }
-  const result: OrmRecord = { id };
-  if (names.includes('display_name')) result.display_name = displayName ?? '';
-  return result;
-}
-
-/** One record projected per specification, 'id' always included like web_read. */
-function projectSpecification(
-  record: OrmRecord,
-  specification: Record<string, FieldSpec>,
-  descriptor: ModelDescriptor,
-): OrmRecord {
-  const result: OrmRecord = { id: record.id };
-  for (const [name, config] of Object.entries(specification)) {
-    if (name === 'id') continue;
-    const value = record[name] ?? false;
-    const field = descriptor.fields[name];
-    result[name] =
-      field?.type === 'many2one' && config.fields !== undefined
-        ? nestedMany2one(value, config, descriptor.model, name)
-        : value;
-  }
-  return result;
-}
-
-/**
  * web_read(specification): a structured read of the recordset.
  * Odoo 20: addons/web/models/models.py:362.
  */
@@ -150,10 +87,11 @@ export async function webRead(
     return ids.map((id) => ({ id: Number(id) }));
   }
   const records = await descriptor.load(prisma, ids);
-  return ids.flatMap((id) => {
+  const selected = ids.flatMap((id) => {
     const record = records.get(id);
-    return record === undefined ? [] : [projectSpecification(record, specification, descriptor)];
+    return record === undefined ? [] : [record];
   });
+  return projectRecords(prisma, descriptor, selected, specification);
 }
 
 /** A numeric argument: Odoo's int|None parameters, where false means "unset". */
@@ -186,7 +124,7 @@ export async function webSearchRead(
 
   const records = await matchingRecords(prisma, descriptor, domain, kwargs.context);
   const page = paginate(orderRecords(records, order), limit, offset);
-  const values = page.map((record) => projectSpecification(record, specification, descriptor));
+  const values = await projectRecords(prisma, descriptor, page, specification);
   if (values.length === 0) return { length: 0, records: [] };
 
   const currentLength = values.length + offset;

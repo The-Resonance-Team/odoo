@@ -1284,8 +1284,8 @@ and persisted-line read projections, not new write authority. Parent commands,
 creation paths and direct line DML cannot write them; defaults/onchange do not
 compute unsaved-line authority. The private product decision is shared with
 Wave 96 without changing its checks, errors or same-product lock behavior.
-Only line `read`/`search_read`/`web_read`/`web_search_read` project the flags;
-a parent nested `order_line` specification still returns ids. No write executor,
+In Wave 97 only line `read`/`search_read`/`web_read`/`web_search_read` project the flags;
+a parent nested `order_line` specification returned ids until Wave 98. No write executor,
 session policy, schema, workflow, frontend or other model changes are included.
 Independent [Wave 97 verification](sale-order.md#independent-wave-97-verification-2026-12-30)
 passed the same 1,639-case matrix on PostgreSQL and HTTP, the 14-case baseline
@@ -1294,3 +1294,17 @@ zero captured residue; 33 sessions were revoked and all owned API PIDs exited.
 Two deliberate late product-FK cases return HTTP 500 with verified rollback,
 not Odoo error-translation parity. Completed earlier-wave evidence and
 assertions remain unchanged.
+
+## Nested sales save responses (Wave 98)
+
+Pinned `addons/web/models/models.py:219-232` writes or creates before returning
+`record.web_read(specification)`; `odoo/http/retrying.py:56-67,111-112` runs
+the request callback before successful commit. In the rewrite `web.writes.ts`
+passes `prismaOver(tx)` to `webRead`. The [fields-only projection](sale-order.md#nested-sales-order-line-reads-wave-98)
+uses that same client for persisted lines and owners. Transactional dispatch
+tests cover new orders, renamed owners, product removal, inverse moves, and a
+late computed-field rejection rolling back header, creation, edit, deletion,
+move and affected totals. No executor, tuple ordering, product guard, lock or
+deletion rules changed. Explicit `order_line` options `order`, `limit` and
+`context` return 400. Live Odoo differential behavior is unknown; independent
+Wave 98 PostgreSQL/HTTP verification is pending with the coordinator.

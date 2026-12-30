@@ -232,7 +232,7 @@ export function writePrisma(seed: Seed = {}): {
         findMany: async (args: { where?: Row; select?: Row }) => {
           const rows = await lineDelegate.findMany(args);
           return rows.map((row) => ({
-            order: { id: row.orderId, name: 'S00010' },
+            order: draft.saleOrder.find((o) => o.id === row.orderId),
             product: row.productId === null ? null : product,
             ...row,
           }));
@@ -260,7 +260,11 @@ export function writePrisma(seed: Seed = {}): {
               incotermRel: null,
               saleOrderLines: draft.saleOrderLine
                 .filter((line) => line.orderId === row.id)
-                .sort((a, b) => Number(a.sequence ?? 10) - Number(b.sequence ?? 10))
+                .sort(
+                  (a, b) =>
+                    Number(a.sequence ?? 10) - Number(b.sequence ?? 10) ||
+                    Number(a.id) - Number(b.id),
+                )
                 .map((line) => ({
                   ...line,
                   taxes: ((line.taxIds as bigint[] | undefined) ?? []).map((taxId) => ({
@@ -279,12 +283,7 @@ export function writePrisma(seed: Seed = {}): {
   client.$transaction = async (work: (tx: unknown) => Promise<unknown>) => {
     const draft = structuredClone(state);
     const result = await work(makeClient(draft));
-    state.saleOrder = draft.saleOrder;
-    state.saleOrderLine = draft.saleOrderLine;
-    state.accountTax = draft.accountTax;
-    state.accountTaxGroup = draft.accountTaxGroup;
-    state.company = draft.company;
-    state.currency = draft.currency;
+    Object.assign(state, draft);
     return result;
   };
   return { prisma: prismaWith(client), state };

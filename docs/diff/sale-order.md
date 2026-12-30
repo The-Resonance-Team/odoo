@@ -725,10 +725,8 @@ These corrupt-data cases use doubles, not weakened database constraints, and
 are intentional stricter validation rather than Odoo corruption parity.
 
 Field selection preserves other values, record order and existing many2one
-pairs. A parent `sale.order` nested `order_line` specification still returns
-ids, **not expanded line records**: `projectSpecification` expands only
-many2one pairs. The two flags are supported on line dispatch, not that unsupported
-parent projection. Direct line DML stays read-only; parent UPDATE/CREATE,
+pairs. In Wave 97 parent `order_line` returned ids even with nested fields.
+Wave 98 supersedes that limitation. Direct line DML stays read-only; parent UPDATE/CREATE,
 `create` and empty-id `web_save` cannot write either field. Defaults return
 type-default false, not an unsaved-line compute; onchange cannot echo authority.
 No generic dispatcher, session/read policy, ACL/company, frontend, repricing,
@@ -857,7 +855,7 @@ Evidence: `/tmp/opencode/w97-{final-delivery,integration}-proof.json`,
 This establishes the bounded persisted read/metadata slice and regressions,
 not full Odoo feature, workflow, ACL/company, lock authorization, unsaved
 onchange/repricing/UoM/tax, browser/live-Odoo differential or concurrency/isolation
-parity. Parent nested line expansion is still unsupported.
+parity. Parent nested line expansion was unsupported in Wave 97.
 
 ## Intentional differences
 
@@ -892,3 +890,33 @@ Evidence: `odoo-old/addons/sale/models/sale_order.py`,
 `odoo-old/addons/product/models/product_pricelist.py`,
 `odoo-old/addons/sale/tests/test_sale_order.py`, and the tests under
 `packages/addon-sale/tests/`.
+
+## Nested sales order line reads (Wave 98)
+
+**Served for fields only.** In `sale.order` structured reads, `order_line: {}`
+keeps the id list. `order_line: {fields: {}}` and an id-only selection return
+`[{id: …}]`. Other selections add only requested `sale.order.line` fields,
+including either or both Wave 97 flags and the existing many2one id and
+`display_name` forms. Plain `read` and `search_read` retain ids. This supersedes
+only the Wave 97 nested-id limitation.
+
+Pinned `addons/web/models/models.py:414-424,434-463,466-504` skips an empty
+relation configuration and uses the co-model's `web_read` when `fields` is
+present. **Intentional difference:** explicit relation `order`, `limit` or
+`context` returns 400, even with a false value. Odoo can sort, apply context
+and keep id-only placeholders outside a limit. The rewrite does none of these.
+`web.orm.projection.ts` batches only the selected page or recordset's relation
+ids through the existing line descriptor, preserves sequence/id order, and
+omits missing or moved lines if ownership changes between loads. This last
+race policy is local; live Odoo behavior is unverified. No recursive traversal,
+new write authority, or changes to other relations or models.
+
+`web.orm.reads.ts` shares this projection across `web_read` and `web_search_read`.
+Consumers of `web_read` include name search, grouped record reads and
+[transactional saves](web-write.md#nested-sales-save-responses-wave-98).
+`web.reads.sale-nested.spec.ts` and `web.reads.sale-editability.spec.ts` through
+`callModel` with persistence doubles: **936 pass / 23 behavioral failures**
+before, **959 pass / 0 failures** after. The two Wave 97 parent cases now
+expect projected flags; direct line assertions remain unchanged. Source
+inspection and dispatch tests do not establish live Odoo parity.
+**Coordinator-owned Wave 98 PostgreSQL/HTTP verification: pending.**

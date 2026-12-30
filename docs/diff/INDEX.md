@@ -4,6 +4,11 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+Wave 98: [nested sales order line reads](sale-order.md#nested-sales-order-line-reads-wave-98)
+expands `order_line.fields` in structured reads and [save responses](web-write.md#nested-sales-save-responses-wave-98).
+Plain reads and `{}` retain ids. Relation `order`, `limit` and `context` are
+unsupported (400). Coordinator-owned PostgreSQL/HTTP verification is pending.
+
 Wave 97: [persisted sales-line editability reads](sale-order.md#persisted-sales-line-editability-reads-wave-97)
 adds readonly Boolean line flags to the four supported read dispatchers, shares
 the Wave 96 decision, and preserves the parent nested-id limitation and write

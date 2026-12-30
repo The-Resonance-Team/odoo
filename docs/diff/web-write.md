@@ -7,6 +7,7 @@ validation and conversion), `web.x2many.ts` (x2many command parser),
 `web.writes.relations.ts`, `web.writes.relations.one2many.ts` and
 `web.writes.relations.shared.ts` (relation command execution and hooks),
 `web.writes.policy.ts` (session write policy),
+`web.writes.order-unlink.ts` (sale/purchase parent deletion state guards),
 `web.writes.partner.ts` (the `res.partner` mapping, its relation descriptors
 and stored computes),
 `web.writes.product-template.ts` (the `product.template` mapping and UoM
@@ -77,8 +78,8 @@ documented in [Web client bootstrap](web-bootstrap.md).
 | `commands.py:Command` + `fields_relational.py:Many2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.category_id`, `project.task.tag_ids` and `crm.lead.tag_ids`: commands 0-6 applied in the parent write transaction |
 | `commands.py:Command` + `fields_relational.py:One2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.child_ids`, `sale.order.order_line`, `purchase.order.order_line` and `stock.picking.move_line_ids`: commands 0-6 applied in the parent write transaction; affected parents include old parents of referenced rows |
 | `commands.py:Command` + `fields_relational.py:One2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `account.move.line_ids`: commands 0-6 applied in the parent write transaction over `AccountMoveLine.moveId` (cascade), with old-parent immutability guards and amount-intent resolution |
-| `sale_order.py:1457 create`, `:1501 write`, `:1477 copy_data`, `:1487 _unlink_except_draft_or_cancel` | `web.writes.ts` + `web.writes.sale-order.ts` | Served through the generic engine (header values and `order_line` commands); sequence generation, confirmed-order pricelist guard, line duplication on copy and the draft/cancel unlink guard are not ported |
-| `purchase_order.py:424 create`, `:499 write`, `:470 copy`, `:472 _unlink_if_cancelled` | `web.writes.ts` + `web.writes.purchase-order.ts` | Served through the generic engine (header values and `order_line` commands); sequence generation, approval checks, line date-planning recomputation on copy and the cancel-before-unlink guard are not ported |
+| `sale_order.py:1457 create`, `:1501 write`, `:1477 copy_data`, `:1491 _unlink_except_draft_or_cancel` | `web.writes.ts` + `web.writes.sale-order.ts` + `web.writes.order-unlink.ts` | Served through the generic engine (header values, `order_line` commands and the stored draft/cancel unlink guard); sequence generation, confirmed-order pricelist guard and line duplication on copy are not ported |
+| `purchase_order.py:424 create`, `:499 write`, `:470 copy`, `:476 _unlink_if_cancelled` | `web.writes.ts` + `web.writes.purchase-order.ts` + `web.writes.order-unlink.ts` | Served through the generic engine (header values, `order_line` commands and the stored cancel-before-unlink guard); sequence generation, approval checks and line date-planning recomputation on copy are not ported |
 | `web/models.py:192 web_save` | `web.writes.webSave` | Served: creates when ids is empty, writes otherwise, then projects `web_read(specification)` in the same transaction |
 | `web/models.py:2236 onchange` | `web.onchange.dispatchOnchange` | Served: Odoo-faithful `res.partner` recomputation of the five `@api.onchange` handlers and computed commercial fields; safe echo `{ value, warning: false }` on the other allow-listed models |
 | `project_task.py:1182 create`, `:1288 write`, `:1485 unlink`, `:870 copy_data`, `:1005 copy` | `web.writes.ts` + `web.writes.project-task.ts` | Served through the generic engine (header values and `tag_ids` commands, stored stage/state defaults); recurrence creation, date_end/date_last_stage_update, sub-task computes, milestone propagation, timesheets, mail followers and ACLs are not ported |
@@ -190,6 +191,18 @@ as a list of numeric line ids, matching `category_id` and `child_ids`.
 `price_tax` on every affected line and `amount_untaxed`, `amount_tax` and
 `amount_total` on every affected order inside the parent transaction; see
 [sale order behavior](sale-order.md) for the exact arithmetic and limits.
+Parent deletion uses `beforeUnlink: assertSaleOrderUnlinkable`
+(`web.writes.order-unlink.ts`), following Odoo 20's
+`@api.ondelete` `_unlink_except_draft_or_cancel` (`sale_order.py:1490-1499`):
+the transaction reads each target's stored `state` before `deleteMany` and
+rejects the whole batch with 400 (`BadRequestException`, Odoo's
+`"You can not delete a sent quotation or a confirmed sales order. You must first cancel it."`
+plus ` (sale.order <id>)`) when any id is missing or its state is not `draft`
+or `cancel`. Missing rows return 400 `"sale.order record <id> not found"`;
+null/unknown stored state fails closed. Empty id lists stay a no-op and
+duplicate ids do not falsely reject. Evidence: fake-delegate transactional
+`callModel` specs in `web.writes.sale-order.unlink.spec.ts` over `unlink` and
+`web_unlink`; no real-DB cascade or concurrency claim.
 
 ## Purchase order mapping
 
@@ -234,6 +247,21 @@ as a list of numeric line ids.
 `amount_total` and `amount_total_cc` on every affected order inside the
 parent transaction; see [purchase order behavior](purchase-order.md) for the
 exact arithmetic and limits.
+Parent deletion uses `beforeUnlink: assertPurchaseOrderUnlinkable`
+(`web.writes.order-unlink.ts`), following Odoo 20's
+`@api.ondelete` `_unlink_if_cancelled` (`purchase_order.py:475-479`):
+the transaction reads each target's stored `state` before `deleteMany` and
+rejects the whole batch with 400 (`BadRequestException`, Odoo's
+`"In order to delete a purchase order, you must cancel it first."` plus
+` (purchase.order <id>)`) when any id is missing or its state is not `cancel`
+(`draft`, `sent`, `to approve` and `purchase` are refused). Missing rows return
+400 `"purchase.order record <id> not found"`; null/unknown stored state fails
+closed. Empty id lists stay a no-op and duplicate ids do not falsely reject.
+Create still defaults to `draft` and no cancellation workflow is exposed, so
+valid deletion requires a stored cancelled fixture. Evidence: fake-delegate
+transactional `callModel` specs in `web.writes.purchase-order.unlink.spec.ts`
+over `unlink` and `web_unlink`; no real-DB cascade or concurrency claim.
+
 ## Stock picking mapping
 
 `web.writes.stock-picking.ts` maps the writable header fields of
@@ -476,6 +504,15 @@ reproduction, HTTP regression and remaining limits in
 and limits in [Account move behavior](account-move.md).
 
 ## Verified against Odoo 20
+- Source-backed parent deletion guards on `sale.order` (`sale_order.py:1490-1499`)
+  and `purchase.order` (`purchase_order.py:475-479`) run inside the generic
+  unlink transaction before `deleteMany`. Evidence: unit/fake-delegate
+  transactional `callModel` specs (`web.writes.sale-order.unlink.spec.ts`,
+  `web.writes.purchase-order.unlink.spec.ts`) covering every declared state
+  through `unlink` and `web_unlink`, mixed batches, missing/null/unknown
+  state or id, duplicate and empty id lists, and untouched parents/lines on
+  rejection; not a real-PostgreSQL cascade, HTTP integration or concurrency
+  proof.
 - Values are validated before any SQL: an unknown field, a field that is not
   writable, a wrong scalar type (char/text string, boolean boolean, integer
   integer, float/monetary finite number, selection one of its values) or a bad
@@ -673,6 +710,15 @@ and limits in [Account move behavior](account-move.md).
   suites (transactional fake delegates, not real PostgreSQL semantics).
 
 ## Intentional differences (rewrite)
+- Both order parent deletion guards append ` (<model> <id>)` to Odoo's
+  `UserError` message and report a missing record as 400 `"<model> record <id> not found"`
+  instead of relying on Odoo's ORM unlink behavior. Missing, null or unknown
+  stored state fails closed (Odoo's behavior for such rows is not verified),
+  and only the parent state check is ported: line-level deletion restrictions,
+  ACLs/record rules and concurrent state-change races are not covered. The
+  error reaches `/web/dataset/call_kw` as HTTP 400 `BadRequestException` for
+  both `unlink` and `web_unlink`, with anonymous calls refused at 403 by the
+  shared session policy.
 - `crm.lead` intentionally omits automated probability scoring, lead/opportunity conversion, partner/address/email/phone computes, mail/activity side effects, website cleaning, `copy_data` specifics and detailed sales-team ACLs; see [CRM lead web write](crm-lead-web.md).
 - Translated `product.template.name` writes always replace the JSON column
   with `{ en_US: value }`; Odoo's translate=True write updates only the
@@ -781,8 +827,9 @@ and limits in [Account move behavior](account-move.md).
   `date_order` default `fields.Datetime.now` (`sale_order.py:120-126`),
   partner-derived address defaults, pricelist price recomputation, `write`'s
   confirmed-order pricelist guard (`sale_order.py:1501-1504`),
-  `_unlink_except_draft_or_cancel` (`sale_order.py:1487-1494`) and
-  `copy_data`'s line duplication (`sale_order.py:1477-1486`) are not ported.
+  and `copy_data`'s line duplication (`sale_order.py:1477-1486`) are not
+  ported. `_unlink_except_draft_or_cancel` (`sale_order.py:1490-1499`) is
+  ported as a stored-state `beforeUnlink` guard; see the Sale order mapping.
   `copy` duplicates only writable header scalars/many2ones and recomputes zero
   totals for the new order.
 - `sale.order` `onchange` is the generic safe echo rather than Odoo's
@@ -814,9 +861,11 @@ and limits in [Account move behavior](account-move.md).
   (`_compute_currency_id`, :527-534), `document_tax_mode` derivation from the
   company (:543-551), approval checks (`_check_approval_allowed`), date-planned
   recomputation from lines (:260-269), `write`'s state guard (:499-502),
-  `_unlink_if_cancelled` (:472-476) and `copy`'s line duplication (:470-477)
-  are not ported. `copy` duplicates only writable header scalars/many2ones and
-  recomputes zero totals for the new order. `default_get` returns type defaults
+  and `copy`'s line duplication (:470-477) are not ported.
+  `_unlink_if_cancelled` (:475-479) is ported as a stored-state
+  `beforeUnlink` guard; see the Purchase order mapping. `copy` duplicates
+  only writable header scalars/many2ones and recomputes zero totals for the
+  new order. `default_get` returns type defaults
   (`state: false`) rather than the current time or `'draft'`, because those
   create defaults are unmapped columns. `onchange` is the generic safe echo
   rather than Odoo's partner/company/fiscal-position handlers.
@@ -907,6 +956,13 @@ and limits in [Account move behavior](account-move.md).
   the old stored `amount_currency`.
 
 ## Gaps
+- `purchase.order` parent deletion now correctly refuses `draft`, `sent`,
+  `to approve` and `purchase` orders, but the cancellation workflow
+  (`button_cancel`, `action_cancel`) and state writes are not available in the
+  generic surface: only stored `cancel` fixtures can be deleted. `sale.order`
+  and `purchase.order` line commands and direct line deletion restrictions
+  remain out of this narrow parent-deletion wave, and real-PostgreSQL cascade
+  and concurrency behavior are unverified by the fake-delegate specs.
 - onchange beyond the five `res.partner` handlers: no computed/default fields
   other than `commercial_partner_id` and `is_company`, no x2many command
   recomputation (`child_ids`, `category_id`, `tag_ids`), no required/domain/warning

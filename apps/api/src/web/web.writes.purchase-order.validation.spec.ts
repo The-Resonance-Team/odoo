@@ -12,7 +12,9 @@ import {
 describe('purchase.order generic methods', () => {
   test('copy, unlink/web_unlink, default_get, onchange and archive methods', async () => {
     const { prisma, state } = writePrisma({
-      purchaseOrder: [orderRow({ amountUntaxed: 100, amountTax: 10, amountTotal: 110 })],
+      purchaseOrder: [
+        orderRow({ state: 'cancel', amountUntaxed: 100, amountTax: 10, amountTotal: 110 }),
+      ],
       purchaseOrderLine: [lineRow(11n, 10n)],
     });
     // copy duplicates header fields (not lines) and recomputes empty totals.
@@ -86,6 +88,9 @@ describe('purchase.order generic methods', () => {
       ).rejects.toThrow('purchase.order has no field active');
     }
 
+    // Create defaults to draft; arrange a stored cancelled fixture before deleting.
+    expect(state.purchaseOrder.find((row) => row.id === 100n)?.state).toBe('draft');
+    state.purchaseOrder.find((row) => row.id === 100n)!.state = 'cancel';
     expect(
       await callModel(
         prisma,

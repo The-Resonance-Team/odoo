@@ -36,6 +36,7 @@ Odoo.
 | `_add_base_lines_for_early_payment_discount` | `743-780` | none; `earlyPaymentDiscountLines` input | **Gap**: the caller builds the mixed early-payment base lines. The totals function applies them exactly like priced lines when supplied. |
 | `_compute_invoice_status` | `865-917` | `computeSaleOrderInvoiceStatus` | **Ported** for the pure status logic: non-`sale` orders are `no`, closed invoicing is `invoiced`, and the line-status grouping, special-line filtering and upselling branches follow Odoo. The line statuses, `_can_be_invoiced_alone` and the downpayment/display domain values are inputs. Evidence: `tests/order-invoice-status.test.ts`. |
 | `_compute_tax_totals` | `1182-1194` | `computeSaleOrderTaxTotals` | **Ported**: returns pkg-tax's full tax totals summary. Evidence: `tests/order-amounts.test.ts`. |
+| `_unlink_except_draft_or_cancel` | `1490-1499` | `beforeUnlink: assertSaleOrderUnlinkable` in `apps/api/src/web/web.writes.sale-order.ts` | **Ported** for the stored state rule: only `draft` and `cancel` are deletable; `sent` and `sale` raise HTTP 400 with Odoo's message. Evidence: `apps/api/src/web/web.writes.sale-order.unlink.spec.ts`. |
 
 ## `sale.order.line` method mapping
 
@@ -133,6 +134,22 @@ against a running Odoo 20.
   `document_tax_mode` is stored on `SaleOrder` (NOT NULL, defaulted to
   `'tax_excluded'` on create); there is no company tax-mode column to derive
   Odoo's `_compute_document_tax_mode` from.
+- **Parent deletion guard** (`sale_order.py:1490-1499`, `_unlink_except_draft_or_cancel`):
+  `beforeUnlink: assertSaleOrderUnlinkable` (`web.writes.order-unlink.ts`)
+  reads each target's stored `state` inside the unlink transaction, before
+  `deleteMany`, and rejects the whole batch when any id is missing or its
+  state is not `draft` or `cancel` (`sent` and `sale` are refused). Odoo's
+  message,
+  `"You can not delete a sent quotation or a confirmed sales order. You must first cancel it."`,
+  is returned as HTTP 400
+  `BadRequestException` with a ` (sale.order <id>)` suffix; a missing row
+  returns 400 `"sale.order record <id> not found"`. Empty id lists remain a
+  no-op and duplicate ids do not cause false rejection. Missing/null/unknown
+  stored state fails closed; Odoo's behavior for such rows is not verified
+  here. Evidence: `apps/api/src/web/web.writes.sale-order.unlink.spec.ts`
+  (fake-delegate transactional `callModel` specs over both `unlink` and
+  `web_unlink`, checking that rejected batches leave parents and lines
+  untouched); not a real-PostgreSQL cascade or concurrency check.
 - **Unknown**: differential amounts against a live Odoo 20 for multi-currency,
   cash rounding, `round_globally`, tax groups with preceding subtotals and
   locale-specific rounding; the ORM recompute dependency graph

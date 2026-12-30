@@ -1,5 +1,6 @@
 import { BadRequestException } from '@nestjs/common';
 
+import { assertSaleOrderUnlinkable } from './web.writes.order-unlink';
 import { syncSaleOrderTotals } from './web.writes.sale-order.totals';
 
 import type { FieldMap } from './web.fields';
@@ -194,6 +195,7 @@ export const saleOrderWrites: ModelWrites = {
   // (sale_order.py:181): the latter is NOT NULL in the SaleOrder table.
   defaults: { state: 'draft', documentTaxMode: 'tax_excluded' },
   validateValues: validateSaleOrderValues,
+  beforeUnlink: assertSaleOrderUnlinkable,
   one2many: {
     order_line: {
       comodel: 'saleOrderLine',

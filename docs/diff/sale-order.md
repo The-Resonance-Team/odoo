@@ -1380,3 +1380,92 @@ Local evidence under `/tmp/opencode/`: `w102-integration-proof.json`,
 `wave102-integrated-gates.log`, `wave102-independent-proof.json`,
 `wave102-wave98-mapping.json` and `w102-order-edge-proof.json`. Live Odoo,
 browser, complete workflows, company access and concurrency remain unverified.
+
+## Line invoicing reads (wave 103)
+
+Source reviewed: Odoo 20 `67611077d3ee`, `addons/sale/models/sale_order_line.py`
+42–55, 300–322, 338–348, 1260–1277 and 1363–1436; `product_template.py`
+43–54 and `res_company.py` 81–83. See `tests/test_sale_order.py` 990–1015,
+`tests/test_sale_to_invoice.py` 2180–2208, `views/sale_order_line_views.xml`
+8–19 and 93–96, and `i18n/sale.pot` for labels.
+
+`fields_get` and line reads expose three read-only fields. `invoice_policy`
+reuses the batched product template sales relation for every product type.
+The descriptor adds `order.company.companySale.saleInvoicePolicy` to each
+batched line load, even for narrow projections and lines with products.
+This increases the data loaded and can require extra SQL statements. Only
+productless lines (including sections and notes) use that policy. They
+ignore the line's stored company and caller defaults.
+Incomplete imports return `false` for a missing applicable sales sidecar;
+a present product never falls back to company. Extension codes pass through
+without expanding the static selection. **Search difference:** generic filters
+compare this computed policy even on productless display rows, which Odoo's
+custom domain excludes.
+
+`qty_to_invoice` reads the stored signed quantity lazily (null/false → zero,
+invalid or nonfinite selected data → HTTP 400). There is no extra Product Unit
+rounding; conversion to a JS number can lose precision. `invoice_status` reads
+the stored line code or `false` for null independently of order status.
+Both can be stale: no invalidation, quantity or status computation, combo,
+down payment, overage or upselling workflow, posted quantity, amount calculation
+for invoicing or invoice generation is implemented here. Storage: `sale/sale.prisma`
+14–15, 147–148, 155, 179–180; `sale/sidecars.prisma` 76–89, 104; `partners.prisma` 218.
+
+Evidence: `apps/api/src/web/web.reads.sale-invoicing.spec.ts` exercises real
+`callModel` dispatch with local doubles, including complete and limited nested
+reads, owner changes, missing policies, filtering and malformed data.
+
+### Independent Wave 103 verification (2026-12-31)
+
+All seven file hashes matched worker commit
+`8bafb548156ee5106a6d3a55b407932d0310fc37`. Integration
+`189ca9af44e0f3e97dce316282adf19cfb16e613` has the same tree on Wave 102
+merge `85ffccf1325df4b398b4e387d9a6cfa04d5d4174`. The pinned Odoo 20
+`_compute_invoice_policy` body gave the expected result on 128 record
+doubles. That exercise covered the policy choice only.
+
+| Suite | Wave 102 PostgreSQL | Wave 103 PostgreSQL | Wave 103 HTTP |
+| --- | --- | --- | --- |
+| Line invoicing baseline | 12/38 | 38/38 | Not run |
+| Projections and transactions | 154/1,126 | 1,126/1,126 | 1,126/1,126 |
+| Filters, sorting, overflow and rollback | 2/142 | 142/142 | 142/142 |
+
+Before implementation, 23 baseline requests failed on an unknown field and
+three metadata checks failed. The 12 controls passed. The main suite included
+36 metadata, 256 nested ordering and limit, 192 owner state and lock, and
+16 policy change cases. It checked stored results after invoice links,
+product changes, and moves between orders in different fixture companies.
+Separate checks confirmed that generic policy filters include productless
+display lines. Both transports rejected a nonfinite selected quantity, a sort
+on that quantity and a complete record containing it. A projection of other
+fields or a page excluding the invalid line succeeded.
+
+Across 25 PostgreSQL suites, 11,814 of 11,918 executions passed, including
+all 36 baseline, 939 main and 204 extra order overage cases from Wave 102.
+The 104 historical failures matched the prior results. Each had a passing
+replacement: 88 refusals of ordering or limits, eight refusals of
+`qty_delivered` and eight expectations of raw ids. The original assertions
+are unchanged. The 142 extra cases above ran separately from these suites.
+
+The main HTTP run repeated the PostgreSQL cases in order across four dataset
+routes. Its 23 batches handled 1,488 requests (1,220 HTTP 201, 128 HTTP 400,
+140 HTTP 403). Three more batches handled 152 requests (84 HTTP 201, 56
+HTTP 400, 12 HTTP 403) for the extra cases. All 52 fixture checks found zero
+captured residue. The API revoked 26 test sessions and refused 104 probes
+after logout. Two older sessions remained. Read-only checks found no matching
+orders, lines, companies or partners. All 26 API processes exited. Port 3000
+was clear.
+
+Focused tests went from 23 failures with three passing controls to 27/27
+after adding the filter regression. The worker's sales suite passed 2,268/2,268.
+Fresh integration checks covered 2,412 API files, 3,373 API tests and 89 web
+tests. Format, lint and package boundaries passed. The workspace check used
+628 cached tasks. Workspace tests used 627 of 628 cached tasks. A remote
+cache request returned HTTP 402 and the run completed.
+
+Local evidence under `/tmp/opencode/`: `w103-integration-proof.json`,
+`w103-policy-source-check.log`, `w103-before-proof.json`,
+`wave103-integrated-gates.log`, `wave103-independent-proof.json`,
+`wave103-wave98-mapping.json` and `w103-invoice-edge-proof.json`.
+Live Odoo, browser behavior, full invoicing workflows, company access rules
+and concurrent changes remain unverified.

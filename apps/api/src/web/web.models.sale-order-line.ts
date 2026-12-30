@@ -24,7 +24,7 @@ function toNumber(value: unknown): number | false {
 /**
  * sale.order.line (sale/models/sale_order_line.py), minimal read descriptor for
  * the comodel of sale.order.order_line, served from the SaleOrderLine table.
- * Projects command fields, editability flags, delivery progress and their inputs;
+ * Projects command fields, editability flags, delivery and invoicing facts;
  * tax ids and the other stored computes are not exposed here.
  */
 export const saleOrderLineModel: ModelDescriptor = {
@@ -36,7 +36,17 @@ export const saleOrderLineModel: ModelDescriptor = {
       where: ids === undefined ? {} : { id: { in: [...ids] } },
       select: {
         id: true,
-        order: { select: { id: true, name: true, state: true, locked: true } },
+        order: {
+          select: {
+            id: true,
+            name: true,
+            state: true,
+            locked: true,
+            company: { select: { companySale: { select: { saleInvoicePolicy: true } } } },
+          },
+        },
+        qtyToInvoice: true,
+        invoiceStatus: true,
         isDownpayment: true,
         qtyInvoiced: true,
         qtyDelivered: true,
@@ -95,6 +105,13 @@ export const saleOrderLineModel: ModelDescriptor = {
           },
           get qty_overage() {
             return saleOverage(row);
+          },
+          invoice_policy: row.product
+            ? (row.product.template.productTemplateSale?.invoicePolicy ?? false)
+            : (row.order.company?.companySale?.saleInvoicePolicy ?? false),
+          invoice_status: row.invoiceStatus ?? false,
+          get qty_to_invoice() {
+            return saleQuantity(row.qtyToInvoice, 'sale.order.line');
           },
           get qty_invoiced() {
             return saleQuantity(row.qtyInvoiced, 'sale.order.line');

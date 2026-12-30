@@ -62,6 +62,7 @@ export const orderRow = (overrides: Row = {}): Row => ({
   ...overrides,
 });
 
+const invoiceResults = { qtyInvoiced: null, qtyToInvoice: null, invoiceStatus: null };
 export const lineRow = (id: bigint, orderId: bigint | null, overrides: Row = {}): Row => ({
   id,
   orderId,
@@ -77,7 +78,7 @@ export const lineRow = (id: bigint, orderId: bigint | null, overrides: Row = {})
   displayType: null,
   isDownpayment: null,
   qtyDelivered: null,
-  qtyInvoiced: null,
+  ...invoiceResults,
   saleOrderLineInvoices: [],
   accountAnalyticLineSales: [],
   customerLead: 0,
@@ -184,7 +185,7 @@ export function writePrisma(seed: Seed = {}): {
         displayType: null,
         isDownpayment: null,
         qtyDelivered: null,
-        qtyInvoiced: null,
+        ...invoiceResults,
         saleOrderLineInvoices: [],
         accountAnalyticLineSales: [],
         customerLead: 0,

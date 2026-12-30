@@ -168,6 +168,7 @@ export function writePrisma(seed: Seed = {}): {
         productQty: 0,
         discount: 0,
         sequence: 10,
+        displayType: null,
         ...data,
       }),
     });
@@ -210,7 +211,7 @@ export function writePrisma(seed: Seed = {}): {
         findMany: async (args: { where?: Row; select?: Row }) => {
           const rows = await lineDelegate.findMany(args);
           return rows.map((row) => ({
-            order: { id: row.orderId, name: 'P00010' },
+            order: draft.purchaseOrder.find((order) => order.id === row.orderId) ?? null,
             product: row.productId === null ? null : product,
             ...row,
           }));

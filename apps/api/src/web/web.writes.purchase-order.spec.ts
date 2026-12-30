@@ -126,11 +126,12 @@ describe('purchase.order.line read descriptor and order_line projection', () => 
 describe('purchase.order writes', () => {
   test('create applies header values and line commands 0-4 in one transaction', async () => {
     const { prisma, state } = writePrisma({
+      purchaseOrder: [orderRow({ id: 20n })],
       purchaseOrderLine: [
         lineRow(11n, 100n, { priceUnit: 20 }),
-        lineRow(12n, null, { priceUnit: 30 }),
-        lineRow(13n, null, { priceUnit: 40 }),
-        lineRow(14n, null, { priceUnit: 50 }),
+        lineRow(12n, 20n, { priceUnit: 30 }),
+        lineRow(13n, 20n, { priceUnit: 40 }),
+        lineRow(14n, 20n, { priceUnit: 50 }),
       ],
     });
     expect(
@@ -155,8 +156,8 @@ describe('purchase.order writes', () => {
         sessionUser,
       ),
     ).toBe(100);
-    expect(state.purchaseOrder).toHaveLength(1);
-    expect(state.purchaseOrder[0]).toMatchObject({
+    expect(state.purchaseOrder).toHaveLength(2);
+    expect(state.purchaseOrder.find((row) => row.id === 100n)).toMatchObject({
       id: 100n,
       name: 'P00099',
       dateOrder: new Date('2026-04-01T09:00:00Z'),

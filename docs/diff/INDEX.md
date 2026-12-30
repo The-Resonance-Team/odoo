@@ -6,7 +6,9 @@ This index points to the canonical, evidence-backed differences and current impl
 
 Wave 104: [base line invoicing](sale-order.md#base-line-invoicing-wave-104)
 computes quantity and status from supplied values. Web reads still use stored
-fields. Independent verification pending.
+fields. [Independent checks](sale-order.md#independent-wave-104-verification-2026-12-31)
+matched 7,009 pairs of Odoo results and 336 combo batches. All 216 projection
+and snapshot cases passed on both PostgreSQL and HTTP.
 
 Wave 103: [line invoicing reads](sale-order.md#line-invoicing-reads-wave-103)
 expose current policy and stored quantity and status, including in

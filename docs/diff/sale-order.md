@@ -1470,10 +1470,9 @@ Local evidence under `/tmp/opencode/`: `w103-integration-proof.json`,
 Live Odoo, browser behavior, full invoicing workflows, company access rules
 and concurrent changes remain unverified.
 
-
 ## Base line invoicing (Wave 104)
 
-**Ported for supplied values; independent verification pending.** Odoo 20
+**Ported and verified for supplied values.** Odoo 20
 `addons/sale/models/sale_order_line.py:297–322,338–348,1252–1277,1363–1436`
 defines the fields, overage and policy inputs, quantity and base status.
 `@odoo/addon-sale` takes normalized finite numbers. `computeSaleLineQtyToInvoice`
@@ -1501,3 +1500,60 @@ order assertions in `tests/order-invoice-status.test.ts` now using both computes
 Source scenarios: `addons/sale/tests/test_sale_to_invoice.py:811–882,2063–2130,2180–2208`
 and `addons/sale/tests/test_sale_order.py:554–594`. These unit tests exercise
 calculations only; wizard and database workflows remain unverified here.
+
+### Independent Wave 104 verification (2026-12-31)
+
+The six file hashes matched worker commit
+`44e119d97189c1d9625bbf239a9140b3afedeb22`. Integration
+`8c142725e966b4c082d25d852e83bb25d01e2723` has the same tree on Wave 103
+merge `3f1d1d7db9b81ead6ebac8fb58c2ed58634ed621`. Both functions and both
+input types were absent on that parent.
+
+The pinned Odoo 20 methods and float helpers ran on record doubles. All
+7,009 signed quantities and 7,009 base statuses matched. In 6,249 cases the
+computed quantity fed the status calculation. The other 760 cases supplied
+a separate quantity. The sample included 448 combo cases, down payments,
+refunds and precision boundaries. The four status counts were 4,857 `no`,
+748 `to invoice`, 1,249 `invoiced` and 155 `upselling`.
+
+Another 336 combo batches covered a parent first or last, both children
+without the parent, and a single child with a stored sibling quantity. All
+2,016 quantities and statuses matched when the caller computed the selected
+children first and explicitly evaluated the parent. Odoo schedules that
+parent itself. Eight typed checks also exercised the separate `sale_stock`
+extension and order status through the public package interfaces.
+
+| Check | Wave 103 PostgreSQL | Wave 104 PostgreSQL | Wave 104 HTTP |
+| --- | --- | --- | --- |
+| Nested reads and database snapshots | 216/216 | 216/216 | 216/216 |
+| Line observations with matching stored projections | 6,144 | 6,144 | 6,144 |
+| Pairs of package results checked against Odoo from those observations | Unavailable | 6,144 | 6,144 |
+
+Each run used 24 orders with 768 lines in three fixture companies. The
+192 reads returned the stored quantity `111.25` and status `upselling`.
+The test called the package separately with the projected quantities,
+policy and order flags plus fixture product type, amount and precision.
+All 24 order snapshots stayed unchanged. The HTTP run used five batches,
+each with fresh fixtures. Logout revoked five test sessions, and the API
+refused 20 requests with the old cookies. Two older sessions remained.
+All five API processes exited and port 3000 was clear.
+
+Across 27 PostgreSQL suites, 12,172 of 12,276 executions passed. The same
+104 historical assertions failed as before: 88 order or limit refusals,
+eight `qty_delivered` refusals and eight raw id expectations. Each had a
+passing replacement. All 32 cleanup checks found zero captured residue.
+
+All 17 local checks passed after the independent harness added runtime
+type checks for projected values. The change kept the expected results.
+Focused tests passed 21/21, sales 70/70, sales stock 124/124, API 3,373/3,373
+and web 89/89. Fresh type checks covered sales, sales stock, the API and the
+harness. Workspace checks used 628 cached tasks. Workspace tests used 617
+of 628 cached tasks. Remote cache requests returned HTTP 402. The worker's
+first package boundary check timed out. Its commit hook and the independent
+run both passed the boundary check.
+
+Local evidence in `/tmp/opencode/`: `w104-integration-proof.json`,
+`w104-before-proof.json`, `wave104-integrated-gates.log`,
+`w104-combo-proof.json`, `wave104-independent-proof.json` and
+`wave104-wave98-mapping.json`. Live Odoo, browser behavior, access rules,
+automatic field recomputation and the invoice workflow remain unverified.

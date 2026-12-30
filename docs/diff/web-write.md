@@ -401,7 +401,11 @@ intent using `_inverse_debit`/`_inverse_credit`
 `debit`/`credit` clears the opposite side and writes canonical
 `debit`/`credit`/`balance`, while `debit: 0` or `credit: 0` preserves the
 other stored side. Later stored-compute sync never overwrites that intent with
-a previous nonzero balance. CREATE(0) derives the stored parent-related
+a previous nonzero balance. Opposite-side reads from stored rows use
+`storedAmountNumber` (the same `Number(value)` pattern as
+`syncAccountMoveAmounts`), so Prisma `runtime.Decimal` objects and numeric
+strings normalize correctly while raw wire values stay strict finite numbers
+and malformed stored amounts fail closed with 400. CREATE(0) derives the stored parent-related
 fields (`currencyId`, `date`, `journalId`, `companyId`,
 `companyCurrencyId`, `moveName`, `parentState`, `invoiceDate`, `ref`) from
 the parent `AccountMove` row (`account_move_line.py:48-98, 643-651`) inside

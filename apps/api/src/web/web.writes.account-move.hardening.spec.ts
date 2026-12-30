@@ -2,6 +2,12 @@ import { describe, expect, test } from 'bun:test';
 
 import { callModel } from './web.orm';
 import {
+  resolveLineCommandAmounts,
+  storedAmountNumber,
+} from './web.writes.account-move.line-amounts';
+
+import type { WriteClient } from './web.writes';
+import {
   header,
   lineRow,
   moveRow,
@@ -188,5 +194,94 @@ describe('account.move.line command amount intent', () => {
       }),
     );
     expect(state.accountMoveLine[0]).toMatchObject({ debit: 100, credit: 0, balance: 100 });
+  });
+});
+
+describe('stored numeric-like amounts in UPDATE(1) zero-side commands', () => {
+  const decimalLike = (value: string) => ({
+    toNumber: () => Number(value),
+    valueOf: () => value,
+    toString: () => value,
+  });
+
+  test('debit: 0 preserves a stored numeric-string credit and its negative balance', async () => {
+    const { prisma, state } = writePrisma({
+      accountMove: [moveRow()],
+      accountMoveLine: [lineRow(11n, 10n, { debit: 0, credit: '25', balance: -25 })],
+    });
+    await writeLines(prisma, [[1, 11, { debit: 0 }]]);
+    expect(state.accountMoveLine[0]).toMatchObject({ debit: 0, credit: 25, balance: -25 });
+    expect(state.accountMoveLine[0].balance).toBe(-25);
+  });
+
+  test('credit: 0 preserves a stored numeric-string debit and its positive balance', async () => {
+    const { prisma, state } = writePrisma({
+      accountMove: [moveRow()],
+      accountMoveLine: [lineRow(11n, 10n, { debit: '40', credit: 0, balance: 40 })],
+    });
+    await writeLines(prisma, [[1, 11, { credit: 0 }]]);
+    expect(state.accountMoveLine[0]).toMatchObject({ debit: 40, credit: 0, balance: 40 });
+  });
+
+  test('stored Decimal-like values normalize like numbers', async () => {
+    // Prisma's runtime.Decimal (@prisma/client-runtime-utils) is an object with
+    // toNumber/valueOf; Number(decimal) yields its numeric value.
+    const tx = {
+      accountMoveLine: {
+        findMany: async () => [
+          {
+            id: 11n,
+            debit: decimalLike('0'),
+            credit: decimalLike('25'),
+            balance: -25,
+            displayType: 'product',
+          },
+        ],
+      },
+    };
+    const resolved = await resolveLineCommandAmounts(
+      tx as unknown as WriteClient,
+      { type: 'update', id: 11, values: { debit: 0 } },
+      { debit: 0 },
+      'account.move.line_ids',
+    );
+    expect(resolved).toMatchObject({ debit: 0, credit: 25, balance: -25 });
+  });
+
+  test('negative numeric-string stored sides normalize and zero stored sides stay zero', async () => {
+    const { prisma, state } = writePrisma({
+      accountMove: [moveRow()],
+      accountMoveLine: [
+        lineRow(11n, 10n, { debit: '-12', credit: 0, balance: -12 }),
+        lineRow(12n, 10n, { debit: 0, credit: '0', balance: -0 }),
+      ],
+    });
+    await writeLines(prisma, [
+      [1, 11, { debit: 0 }],
+      [1, 12, { credit: 0 }],
+    ]);
+    expect(state.accountMoveLine.find((line) => line.id === 11n)).toMatchObject({
+      debit: 0,
+      credit: 12,
+      balance: -12,
+    });
+    const zeroLine = state.accountMoveLine.find((line) => line.id === 12n);
+    expect(zeroLine?.debit).toBe(0);
+    expect(zeroLine?.credit).toBe(0);
+    expect(zeroLine?.balance).toBe(0);
+  });
+
+  test('malformed stored values fail closed and string wire inputs remain rejected', async () => {
+    expect(() => storedAmountNumber('not-a-number', 'account.move.line_ids')).toThrow(
+      'stored amount',
+    );
+    expect(() => storedAmountNumber({}, 'account.move.line_ids')).toThrow('stored amount');
+    expect(storedAmountNumber(null, 'account.move.line_ids')).toBe(0);
+    const { prisma, state } = writePrisma({
+      accountMove: [moveRow()],
+      accountMoveLine: [lineRow(11n, 10n, { debit: 0, credit: '25', balance: -25 })],
+    });
+    await expect(writeLines(prisma, [[1, 11, { debit: '25' }]])).rejects.toThrow();
+    expect(state.accountMoveLine[0]).toMatchObject({ debit: 0, credit: '25', balance: -25 });
   });
 });

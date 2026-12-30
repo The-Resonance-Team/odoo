@@ -26,6 +26,28 @@ function numberOrZero(value: unknown): number {
 }
 
 /**
+ * Normalizes a stored line amount using the same Number(value) pattern as
+ * syncAccountMoveAmounts: Prisma Decimal objects (runtime.Decimal with
+ * toNumber/valueOf), numeric strings and finite numbers. SQL NULL is zero;
+ * malformed stored values fail closed instead of becoming a silent zero.
+ */
+export function storedAmountNumber(value: unknown, label: string): number {
+  if (value === null || value === undefined) return 0;
+  const numericShape =
+    typeof value === 'number' ||
+    (typeof value === 'string' && value.trim() !== '') ||
+    (typeof value === 'object' && typeof (value as { toNumber?: unknown }).toNumber === 'function');
+  if (!numericShape) {
+    throw new BadRequestException(`${label}: stored amount is not a numeric value`);
+  }
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed)) {
+    throw new BadRequestException(`${label}: stored amount is not finite`);
+  }
+  return parsed;
+}
+
+/**
  * Rejects ambiguous or unsupported amount combinations before SQL. Odoo's
  * _inverse_debit / _inverse_credit (account_move_line.py:1800-1814) clears the
  * opposite side when one is set; accepting both nonzero sides or a balance
@@ -102,9 +124,9 @@ export async function resolveLineCommandAmounts(
   } else if (hasDebit && hasCredit) {
     intended = debit - credit;
   } else if (hasDebit) {
-    intended = debit !== 0 ? debit : -numberOrZero(existing?.credit);
+    intended = debit !== 0 ? debit : -storedAmountNumber(existing?.credit, label);
   } else {
-    intended = credit !== 0 ? -credit : numberOrZero(existing?.debit);
+    intended = credit !== 0 ? -credit : storedAmountNumber(existing?.debit, label);
   }
 
   const displayType =

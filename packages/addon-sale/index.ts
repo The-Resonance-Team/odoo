@@ -44,3 +44,15 @@ export {
   computeSaleLineBaseInvoiceStatus,
   computeSaleLineQtyToInvoice,
 } from './lib/line-invoicing';
+
+export type {
+  SaleLinkedInvoiceLine,
+  SaleLineQtyInvoicedInput,
+  SaleLineQtyInvoicedPostedInput,
+  SaleLineQtyInvoicedAtDateInput,
+} from './lib/line-invoiced-qty';
+export {
+  computeSaleLineQtyInvoiced,
+  computeSaleLineQtyInvoicedPosted,
+  computeSaleLineQtyInvoicedAtDate,
+} from './lib/line-invoiced-qty';

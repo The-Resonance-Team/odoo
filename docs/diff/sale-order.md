@@ -1557,3 +1557,86 @@ Local evidence in `/tmp/opencode/`: `w104-integration-proof.json`,
 `w104-combo-proof.json`, `wave104-independent-proof.json` and
 `wave104-wave98-mapping.json`. Live Odoo, browser behavior, access rules,
 automatic field recomputation and the invoice workflow remain unverified.
+
+## Linked invoice quantities (Wave 105)
+
+**Ported for supplied values.** See Odoo 20
+`addons/sale/models/sale_order_line.py:306–322,380–387,1279–1361,2280–2284,2396–2406`.
+Callers supply linked rows in order, resolved finite numbers, units, canonical
+`YYYY-MM-DD` dates and the context-local `today`. A cutoff includes dated
+invoices through that day only. Without a cutoff, undated rows also qualify.
+
+- `computeSaleLineQtyInvoiced` excludes cancelled moves unless payment state
+  is `invoicing_legacy`. For rows admitted by the hook, add customer invoices
+  and subtract customer credit notes sequentially without conversion rounding.
+  Other move types contribute no ordinary units.
+- For a down payment, at least one eligible row must pass the hook. Then sum
+  **all** date- and state-eligible balances, even rows excluded by the hook.
+  Return one if the sum is nonzero at currency rounding, otherwise zero.
+  `balance` is Monetary, cached as float even for whole values
+  (`addons/account/models/account_move_line.py:136–141`, `odoo/orm/fields_numeric.py:272–293`).
+  Only this sum uses `pythonSum`, before `isCurrencyZero`
+  (`odoo/addons/base/models/res_currency.py:321–334`).
+- `computeSaleLineQtyInvoicedPosted` accepts posted or legacy moves that pass
+  the hook. For every move type, convert with Product Unit UP rounding per
+  row, multiply by the negated supplied direction sign and add sequentially.
+  Both methods use `computeQuantity` including its missing-unit behavior
+  (`addons/uom/models/uom_uom.py:142–172`).
+- `computeSaleLineQtyInvoicedAtDate` runs the ordinary calculation only for a
+  past cutoff. Otherwise it returns stored `qtyInvoiced` without reading links.
+
+The caller resolves direction and hook decisions, including price adjustments
+(`addons/account/models/account_move.py:1196–1201,7418–7422` and
+`addons/l10n_in_sale/models/sale_order_line.py:9–15`). These are computed
+values only. Odoo's incidental down-payment write during preparation, field
+coercion, ORM scheduling, stored updates, posting, permissions, time zone and
+rate resolution are outside scope. Web projections still read stored fields.
+
+Evidence: `packages/addon-sale/tests/line-invoiced-qty.test.ts` covers these
+branches, cancellation in float sums and composition with Wave 104. See also
+`addons/sale/tests/test_sale_to_invoice.py:367–417,921–966` for the Odoo
+partial credit note and edited invoice quantity scenarios.
+
+### Independent Wave 105 verification (2026-12-31)
+
+The seven reviewed files matched the integrated worker commit
+`ff6371563aee8ad447426aaf7c72ca45bec66b03`. Its parent, Wave 104 merge
+`50760701ee98f578cbb69a0270da4a9c62e78e19`, lacked the three functions and
+four public types.
+
+The pinned Odoo 20 methods ran on record doubles with 7,552 sets of inputs.
+All 22,656 results matched. Ordinary and posted quantities differed in 3,260
+cases. A past cutoff changed the stored result in 1,241 cases. The sample
+covered move and hook combinations, unit conversion, rounding before summing,
+down payments, invoice dates and missing values.
+
+All 2,304 results from 768 additional precision cases matched. Sequential
+balance summation would have failed 180 comparisons. The reference initially
+mixed integers and floats. Converting balances to floats as Odoo's Monetary
+cache does changed 12 supplemental down-payment expectations and none of
+the 22,656 main results. The independent comparator also needed fuller input
+types to pass typechecking. Its results were identical before and after that
+type correction.
+
+| Check | Wave 104 PostgreSQL | Wave 105 PostgreSQL | Wave 105 HTTP |
+| --- | --- | --- | --- |
+| Direct reads, nested reads and database snapshot | 49/49 | 49/49 | 49/49 |
+| Line observations matching stored projections | 3,072 | 3,072 | 3,072 |
+| Separate package results matching Odoo | Unavailable | 9,216 | 9,216 |
+
+Each run used 64 sales lines, 104 linked invoice lines and four units. The
+48 reads preserved the stored quantities and statuses. The harness combined
+these projections with persisted invoice facts and supplied inputs to call
+the package separately. The final snapshot found no changes to the orders,
+lines, links or invoices. All four dataset routes rejected the revoked session.
+
+Across 28 PostgreSQL suites, 12,221 of 12,325 executions passed. The same
+eight Wave 97 and 96 Wave 98 assertions still expected superseded behavior.
+Each had a passing replacement. All 29 fixture cleanup checks passed, the
+owned API process exited and the two older sessions were preserved.
+
+All 21 local checks passed, including 32 focused tests, 81 sales tests,
+124 sales stock tests, 129 unit-of-measure tests, 37 India sales localization
+tests, 3,373 API tests and 89 web tests. The workspace test run completed
+all 628 tasks despite remote cache warnings. Live Odoo, browser behavior
+and automatic refresh of stored quantities remain unverified.

@@ -6,6 +6,7 @@ export const sessionUser = 7n;
 type Row = Record<string, unknown>;
 
 interface Seed {
+  products?: ReadonlyMap<unknown, Row>;
   saleOrder?: Row[];
   saleOrderLine?: Row[];
   accountTax?: Row[];
@@ -165,7 +166,7 @@ function fakeDelegate(
 /** A transactional fake PrismaService for sale.order and sale.order.line. */
 export function writePrisma(seed: Seed = {}): {
   prisma: PrismaService;
-  state: Required<Omit<Seed, 'onLineUpdate'>>;
+  state: Required<Omit<Seed, 'onLineUpdate' | 'products'>>;
 } {
   const state = {
     saleOrder: [...(seed.saleOrder ?? [])],
@@ -233,7 +234,7 @@ export function writePrisma(seed: Seed = {}): {
           const rows = await lineDelegate.findMany(args);
           return rows.map((row) => ({
             order: draft.saleOrder.find((o) => o.id === row.orderId),
-            product: row.productId === null ? null : product,
+            product: row.productId === null ? null : (seed.products?.get(row.productId) ?? product),
             ...row,
           }));
         },

@@ -1339,3 +1339,28 @@ Eight invalid line selections left no new order. The matrix also verified
 that forged context could not authorize a product change. Across `write`
 and `web_save`, all 96 attempts to set a stored fact through a parent command
 failed without changing captured records. All 20 direct line mutations failed.
+
+## Delivery progress in save responses (Wave 101)
+
+**Partial, read-only.** Nested `web_save` reads [delivery progress](sale-order.md#delivery-progress-and-service-overage-wave-101)
+from the transaction after product and quantity changes. A late conversion
+failure rolls back the save in the `web.reads.sale-delivery.spec.ts` double.
+All three fields remain unavailable to parent CREATE and UPDATE commands.
+Direct line writes remain denied. Read permissions, current-owner checks,
+product editability, locks, command ordering and precompute are unchanged.
+
+Odoo declares the fraction writable and its onchange updates delivered quantity
+(`addons/sale/models/sale_order_line.py:294-297,1166-1169`). The view restricts
+editing to manual delivery on non-down-payment lines with nonzero ordered
+quantity (`addons/sale/views/sale_order_views.xml:797-823`). The rewrite has
+no such edit or onchange. It does not refresh stored methods or run delivery
+or invoice workflows.
+
+[Independent Wave 101 verification](sale-order.md#independent-wave-101-verification-2026-12-31)
+passed 148 parent `web_save` cases on both PostgreSQL and HTTP. These
+included 48 line moves with UPDATE, LINK or SET and 16 late projection
+failures. Eight failures restored existing owners, lines and related links.
+Eight prevented creation of a new order. All 96 attempts to set the three
+fields via parent commands and all 20 direct line mutations were refused.
+Four additional quotient overflow cases on each transport rolled back the
+header change and line creation when the nested response failed.

@@ -4,6 +4,13 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+Wave 101: [delivery progress and service overage](sale-order.md#delivery-progress-and-service-overage-wave-101)
+adds the delivered fraction, service overage and stored delivery method to
+read-only sales line projections and [save responses](web-write.md#delivery-progress-in-save-responses-wave-101).
+[Independent verification](sale-order.md#independent-wave-101-verification-2026-12-31)
+passed the 32-case baseline on PostgreSQL. All 1,135 projection and mutation
+cases and 175 overflow cases passed on both PostgreSQL and HTTP.
+
 Wave 100: [stored sales line facts](sale-order.md#stored-sales-line-facts-wave-100)
 exposes `is_downpayment`, `qty_delivered` and `qty_invoiced` as read-only fields,
 including in [save responses](web-write.md#stored-sales-line-facts-in-save-responses-wave-100).

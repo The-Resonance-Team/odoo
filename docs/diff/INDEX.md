@@ -7,7 +7,9 @@ This index points to the canonical, evidence-backed differences and current impl
 Wave 107: [manual order locking](sale-order.md#manual-order-locking-wave-107)
 adds [lock and unlock actions](web-write.md#sale-lock-actions-wave-107) across
 order states. Existing line reads and protected edits use the current lock.
-Independent PostgreSQL and HTTP checks are pending.
+[Independent checks](sale-order.md#independent-wave-107-verification-2026-12-31)
+passed 38/38 cases on PostgreSQL and HTTP. All eight concurrent request pairs
+left the orders in the requested lock state.
 
 Wave 106: [manual invoicing](sale-order.md#manual-invoicing-wave-106) adds
 [close and reopen actions](web-write.md#sale-invoicing-actions-wave-106), stored

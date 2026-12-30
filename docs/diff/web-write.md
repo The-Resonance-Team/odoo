@@ -1445,8 +1445,22 @@ Changes restored before the comparison can escape detection. The guards do
 not serialize role or membership changes, concurrent line edits, invoice
 links or invoice status changes. Concurrent behavior against Odoo remains
 unknown. Evidence: `apps/api/src/web/web.sale-lock.spec.ts` with transaction
-doubles. Independent PostgreSQL and HTTP checks are pending. See
-[order behavior](sale-order.md#manual-order-locking-wave-107).
+doubles. The local database has an internal system administrator but lacks
+the sales role identifiers. Tests with doubles cover the other role paths.
+
+The [independent run](sale-order.md#independent-wave-107-verification-2026-12-31)
+covered both URL forms of `call_kw` and `call_button`. Each route handled 92
+dataset calls and refused one more after logout. Of 372 requests, 280 returned
+201, 72 returned 400 and 20 returned 403. Anonymous actions and mixed-company
+selections with forged context failed. The two earlier sessions remained
+intact and the test API exited.
+
+Eight PostgreSQL tests submitted the same action twice with reversed ID
+order. All 16 calls failed before implementation. After implementation nine
+succeeded and seven returned 409. At least one call per pair succeeded.
+The four orders reached the requested lock state. All 96 direct line
+observations matched. Unrelated fields stayed unchanged, no notes appeared
+and no fixtures remained. Opposing actions were outside these tests.
 
 ## Sale invoicing actions (Wave 106)
 

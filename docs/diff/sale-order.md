@@ -1668,7 +1668,35 @@ lock or accept a default override. Raw header writes remain available under
 their existing policy. Odoo's confirmed pricelist guard, automatic locking at
 confirmation and locked cancellation refusal (`sale_order.py:1501–1504,1647–1659,1795–1799`)
 are outside these actions. See [access and concurrency limits](web-write.md#sale-lock-actions-wave-107).
-Independent checks are pending.
+
+### Independent Wave 107 verification (2026-12-31)
+
+At Odoo `67611077d3eee3553491e6e6a8afe5d538dbeb7b`, the two actions and
+line editability methods ran on record doubles. The 34 scenarios covered
+134 actions, 225 order observations and 1,125 line observations, including
+the initial states. The source lists nine protected line fields.
+
+Before implementation, both actions were unavailable. All 38 PostgreSQL
+controls passed. After implementation the same 38 cases passed on PostgreSQL
+and HTTP. Each run checked 134 actions, 180 order observations after actions
+and 720 nested line observations. Each run removed its 54 orders, 233 lines
+and other fixtures. Neither action created notes. See the
+[request and concurrency results](web-write.md#sale-lock-actions-wave-107).
+
+The first run stopped at 36/38. Two test requests omitted the required
+`web_save` specification (`addons/web/models/models.py:192–209`). A locked
+edit failed before the readback and hid the omission in the baseline. The
+corrected requests ask for `locked` and `amount_total`. Replaying the baseline
+gave the same results. After unlock, both saves returned `false` for `locked`
+and a total of 18, up from 12. The application code stayed unchanged.
+
+Across 30 PostgreSQL suites, 12,314 of 12,418 executions passed. All 104
+older failures had passing replacements: eight for nested reads, 88 for
+ordering and limits, and eight for delivered quantities. All 31 PostgreSQL
+and HTTP cleanup checks passed. All 25 local checks passed, including
+3,438 API tests, 89 web tests and 628 workspace test tasks. The remote cache
+returned HTTP 402; 627 test tasks used cached results. Live Odoo and browser
+behavior remain unverified.
 
 ## Manual invoicing (Wave 106)
 

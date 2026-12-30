@@ -1641,6 +1641,35 @@ tests, 3,373 API tests and 89 web tests. The workspace test run completed
 all 628 tasks despite remote cache warnings. Live Odoo, browser behavior
 and automatic refresh of stored quantities remain unverified.
 
+## Manual order locking (Wave 107)
+
+**Partially ported.** In pinned Odoo 20 `addons/sale/models/sale_order.py:85–102,1789–1799`,
+`action_lock` and `action_unlock` assign the Boolean directly. The API accepts
+`draft`, `sent`, `sale` and `cancel` without changing state. It also leaves an
+unset state untouched. An unset lock reads as false; unlocking persists false
+in its place. Repeated requests skip matching Booleans. See also
+`addons/sale/tests/test_sale_order.py:180–194,355–365`.
+
+Only `locked` changes. Manual invoicing closure and stored status survive both
+actions. Closing and reopening invoicing remain possible while locked. Neither
+lock action changes totals, stored line state, invoice links or quantities.
+Odoo stores related line state (`sale_order_line.py:68–70`); direct and nested
+editability reads here use the current owner and still reject invalid owner
+states. For a confirmed order, the lock disables product changes. Unlocking
+leaves other restrictions in force. Protected edits still use the current
+owner guard in every state; successful price edits recalculate totals
+(`sale_order_line.py:1688–1706,1914–1954`). Evidence: `web.sale-lock.spec.ts`,
+`web.reads.sale-editability*.spec.ts` and `web.writes.sale-order.locked.spec.ts`
+in `apps/api/src/web/`.
+
+**Gaps.** Odoo declares `tracking=True` and `copy=False`. These actions provide
+no tracking, invoicing notes or email. Generic copy can still carry the writable
+lock or accept a default override. Raw header writes remain available under
+their existing policy. Odoo's confirmed pricelist guard, automatic locking at
+confirmation and locked cancellation refusal (`sale_order.py:1501–1504,1647–1659,1795–1799`)
+are outside these actions. See [access and concurrency limits](web-write.md#sale-lock-actions-wave-107).
+Independent checks are pending.
+
 ## Manual invoicing (Wave 106)
 
 **Partially ported.** Odoo 20

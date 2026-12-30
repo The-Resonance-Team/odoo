@@ -1,59 +1,10 @@
-import { BadRequestException, ConflictException, ForbiddenException } from '@nestjs/common';
+import { BadRequestException, ConflictException } from '@nestjs/common';
 import { canBeInvoicedAlone as deliveryAllows } from '@odoo/addon-delivery';
 import { computeSaleOrderInvoiceStatus, type SaleOrderInvoiceLine } from '@odoo/addon-sale';
 import { canBeInvoicedAlone as loyaltyAllows, computeIsRewardLine } from '@odoo/addon-sale-loyalty';
 import type { PrismaService } from '@odoo/pkg-db';
-import { groupIdsOf } from '../web.groups';
+import { saleWriter } from './sale-actions.repo';
 import { inTransaction, prismaOver } from '../web.writes.engine';
-import { authorizeWriteAccess } from '../web.writes.policy';
-
-function denied(): never {
-  throw new ForbiddenException('Sale order invoicing access denied');
-}
-
-async function writer(prisma: PrismaService, userId: bigint) {
-  await authorizeWriteAccess(prisma, 'internal', userId);
-  const user = await prisma.client.user.findUnique({
-    where: { id: userId },
-    select: {
-      active: true,
-      isShared: true,
-      partnerId: true,
-      defaultCompanyId: true,
-      companies: { select: { companyId: true } },
-    },
-  });
-  if (user?.active !== true || user.isShared === true) denied();
-  const groups = await groupIdsOf(prisma, userId);
-  const identifiers = await prisma.client.externalIdentifier.findMany({
-    where: { modelName: 'res.groups', recordId: { in: [...groups] } },
-    select: { module: true, name: true, modelName: true, recordId: true },
-  });
-  const roles = new Set(
-    identifiers
-      .filter(
-        (row) =>
-          row.modelName === 'res.groups' && row.recordId !== null && groups.has(row.recordId),
-      )
-      .map((row) => `${row.module}.${row.name}`),
-  );
-  const all =
-    roles.has('sales_team.group_sale_manager') ||
-    roles.has('sales_team.group_sale_salesman_all_leads') ||
-    roles.has('account.group_account_invoice') ||
-    (userId === 1n && roles.has('base.group_system'));
-  if (
-    !roles.has('base.group_user') ||
-    roles.has('base.group_public') ||
-    (!all && !roles.has('sales_team.group_sale_salesman'))
-  )
-    denied();
-  return {
-    all,
-    partnerId: user.partnerId,
-    companies: new Set([user.defaultCompanyId, ...user.companies.map((row) => row.companyId)]),
-  };
-}
 
 function lineStatus(value: string | null): SaleOrderInvoiceLine['invoiceStatus'] {
   if (value === null) return false;
@@ -136,7 +87,7 @@ export async function transitionInvoicing(
 ): Promise<void> {
   await inTransaction(prisma, async (tx) => {
     const db = prismaOver(tx);
-    const actor = await writer(db, userId);
+    const actor = await saleWriter(db, userId, 'invoicing');
     if (!ids.length) return;
     const rows = await db.client.saleOrder.findMany({
       where: { id: { in: ids } },
@@ -150,17 +101,7 @@ export async function transitionInvoicing(
         invoiceStatus: true,
       },
     });
-    const byId = new Map(rows.map((row) => [row.id, row]));
-    const orders = ids.map((id) => {
-      const row = byId.get(id);
-      if (!row) throw new BadRequestException(`sale.order record ${id} not found`);
-      if (
-        !actor.companies.has(row.companyId) ||
-        (!actor.all && row.userId !== null && row.userId !== userId)
-      )
-        denied();
-      return row;
-    });
+    const orders = actor.authorize(ids, rows);
     if (close) {
       const invalid = orders.filter((row) => row.state !== 'sale');
       if (invalid.length)

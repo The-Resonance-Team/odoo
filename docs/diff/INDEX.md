@@ -4,6 +4,11 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+Wave 107: [manual order locking](sale-order.md#manual-order-locking-wave-107)
+adds [lock and unlock actions](web-write.md#sale-lock-actions-wave-107) across
+order states. Existing line reads and protected edits use the current lock.
+Independent PostgreSQL and HTTP checks are pending.
+
 Wave 106: [manual invoicing](sale-order.md#manual-invoicing-wave-106) adds
 [close and reopen actions](web-write.md#sale-invoicing-actions-wave-106), stored
 status updates and internal notes. [Independent checks](sale-order.md#independent-wave-106-verification-2026-12-31)

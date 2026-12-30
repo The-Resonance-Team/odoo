@@ -73,7 +73,8 @@ test('total recomputation honors discount, percent taxes, tax-included mode and 
 
 test('web_save creates and writes with order_line commands and projects the result', async () => {
   const { prisma, state } = writePrisma({
-    saleOrderLine: [lineRow(11n, null, { priceUnit: 10 })],
+    saleOrder: [orderRow()],
+    saleOrderLine: [lineRow(11n, 10n, { priceUnit: 10 })],
   });
   const created = (await callModel(
     prisma,
@@ -95,7 +96,11 @@ test('web_save creates and writes with order_line commands and projects the resu
     sessionUser,
   )) as Record<string, unknown>[];
   expect(created).toEqual([{ id: 100, name: 'S00099', amount_total: 130, order_line: [11, 101] }]);
-  expect(state.saleOrder[0]).toMatchObject({ amountUntaxed: 130, amountTotal: 130 });
+  expect(state.saleOrder.find((row) => row.id === 100n)).toMatchObject({
+    amountUntaxed: 130,
+    amountTotal: 130,
+  });
+  expect(state.saleOrder.find((row) => row.id === 10n)?.amountTotal).toBe(0);
   expect(state.saleOrderLine.find((line) => line.id === 11n)?.orderId).toBe(100n);
 
   const saved = (await callModel(
@@ -109,7 +114,10 @@ test('web_save creates and writes with order_line commands and projects the resu
     sessionUser,
   )) as Record<string, unknown>[];
   expect(saved).toEqual([{ id: 100, amount_total: 160, order_line: [11, 101] }]);
-  expect(state.saleOrder[0]).toMatchObject({ amountUntaxed: 160, amountTotal: 160 });
+  expect(state.saleOrder.find((row) => row.id === 100n)).toMatchObject({
+    amountUntaxed: 160,
+    amountTotal: 160,
+  });
 });
 
 test('web_save writes when ids are supplied', async () => {

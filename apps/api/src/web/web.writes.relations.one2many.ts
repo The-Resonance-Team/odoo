@@ -49,8 +49,17 @@ export async function applyOne2ManyCommands(
   const affectedParents = new Set<bigint>(parentIds);
   const overrides = new Map<bigint, Set<string>>();
 
-  const link = (ids: readonly bigint[], parentId: bigint) =>
-    target.updateMany({ where: { id: { in: [...ids] } }, data: { [inverse]: parentId } });
+  const link = async (ids: readonly bigint[], parentId: bigint, command: X2ManyCommand) => {
+    const written = relation.resolveLinkIds
+      ? await relation.resolveLinkIds(tx, ids, parentId, command, label)
+      : ids;
+    if (written.length > 0) {
+      await target.updateMany({
+        where: { id: { in: [...written] } },
+        data: { [inverse]: parentId },
+      });
+    }
+  };
   const unlinkRows = (ids: readonly bigint[]) =>
     relation.onDeleteCascade === true
       ? target.deleteMany({ where: { id: { in: [...ids] } } })
@@ -138,7 +147,7 @@ export async function applyOne2ManyCommands(
         await parentIds.reduce(
           (step, parentId) =>
             step.then(async () => {
-              await link([id], parentId);
+              await link([id], parentId, command);
             }),
           Promise.resolve<void>(undefined),
         );
@@ -154,7 +163,7 @@ export async function applyOne2ManyCommands(
           await parentIds.reduce(
             (step, parentId) =>
               step.then(async () => {
-                await link(ids, parentId);
+                await link(ids, parentId, command);
               }),
             Promise.resolve<void>(undefined),
           );

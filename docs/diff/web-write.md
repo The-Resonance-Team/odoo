@@ -14,7 +14,8 @@ and stored computes),
 default),
 `web.writes.sale-order.ts` (the `sale.order` mapping and `order_line`
 relation descriptor), `web.writes.sale-order.lines.ts` (sales line type/deletion
-guards), `web.writes.context.ts` (explicit business flag normalization),
+guards), `web.writes.sale-order.locks.ts` (protected locked-line writes),
+`web.writes.context.ts` (explicit business flag normalization),
 `web.writes.sale-order.totals.ts` (stored line/order
 total recomputation),
 `web.writes.purchase-order.ts` (the `purchase.order` mapping and
@@ -243,6 +244,28 @@ deliberately induced late-FK 500 responses with verified rollback. All captured
 fixtures, 14 sessions and 14 owned API processes were cleaned up, with port
 3000 clear. See the canonical ledger for exact counts and limits; no browser,
 live-Odoo, full ACL/company/concurrency or workflow parity is claimed.
+
+### Locked sales line writes (wave 95)
+
+The [canonical locked-write ledger](sale-order.md#locked-sales-line-writes-wave-95)
+records `sale_order_line.py:1910-1957`: protected-field presence on current
+locked owners, stored-down-payment name-only exemption, SQL-null booleans,
+display-type error precedence and stricter corrupt-data checks. UPDATE(1),
+LINK(4) and SET(6) cannot bypass protected inverse writes. The small optional
+`resolveLinkIds` seam runs at each actual inverse-write parent visit; only
+sales uses it. Retained LINK is omitted as source proves, while ordinary
+retained SET is a protected write. Other relation policies, immediate tuple
+order and selected-parent visits remain unchanged.
+
+Odoo defers LINK to the last parent and conditionally turns SET into LINK
+after CREATE/LINK; this executor does neither. The canonical ledger gives
+exact multi-parent, retained-id and tuple-order differences. Deletion keeps
+Wave 94's predicate; destination locks do not create a blanket move ban.
+Existing header lock writes are not a lock/unlock authorization workflow.
+Initial permanent callModel evidence: **134 pass / 115 behavioral fail**, then
+**249/249 green** on the same cases; expanded sales coverage passes **670/670**.
+These are unit doubles only. Coordinator-owned Wave 95 real PostgreSQL/HTTP
+checks follow integration; Wave 94's completed checks above are not pending.
 
 ## Purchase order mapping
 
@@ -1077,8 +1100,9 @@ proof; concurrent state changes and line-level restrictions remain gaps.
   PostgreSQL/HTTP checks, with the ordering limits above; direct purchase line
   DML stays unsupported. Wave 94 adds sales deletion/type guards with its real
   down-payment, analytic and subsection-conversion exceptions, also verified
-  independently on PostgreSQL and HTTP. Locked/product-changing sales-line
-  write rules and other workflows remain gaps. Neither suite proves concurrent
+  independently on PostgreSQL and HTTP. Wave 95 guards exposed locked
+  sales-line writes through commands 1/4/6 with explicit LINK/SET and ordering limits; product-updatability
+  restrictions and other workflows remain gaps. Neither suite proves concurrent
   owner/state-change safety or full ACL/company policy.
 - onchange beyond the five `res.partner` handlers: no computed/default fields
   other than `commercial_partner_id` and `is_company`, no x2many command

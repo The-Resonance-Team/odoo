@@ -198,6 +198,7 @@ export function writePrisma(seed: Seed = {}): {
       create: (data) => ({
         state: 'draft',
         documentTaxMode: 'tax_excluded',
+        locked: null,
         ...data,
       }),
       deleteMany: (ids) => {

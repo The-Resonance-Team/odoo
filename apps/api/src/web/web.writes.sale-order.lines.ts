@@ -1,6 +1,7 @@
 import { BadRequestException } from '@nestjs/common';
 
 import { relationDelegateOf } from './web.writes.relations.shared';
+import { guardSaleLineWrite } from './web.writes.sale-order.locks';
 
 import type { WriteClient } from './web.writes';
 import type { WriteContext } from './web.writes.context';
@@ -90,7 +91,9 @@ export async function guardSaleLineCommand(
         'You cannot change the type of a sale order line. Instead you should delete the current line and create a new line of the proper type.',
       );
     }
-    return;
+  }
+  if (command.type === 'update') {
+    await guardSaleLineWrite(tx, BigInt(command.id), command.values, label);
   }
   const where = deletionWhere(command, parentIds);
   if (where === undefined) return;

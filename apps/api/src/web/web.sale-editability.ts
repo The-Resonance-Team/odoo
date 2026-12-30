@@ -4,7 +4,7 @@ type Stored = Readonly<Record<string, unknown>>;
 const states = new Set(['draft', 'sent', 'sale', 'cancel']);
 
 /** Float.convert_to_record (:175-176): SQL null/False is zero, not unknown. */
-function quantityOf(value: unknown, label: string): number {
+export function saleQuantity(value: unknown, label: string): number {
   if (value === null || value === false) return 0;
   if (value === undefined || typeof value === 'boolean' || Array.isArray(value)) {
     throw new BadRequestException(`${label}: invalid stored sales quantity`);
@@ -18,14 +18,18 @@ function quantityOf(value: unknown, label: string): number {
   return number;
 }
 
-export function saleProductFacts(line: Stored, label: string) {
-  if (line.isDownpayment !== null && typeof line.isDownpayment !== 'boolean') {
+export function saleDownpayment(value: unknown, label: string): boolean {
+  if (value !== null && typeof value !== 'boolean') {
     throw new BadRequestException(`${label}: invalid stored sales down payment flag`);
   }
+  return value === true;
+}
+
+export function saleProductFacts(line: Stored, label: string) {
   return {
-    downpayment: line.isDownpayment === true,
-    invoiced: quantityOf(line.qtyInvoiced, label),
-    delivered: quantityOf(line.qtyDelivered, label),
+    downpayment: saleDownpayment(line.isDownpayment, label),
+    invoiced: saleQuantity(line.qtyInvoiced, label),
+    delivered: saleQuantity(line.qtyDelivered, label),
   };
 }
 

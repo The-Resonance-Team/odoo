@@ -1107,3 +1107,36 @@ The permanent regression tests are under `apps/api/src/web`. Local evidence:
 `wave98-integrated-gates.log`, `wave98-independent-runtime.log`,
 `wave98-independent-proof.json`, `wave98-http-after-*.log`, and
 `wave98-session-cleanup.log` in the same temporary directory.
+
+## Stored sales line facts (Wave 100)
+
+**Partial, read-only.** At `67611077d3eee3553491e6e6a8afe5d538dbeb7b`,
+`addons/sale/models/sale_order_line.py:87-91,285-293,306-311` defines
+`is_downpayment` (Boolean, Is a down payment), `qty_delivered` (Float, Delivery
+Quantity) and `qty_invoiced` (Float, Invoiced Quantity). The line view
+(`addons/sale/views/sale_order_views.xml:706-842`) uses them in display and
+editing rules. Product editability uses all three; persisted unit editability
+uses state (`sale_order_line.py:1688-1706`). Both decisions remain unchanged.
+
+The descriptor already selects the nullable columns in
+`packages/pkg-db/prisma/models/sale/sale.prisma:156,177,179`. Each getter
+checks only its own stored value. Direct and nested projections ignore caller
+context and invoice links. Off-page records and lines beyond the Wave 99
+expansion limit skip these getters. A null flag becomes false; null or false
+quantities become numeric zero (`odoo/orm/fields.py:1188-1204`,
+`fields_misc.py:21-35`, `fields_numeric.py:159-176`). The rewrite rejects
+invalid stored flags and malformed or nonfinite quantities. It preserves the
+existing finite JavaScript number conversion, including negative and small
+fractional values. Odoo can round to Product Unit precision on column and
+cache conversion. The rewrite applies no such rounding; decimal precision
+beyond JavaScript number precision can be lost.
+
+Stored quantities can be stale. Reads do not recalculate deliveries or
+invoices (`sale_order_line.py:1151-1156,1279-1291`) or run stock or analytic
+computations. Odoo allows down payment edits and manual delivery edits under
+view conditions. All three fields stay [read-only here](web-write.md#stored-sales-line-facts-in-save-responses-wave-100).
+
+Evidence: `apps/api/src/web/web.reads.sale-facts.spec.ts` exercises `callModel`
+with persistence doubles. Wave 98 assertions rejecting `qty_delivered` are
+historical. Independent PostgreSQL, authenticated HTTP and replacement checks
+are pending. Live Odoo, browser and broader workflow parity remain unknown.

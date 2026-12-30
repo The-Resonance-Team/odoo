@@ -1319,3 +1319,14 @@ passed the same 1,023 cases on PostgreSQL and HTTP. These include 252 save
 cases, of which 100 had accepted invalid nested response requests before the
 change. Rejected saves preserved captured rows and links, including the
 previous owner of a moved line. Live Odoo differential behavior is unknown.
+
+## Stored sales line facts in save responses (Wave 100)
+
+`web_save` projects [stored line facts](sale-order.md#stored-sales-line-facts-wave-100)
+through the same transactional `web_read` described above. The fields are
+read-only in `fields_get`. Direct line mutations remain denied. Parent CREATE
+and UPDATE tuples cannot set `is_downpayment`, `qty_delivered` or `qty_invoiced`.
+The command allowlists, immediate execution order, locks and product guard
+are unchanged. `web.reads.sale-facts.spec.ts` checks created and moved lines
+and restoration of the header, lines and totals after a late quantity error
+with a transaction double. Independent database and HTTP checks are pending.

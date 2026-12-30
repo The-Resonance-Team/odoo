@@ -4,6 +4,11 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+Wave 100: [stored sales line facts](sale-order.md#stored-sales-line-facts-wave-100)
+exposes `is_downpayment`, `qty_delivered` and `qty_invoiced` as read-only fields,
+including in [save responses](web-write.md#stored-sales-line-facts-in-save-responses-wave-100).
+Quantities can be stale. Independent database and HTTP checks are pending.
+
 Wave 99: [nested sales line ordering and expansion](sale-order.md#nested-sales-line-ordering-and-expansion-wave-99)
 supports `id` and `sequence` ordering and a per-parent detail limit, including
 [save responses](web-write.md#nested-sales-save-responses-wave-98). Trailing

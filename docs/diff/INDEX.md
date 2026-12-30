@@ -4,6 +4,13 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+Wave 96: [sales line product-change safety](sale-order.md#sales-line-product-change-safety-wave-96)
+adds the stored/current-owner changed-product check before locked-field refusal,
+with permanent real-dispatch red/green evidence, strict data-validation limits
+and explicit immediate-versus-deferred command differences. Coordinator-owned
+Wave 96 PostgreSQL/HTTP verification is pending; completed Wave 94/95 evidence
+remains unchanged.
+
 Wave 95 follow-up: [inverse UPDATE affected-parent correction](web-write.md#inverse-update-affected-parent-correction-wave-95-follow-up)
 records the pre-existing unselected-destination totals gap, shared fix and exact
 permanent unit evidence. Sales and purchase expose the affected inverse UPDATE;

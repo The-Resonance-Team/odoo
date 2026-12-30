@@ -1163,6 +1163,47 @@ proof; concurrent state changes and line-level restrictions remain gaps.
   that does not also update `amount_currency` leaves the header total based on
   the old stored `amount_currency`.
 
+## Sales product-change command guard (wave 96)
+
+The source-backed [sales ledger](sale-order.md#sales-line-product-change-safety-wave-96)
+records the exact predicate, strict-data boundary, permanent evidence and
+completed [independent verification](sale-order.md#independent-wave-96-verification-2026-12-30):
+1,935/1,935 PostgreSQL cases and the same 1,935/1,935 HTTP cases, unchanged
+Wave 94/95 regressions and captured-resource cleanup. At reference
+`67611077d3eee3553491e6e6a8afe5d538dbeb7b`,
+`sale_order_line.py:1688-1700,1887-1890` refuses changed `product_id` for a
+stored down payment, cancelled owner, or sale owner with lock/positive invoiced
+or delivered quantity. Product equality uses the canonical supported many2one
+normalization and stored FK, never a display label; invoice links do not infer
+quantity. SQL-null flags/quantities are false/zero. Invalid/missing stored data
+fails closed under the explicitly stricter validation in the sales ledger.
+
+The parent `order_line` UPDATE guard now checks display-type conversion, product
+change, then protected-field lock refusal, in that order for valid input.
+Whole-request command validation remains before SQL. Actual transaction-local
+owner state/lock is read after header and earlier tuple changes; selected outer
+parents, stale stored-related line state and caller flags have no authority.
+`write`, `web_save`, parent `create` and empty-id `web_save` creation propagate
+the same existing-line check. New-line CREATE and non-product edits do not
+invoke product updatability; direct line DML and authority fields stay read-only.
+
+No shared executor or purchase/account/partner behavior changes. Immediate tuple
+and parent-visit order is preserved, including owner changes through UPDATE,
+LINK and SET. Source `One2many.write_batch` defers inverse writes until flush
+(`fields_relational.py:1049-1118`), so those sequences are not asserted equivalent.
+The rule is not a blanket move/delete ban. Existing deletion exceptions, locked
+name-only exemption, LINK/SET lock rules and old/intermediate/new parent totals
+remain. A late product refusal rolls back earlier header/create/edit/delete/move
+work. No new onchange, repricing, workflow, ACL/company, browser, live-Odoo or
+concurrency claim is made; completed Wave 94/95 evidence stays complete.
+
+The existing non-accountable-line CHECK (`sale_order_line.py:28-31`) still
+forbids a product on section/subsection/note lines. Independent QA retained 18
+such attempts as required CHECK refusals with rollback after correcting its
+initial success expectation, without changing production or constraints. Those
+18 CHECK errors and two deliberate late product-FK errors return HTTP 500 here;
+this is a documented response-translation gap, not Odoo error-response parity.
+
 ## Gaps
 - `purchase.order` parent deletion now correctly refuses `draft`, `sent`,
   `to approve` and `purchase` orders, but the cancellation workflow
@@ -1174,7 +1215,7 @@ proof; concurrent state changes and line-level restrictions remain gaps.
   down-payment, analytic and subsection-conversion exceptions, also verified
   independently on PostgreSQL and HTTP. Wave 95 guards exposed locked
   sales-line writes through commands 1/4/6 with explicit LINK/SET and ordering limits; product-updatability
-  restrictions and other workflows remain gaps. Neither suite proves concurrent
+  restrictions are bounded by Wave 96 above; other workflows remain gaps. Neither suite proves concurrent
   owner/state-change safety or full ACL/company policy.
 - onchange beyond the five `res.partner` handlers: no computed/default fields
   other than `commercial_partner_id` and `is_company`, no x2many command

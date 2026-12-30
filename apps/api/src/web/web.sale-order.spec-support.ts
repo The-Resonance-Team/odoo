@@ -3,7 +3,6 @@ import { prismaWith } from './web.spec-support';
 import type { PrismaService } from '@odoo/pkg-db';
 
 export const sessionUser = 7n;
-
 type Row = Record<string, unknown>;
 
 interface Seed {
@@ -78,6 +77,7 @@ export const lineRow = (id: bigint, orderId: bigint | null, overrides: Row = {})
   displayType: null,
   isDownpayment: null,
   qtyDelivered: null,
+  qtyInvoiced: null,
   saleOrderLineInvoices: [],
   accountAnalyticLineSales: [],
   customerLead: 0,
@@ -184,6 +184,7 @@ export function writePrisma(seed: Seed = {}): {
         displayType: null,
         isDownpayment: null,
         qtyDelivered: null,
+        qtyInvoiced: null,
         saleOrderLineInvoices: [],
         accountAnalyticLineSales: [],
         customerLead: 0,

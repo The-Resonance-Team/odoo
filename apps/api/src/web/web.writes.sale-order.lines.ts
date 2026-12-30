@@ -2,6 +2,7 @@ import { BadRequestException } from '@nestjs/common';
 
 import { relationDelegateOf } from './web.writes.relations.shared';
 import { guardSaleLineWrite } from './web.writes.sale-order.locks';
+import { guardSaleLineProduct } from './web.writes.sale-order.products';
 
 import type { WriteClient } from './web.writes';
 import type { WriteContext } from './web.writes.context';
@@ -64,7 +65,7 @@ function analyticExemption(line: Record<string, unknown>, label: string): boolea
 }
 
 /**
- * Pinned sale_order_line.py:1869-1887 and :1979-2014, parent-command path only.
+ * Pinned sale_order_line.py:1869-1890 and :1979-2014, parent-command path only.
  * Stored owner state replaces the stored-related line state (:68-70).
  * Missing/corrupt rows fail closed: this validation is stricter, not parity.
  */
@@ -93,6 +94,9 @@ export async function guardSaleLineCommand(
     }
   }
   if (command.type === 'update') {
+    if ('product_id' in command.values) {
+      await guardSaleLineProduct(tx, BigInt(command.id), command.values.product_id, label);
+    }
     await guardSaleLineWrite(tx, BigInt(command.id), command.values, label);
   }
   const where = deletionWhere(command, parentIds);

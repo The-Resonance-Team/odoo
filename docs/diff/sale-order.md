@@ -504,6 +504,188 @@ fault injection remains unit-double evidence only. Full ACL/company policy,
 lock/unlock authorization, product-updatability, quantity tracking, deferred
 batching and concurrency/isolation parity remain incomplete or unverified.
 
+## Sales line product-change safety (wave 96)
+
+**Source-backed, bounded port** on exact merged Wave 95 parent
+`68b5e07b49216cdeb659cfea786a7bac0f0817df`. The clean reference checkout is
+`/home/xiro/workspace/odoo-rewrite/odoo-old`, exact commit
+`67611077d3eee3553491e6e6a8afe5d538dbeb7b`; its tree is clean. Source inspection
+is not differential proof against a live Odoo instance.
+
+At that pin, `sale_order_line.py:1688-1700` computes product updatability from
+stored down-payment status, state, owner lock and delivered/invoiced quantities.
+`write:1887-1890` refuses a **changed** product when that compute is false:
+
+- A stored down payment or cancelled owner refuses the change.
+- A sale owner refuses it when locked, or either stored invoiced/delivered
+  quantity is strictly greater than zero. Negative, zero and SQL-null quantities
+  do not meet that comparison; no absolute value, tolerance or invoice-link
+  inference is used. Draft/sent owners ignore these quantities and owner lock
+  for this predicate (the separate protected-field lock rule still applies).
+- The existing supported many2one forms (id, `[id, label]`, and empty values)
+  normalize before comparison with the **actual stored product id**. The label
+  has no authority. An unchanged product does not meet this predicate; on a
+  locked owner, Wave 95 can still refuse its protected-field presence.
+- Display-type conversion (`:1869-1885`) is checked first, then changed product,
+  then protected locked fields (`:1910-1957`). This is business-error order for
+  otherwise valid inputs; the existing whole-request input validation remains.
+
+`web.writes.sale-order.products.ts` supplies the private check, called only for
+UPDATE(1) with `product_id` from `guardSaleLineCommand`. `callModel` `write`,
+`web_save`, and both parent creation paths that target an existing line share
+it. Nested new-line CREATE is not a changed existing product. Direct line DML
+stays read-only; no `product_updatable` read/UI field is exposed.
+
+**Authority and conversion**: the guard reads the line's actual current owner
+and that owner's state/lock in the transaction, not selected outer parents,
+stored-related line state (`:68-70`), caller flags, kwargs uid or context.
+Earlier header and tuple mutations remain visible. `is_downpayment` is Boolean
+(`:87-91`), the quantities are stored Float fields (`:285-292,306-311`), and the
+product is a nullable many2one (`:98-106`). Boolean SQL null maps to false
+(`fields_misc.py:21-35`, base `fields.py:1188-1193`); Float SQL null maps to zero
+(`fields_numeric.py:169-176`). Decimal values are compared numerically.
+
+**Explicit stricter validation boundary**: whenever a product is supplied,
+missing lines/owners, non-positive or non-bigint owner/product ids (apart from
+legitimate null product), unknown/missing owner state, missing/non-Boolean
+lock/down-payment values (apart from SQL null), and missing/non-finite/invalid
+quantities fail closed. Both quantities and owner fields are validated even if
+a source short circuit or same-product comparison could avoid them. This is
+intentional rewrite data validation, **not Odoo corruption parity**. No schema,
+FK, CHECK constraint or nullable column has changed.
+
+**Ordering limits**: the executor still applies every tuple and parent visit
+immediately. UPDATE with product and `order_id` together checks its pre-write
+owner; an earlier UPDATE/LINK/SET changes the owner seen by a later product
+UPDATE. Moving an otherwise unlocked line from cancelled to draft can therefore
+allow the later change here, while moving a positive-invoiced line from draft
+to sale can refuse it here. Odoo defers LINK/SET inverse writes to flush
+(`fields_relational.py:1049-1118`); these sequences are **not** claimed equivalent.
+The predicate does not block reparenting/deletion by itself. Wave 94 deletion
+exceptions, Wave 95 name-only exemption and LINK/SET lock rules, shared affected
+old/intermediate/new parent totals, and complete late-failure rollback remain.
+No onchange/repricing/UoM/tax, quantity tracking, workflow, ACL/company or
+concurrency/isolation behavior was added.
+
+**Permanent evidence**: before the production fix, the three new real-dispatch
+suites `web.writes.sale-order.{products,product-order,product-data}.spec.ts`
+ran **206 pass / 146 behavioral fail / 458 expects across 352 cases**. These
+were assertion failures, not setup/type/client-generation errors; initial
+products-only red was **164 pass / 86 fail / 316 expects across 250 cases**.
+The unchanged 352 cases then passed **352/352 / 574 expects**. Added current
+product-after-move and missing-owner controls pass in the expanded suite:
+**356/356 / 582 expects**. The transactional doubles cover changed/same product,
+nullable flags/quantities, all four owner states, strictly positive tiny and
+negative quantities, invoice-link independence, productless/display lines,
+canonical many2one forms, stale line state, foreign/mixed owners, current owner
+after UPDATE/LINK/SET, business-error precedence, forged context/uid, anonymous
+writes, unsupported authority fields, header/tuple ordering, late rollback over
+header/create/edit/allowed-delete/multi-hop moves and totals, and parent
+create/web_save creation propagation. **No existing Wave 94/95 test expectation
+was changed, disabled or skipped.** Their lock-only changed-product fixture
+already has a mutable draft owner; their same-product fixtures retain lock
+coverage.
+
+**Worker gates** (all exit **0**, in the requested order): `bun fmt`, root
+`bun run lint`, root `bun run check` (**628/628 successful tasks**, 627 cached),
+`apps/api` `bun run test` (**2,135/2,135**, 4,406 expects, 137 files),
+`apps/web` `bun run test` (**89/89**, 1,043 expects, 12 files), and root
+`bun run format:check` (**12,104 files**). Root check reported a non-fatal
+remote-cache HTTP 402; this does not prove remote-cache availability.
+The focused sales/purchase/account/shared-relation sweep passed **1,484/1,484**,
+3,128 expects across 35 files (exit **0**); `bun run lint:boundaries` exited
+**0**, with no violations across 10,640 modules / 22,982 dependencies.
+Independent coordinator-owned Wave 96 PostgreSQL and authenticated HTTP
+verification is **complete**, as recorded below. Completed Wave 94 and Wave 95
+evidence above is unchanged; neither doubles nor source inspection establish
+browser, live-Odoo, full workflow or isolation/concurrency parity. Local logs are
+`/tmp/opencode/wave96-{red,green,sales-initial}.log`; install and ignored client
+generation succeeded separately, with inert generation-only URLs and no DB work.
+
+### Independent Wave 96 verification (2026-12-30)
+
+The coordinator verified worker commit
+`62b6354c0551fce3981b2d28435047ef30f262d9`, its exact Wave 95 parent and nine
+owned paths, then integrated it as
+`7a0f12302f307138ab051aba224c706e014c7413`. Their trees are identical. The
+following checks ran on that clean integrated head against the existing local
+PostgreSQL database, without resetting it or changing constraints.
+
+| PostgreSQL suite | Before | After |
+| --- | --- | --- |
+| Original changed-product refusal probes | 0/8 intended refusal assertions | 8/8 |
+| Original mutable-product controls | 12/12 | 12/12 |
+| Expanded Wave 96 product, ordering, authority and rollback matrix | Not run behaviorally before integration | 1,935/1,935 |
+| Unchanged original Wave 95 probes and controls | Completed Wave 95 evidence above | 16/16 and 4/4 |
+| Unchanged sales destination and cross-path totals probes | Completed Wave 95 evidence above | 4/4 and 16/16 |
+| Unchanged Wave 95 matrix | Completed Wave 95 evidence above | 834/834 |
+| Unchanged Wave 94 matrix | Completed Wave 94 evidence above | 692/692 |
+
+These nine PostgreSQL suite runs total **3,521/3,521 passing cases**; the
+counts overlap prior-wave coverage and are not a claim of distinct features.
+The expanded matrix covers all four current owner states, nullable lock and
+down-payment flags, positive/tiny-positive/zero/negative/null quantities,
+changed/same/cleared products, supported many2one forms, productless/display
+lines, invoice-link independence, stale line state, header and inverse-owner
+ordering, mixed parents, business-error precedence, caller-context isolation,
+anonymous writes, parent creation propagation, and late business/FK rollback.
+
+**QA expectation correction, not a production fix**: the first expanded run
+passed **1,917/1,935**. Its 18 failures all expected a non-null product to be
+stored on unchanged section/subsection/note lines in draft/sent/unlocked sale.
+A one-case reproduction twice identified PostgreSQL **23514**, named
+`sale_order_line__non_accountable_null_fields`, with complete rollback.
+The pinned source constraint (`sale_order_line.py:28-31`) and existing migration
+have the same prohibition; `write:1869-1936` does not clear that explicit product.
+The QA-only correction retains every case and now requires the named CHECK
+refusal and an unchanged captured snapshot. Cancelled-owner product refusal
+still takes precedence. The affected three batches first passed **150/150**;
+then the complete matrix passed. All 1,935 case names and ordering are unchanged
+between the initial run, corrected PostgreSQL run and HTTP run. No production,
+schema or permanent Wave 94/95 assertion was changed for this correction.
+Initial scripts/logs remain in `/tmp/opencode/wave96-initial-runtime/`.
+
+**Authenticated HTTP**: the same **1,935/1,935 cases** passed in 39 fresh
+owned API batches (38 batches of 50, then 35). Bare and model/method URL forms
+of both `call_kw` and `call_button` were covered; this is not four complete
+repetitions of every case. The **2,098 dataset requests** include **820 HTTP
+201**, **1,094 HTTP 400**, **164 HTTP 403**, and **20 HTTP 500** responses.
+The 403 count comprises eight anonymous-write checks and **156 revoked-cookie
+probes** (all four variants after each of 39 logouts). Login, logout and
+readiness requests are outside those dataset-request counts.
+
+The **20 expected 500s** are 18 retained display-line CHECK refusals and two
+deliberate late product-FK failures; API exception events confirm those classes.
+Each case asserts rollback. This verifies the storage boundary, **not Odoo's
+error translation or response/status parity**. Success remains HTTP 201 here.
+Strict corrupt-data branches have transactional-double evidence only: database
+constraints were not weakened to manufacture invalid fixtures.
+
+**Cleanup**: all **48 suite cleanup records** (nine PostgreSQL and 39 HTTP)
+report zero captured headers, lines, invoice links, analytic sidecars, accounting
+fixtures, products and units remaining. All 39 QA sessions were logged out and
+rejected on reuse; a separate read-only query found no session in the owned
+HTTP time window and preserved both older unrelated sessions. It also found no
+Wave 96 order/line prefix residue. All 39 recorded owned API PIDs are absent,
+and port 3000 has no listener. The read-only check deletes no rows.
+
+**Coordinator gates** all exited **0**, in order: format, lint, root check
+(628/628 tasks, all cached), a fresh API typecheck (2,400 files), API tests
+(2,135/2,135), web tests (89/89), workspace tests (628/628 tasks, 627 cached),
+format check, and dependency boundaries (zero violations across 10,640 modules
+and 22,982 dependencies). The non-fatal remote-cache HTTP 402 is not proof of
+remote-cache availability; cached workspace tasks are not fresh execution.
+
+Evidence: `/tmp/opencode/w96-integration-proof.json`,
+`/tmp/opencode/wave96-integrated-gates.log`,
+`/tmp/opencode/wave96-independent-runtime.log`,
+`/tmp/opencode/wave96-independent-proof.json`,
+`/tmp/opencode/wave96-session-cleanup.log`, and
+`/tmp/opencode/wave96-http-after-{0..38}.log` with the corresponding owned API
+logs/PID files. No browser, live-Odoo differential, full ACL/company policy,
+lock/unlock authorization, product onchange/repricing/UoM/taxes, quantity
+tracking, workflow or concurrent-owner/isolation parity is established.
+
 ## Intentional differences
 
 - Odoo's empty recordset (`False`) is `null` for many2one-like values, and

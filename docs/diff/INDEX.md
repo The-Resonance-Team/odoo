@@ -6,7 +6,9 @@ This index points to the canonical, evidence-backed differences and current impl
 
 Wave 105: [linked invoice quantities](sale-order.md#linked-invoice-quantities-wave-105)
 computes ordinary, posted and at-date quantities from supplied links. Stored
-web projections are unchanged. Independent checks are pending.
+web projections are unchanged. [Independent checks](sale-order.md#independent-wave-105-verification-2026-12-31)
+matched 22,656 Odoo results and 2,304 additional precision results. All 49
+projection and snapshot cases passed on both PostgreSQL and HTTP.
 
 Wave 104: [base line invoicing](sale-order.md#base-line-invoicing-wave-104)
 computes quantity and status from supplied values. Web reads still use stored

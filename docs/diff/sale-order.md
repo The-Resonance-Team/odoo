@@ -596,11 +596,95 @@ The focused sales/purchase/account/shared-relation sweep passed **1,484/1,484**,
 3,128 expects across 35 files (exit **0**); `bun run lint:boundaries` exited
 **0**, with no violations across 10,640 modules / 22,982 dependencies.
 Independent coordinator-owned Wave 96 PostgreSQL and authenticated HTTP
-verification is **pending**. Completed Wave 94 and Wave 95 evidence above is
-unchanged; neither doubles nor source inspection establish browser, live-Odoo,
-full workflow or isolation/concurrency parity. Local logs are
+verification is **complete**, as recorded below. Completed Wave 94 and Wave 95
+evidence above is unchanged; neither doubles nor source inspection establish
+browser, live-Odoo, full workflow or isolation/concurrency parity. Local logs are
 `/tmp/opencode/wave96-{red,green,sales-initial}.log`; install and ignored client
 generation succeeded separately, with inert generation-only URLs and no DB work.
+
+### Independent Wave 96 verification (2026-12-30)
+
+The coordinator verified worker commit
+`62b6354c0551fce3981b2d28435047ef30f262d9`, its exact Wave 95 parent and nine
+owned paths, then integrated it as
+`7a0f12302f307138ab051aba224c706e014c7413`. Their trees are identical. The
+following checks ran on that clean integrated head against the existing local
+PostgreSQL database, without resetting it or changing constraints.
+
+| PostgreSQL suite | Before | After |
+| --- | --- | --- |
+| Original changed-product refusal probes | 0/8 intended refusal assertions | 8/8 |
+| Original mutable-product controls | 12/12 | 12/12 |
+| Expanded Wave 96 product, ordering, authority and rollback matrix | Not run behaviorally before integration | 1,935/1,935 |
+| Unchanged original Wave 95 probes and controls | Completed Wave 95 evidence above | 16/16 and 4/4 |
+| Unchanged sales destination and cross-path totals probes | Completed Wave 95 evidence above | 4/4 and 16/16 |
+| Unchanged Wave 95 matrix | Completed Wave 95 evidence above | 834/834 |
+| Unchanged Wave 94 matrix | Completed Wave 94 evidence above | 692/692 |
+
+These nine PostgreSQL suite runs total **3,521/3,521 passing cases**; the
+counts overlap prior-wave coverage and are not a claim of distinct features.
+The expanded matrix covers all four current owner states, nullable lock and
+down-payment flags, positive/tiny-positive/zero/negative/null quantities,
+changed/same/cleared products, supported many2one forms, productless/display
+lines, invoice-link independence, stale line state, header and inverse-owner
+ordering, mixed parents, business-error precedence, caller-context isolation,
+anonymous writes, parent creation propagation, and late business/FK rollback.
+
+**QA expectation correction, not a production fix**: the first expanded run
+passed **1,917/1,935**. Its 18 failures all expected a non-null product to be
+stored on unchanged section/subsection/note lines in draft/sent/unlocked sale.
+A one-case reproduction twice identified PostgreSQL **23514**, named
+`sale_order_line__non_accountable_null_fields`, with complete rollback.
+The pinned source constraint (`sale_order_line.py:28-31`) and existing migration
+have the same prohibition; `write:1869-1936` does not clear that explicit product.
+The QA-only correction retains every case and now requires the named CHECK
+refusal and an unchanged captured snapshot. Cancelled-owner product refusal
+still takes precedence. The affected three batches first passed **150/150**;
+then the complete matrix passed. All 1,935 case names and ordering are unchanged
+between the initial run, corrected PostgreSQL run and HTTP run. No production,
+schema or permanent Wave 94/95 assertion was changed for this correction.
+Initial scripts/logs remain in `/tmp/opencode/wave96-initial-runtime/`.
+
+**Authenticated HTTP**: the same **1,935/1,935 cases** passed in 39 fresh
+owned API batches (38 batches of 50, then 35). Bare and model/method URL forms
+of both `call_kw` and `call_button` were covered; this is not four complete
+repetitions of every case. The **2,098 dataset requests** include **820 HTTP
+201**, **1,094 HTTP 400**, **164 HTTP 403**, and **20 HTTP 500** responses.
+The 403 count comprises eight anonymous-write checks and **156 revoked-cookie
+probes** (all four variants after each of 39 logouts). Login, logout and
+readiness requests are outside those dataset-request counts.
+
+The **20 expected 500s** are 18 retained display-line CHECK refusals and two
+deliberate late product-FK failures; API exception events confirm those classes.
+Each case asserts rollback. This verifies the storage boundary, **not Odoo's
+error translation or response/status parity**. Success remains HTTP 201 here.
+Strict corrupt-data branches have transactional-double evidence only: database
+constraints were not weakened to manufacture invalid fixtures.
+
+**Cleanup**: all **48 suite cleanup records** (nine PostgreSQL and 39 HTTP)
+report zero captured headers, lines, invoice links, analytic sidecars, accounting
+fixtures, products and units remaining. All 39 QA sessions were logged out and
+rejected on reuse; a separate read-only query found no session in the owned
+HTTP time window and preserved both older unrelated sessions. It also found no
+Wave 96 order/line prefix residue. All 39 recorded owned API PIDs are absent,
+and port 3000 has no listener. The read-only check deletes no rows.
+
+**Coordinator gates** all exited **0**, in order: format, lint, root check
+(628/628 tasks, all cached), a fresh API typecheck (2,400 files), API tests
+(2,135/2,135), web tests (89/89), workspace tests (628/628 tasks, 627 cached),
+format check, and dependency boundaries (zero violations across 10,640 modules
+and 22,982 dependencies). The non-fatal remote-cache HTTP 402 is not proof of
+remote-cache availability; cached workspace tasks are not fresh execution.
+
+Evidence: `/tmp/opencode/w96-integration-proof.json`,
+`/tmp/opencode/wave96-integrated-gates.log`,
+`/tmp/opencode/wave96-independent-runtime.log`,
+`/tmp/opencode/wave96-independent-proof.json`,
+`/tmp/opencode/wave96-session-cleanup.log`, and
+`/tmp/opencode/wave96-http-after-{0..38}.log` with the corresponding owned API
+logs/PID files. No browser, live-Odoo differential, full ACL/company policy,
+lock/unlock authorization, product onchange/repricing/UoM/taxes, quantity
+tracking, workflow or concurrent-owner/isolation parity is established.
 
 ## Intentional differences
 

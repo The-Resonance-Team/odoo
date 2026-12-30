@@ -1166,8 +1166,10 @@ proof; concurrent state changes and line-level restrictions remain gaps.
 ## Sales product-change command guard (wave 96)
 
 The source-backed [sales ledger](sale-order.md#sales-line-product-change-safety-wave-96)
-records the exact predicate, strict-data boundary, permanent evidence and pending
-coordinator PostgreSQL/HTTP checks. At reference
+records the exact predicate, strict-data boundary, permanent evidence and
+completed [independent verification](sale-order.md#independent-wave-96-verification-2026-12-30):
+1,935/1,935 PostgreSQL cases and the same 1,935/1,935 HTTP cases, unchanged
+Wave 94/95 regressions and captured-resource cleanup. At reference
 `67611077d3eee3553491e6e6a8afe5d538dbeb7b`,
 `sale_order_line.py:1688-1700,1887-1890` refuses changed `product_id` for a
 stored down payment, cancelled owner, or sale owner with lock/positive invoiced
@@ -1194,6 +1196,13 @@ name-only exemption, LINK/SET lock rules and old/intermediate/new parent totals
 remain. A late product refusal rolls back earlier header/create/edit/delete/move
 work. No new onchange, repricing, workflow, ACL/company, browser, live-Odoo or
 concurrency claim is made; completed Wave 94/95 evidence stays complete.
+
+The existing non-accountable-line CHECK (`sale_order_line.py:28-31`) still
+forbids a product on section/subsection/note lines. Independent QA retained 18
+such attempts as required CHECK refusals with rollback after correcting its
+initial success expectation, without changing production or constraints. Those
+18 CHECK errors and two deliberate late product-FK errors return HTTP 500 here;
+this is a documented response-translation gap, not Odoo error-response parity.
 
 ## Gaps
 - `purchase.order` parent deletion now correctly refuses `draft`, `sent`,

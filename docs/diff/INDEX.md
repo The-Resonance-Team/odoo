@@ -7,9 +7,11 @@ This index points to the canonical, evidence-backed differences and current impl
 Wave 96: [sales line product-change safety](sale-order.md#sales-line-product-change-safety-wave-96)
 adds the stored/current-owner changed-product check before locked-field refusal,
 with permanent real-dispatch red/green evidence, strict data-validation limits
-and explicit immediate-versus-deferred command differences. Coordinator-owned
-Wave 96 PostgreSQL/HTTP verification is pending; completed Wave 94/95 evidence
-remains unchanged.
+and explicit immediate-versus-deferred command differences. Independent
+[Wave 96 verification](sale-order.md#independent-wave-96-verification-2026-12-30)
+passed 1,935/1,935 PostgreSQL cases and the same 1,935/1,935 HTTP cases,
+with unchanged Wave 94/95 regressions, explicit CHECK/FK error-response limits
+and captured-resource cleanup. Completed Wave 94/95 evidence remains unchanged.
 
 Wave 95 follow-up: [inverse UPDATE affected-parent correction](web-write.md#inverse-update-affected-parent-correction-wave-95-follow-up)
 records the pre-existing unselected-destination totals gap, shared fix and exact

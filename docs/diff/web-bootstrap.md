@@ -170,9 +170,14 @@ the action load of `ir.actions.actions`, and `/web/dataset/call_kw`. The copied 
   throw with the source path. Registration order and per-file idempotency are
   kept; named primary inheritance is resolved by the unchanged copied
   `apps/web/web/core/templates.js`.
-- Unit seam evidence, red/green counts and the remaining real-browser gap are
-  recorded in [Web session and login/logout](web-session.md). No DOMParser,
-  XPath or OWL template-resolution claim is made from unit tests.
+- Unit seam evidence and red/green counts are recorded in
+  [Web session and login/logout](web-session.md#coordinator-browser-verification).
+  Separate coordinator Chrome checks verified real `getTemplate` resolution
+  for `web.ListCogMenu`, `web.ActionDialog`, `web.ActionDialog.header` and
+  `web.Dialog`, then contact list/form create, edit, reload/read and delete.
+  The same ledger records the coverage matrix, clean-context 1280/768px audit,
+  avatar 404s, fresh-login home User-menu observation and cleanup. These are
+  bounded fixture results, not full UI, modal-action or accessibility parity.
 
 ## Unknown
 - Record rules and multi-company filtering of menus and ORM reads.

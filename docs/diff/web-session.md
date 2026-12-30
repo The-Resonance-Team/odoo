@@ -150,11 +150,68 @@ coordinator failures stay intact as the reproduction evidence.
   boundary, ordering/idempotency, empty `t-inherit`, invalid mode and
   missing primary names. Red before the semantic fix: 3 pass / 4 fail / 7
   expect() calls. Green after: 7 pass / 0 fail / 17 expect() calls.
-- Evidence limit: Bun has no `DOMParser`, XPath or OWL runtime, so the unit
-  doubles prove classification only — they are unit-only evidence, not browser
-  XML parsing or inheritance proof. Real-browser `getTemplate` and contact
-  list/form rendering after this fix remain **unknown** and are for coordinator
-  verification. No contact, accounting or global UI parity is claimed.
+- Evidence limit: the unit doubles prove classification only, not browser XML
+  parsing or inheritance. The coordinator checked the real browser separately
+  below. No complete contact, accounting or global UI parity is claimed.
+
+#### Coordinator browser verification
+
+- Before integration, a fresh stored action `9` with list/form views `3`/`4`
+  reproduced the navbar-only result. The same `QA Contacts` assertion timed
+  out, and Chrome reported the missing `web.ActionDialog.header`. Live
+  `getTemplate` returned null for that name, `web.ActionDialog` and
+  `web.ListCogMenu`; `web.Dialog` existed.
+- After integration, the same action rendered the two stored partners. All
+  four names resolved through the unchanged real `getTemplate`, including its
+  DOMParser/XPath inheritance path. This verifies those templates, not every
+  modal-action workflow. Only the adapter, its tests and ledgers changed;
+  copied XML, copied client code, styling, backend and schema stayed unchanged.
+- Normal `browse` input created contact `4` (`Wave92 Browser QA Contact`),
+  saved its email, changed it to `wave92-updated@example.invalid`, reloaded
+  the form and read the saved value, then deleted the contact through the
+  confirmation dialog. Captured `web_save`, `web_read` and `web_unlink` calls
+  succeeded (HTTP 201, the existing status difference); `web_search_read`
+  returned to the original two partners and PostgreSQL confirmed contact `4`
+  was absent. The fixture's `name`/`email` XML fields match the rendered list
+  and form; no golden Odoo screenshot or full visual parity is claimed.
+
+Functional coverage (`http://127.0.0.1:8069`; evidence under
+`/tmp/opencode/wave92-`, not committed browser data):
+
+| Route/control | Before → after | URL path | Evidence | Width |
+| --- | --- | --- | --- | --- |
+| Contact list | Navbar only → two stored rows | `/odoo/action-9` → `/odoo/wave92-qa-contacts` | `browser-before.json`, `after-list.png`, `before-after-diff.png` | 1248 |
+| New/form/save | No contact → saved contact `4` | `/odoo/wave92-qa-contacts/new` → `/odoo/wave92-qa-contacts/4` | `contact-created.json`, `browser-create-network.json` | 1248 |
+| Edit/save/reload | Initial email → saved changed email | `/odoo/wave92-qa-contacts/4` | `contact-updated.json`, `contact-updated.png` | 1248 |
+| Delete/confirmation | Contact `4` → absent in list and database | `/odoo/wave92-qa-contacts/4` → `/odoo/wave92-qa-contacts` | `delete-dialog.png`, `browser-delete.json`, `browser-update-delete-network.json` | 1248 |
+| Search/empty | Two rows → zero matching data rows | `/odoo/wave92-qa-contacts` | `empty-list.json`, `empty-list.png` | 1248 |
+| Narrow list/menu | Desktop layout → narrow list; Home Menu exposes Apps | `/odoo/wave92-qa-contacts` | `isolated-1280.png`, `isolated-768.png`, DevTools menu snapshot | 1280/768 |
+| Login/logout | Signed out → session uid `1` → signed out | `/` | `auth-network.json`, `logout.json`; isolated logout used the menu | 1248/768 |
+| Error/asset state | Missing-template loop → no observed template/uncaught errors; avatar failures remain | `/odoo/wave92-qa-contacts` | `browser-console.json`, `isolated-audit.json` | 1248/1280/768 |
+
+- Separate clean-context DevTools evidence: a development-server trace measured
+  LCP 2184 ms and CLS 0.00, with no CPU/network throttling. INP was not measured;
+  this is not a production or field-performance claim. The snapshot Lighthouse
+  scores were accessibility 80, best practices 100, SEO 67 and agentic browsing
+  0. Its nine failed audits include ARIA roles/attributes, checkbox labels,
+  touch targets and missing/invalid metadata endpoints; they remain outside
+  this registration fix.
+- Known limits: both avatar image paths still return 404 and show broken navbar
+  images. After a fresh login on `/`, the User control did not open in this
+  run, before or after reload; the earlier contact-page logout and isolated
+  logout worked. Final session cleanup used the logout endpoint and confirmed
+  `authenticated: false`, `uid: null`. That separate home-menu observation is
+  not resolved here. Loading-state timing, other forms/actions and full
+  responsive/accessibility behavior remain unverified.
+- Cleanup removed only captured action `9` and views `3`/`4`, verified their
+  absence and contact `4`'s absence, revoked the QA sessions, stopped captures,
+  closed both owned test tabs and stopped the owned API/Vite processes. The
+  shared PostgreSQL service and unrelated listeners were left intact.
+- Integrated gates passed in order: `bun fmt`, root lint, typecheck (628
+  successful tasks, all cached), web tests (89/89), API tests (782/782),
+  workspace tests (628 successful tasks, 627 cached), dependency boundaries
+  (10,640 modules / 22,982 dependencies) and format check. The remote-cache
+  HTTP 402 was a warning, not a test failure; no remote-cache success is claimed.
 
 ## Field differences
 

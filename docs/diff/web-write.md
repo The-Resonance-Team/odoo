@@ -1404,4 +1404,14 @@ here. Both may be stale. No defaults, precomputation or new writes. Direct line
 writes and nested CREATE/UPDATE of these fields remain refused; lock and product
 guards are unchanged. `web.reads.sale-invoicing.spec.ts` covers repricing and
 product changes, write refusals and rollback of the header, lines and totals on
-late quantity validation failure. Independent PostgreSQL and HTTP verification pending.
+late quantity validation failure.
+
+[Independent Wave 103 verification](sale-order.md#independent-wave-103-verification-2026-12-31)
+passed 144 parent `web_save` cases on each transport. In 96 moves, productless
+lines took the new owner's company policy and product lines kept their product
+policy. Sixteen direct company changes also returned the expected policy.
+Eight invalid projections on new orders and eight late failures after moves
+rolled back. Eight additional sequence changes brought an invalid stored
+quantity into the expanded lines. Those saves also rolled back. The API refused
+96 nested writes (48 anonymous), 20 direct line mutations and four protected
+product changes. Snapshots of the affected data matched after each refusal.

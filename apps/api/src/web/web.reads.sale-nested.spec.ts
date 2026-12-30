@@ -177,11 +177,14 @@ describe('sale.order fields-only nested lines', () => {
         callModel(fixture().prisma, {
           model,
           method: 'web_search_read',
-          args: [[['id', '=', 99]], { order_line: { fields: flags, [key]: false } }],
+          args: [
+            [['id', '=', 99]],
+            { order_line: { fields: flags, [key]: key === 'order' ? 'id wrong' : false } },
+          ],
         }),
       ).rejects.toMatchObject({
         status: 400,
-        message: expect.stringContaining(`${key} is not yet served`),
+        message: expect.stringContaining(`order_line: ${key} `),
       });
     },
   );

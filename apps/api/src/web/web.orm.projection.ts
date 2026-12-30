@@ -72,7 +72,38 @@ function projectSpecification(
   return result;
 }
 
-/** Project only the selected parent records, retaining each relation's stored order. */
+type LineOrder = { field: 'id' | 'sequence'; descending: boolean };
+
+function lineOrder(order: unknown): LineOrder[] {
+  if (order === undefined || order === null || order === false || order === '') return [];
+  const message = 'sale.order.order_line: order requires id or sequence with optional ASC or DESC';
+  if (typeof order !== 'string') throw new BadRequestException(message);
+  return order.split(',').map((term) => {
+    const [field, direction = 'ASC', ...extra] = term.trim().split(/\s+/);
+    if (
+      (field !== 'id' && field !== 'sequence') ||
+      extra.length ||
+      !/^(asc|desc)$/i.test(direction)
+    ) {
+      throw new BadRequestException(message);
+    }
+    return { field, descending: direction.toUpperCase() === 'DESC' };
+  });
+}
+
+function compareLines(left: OrmRecord, right: OrmRecord, order: LineOrder[]): number {
+  for (const { field, descending } of order) {
+    const a = left[field];
+    const b = right[field];
+    if (a === b) continue;
+    // The line descriptor maps SQL NULL to false. PostgreSQL sorts it last in ASC.
+    const difference = a === false ? 1 : b === false ? -1 : Number(a) - Number(b);
+    return descending ? -difference : difference;
+  }
+  return 0; // Stable sort retains the parent's relation order for remaining ties.
+}
+
+/** Project only the selected parent records. */
 export async function projectRecords(
   prisma: PrismaService,
   descriptor: ModelDescriptor,
@@ -82,28 +113,38 @@ export async function projectRecords(
   const values = records.map((record) => projectSpecification(record, specification, descriptor));
   const config = specification.order_line;
   if (descriptor.model !== 'sale.order' || !config) return values;
-  for (const option of ['order', 'limit', 'context']) {
-    if (Object.hasOwn(config, option)) {
-      throw new BadRequestException(`sale.order.order_line: ${option} is not yet served`);
-    }
+  if (Object.hasOwn(config, 'context')) {
+    throw new BadRequestException('sale.order.order_line: context is not yet served');
   }
-  if (!Object.hasOwn(config, 'fields')) return values;
-  const nested = validateSpecification(config.fields);
-  const names = Object.keys(nested);
-  checkFields(names, saleOrderLineModel.fields, saleOrderLineModel.model);
+  const order = lineOrder(config.order);
+  const { limit } = config;
+  if (limit != null && (typeof limit !== 'number' || !Number.isSafeInteger(limit) || limit < 0)) {
+    throw new BadRequestException(
+      'sale.order.order_line: limit must be a nonnegative safe integer',
+    );
+  }
+  const nested = Object.hasOwn(config, 'fields') ? validateSpecification(config.fields) : undefined;
+  if (nested) checkFields(Object.keys(nested), saleOrderLineModel.fields, saleOrderLineModel.model);
+  if (!nested && !order.length) return values;
   const relations = values.map((value) => ({ value, lineIds: toIdList(value.order_line) }));
   const ids = [...new Set(relations.flatMap(({ lineIds }) => lineIds))];
   if (!ids.length) return values;
 
-  // Use the caller's client, including web_save's uncommitted changes. Recheck
-  // membership in case a line moved between the parent and line loads.
+  // One caller-scoped batch for membership and ordering, including uncommitted
+  // web_save changes. Only the selected prefix evaluates requested getters.
   const lines = await saleOrderLineModel.load(prisma, ids);
-  relations.forEach(({ value, lineIds }) => {
-    value.order_line = lineIds.flatMap((id) => {
+  for (const { value, lineIds } of relations) {
+    const owned = lineIds.flatMap((id) => {
       const line = lines.get(id);
-      if (!line || !Array.isArray(line.order_id) || line.order_id[0] !== value.id) return [];
-      return [projectSpecification(line, nested, saleOrderLineModel)];
+      return line && Array.isArray(line.order_id) && line.order_id[0] === value.id ? [line] : [];
     });
-  });
+    if (order.length) owned.sort((a, b) => compareLines(a, b, order));
+    value.order_line = owned.map((line, index) => {
+      if (!nested) return line.id;
+      return limit == null || index < limit
+        ? projectSpecification(line, nested, saleOrderLineModel)
+        : { id: line.id };
+    });
+  }
   return values;
 }

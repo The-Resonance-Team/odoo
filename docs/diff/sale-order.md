@@ -891,9 +891,63 @@ Evidence: `odoo-old/addons/sale/models/sale_order.py`,
 `odoo-old/addons/sale/tests/test_sale_order.py`, and the tests under
 `packages/addon-sale/tests/`.
 
+## Nested sales line ordering and expansion (Wave 99)
+
+**Served for `sale.order.order_line` only.** Odoo 20 at
+`67611077d3eee3553491e6e6a8afe5d538dbeb7b`, `addons/web/models/models.py:466-504`,
+orders related ids when `order` is truthy, restores each parent's list, and
+with `fields` reads the union of per-parent slices. The response keeps an
+`{id}` object at every unexpanded position. The rewrite uses the caller's
+client for one line descriptor load bounded to the selected parents' distinct
+related ids when sorting or expanding. It drops missing and moved lines before
+counting positions, including placeholders. This ownership recheck is local;
+concurrent live Odoo behavior is unknown. The limit controls projection, not
+how many line rows are fetched. Only requested getters in the prefix run.
+Parent paging and counts are independent. Without `fields`, ids stay numeric
+and a valid limit has no effect. Empty or id-only `fields` gives `{id}` throughout.
+
+- Omitted, null, false or empty-string `order` preserves relation order. Accept
+  comma-separated `id` and `sequence` terms with surrounding whitespace and
+  optional case-insensitive ASC (default) or DESC. Apply terms in order, then
+  preserve the original relation order for ties. No implicit id term is added.
+  `addons/sale/models/sale_order_line.py:21,50` declares `order_id, sequence, id`
+  and a default sequence of 10. `odoo/orm/models.py:4732-4782` validates SQL
+  terms and emits null directives only when specified. For ordinary terms,
+  PostgreSQL puts nulls last ascending and first descending. The nullable
+  `packages/pkg-db/prisma/models/sale/sale.prisma:186` sequence projects as
+  `false` for null, distinct from zero and negative values.
+- **Intentional restrictions (400 naming the option):** reject whitespace-only
+  strings, empty terms, unsupported fields, expressions, NULLS directives,
+  invalid directions and other order types, including zero and empty arrays or
+  objects that Python could ignore. Reject every explicit relation `context`,
+  including null and false. Odoo applies a supplied context mapping.
+- Omitted or null `limit` expands all. Accept nonnegative safe integers;
+  zero expands no detail but still checks the requested line field names.
+  Reject negative, fractional, unsafe, string (including empty), Boolean,
+  object and array limits even without `fields`. Odoo only slices with `fields`
+  and a non-None limit: negative endpoints count from the end, False and True
+  select zero and one, and an empty string is not a slice index.
+
+The pinned `addons/sale/views/sale_order_views.xml:541-549,644-649,700` embeds
+an order-line list with a sequence handle. Under `addons/web/static/src/`,
+`views/fields/field.js:306-317` defaults the nested limit to 40;
+`views/list/list_arch_parser.js:126-128,258-259,271-285` derives the handle
+order. `model/relational_model/utils.js:231-236,377-409` and
+`search/utils/order_by.js:12-33` serialize `sequence ASC, id ASC`. All four
+files matched the preserved client byte for byte. Other fields in that form
+remain unsupported.
+
+`web.reads.sale-options.spec.ts` and `web.reads.sale-nested.spec.ts` exercised
+`callModel` with persistence doubles: 55 passed and 11 failed on the previous
+refusal, then 66 passed. Coverage includes ordered ids, stale ownership, a
+bounded page batch, lazy flags, name search, unfolded groups and
+[transactional saves](web-write.md#nested-sales-save-responses-wave-98).
+Independent Wave 99 PostgreSQL and HTTP verification is pending. No live Odoo,
+full UI, general relation or access-control parity claim.
+
 ## Nested sales order line reads (Wave 98)
 
-**Served for fields only.** In `sale.order` structured reads, `order_line: {}`
+**Fields projection, extended in Wave 99.** In `sale.order` structured reads, `order_line: {}`
 keeps the id list. `order_line: {fields: {}}` and an id-only selection return
 `[{id: …}]`. Other selections add only requested `sale.order.line` fields,
 including either or both Wave 97 flags and the existing many2one id and
@@ -902,11 +956,9 @@ only the Wave 97 nested-id limitation.
 
 Pinned `addons/web/models/models.py:414-424,434-463,466-504` skips an empty
 relation configuration and uses the co-model's `web_read` when `fields` is
-present. **Intentional difference:** explicit relation `order`, `limit` or
-`context` returns 400, even with a false value. Odoo can sort, apply context
-and keep id-only placeholders outside a limit. The rewrite does none of these.
+present. Wave 99 supersedes the Wave 98 refusal of ordering and limits.
 `web.orm.projection.ts` batches only the selected page or recordset's relation
-ids through the existing line descriptor, preserves sequence/id order, and
+ids through the existing line descriptor, preserves default order unless overridden, and
 omits missing or moved lines if ownership changes between loads. This last
 race policy is local; live Odoo behavior is unverified. No recursive traversal,
 new write authority, or changes to other relations or models.
@@ -980,8 +1032,8 @@ The preserved client and pinned Odoo source agree on the subview defaults:
 `model/relational_model/utils.js:231-236,377-409` and
 `search/utils/order_by.js:12-33` build the specification. The sales list uses
 a sequence handle (`addons/sale/views/sale_order_views.xml:644-649,700`).
-A request with `limit: 40` or `order: "sequence ASC, id ASC"` therefore still
-receives 400 in Wave 98. Full form support needs additional fields and option
+A request with `limit: 40` or `order: "sequence ASC, id ASC"`
+received 400 in Wave 98. Wave 99 serves these options. Full form support needs additional fields and option
 semantics. No browser, live Odoo differential, isolation, full ACL/company,
 workflow or generic relation parity is established.
 

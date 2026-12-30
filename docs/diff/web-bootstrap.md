@@ -115,8 +115,11 @@ the action load of `ir.actions.actions`, and `/web/dataset/call_kw`. The copied 
   the object key.
 - `web_read`/`web_search_read` nested many2one specifications are served only for `id`
   and `display_name`; asking for other co-model fields is a 400 instead of a co-model
-  read. `sale.order.order_line` supports one2many `fields` and rejects explicit
-  `limit`, `order` and `context` with 400. Other one2many, many2many and
+  read. `sale.order.order_line` supports [ordered line expansion](sale-order.md#nested-sales-line-ordering-and-expansion-wave-99)
+  by id or sequence. A per-parent limit keeps trailing id objects with `fields`;
+  without `fields` all ids remain numeric. Invalid orders, invalid limits and
+  explicit relation context return 400. Independent Wave 99 runtime checks
+  are pending. Other one2many, many2many and
   properties fields have no general nested projection support.
 - `web_search_read` evaluates domains in memory over the model's loaded records, like
   the other search methods; it is not a database query.

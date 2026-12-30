@@ -1,34 +1,41 @@
 # Web write surface
 
 The webclient's write methods on the allow-listed models, served through
-`/web/dataset/call_kw` by `apps/api/src/web/web.writes.ts` (engine),
-`web.writes.values.ts` (value validation and conversion),
-`web.x2many.ts` (x2many command parser), `web.writes.relations.ts`
-(relation command execution), `web.writes.partner.ts` (the `res.partner`
-mapping, its relation descriptors and stored computes),
-`web.writes.product-template.ts` (the `product.template` mapping and UoM
-default), `web.writes.sale-order.ts` (the `sale.order` mapping and
-`order_line` relation descriptor), `web.writes.sale-order.totals.ts`
-(stored line/order total recomputation), `web.writes.purchase-order.ts`
-(the `purchase.order` mapping and `order_line` relation descriptor) and
-`web.writes.purchase-order.totals.ts` (stored purchase line/order total
-recomputation).
-(stored line/order total recomputation) and `web.writes.stock-picking.ts`
-(the `stock.picking` mapping, operation-type defaults and `move_line_ids`
-relation descriptor), `web.writes.stock-move-line.ts` (the `stock.move.line`
-command target and parent-derived defaults) and
-`web.models.stock-move-line.ts` (its minimal comodel read descriptor).
-recomputation) and `web.writes.project-task.ts` (the `project.task` mapping,
-`tag_ids` relation descriptor and stored stage/state defaults).
-command target and parent-derived defaults),
-`web.models.stock-move-line.ts` (its minimal comodel read descriptor),
+`/web/dataset/call_kw` by `apps/api/src/web/web.writes.ts` (public API),
+`web.writes.engine.ts` (transaction engine), `web.writes.values.ts` (value
+validation and conversion), `web.x2many.ts` (x2many command parser),
+`web.writes.relations.ts`, `web.writes.relations.one2many.ts` and
+`web.writes.relations.shared.ts` (relation command execution and hooks),
 `web.writes.policy.ts` (session write policy),
+`web.writes.partner.ts` (the `res.partner` mapping, its relation descriptors
+and stored computes),
+`web.writes.product-template.ts` (the `product.template` mapping and UoM
+default),
+`web.writes.sale-order.ts` (the `sale.order` mapping and `order_line`
+relation descriptor), `web.writes.sale-order.totals.ts` (stored line/order
+total recomputation),
+`web.writes.purchase-order.ts` (the `purchase.order` mapping and
+`order_line` relation descriptor), `web.writes.purchase-order.totals.ts`
+(stored purchase line/order total recomputation),
+`web.writes.stock-picking.ts` (the `stock.picking` mapping, operation-type
+defaults and `move_line_ids` relation descriptor),
+`web.writes.stock-move-line.ts` (the `stock.move.line` command target and
+parent-derived defaults) and `web.models.stock-move-line.ts` (its minimal
+comodel read descriptor),
+`web.writes.project-task.ts` (the `project.task` mapping, `tag_ids`
+relation descriptor and stored stage/state defaults),
 `web.writes.crm-lead.ts` (the `crm.lead` mapping, stored-data defaults and
 validation), `web.writes.crm-lead.stages.ts` (stored stage lookup) and
-`web.writes.crm-lead.states.ts` (create/write state computations).
+`web.writes.crm-lead.states.ts` (create/write state computations),
 `web.writes.account-move.ts` (the `account.move` mapping, journal-derived
-defaults and `line_ids` relation descriptor), `web.writes.account-move-line.ts`
-(the minimal `account.move.line` command target and parent-derived defaults),
+defaults and `line_ids` relation descriptor),
+`web.writes.account-move-line.ts` (the minimal `account.move.line` command
+target, parent-derived defaults and command amount intent),
+`web.writes.account-move.line-amounts.ts` (command debit/credit/balance
+intent), `web.writes.account-move.journal.ts` (journal-derived company and
+currency), `web.writes.account-move.guards.ts` (ADR 0016 write/unlink and
+old-parent command guards),
+`web.writes.account-move.related.ts` (stored related-field refresh),
 `web.writes.account-move.totals.ts` (stored line/header total recomputation)
 and the extended `web.models.account-move.ts` / `web.models.account-move-line.ts`
 read descriptors complete the journal-entry write surface.
@@ -44,17 +51,15 @@ One2many.write_batch), `odoo/addons/base/models/res_partner.py`,
 `addons/project/models/project_task.py`,
 `addons/project/models/project_tags.py`,
 `addons/project/models/project_task_type.py`,
-`addons/project/models/project_project.py` and `addons/web/models/models.py`
-(web_save, web_unlink, onchange); the pinned
-`addons/crm/models/crm_lead.py`, `addons/crm/models/crm_stage.py`,
-`addons/sales_team/models/crm_tag.py`, `addons/utm/models/utm_mixin.py`
-and `addons/web/models/models.py` (web_save, web_unlink, onchange); the pinned
+`addons/project/models/project_project.py`,
 `addons/stock/models/stock_picking.py`,
 `addons/stock/models/stock_picking_type.py`,
-`addons/stock/models/stock_move_line.py`
-and `addons/web/models/models.py` (web_save, web_unlink, onchange); the pinned
-`addons/account/models/account_move.py` and
-`addons/account/models/account_move_line.py`; the source is `odoo-old` at
+`addons/stock/models/stock_move_line.py`,
+`addons/crm/models/crm_lead.py`, `addons/crm/models/crm_stage.py`,
+`addons/sales_team/models/crm_tag.py`, `addons/utm/models/utm_mixin.py`,
+`addons/account/models/account_move.py`,
+`addons/account/models/account_move_line.py` and `addons/web/models/models.py`
+(web_save, web_unlink, onchange); the source is `odoo-old` at
 `67611077d3ee`. The read projection these methods return through is
 documented in [Web client bootstrap](web-bootstrap.md).
 
@@ -69,11 +74,9 @@ documented in [Web client bootstrap](web-bootstrap.md).
 | `web/models.py:309 web_unlink` | `web.writes.unlink` | Served; Odoo's per-record FK pinpointing is not ported |
 | `models.py:name_create` | `web.writes.nameCreate` | Served: creates `{name}` and returns `[id, display_name]` |
 | `models.py:copy` (minimal) | `web.writes.copy` | Served: duplicates writable scalar/many2one fields, optional defaults; no x2many/copy_data semantics |
-| `commands.py:Command` + `fields_relational.py:Many2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.category_id` and `project.task.tag_ids`: commands 0-6 applied in the parent write transaction |
-| `commands.py:Command` + `fields_relational.py:Many2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.category_id` and `crm.lead.tag_ids`: commands 0-6 applied in the parent write transaction |
-| `commands.py:Command` + `fields_relational.py:One2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.child_ids`, `sale.order.order_line` and `purchase.order.order_line`: commands 0-6 applied in the parent write transaction |
-| `commands.py:Command` + `fields_relational.py:One2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.child_ids`, `sale.order.order_line` and `stock.picking.move_line_ids`: commands 0-6 applied in the parent write transaction |
-| `commands.py:Command` + `fields_relational.py:One2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `account.move.line_ids`: commands 0-6 applied in the parent write transaction over `AccountMoveLine.moveId` (cascade) |
+| `commands.py:Command` + `fields_relational.py:Many2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.category_id`, `project.task.tag_ids` and `crm.lead.tag_ids`: commands 0-6 applied in the parent write transaction |
+| `commands.py:Command` + `fields_relational.py:One2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.child_ids`, `sale.order.order_line`, `purchase.order.order_line` and `stock.picking.move_line_ids`: commands 0-6 applied in the parent write transaction; affected parents include old parents of referenced rows |
+| `commands.py:Command` + `fields_relational.py:One2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `account.move.line_ids`: commands 0-6 applied in the parent write transaction over `AccountMoveLine.moveId` (cascade), with old-parent immutability guards and amount-intent resolution |
 | `sale_order.py:1457 create`, `:1501 write`, `:1477 copy_data`, `:1487 _unlink_except_draft_or_cancel` | `web.writes.ts` + `web.writes.sale-order.ts` | Served through the generic engine (header values and `order_line` commands); sequence generation, confirmed-order pricelist guard, line duplication on copy and the draft/cancel unlink guard are not ported |
 | `purchase_order.py:424 create`, `:499 write`, `:470 copy`, `:472 _unlink_if_cancelled` | `web.writes.ts` + `web.writes.purchase-order.ts` | Served through the generic engine (header values and `order_line` commands); sequence generation, approval checks, line date-planning recomputation on copy and the cancel-before-unlink guard are not ported |
 | `web/models.py:192 web_save` | `web.writes.webSave` | Served: creates when ids is empty, writes otherwise, then projects `web_read(specification)` in the same transaction |
@@ -83,29 +86,21 @@ documented in [Web client bootstrap](web-bootstrap.md).
 | `web/models.py:234 web_save_offline` | - | Not served: 400 |
 | `stock_picking.py:674 create`, `:703 write`, `:754 unlink` | `web.writes.ts` + `web.writes.stock-picking.ts` | Served through the generic engine (header values and `move_line_ids` commands); operation-type sequence names, `_autoconfirm_picking`, move creation/sync, done/cancel guards and workflow buttons are not ported |
 | `crm_lead.py:728 create`, `:760 write`, `:971 unlink`, `:954 copy_data`, `:562 _compute_won_status`, `:257 _check_won_validity` | `web.writes.ts` + `web.writes.crm-lead.ts` | Served through the generic engine (mapped header fields and `tag_ids` commands); stored-data defaults, won-stage forcing, probability CHECK and `won_status` recomputation are ported; see [CRM lead web write](crm-lead-web.md) for scored probability, conversion, partner computes, mail/activity and ACL limits |
-| `account_move.py:194 line_ids`, `:1154 _compute_currency_id`, `:1210 _compute_amount`, `:4005 create`, `:4024 write`, `:4229 unlink`, `:3893 copy_data` | `web.writes.ts` + `web.writes.account-move.ts` + `web.writes.account-move.totals.ts` | Served through the generic engine (header values and `line_ids` commands 0-6, journal-derived defaults, stored line/header totals); posting/state transitions, sequence generation, tax repartition, fiscal positions, cash rounding, payment-term sync and line duplication on copy are not ported |
+| `account_move.py:194 line_ids`, `:1154 _compute_currency_id`, `:1210 _compute_amount`, `:4005 create`, `:4024 write`, `:4229 unlink`, `:3893 copy_data` | `web.writes.ts` + `web.writes.account-move.ts` + `web.writes.account-move.totals.ts` | Served through the generic engine (header values and `line_ids` commands 0-6, journal-derived defaults, stored related-field refresh and line/header totals); posting/state transitions, sequence generation, tax repartition, fiscal positions, cash rounding, payment-term sync and line duplication on copy are not ported |
 
 The remaining entries (`web_resequence`) stay 400; `action_archive`,
 `action_unarchive`, `copy` and `toggle_active` are served on writable models
 by `web.orm.dispatch.ts`. A write method on a model without a write surface
 is a 400 naming the model read-only; the served methods on `res.partner`,
-`product.template`, `sale.order` and `purchase.order` are create, write,
-unlink, web_unlink, name_create, web_save, copy, action_archive,
-action_unarchive and toggle_active.
+`product.template`, `sale.order`, `purchase.order`, `stock.picking`,
+`crm.lead`, `project.task` and `account.move` are create, write, unlink,
+web_unlink, name_create, web_save, copy, action_archive, action_unarchive and
+toggle_active.
 `action_archive`/`action_unarchive`/`toggle_active` on `sale.order` and
 `purchase.order` fail with a 400 naming the missing `active` field, matching
 Odoo 20's assertion `No 'active' field on model <model>`
 (`odoo/orm/models.py:5282-5297`); neither model has an `active` column in the
 Prisma schema.
-`product.template`, `sale.order`, `stock.picking` and `crm.lead` are
-create, write, unlink, web_unlink, name_create, web_save, copy,
-action_archive, action_unarchive and toggle_active.
-`action_archive`/`action_unarchive`/`toggle_active` on `sale.order` fail with a
-400 naming the missing `active` field, matching Odoo 20's assertion
-`No 'active' field on model sale.order` (`odoo/orm/models.py:5282-5297`);
-`sale.order` has no `active` column in the Prisma schema.
-The served methods on `project.task` are create, write, unlink, web_unlink,
-name_create, web_save, copy, action_archive, action_unarchive and toggle_active.
 
 ## Partner mapping
 
@@ -362,16 +357,19 @@ using the pure ports of `@odoo/addon-crm`; the documented limits are in
 (`account_move.py:131, 151, 169, 538`); create requires `date`, `move_type`
 and `journal_id` from the client, and derives `currency_id` and `company_id`
 from the stored `AccountJournal` row only (`_compute_currency_id`
-`:1154-1164`, `_compute_company_id` `:934-943`). When the journal row or its
-currency is absent, create returns 400 naming the missing reference instead of
-inventing an id; `default_get` tolerates missing references. Static defaults
-satisfy the other NOT NULL columns: `state: 'draft'` (`:138-148`),
-`auto_post: 'no'` (`:296-307`) and `review_state: 'no_review'` (`:319-325`);
-`auto_post` and `review_state` are not exposed as writable fields. `state` is
-readonly (`account_move.py:142`) and any explicit `state` write or create
-returns 400. Odoo 20 `account.move` has no `active` field, so
-`action_archive`, `action_unarchive` and `toggle_active` fail with 400 naming
-the missing field (`odoo/orm/models.py:5282-5297`).
+`:1154-1164`, `_compute_company_id` `:934-943`). A journal change on write
+uses the same derivation. Explicit `company_id` or `currency_id` that
+disagrees with the journal-derived value returns 400 rather than storing
+contradictory values; when the journal row or its currency is absent, create
+and write return 400 naming the missing reference instead of inventing an id.
+`default_get` tolerates missing references. Static defaults satisfy the other
+NOT NULL columns: `state: 'draft'` (`:138-148`), `auto_post: 'no'`
+(`:296-307`) and `review_state: 'no_review'` (`:319-325`); `auto_post` and
+`review_state` are not exposed as writable fields. `state` is readonly
+(`account_move.py:142`) and any explicit `state` write or create returns 400.
+Odoo 20 `account.move` has no `active` field, so `action_archive`,
+`action_unarchive` and `toggle_active` fail with 400 naming the missing field
+(`odoo/orm/models.py:5282-5297`).
 
 `line_ids = fields.One2many('account.move.line', 'move_id', ..., copy=True)`
 (`account_move.py:194`) is served by `ModelWrites.one2many.line_ids` over
@@ -380,24 +378,45 @@ the missing field (`odoo/orm/models.py:5282-5297`).
 0-6 run sequentially in the parent create/write transaction, and CLEAR(5),
 UNLINK(3) and SET(6) delete comodel rows via `onDeleteCascade: true`. The
 read surface in `web.models.account-move.ts` projects `line_ids` as a sorted
-list of numeric line ids.
+list of numeric line ids. The relation engine records the old inverse-FK
+parent of every referenced comodel row before each command and passes the
+union of written and old parent ids to `afterCommands`, so both sides of a
+link/set/unlink/delete/update reparenting refresh their stored totals.
 
 `account.move.line` has no direct generic write surface: it is the minimal
 comodel command target `accountMoveLineTarget` in
 `web.writes.account-move-line.ts`, sharing its `FieldMap` with the read
 descriptor in `web.models.account-move-line.ts`. CREATE(0)/UPDATE(1) validate
-`name`, `date`, `date_maturity`, `sequence`, `display_type`, `debit`, `credit`,
-`balance`, `amount_currency`, `account_id` and `partner_id` against Odoo field
-metadata, reject non-finite amounts and invalid `YYYY-MM-DD` dates, and refuse
-to clear the NOT NULL `currencyId` and `displayType` columns. Ambiguous amount
-combinations (both `debit` and `credit` nonzero, or `balance` disagreeing with
-`debit - credit`) return 400. CREATE(0) derives the stored parent-related
-fields (`currencyId`, `date`, `journalId`, `companyId`, `companyCurrencyId`,
-`moveName`, `parentState`, `invoiceDate`, `ref`) from the parent `AccountMove`
-row (`account_move_line.py:48-98, 643-651`) inside the transaction, returning
-400 if the parent move or its currency is missing. `move_id`,
-`currency_id`, `display_type`, related parent fields and computed residual
-fields cannot be written by command values.
+`name`, `date`, `ref`, `date_maturity`, `sequence`, `display_type`,
+`debit`, `credit`, `balance`, `amount_currency`, `account_id` and
+`partner_id` against Odoo field metadata, reject non-finite amounts and
+invalid `YYYY-MM-DD` dates, and refuse to clear the NOT NULL `currencyId`
+and `displayType` columns. Ambiguous amount combinations (both `debit` and
+`credit` nonzero, or `balance` disagreeing with `debit - credit`), negative
+`debit`/`credit` (storno is not served), and nonzero amounts on note/section
+lines return 400. `resolveLineCommandAmounts`
+(`web.writes.account-move.line-amounts.ts`) records the command's amount
+intent using `_inverse_debit`/`_inverse_credit`
+(`account_move_line.py:1800-1814`): an explicit `balance` or nonzero
+`debit`/`credit` clears the opposite side and writes canonical
+`debit`/`credit`/`balance`, while `debit: 0` or `credit: 0` preserves the
+other stored side. Later stored-compute sync never overwrites that intent with
+a previous nonzero balance. CREATE(0) derives the stored parent-related
+fields (`currencyId`, `date`, `journalId`, `companyId`,
+`companyCurrencyId`, `moveName`, `parentState`, `invoiceDate`, `ref`) from
+the parent `AccountMove` row (`account_move_line.py:48-98, 643-651`) inside
+the transaction, returning 400 if the parent move or its currency is missing.
+`move_id`, `currency_id`, `display_type`, related readonly parent fields and
+computed residual fields cannot be written by command values.
+
+`refreshAccountMoveLineRelated`
+(`web.writes.account-move.related.ts`) refreshes those stored related columns
+on existing lines after header edits and after reparenting, using the stored
+parent move and its company currency; a missing parent move or a parent
+without `currency_id` fails closed with 400 and rolls back. Explicit command
+`date`/`ref` overrides win only when the header does not set the same field
+in the same call; setting both is an unsupported combination rejected with
+400. Header `name` propagates to `move_name`.
 
 `syncAccountMoveAmounts` (`web.writes.account-move.totals.ts`) runs in the same
 transaction after header create/write and after every `line_ids` command list:
@@ -419,20 +438,32 @@ transaction after header create/write and after every `line_ids` command list:
   to zero for non-invoice entries. Draft/cancel invoice residuals keep their
   stored value.
 
+ADR 0016 immutability is enforced by `web.writes.account-move.guards.ts`
+through the public `checkMoveEdit` policy of `@odoo/addon-account`
+(`packages/addon-account/lib/posting-state.ts`): any non-empty `write` or
+`web_save` on a posted or cancelled move returns 400
+(`posted_move_immutable` / `cancelled_move_immutable`), as do `unlink` and
+`web_unlink`; an empty write stays a no-op. Every `line_ids` command checks
+the OLD parent state of the referenced lines, so UPDATE(1), DELETE(2),
+UNLINK(3), LINK(4) and SET(6) cannot mutate, delete or reparent a line whose
+old move is posted or cancelled even when the requested new parent is a draft.
+Missing moves or lines fail closed with 400.
+
 Exact limits: no tax repartition, `tax_totals`, fiscal position, cash rounding,
 `rounding` line classification (a `rounding` line with a repartition is
 treated as untaxed here), currency rate / `amount_currency` recomputation,
 payment-term line synchronization, reconciliation, sequence generation,
-`amount_*_signed` companion columns, posted-move immutability or state
-transitions. `copy` duplicates writable scalar/many2one header fields and
-recomputes zero totals; it does not duplicate `line_ids` like Odoo's
-`copy_data` (`:3893-3910`), and `name_create` fails 400 on the required
-header fields. `onchange` stays the generic safe echo
-(`{ value, warning: false }`), not Odoo's account.move onchange handlers.
+`amount_*_signed` companion columns, storno accounting, or state transitions.
+`copy` duplicates writable scalar/many2one header fields and recomputes zero
+totals; it does not duplicate `line_ids` like Odoo's `copy_data`
+(`:3893-3910`), and `name_create` fails 400 on the required header fields.
+`onchange` stays the generic safe echo (`{ value, warning: false }`), not
+Odoo's account.move onchange handlers.
 The frontend `WRITABLE_MODELS` list in `apps/web/src/core/network/routes.ts`
 is unchanged, so account.move write calls stay on the legacy transport until
 the webclient route is migrated; the API serves them through
 `/web/dataset/call_kw`.
+
 ## Verified against Odoo 20
 - Values are validated before any SQL: an unknown field, a field that is not
   writable, a wrong scalar type (char/text string, boolean boolean, integer
@@ -611,6 +642,22 @@ the webclient route is migrated; the API serves them through
   read only stored `ProjectTaskTypeLink`, `ProjectProject.companyId` and
   `ProjectTaskType.fold` rows; no stage id or state transition is invented.
 - `crm.lead` create/write validate `0 <= probability <= 100` (`crm_lead.py:249-252`), enforce the won-stage constraint (`:257-262`), force `active: true` and `probability: 100` on a won-stage write (`:760-784`), stamp/clear `date_open`, `date_last_stage_update` and `date_closed` from stored rows and explicit values (`:345-355, 729-737, 776-811`), and maintain `won_status` (`:562-570`) in the write transaction. `default_get` returns session-derived `user_id`/`type` and stored static defaults, with `stage_id: false`. `tag_ids` accepts commands 0-6 with translated `crm.tag.name` values; validation precedes SQL and failures roll back the parent record. See [CRM lead web write](crm-lead-web.md).
+- `account.move` create/write accept header values with `line_ids` commands 0-6
+  in one interactive transaction; validation, `checkMoveEdit` guards and
+  related-id checks precede SQL and failures roll back the header and earlier
+  commands. CREATE(0) derives parent-related line columns from the stored
+  `AccountMove` (`account_move_line.py:48-98, 643-651`) and header writes or
+  reparenting refresh them on existing lines. `resolveLineCommandAmounts`
+  preserves CREATE(0)/UPDATE(1) debit/credit/balance intent
+  (`account_move_line.py:841-860, 1800-1814`) instead of inferring it from a
+  previously stored nonzero balance. Affected parents include old parents of
+  referenced lines, so totals refresh on both sides of reparenting. Posted and
+  cancelled moves are immutable under the public `checkMoveEdit` policy
+  (`checkMoveEdit` in `@odoo/addon-account`, ADR 0016) for `write`,
+  `web_save`, `unlink`, `web_unlink` and foreign `line_ids` commands.
+  Evidence: `web.writes.account-move.hardening*.spec.ts`,
+  `web.writes.relations.parents.spec.ts` and the `web.writes.account-move*.spec.ts`
+  suites (transactional fake delegates, not real PostgreSQL semantics).
 
 ## Intentional differences (rewrite)
 - `crm.lead` intentionally omits automated probability scoring, lead/opportunity conversion, partner/address/email/phone computes, mail/activity side effects, website cleaning, `copy_data` specifics and detailed sales-team ACLs; see [CRM lead web write](crm-lead-web.md).
@@ -760,8 +807,6 @@ the webclient route is migrated; the API serves them through
   (`state: false`) rather than the current time or `'draft'`, because those
   create defaults are unmapped columns. `onchange` is the generic safe echo
   rather than Odoo's partner/company/fiscal-position handlers.
-  are rejected with 400. `name_create` on `sale.order` fails with 400 because
-  the required `date_order`, partner and company fields are absent.
 - `stock.picking` writes do not create or synchronise `stock.move` rows
   (`stock_picking.py:703-751`, `stock_move_line.py:349-435`), reserve quants or
   update `_compute_state`, `_compute_scheduled_date`, `_compute_date_deadline`,
@@ -826,10 +871,27 @@ the webclient route is migrated; the API serves them through
   `AccountJournal` row; it does not consult session `company`, today's date,
   default journal search (`_search_default_journal`, `account_move.py:960-985`)
   or move-type journal domains. `state` writes and archive/toggle_active fail
-  400, and no sequence, posting or review effects are produced.
+  400, and no sequence, posting or review effects are produced. A journal change
+  on write derives company/currency the same way and rejects an explicit
+  company_id/currency_id that disagrees with the journal (400, rollback).
 - `account.move.line_ids` command values validate only the minimal stored
   comodel fields; line `date` and `ref` overrides do not propagate an inverse
   write to the parent move, and `line_ids` is not duplicated on `copy`.
+  Explicit `date`/`ref` overrides win over parent refresh when the header does
+  not set the same field in the same call; both together are rejected with 400.
+  Negative `debit`/`credit` (Odoo storno), nonzero amounts on note/section
+  lines, ambiguous simultaneous amounts, missing parent moves and parents
+  without `currency_id` return 400 and roll back.
+- `account.move` posted/cancelled immutability is intentionally stricter than
+  Odoo's `write` (which allows non-accounting field edits on a posted move):
+  the rewrite reuses `checkMoveEdit` from `@odoo/addon-account` to reject all
+  non-empty generic writes, `web_save`, `unlink`, `web_unlink` and relation
+  commands touching lines whose old parent is posted/cancelled (ADR 0016). An
+  empty write stays a no-op.
+- Line `amount_currency` is never converted or recomputed from a currency rate;
+  header totals use the stored `amount_currency` values as-is, so a line edit
+  that does not also update `amount_currency` leaves the header total based on
+  the old stored `amount_currency`.
 
 ## Gaps
 - onchange beyond the five `res.partner` handlers: no computed/default fields
@@ -837,9 +899,9 @@ the webclient route is migrated; the API serves them through
   recomputation (`child_ids`, `category_id`, `tag_ids`), no required/domain/warning
   changes, and no onchange handlers on other models.
 - x2many commands beyond `res.partner.category_id`,
-  `project.task.tag_ids`, `res.partner.child_ids`, `sale.order.order_line` and
-  `purchase.order.order_line`: other one2many and many2many fields without a
-  `stock.picking.move_line_ids`: other one2many and many2many fields without a
+  `project.task.tag_ids`, `res.partner.child_ids`, `sale.order.order_line`,
+  `purchase.order.order_line`, `stock.picking.move_line_ids` and
+  `account.move.line_ids`: other one2many and many2many fields without a
   `ModelWrites.one2many`/`ModelWrites.many2many` descriptor reject non-empty
   command lists with 400; empty lists are no-ops. Odoo also accepts bare id
   lists, recordsets and `false`/`null` as shorthand for SET/CLEAR, while this
@@ -874,10 +936,12 @@ the webclient route is migrated; the API serves them through
   `stock.picking` fails with 400 because `picking_type_id` is absent.
 
 ## Unknown
-- Exact parity of the `account.move` stored-total recomputation against a
-  running Odoo 20 instance for tax repartition lines, cash rounding, fiscal
-  positions, foreign-currency rates and payment-term synchronization; these
-  effects are out of scope and unverified here.
+- Exact parity of the `account.move` stored-total, related-field and
+  amount-intent recomputation against a running Odoo 20 instance for tax
+  repartition lines, cash rounding, fiscal positions, foreign-currency rates
+  and payment-term synchronization; these effects are out of scope and
+  unverified here. Regression specs use transactional fake Prisma delegates and
+  are not evidence of real PostgreSQL constraint, cascade or isolation behavior.
 - How Odoo serializes a create recordset over RPC in every client path; the
   rewrite returns the new id, the shape the copied webclient's
   `orm.create` consumes.

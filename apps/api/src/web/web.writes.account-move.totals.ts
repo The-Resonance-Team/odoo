@@ -145,6 +145,15 @@ export async function syncAccountMoveAmounts(
     where: { id: { in: [...moveIds] } },
     select: computeSelect,
   });
+  const lineUpdates: {
+    readonly where: { readonly id: bigint };
+    readonly data: Record<string, unknown>;
+  }[] = [];
+  const moveUpdates: {
+    readonly where: { readonly id: bigint };
+    readonly data: Record<string, unknown>;
+  }[] = [];
+
   for (const move of moves) {
     const sign = move.moveType === 'entry' || OUTBOUND_TYPES.has(move.moveType) ? 1 : -1;
     const isInvoice = INVOICE_TYPES.has(move.moveType);
@@ -160,8 +169,7 @@ export async function syncAccountMoveAmounts(
         amounts.debit !== num(line.debit) ||
         amounts.credit !== num(line.credit)
       ) {
-        // eslint-disable-next-line no-await-in-loop -- one line at a time in command order
-        await lineClient.update({
+        lineUpdates.push({
           where: { id: line.id },
           data: {
             balance: amounts.balance,
@@ -186,17 +194,31 @@ export async function syncAccountMoveAmounts(
       }
     }
 
+    const amount = (value: number) => (value === 0 ? 0 : value);
     const data: Record<string, unknown> = {
-      amountUntaxed: sign * totalUntaxedCurrency,
-      amountTax: sign * totalTaxCurrency,
-      amountTotal: sign * totalCurrency,
+      amountUntaxed: amount(sign * totalUntaxedCurrency),
+      amountTax: amount(sign * totalTaxCurrency),
+      amountTotal: amount(sign * totalCurrency),
     };
     if (isInvoice && move.state === 'posted') {
-      data.amountResidual = -sign * totalResidualCurrency;
+      data.amountResidual = amount(-sign * totalResidualCurrency);
     } else if (!isInvoice) {
       data.amountResidual = 0;
     }
-    // eslint-disable-next-line no-await-in-loop -- one move at a time
-    await moveClient.update({ where: { id: move.id }, data });
+    moveUpdates.push({ where: { id: move.id }, data });
   }
+  await lineUpdates.reduce(
+    (step, update) =>
+      step.then(async () => {
+        await lineClient.update(update);
+      }),
+    Promise.resolve<void>(undefined),
+  );
+  await moveUpdates.reduce(
+    (step, update) =>
+      step.then(async () => {
+        await moveClient.update(update);
+      }),
+    Promise.resolve<void>(undefined),
+  );
 }

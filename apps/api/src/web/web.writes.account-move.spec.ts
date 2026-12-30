@@ -67,9 +67,9 @@ describe('account.move line_ids projection and account.move.line command fields'
 describe('account.move line_ids commands 0-6', () => {
   test('create derives journal defaults, applies line commands 0-4 and recomputes entry totals', async () => {
     const { prisma, state } = writePrisma({
-      accountMove: [],
+      accountMove: [moveRow({ id: 10n })],
       accountMoveLine: [
-        lineRow(11n, 100n, { balance: 40, debit: 40, amountCurrency: 40 }),
+        lineRow(11n, 10n, { balance: 40, debit: 40, amountCurrency: 40 }),
         lineRow(12n, null, { balance: 7, debit: 7, amountCurrency: 7 }),
         lineRow(13n, 10n, { balance: 3, debit: 3, amountCurrency: 3 }),
         lineRow(14n, null, { balance: -5, credit: 5, amountCurrency: -5 }),
@@ -98,7 +98,7 @@ describe('account.move line_ids commands 0-6', () => {
         sessionUser,
       ),
     ).toBe(100);
-    expect(state.accountMove[0]).toMatchObject({
+    expect(state.accountMove.find((move) => move.id === 100n)).toMatchObject({
       id: 100n,
       state: 'draft',
       autoPost: 'no',
@@ -117,7 +117,7 @@ describe('account.move line_ids commands 0-6', () => {
     });
     // UNLINK(3) deletes line 13 because AccountMoveLine.moveId is onDelete: Cascade.
     expect(state.accountMoveLine.map((line) => [line.id, line.moveId])).toEqual([
-      [11n, 100n],
+      [11n, 10n],
       [14n, 100n],
       [101n, 100n],
     ]);
@@ -128,7 +128,7 @@ describe('account.move line_ids commands 0-6', () => {
       companyId: 1n,
       companyCurrencyId: 2n,
       currencyId: 2n,
-      moveName: null,
+      ref: 'JV-001',
       parentState: 'draft',
       displayType: 'product',
       sequence: 100,
@@ -147,7 +147,7 @@ describe('account.move line_ids commands 0-6', () => {
 
   test('write applies CLEAR(5) and SET(6) with cascade deletion and recomputes totals', async () => {
     const { prisma, state } = writePrisma({
-      accountMove: [moveRow({ moveType: 'entry', state: 'posted' })],
+      accountMove: [moveRow({ moveType: 'entry' })],
       accountMoveLine: [
         lineRow(11n, 10n, { debit: 20, balance: 20, amountCurrency: 20 }),
         lineRow(12n, 10n, { debit: 30, balance: 30, amountCurrency: 30 }),

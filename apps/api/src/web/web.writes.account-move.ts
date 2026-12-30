@@ -4,11 +4,20 @@ import {
   accountMoveLineCreateDefaults,
   accountMoveLineTarget,
 } from './web.writes.account-move-line';
+import { resolveLineCommandAmounts } from './web.writes.account-move.line-amounts';
+import {
+  assertAccountMoveEditable,
+  assertAccountMoveUnlinkable,
+  guardAccountMoveLineCommand,
+} from './web.writes.account-move.guards';
+import { journalDerivedValues } from './web.writes.account-move.journal';
+import { refreshAccountMoveLineRelated } from './web.writes.account-move.related';
 import { syncAccountMoveAmounts } from './web.writes.account-move.totals';
+import { isNoOpX2ManyCommands, parseX2ManyCommands } from './web.x2many';
 
 import type { FieldMap } from './web.fields';
 import type { ModelWrites, WriteClient } from './web.writes';
-import type { One2ManyWrites } from './web.writes.relations';
+import type { One2ManyWrites, RelationCommandOverrides } from './web.writes.relations';
 
 /**
  * Odoo 20 account.move field metadata (addons/account/models/account_move.py)
@@ -140,95 +149,61 @@ function validateAccountMoveValues(values: Record<string, unknown>): void {
   }
 }
 
-interface JournalRow {
-  readonly id: bigint;
-  readonly companyId: bigint;
-  readonly currencyId: bigint | null;
-  readonly company: { readonly currencyId: bigint | null } | null;
-}
-
-interface JournalDelegate {
-  findUnique(args: {
-    readonly where: { readonly id: bigint };
-    readonly select: Record<string, unknown>;
-  }): Promise<JournalRow | null>;
-}
-
-function idOf(value: unknown): bigint | null {
-  if (typeof value === 'number' && Number.isSafeInteger(value) && value > 0) return BigInt(value);
-  if (
-    Array.isArray(value) &&
-    typeof value[0] === 'number' &&
-    Number.isSafeInteger(value[0]) &&
-    value[0] > 0
-  ) {
-    return BigInt(value[0]);
+/** Header and line command overrides of the same related field cannot both win. */
+function assertNoHeaderLineConflicts(values: Record<string, unknown>): void {
+  if (!('line_ids' in values)) return;
+  const commands = parseX2ManyCommands(values.line_ids, 'account.move.line_ids');
+  if (isNoOpX2ManyCommands(commands)) return;
+  for (const field of ['date', 'ref'] as const) {
+    if (!(field in values)) continue;
+    const conflicts = commands.some(
+      (command) =>
+        (command.type === 'create' || command.type === 'update') && field in command.values,
+    );
+    if (conflicts) {
+      throw new BadRequestException(
+        `account.move: header ${field} conflicts with a line_ids command setting ${field}`,
+      );
+    }
   }
-  return null;
 }
 
-/**
- * Derives company_id and currency_id from the stored account.journal row only
- * (account_move.py:934-943 _compute_company_id, :1154-1164
- * _compute_currency_id: journal currency or journal company currency).
- * Never invents an id: create fails 400 when the journal or the currency is
- * absent, and default_get tolerates missing references.
- */
-export async function accountMoveDefaultValues(
+/** Refreshes stored related columns and totals after header or line changes. */
+async function syncAccountMoveState(
   tx: WriteClient,
+  moveIds: readonly bigint[],
+  overrides?: RelationCommandOverrides,
+): Promise<void> {
+  await refreshAccountMoveLineRelated(tx, moveIds, overrides);
+  await syncAccountMoveAmounts(tx, moveIds);
+}
+
+async function beforeAccountMoveWrite(
+  tx: WriteClient,
+  ids: readonly bigint[],
   values: Record<string, unknown>,
-  mode: 'create' | 'default_get',
 ): Promise<Record<string, unknown>> {
-  const journalId = idOf(values.journal_id);
-  if (journalId === null) return {};
-  const delegate = tx.accountJournal;
-  if (delegate === undefined || delegate === null) {
-    throw new Error('Prisma delegate accountJournal is missing');
-  }
-  const journal = await (delegate as JournalDelegate).findUnique({
-    where: { id: journalId },
-    select: {
-      id: true,
-      companyId: true,
-      currencyId: true,
-      company: { select: { currencyId: true } },
-    },
-  });
-  if (journal === null) {
-    if (mode === 'create') {
-      throw new BadRequestException(
-        `account.move.journal_id: journal ${journalId} is not present in this database`,
-      );
-    }
-    return {};
-  }
-  const derived: Record<string, unknown> = {};
-  if (values.company_id === undefined) derived.companyId = journal.companyId;
-  if (values.currency_id === undefined) {
-    const currencyId = journal.currencyId ?? journal.company?.currencyId ?? null;
-    if (currencyId === null && mode === 'create') {
-      throw new BadRequestException(
-        `account.move.currency_id: journal ${journalId} has no journal or company currency`,
-      );
-    }
-    if (currencyId !== null) derived.currencyId = currencyId;
-  }
-  return derived;
+  await assertAccountMoveEditable(tx, ids, Object.keys(values));
+  assertNoHeaderLineConflicts(values);
+  return 'journal_id' in values ? await journalDerivedValues(tx, values, 'write') : {};
 }
 
 /**
  * account.move (account/models/account_move.py) writes: header columns and the
  * line_ids one2many relation over AccountMoveLine.moveId (NOT NULL,
- * ondelete='cascade'), plus stored line/header amount recomputation.
+ * ondelete='cascade'), stored related-field refresh, amount intent and totals.
+ * Posted/cancelled moves are immutable under ADR 0016.
  */
 export const accountMoveWrites: ModelWrites = {
   prismaModel: 'accountMove',
   columns: accountMoveColumns,
   many2one: accountMoveMany2one,
   defaults: accountMoveDefaults,
-  defaultValues: accountMoveDefaultValues,
+  defaultValues: (tx, values, mode) => journalDerivedValues(tx, values, mode),
   derivedRequiredFields: true,
   validateValues: validateAccountMoveValues,
+  beforeWrite: beforeAccountMoveWrite,
+  beforeUnlink: assertAccountMoveUnlinkable,
   one2many: {
     line_ids: {
       comodel: 'accountMoveLine',
@@ -236,9 +211,11 @@ export const accountMoveWrites: ModelWrites = {
       target: accountMoveLineTarget,
       onDeleteCascade: true,
       createDefaults: accountMoveLineCreateDefaults,
-      afterCommands: syncAccountMoveAmounts,
+      guardCommand: guardAccountMoveLineCommand,
+      resolveCommandData: resolveLineCommandAmounts,
+      afterCommands: syncAccountMoveState,
     } satisfies One2ManyWrites,
   },
-  afterCreate: (tx, id) => syncAccountMoveAmounts(tx, [id]),
-  afterWrite: syncAccountMoveAmounts,
+  afterCreate: (tx, id) => syncAccountMoveState(tx, [id]),
+  afterWrite: (tx, ids) => syncAccountMoveState(tx, ids),
 };

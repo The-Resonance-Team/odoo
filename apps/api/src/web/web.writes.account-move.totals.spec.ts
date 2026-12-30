@@ -1,12 +1,15 @@
 import { describe, expect, test } from 'bun:test';
 
 import { callModel } from './web.orm';
+import { syncAccountMoveAmounts } from './web.writes.account-move.totals';
+
+import type { WriteClient } from './web.writes';
 import { lineRow, moveRow, sessionUser, writePrisma } from './web.account-move.spec-support';
 
 describe('account.move stored totals recomputation', () => {
-  test('invoice totals follow display types and direction sign; posted residual uses payment terms', async () => {
+  test('draft invoice totals follow display types and direction sign', async () => {
     const { prisma, state } = writePrisma({
-      accountMove: [moveRow({ moveType: 'out_invoice', state: 'posted' })],
+      accountMove: [moveRow({ moveType: 'out_invoice' })],
       accountMoveLine: [
         lineRow(11n, 10n, {
           displayType: 'product',
@@ -42,18 +45,59 @@ describe('account.move stored totals recomputation', () => {
         sessionUser,
       ),
     ).toBe(true);
-    // out_invoice has direction_sign -1; payment_term amount_residual_currency 40 -> 40.
+    // out_invoice has direction_sign -1; draft residual keeps its stored value.
     expect(state.accountMove[0]).toMatchObject({
       amountUntaxed: -100,
       amountTax: -10,
       amountTotal: -110,
-      amountResidual: 40,
+      amountResidual: 0,
     });
     expect(state.accountMoveLine.find((line) => line.id === 14n)).toMatchObject({
       balance: 0,
       debit: 0,
       credit: 0,
       amountCurrency: 99,
+    });
+  });
+
+  test('pure posted totals use payment_term residual without a generic posted write', async () => {
+    const { prisma, state } = writePrisma({
+      accountMove: [moveRow({ moveType: 'out_invoice', state: 'posted' })],
+      accountMoveLine: [
+        lineRow(11n, 10n, {
+          displayType: 'product',
+          debit: 100,
+          balance: 100,
+          amountCurrency: 100,
+        }),
+        lineRow(12n, 10n, {
+          displayType: 'payment_term',
+          debit: 110,
+          balance: 110,
+          amountCurrency: 110,
+          amountResidualCurrency: 40,
+        }),
+        lineRow(13n, 10n, {
+          displayType: 'line_section',
+          balance: 99,
+          debit: 99,
+          amountCurrency: 99,
+        }),
+      ],
+    });
+    await prisma.client.$transaction((tx) =>
+      syncAccountMoveAmounts(tx as unknown as WriteClient, [10n]),
+    );
+    expect(state.accountMove[0]).toMatchObject({
+      amountUntaxed: -100,
+      amountTax: 0,
+      amountTotal: -100,
+      amountResidual: 40,
+    });
+    expect(state.accountMoveLine.find((line) => line.id === 13n)).toMatchObject({
+      balance: 0,
+      debit: 0,
+      credit: 0,
     });
   });
 

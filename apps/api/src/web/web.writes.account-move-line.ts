@@ -1,5 +1,7 @@
 import { BadRequestException } from '@nestjs/common';
 
+import { validateLineCommandValues } from './web.writes.account-move.line-amounts';
+
 import type { FieldMap } from './web.fields';
 import type { WriteClient } from './web.writes';
 import type { RelationTargetWrites } from './web.writes.relations';
@@ -92,6 +94,7 @@ export const accountMoveLineFields: FieldMap = {
 const accountMoveLineColumns = {
   name: 'name',
   date: 'date',
+  ref: 'ref',
   date_maturity: 'dateMaturity',
   sequence: 'sequence',
   display_type: 'displayType',
@@ -125,37 +128,6 @@ const accountMoveLineDefaults = {
 
 /** Prisma NOT NULL columns on AccountMoveLine that commands may not clear. */
 const accountMoveLineRequiredColumns = ['currencyId', 'displayType'] as const;
-
-function numberOrZero(value: unknown): number {
-  return typeof value === 'number' && Number.isFinite(value) ? value : 0;
-}
-
-/**
- * Rejects ambiguous amount combinations before SQL. Odoo's _inverse_debit /
- * _inverse_credit (account_move_line.py:1800-1810) clears the opposite side
- * when one is set; accepting both nonzero sides or a balance that disagrees
- * with debit - credit would be a silent guess.
- */
-function validateLineCommandValues(
-  data: Record<string, unknown>,
-  _values: Record<string, unknown>,
-  label: string,
-): void {
-  const hasBalance = 'balance' in data;
-  const hasDebit = 'debit' in data;
-  const hasCredit = 'credit' in data;
-  const balance = numberOrZero(data.balance);
-  const debit = numberOrZero(data.debit);
-  const credit = numberOrZero(data.credit);
-  if (hasDebit && hasCredit && debit !== 0 && credit !== 0) {
-    throw new BadRequestException(
-      `${label}: debit and credit cannot both be nonzero in one command`,
-    );
-  }
-  if (hasBalance && (hasDebit || hasCredit) && Math.abs(balance - (debit - credit)) > 1e-9) {
-    throw new BadRequestException(`${label}: balance disagrees with debit - credit`);
-  }
-}
 
 interface MoveParentRow {
   readonly id: bigint;

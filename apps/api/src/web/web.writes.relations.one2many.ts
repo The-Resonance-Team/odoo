@@ -8,10 +8,27 @@ import type { WriteClient } from './web.writes';
 import type { One2ManyWrites, RelatedDelegate } from './web.writes.relations.shared';
 import type { X2ManyCommand } from './web.x2many';
 
+/** The comodel ids an existing-row command refers to. */
+function referencedIds(command: X2ManyCommand): bigint[] {
+  switch (command.type) {
+    case 'update':
+    case 'delete':
+    case 'unlink':
+    case 'link':
+      return [BigInt(command.id)];
+    case 'set':
+      return command.ids.map((id) => BigInt(id));
+    default:
+      return [];
+  }
+}
+
 /**
  * Applies Odoo 20 one2many command tuples (odoo/orm/commands.py: Command and
  * odoo/orm/fields_relational.py:1029-1118, One2many.write_batch) to every
  * parent id in the same interactive transaction as the parent create/write.
+ * Affected parent ids include the old parents of referenced comodel rows, so
+ * stored totals refresh on both sides of a reparenting command.
  * Odoo commands: 0 create child with inverse to parent, 1 update child,
  * 2 delete child row, 3 unlink (clear inverse), 4 link (set inverse),
  * 5 clear all current children, 6 set (link ids and clear the rest).
@@ -27,6 +44,8 @@ export async function applyOne2ManyCommands(
   const target = relationDelegateOf(tx, relation.comodel, label) as RelatedDelegate;
   await checkRelatedIds(target, commands, label);
   const inverse = relation.inverseColumn;
+  const affectedParents = new Set<bigint>(parentIds);
+  const overrides = new Map<bigint, Set<string>>();
 
   const link = (ids: readonly bigint[], parentId: bigint) =>
     target.updateMany({ where: { id: { in: [...ids] } }, data: { [inverse]: parentId } });
@@ -44,27 +63,62 @@ export async function applyOne2ManyCommands(
       : target.updateMany({ where, data: { [inverse]: null } });
   };
 
+  const resolveData = async (command: X2ManyCommand, data: Record<string, unknown>) =>
+    relation.resolveCommandData === undefined
+      ? data
+      : await relation.resolveCommandData(tx, command, data, label);
+
+  /** Records the old parents of referenced rows before the command mutates them. */
+  const collectOldParents = async (command: X2ManyCommand) => {
+    const referenced = referencedIds(command);
+    if (referenced.length === 0) return;
+    const rows = await target.findMany({
+      where: { id: { in: referenced } },
+      select: { id: true, [inverse]: true },
+    });
+    for (const row of rows) {
+      const oldParent = row[inverse];
+      if (typeof oldParent === 'bigint') affectedParents.add(oldParent);
+      else if (typeof oldParent === 'number' && Number.isSafeInteger(oldParent)) {
+        affectedParents.add(BigInt(oldParent));
+      }
+    }
+  };
+
+  const recordOverrides = (id: bigint, data: Record<string, unknown>) => {
+    const columns = overrides.get(id) ?? new Set<string>();
+    for (const column of Object.keys(data)) columns.add(column);
+    overrides.set(id, columns);
+  };
+
   const applyOne = async (command: X2ManyCommand): Promise<void> => {
+    if (relation.guardCommand !== undefined) {
+      await relation.guardCommand(tx, command, parentIds, label);
+    }
+    await collectOldParents(command);
     switch (command.type) {
       case 'create': {
-        const values = relatedWriteData(relation.target, command.values, label);
-        for (const parentId of parentIds) {
-          // Odoo's CREATE(0) sets the inverse field to the parent, overriding
-          // any inverse value supplied in the command's values dict.
+        const values = await resolveData(
+          command,
+          relatedWriteData(relation.target, command.values, label),
+        );
+        await parentIds.reduce(async (step, parentId) => {
+          await step;
           const derived = relation.createDefaults
-            ? // eslint-disable-next-line no-await-in-loop -- created rows depend on command order
-              await relation.createDefaults(tx, parentId, values)
+            ? await relation.createDefaults(tx, parentId, values)
             : {};
-          // eslint-disable-next-line no-await-in-loop -- created rows depend on command order
-          await target.create({
+          const row = await target.create({
             data: { ...relation.target.defaults, ...derived, ...values, [inverse]: parentId },
             select: { id: true },
           });
-        }
+          recordOverrides(row.id, values);
+        }, Promise.resolve());
         break;
       }
       case 'update': {
-        const data = relatedWriteData(relation.target, command.values, label);
+        const raw = relatedWriteData(relation.target, command.values, label);
+        const data = await resolveData(command, raw);
+        recordOverrides(BigInt(command.id), { ...raw, ...data });
         if (Object.keys(data).length > 0) {
           await target.updateMany({ where: { id: BigInt(command.id) }, data });
         }
@@ -79,10 +133,13 @@ export async function applyOne2ManyCommands(
         break;
       case 'link': {
         const id = BigInt(command.id);
-        for (const parentId of parentIds) {
-          // eslint-disable-next-line no-await-in-loop -- commands run sequentially
-          await link([id], parentId);
-        }
+        await parentIds.reduce(
+          (step, parentId) =>
+            step.then(async () => {
+              await link([id], parentId);
+            }),
+          Promise.resolve<void>(undefined),
+        );
         break;
       }
       case 'clear':
@@ -91,9 +148,14 @@ export async function applyOne2ManyCommands(
       case 'set': {
         const ids = [...new Set(command.ids.map((id) => BigInt(id)))];
         await clearCurrent(ids);
-        for (const parentId of parentIds) {
-          // eslint-disable-next-line no-await-in-loop -- commands run sequentially
-          if (ids.length > 0) await link(ids, parentId);
+        if (ids.length > 0) {
+          await parentIds.reduce(
+            (step, parentId) =>
+              step.then(async () => {
+                await link(ids, parentId);
+              }),
+            Promise.resolve<void>(undefined),
+          );
         }
         break;
       }
@@ -106,5 +168,7 @@ export async function applyOne2ManyCommands(
     }
   };
   await commands.reduce((step, command) => step.then(() => applyOne(command)), Promise.resolve());
-  if (relation.afterCommands !== undefined) await relation.afterCommands(tx, parentIds);
+  if (relation.afterCommands !== undefined) {
+    await relation.afterCommands(tx, [...affectedParents], overrides);
+  }
 }

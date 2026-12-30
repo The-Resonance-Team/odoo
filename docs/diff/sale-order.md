@@ -409,6 +409,26 @@ existing script after frozen dependency installation, with inert generation-only
 URLs and no DB operation. No generated, schema, package or lockfile output is
 committed; all touched source/test files remain at most 300 formatted lines.
 
+### Inverse UPDATE destination totals correction
+
+The Wave 95 follow-up fixes a pre-existing shared affected-parent gap: UPDATE(1)
+`order_id` could move a line to an unselected order while leaving its totals
+stale. The executor now collects the actual stored inverse after a successful
+inverse UPDATE, keeping selected, old, intermediate and final owners inside the
+same atomic totals transaction. Lock predicates, arithmetic, retained LINK/SET
+semantics and the immediate-versus-deferred differences above are unchanged.
+
+`web.writes.relations.destinations.spec.ts` covers both dispatcher methods,
+source-only/mixed/unrelated selections, A->B->C, unchanged inverses, intermediate
+checkpoints, late current-owner refusal and destination-compute rollback.
+This shared fix also covers purchase totals; accounting keeps `move_id` readonly
+and has compatibility regressions for its actual LINK/UPDATE surface. Exact
+cross-path red/green counts and evidence limits are canonical in
+[the web-write correction](web-write.md#inverse-update-affected-parent-correction-wave-95-follow-up).
+These are transactional-double results only. Coordinator-owned Wave 95 real
+PostgreSQL/HTTP verification remains pending after correction integration;
+Wave 94 verification is complete and unchanged.
+
 ## Intentional differences
 
 - Odoo's empty recordset (`False`) is `null` for many2one-like values, and

@@ -28,7 +28,7 @@ function referencedIds(command: X2ManyCommand): bigint[] {
  * Applies Odoo 20 one2many command tuples (odoo/orm/commands.py: Command and
  * odoo/orm/fields_relational.py:1029-1118, One2many.write_batch) to every
  * parent id in the same interactive transaction as the parent create/write.
- * Affected parent ids include the old parents of referenced comodel rows, so
+ * Affected parent ids include the old and updated parents of referenced rows, so
  * stored totals refresh on both sides of a reparenting command.
  * Odoo commands: 0 create child with inverse to parent, 1 update child,
  * 2 delete child row, 3 unlink (clear inverse), 4 link (set inverse),
@@ -79,8 +79,8 @@ export async function applyOne2ManyCommands(
       ? data
       : await relation.resolveCommandData(tx, command, data, label);
 
-  /** Records the old parents of referenced rows before the command mutates them. */
-  const collectOldParents = async (command: X2ManyCommand) => {
+  /** Reads stored owners at this point in the immediate command sequence. */
+  const collectParents = async (command: X2ManyCommand) => {
     const referenced = referencedIds(command);
     if (referenced.length === 0) return;
     const rows = await target.findMany({
@@ -106,7 +106,7 @@ export async function applyOne2ManyCommands(
     if (relation.guardCommand !== undefined) {
       await relation.guardCommand(tx, command, parentIds, label, context);
     }
-    await collectOldParents(command);
+    await collectParents(command);
     switch (command.type) {
       case 'create': {
         const values = await resolveData(
@@ -132,6 +132,9 @@ export async function applyOne2ManyCommands(
         recordOverrides(BigInt(command.id), { ...raw, ...data });
         if (Object.keys(data).length > 0) {
           await target.updateMany({ where: { id: BigInt(command.id) }, data });
+          // UPDATE can move a row outside the selected parents. Read the actual
+          // stored inverse after success, within this same transaction.
+          if (inverse in data) await collectParents(command);
         }
         break;
       }

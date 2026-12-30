@@ -4,6 +4,13 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+Wave 95 follow-up: [inverse UPDATE affected-parent correction](web-write.md#inverse-update-affected-parent-correction-wave-95-follow-up)
+records the pre-existing unselected-destination totals gap, shared fix and exact
+permanent unit evidence. Sales and purchase expose the affected inverse UPDATE;
+accounting retains readonly `move_id` with compatibility coverage. Independent
+Wave 95 PostgreSQL/HTTP correction verification remains coordinator-owned and
+pending; completed Wave 94 evidence is unchanged.
+
 | File | Scope |
 | --- | --- |
 | [Foundation storage](foundation-storage.md) | Base, UI, mail, sales-team, UTM, stock, product and metadata storage |

@@ -17,6 +17,92 @@ Source: `odoo-old/addons/web/models/ir_http.py` (`session_info`),
 | Login protection | `res.users._assert_can_auth` delays after failures. | The authenticate route is throttled to 5/min per client (global 100/min) and each wrong password locks the account for a doubling, capped delay, checked before the ~134 MiB scrypt run. Sessions record `UserCredential.version`; a version bump ends older sessions. | `apps/api/src/session/login-attempts.ts`, `session.auth.ts`, `web-session.controller.ts`. The counter is process-local like Odoo's session counter; the IP throttle is the cross-instance limit. |
 | Groups and roles | `res.groups` with `implied_ids` | `Role`, `UserRole`, `RoleInheritance`, closed in the API. | `apps/api/src/web/web.groups.ts`, `apps/api/src/session/session.access.ts`. |
 
+## Session propagation on the web RPC dispatcher (wave 90)
+
+- Verified reproduction on the real local API (port 3000, before the change):
+  `POST /web/session/authenticate` with the dev admin account returned 200 `uid=1` and a
+  session cookie; `GET /web/session/get_session_info` with that cookie returned 200
+  `uid=1`; `POST /web/dataset/call_kw` with the same cookie and
+  `{model:'res.partner', method:'write', args:[[],{}], kwargs:{}}` returned 403
+  `'write access requires an authenticated session'`; `POST /web/session/logout` returned
+  200. No business rows changed.
+- Odoo 20 reference (`odoo-old` at `67611077d3ee`): `addons/web/controllers/dataset.py:28,34`
+  declares both route families `auth="user"`; `addons/web/controllers/session.py:30,36,87`
+  declares `get_session_info` `auth='user'`, `authenticate` `auth="none"` and `logout`
+  `auth='none'` (it destroys the presented `request.session`).
+- Root cause and library evidence: installed `@nestjs/authentication` 1.0.0
+  (`dist/guards/authentication.guard.js`, `dist/decorators/current-user.decorator.js`)
+  skips every provider on `@Public()` routes, leaving `@CurrentUser()` `null`;
+  `@Authenticate({ optional: true })` runs providers, resolves a valid user and session,
+  permits no-credential calls with `null` user, and rejects invalid credentials with 401
+  (a stale session cookie counts as no credentials in `SessionCookieProvider`).
+  Context7 `/nestjs/docs.nestjs.com` queried for `1.0.0` served the current docs with
+  exact-version match UNKNOWN; the installed 1.0.0 dist is the version-level evidence.
+- Fix: the four `/web/dataset/call_kw[/model/method]` and
+  `/web/dataset/call_button[/model/method]` handlers in `apps/api/src/web/web.controller.ts`
+  use `@Authenticate({ optional: true })` with `@Can.Anyone()`. Anonymous reads still work,
+  anonymous and revoked-session writes are still 403, per-model write policies and ADR 0016
+  accounting guards are unchanged, and client-supplied `uid` / context cannot override the
+  session identity. Cookie name and attributes, CSRF protection and logout revocation are
+  unchanged.
+- Sweep of the app: the remaining `@Public()` handlers are health checks,
+  `/web/session/authenticate`, `/web/session/logout`, and pure boot/static/version/action
+  handlers with no `@CurrentUser()` or `@CurrentSession()`. All other handlers injecting
+  user/session already used `@Authenticate({ optional: true })` (load_menus,
+  `GET /session`, both `/web/image` routes) or the default authenticated policy
+  (`GET /web/session/get_session_info`); no other verified instances of the same root cause.
+- Evidence: `apps/api/src/web/web.controller.http.spec.ts` (9 tests / 30 assertions) boots
+  the real `AuthenticationModule`, `AuthorizationModule`, `SessionModule` and `WebModule`
+  over `NodeAdapter` on loopback with only Prisma rows faked. Red before the decorator change:
+  5 failures (all four write route variants plus uid/groups propagation); green after:
+  9 pass. It covers valid-session dispatch on all four variants, real `callModel` ->
+  `authorizeWriteAccess` write decision, anonymous read allowed, anonymous write denied
+  (including a forged context uid), invalid/revoked session write denied, client-supplied
+  identity ignored, logout revoking the presented session with unchanged `Set-Cookie`
+  attributes, and cross-origin CSRF refusal.
+- Gaps: the dispatcher remains intentionally optional-auth for anonymous reads where Odoo
+  uses `auth="user"`; `ir.model.access`, record rules, multi-company ACL filtering and global
+  policy/ACL behavior are still not implemented and are not claimed fixed. Successful dispatch
+  POSTs return Nest's default 201 rather than Odoo's 200. Exact-version semantics of current
+  Context7 docs for `@nestjs/authentication` 1.0.0 remain UNKNOWN beyond the installed dist.
+
+### Coordinator runtime verification (2026-12-30)
+
+- With the integrated tree running against migrated local PostgreSQL, a real login
+  returned 200 and a session cookie. The same cookie reached `callModel` through all
+  four call_kw / call_button route variants (201, `true` for an empty write).
+  A contact created through the body route was updated through the URL route,
+  read back with its changed name, and deleted through the body route. Anonymous
+  reads remained available; anonymous writes, revoked-session writes after logout,
+  and a live-cookie cross-origin write each returned 403. Only the captured QA
+  contact was removed.
+- In real Chrome through `browse`, normal input completed logout and login and
+  returned to the navbar. A temporary stored contact action with minimal list/form
+  views still rendered only the navbar. The repeatable browser assertion
+  `wait_for({text: 'QA Contacts'})` timed out, so contact CRUD through the browser
+  is **not verified**.
+- Network capture showed successful session, action load, `get_views` and
+  `web_search_read` responses; the last contained the two pre-existing partner
+  records. Thus the deep link reached the action, view and stored-data read path.
+  Console capture repeatedly reported `Missing template: "web.ActionDialog.header"`.
+  Read-only inspection of the live template service returned null for both
+  `web.ActionDialog.header` and `web.ActionDialog`, while `web.Dialog` was present.
+- The unchanged frontend registration code in `apps/web/src/templates-registry.js`
+  sends every named `t-inherit` definition to `registerTemplateExtension`, including
+  `t-inherit-mode="primary"`. The copied definitions in
+  `apps/web/web/webclient/actions/action_dialog.xml` require named primary templates;
+  `apps/web/web/core/templates.js` keeps named templates and extensions separate.
+  This explains their missing registration and the repeated error-dialog failure.
+  The bounded console buffer contained only that repeated error, but the Vite
+  runtime log preserved the first failure: `Missing template: "web.ListCogMenu"`
+  in `ListController`. Its copied XML also defines a named inherited template
+  (`apps/web/web/views/list/list_cog_menu.xml`), which the same registration
+  branch misclassifies. This is the verified initial list-render blocker; other
+  browser-flow behavior after that blocker is removed remains **unknown**.
+- This is a separate frontend-track defect, not a claimed fix in wave 90. No file
+  under `apps/web/` was changed. The temporary action and its two views were removed;
+  no browser-created contact existed. Browser capture and the test tab were closed.
+
 ## Field differences
 
 - `registry_hash`: Odoo HMACs the registry sequence. The rewrite digests the latest change and size of the menu, action, view and role rows; the client keys its caches on it, so it must change when those rows do.

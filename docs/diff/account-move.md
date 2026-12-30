@@ -94,7 +94,12 @@ After the fix (`d5289f3b4`, integrated as `c6e0b4fcb`), all 12 cases passed:
 
 The check removed only its captured QA journal/account and their moves.
 This is database-backed smoke evidence, not a differential Odoo run, a
-concurrency/isolation proof or complete browser accounting parity. The HTTP
-dispatcher still loses the signed-in user on its public RPC routes; a valid
-login followed by an empty write returns 403. Session propagation is the next
-wave, and a complete browser accounting flow remains unverified.
+concurrency/isolation proof or complete browser accounting parity. Wave 90
+closed the HTTP dispatcher's session-propagation gap: a valid login now reaches
+the write policy on all four call_kw / call_button route variants. A separate
+coordinator HTTP smoke check verified stored partner create/write/read/unlink,
+anonymous and revoked-session write refusal, and cross-origin CSRF refusal;
+see [Web session and login/logout](web-session.md). That check does not establish
+accounting HTTP or browser parity. A complete browser accounting flow remains
+unverified, and a contact-list browser check exposed a separate frontend
+template-registration defect documented in the same session ledger.

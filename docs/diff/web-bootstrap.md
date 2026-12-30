@@ -88,8 +88,13 @@ the action load of `ir.actions.actions`, and `/web/dataset/call_kw`. The copied 
 - Currency rates are read without company scope (the seeded database has one company).
 - `has_group` is answered for the session user; a client-supplied user id is ignored when
   the request has a session user.
-- The ORM dispatcher is public and deliberately limited: any other model method answers
-  404 instead of Odoo's full ORM surface.
+- The ORM dispatcher uses optional authentication and is deliberately limited: any other
+  model method answers 404 instead of Odoo's full ORM surface. Odoo 20 declares
+  `/web/dataset/call_kw` and `/web/dataset/call_button` `auth="user"`
+  (`odoo-old/addons/web/controllers/dataset.py:28,34` at `67611077d3ee`), but the rewrite
+  keeps anonymous reads working (the login page and copied client boot reads) and relies on
+  `web.writes.policy.ts` to deny writes without a session; see
+  [Web session and login/logout](web-session.md).
 - `res.partner.display_name` uses the ported pure display-name function; the formatted
   address and the preferred identifier are not projected. `ir.attachment.raw` is still
   filled only from `database_data`: a file-store attachment reads as false through the
@@ -123,6 +128,32 @@ the action load of `ir.actions.actions`, and `/web/dataset/call_kw`. The copied 
   reads), not Odoo's `read()[0]` of every stored column; no addon overrides
   `get_formview_id`, so it is always `False` and `get_record_default_action` always
   opens the plain form view.
+
+## HTTP dispatcher session propagation (wave 90)
+
+- Reproduction on the real local API (port 3000, before the fix): `POST /web/session/authenticate`
+  returned 200 `uid=1` with a `__Host-sid` cookie; `GET /web/session/get_session_info` with that
+  cookie returned 200 `uid=1`; `POST /web/dataset/call_kw` with the same cookie and
+  `{model:'res.partner', method:'write', args:[[],{}], kwargs:{}}` returned 403
+  `'write access requires an authenticated session'`; `POST /web/session/logout` returned 200.
+  No business rows changed.
+- Root cause: `@Public()` in installed `@nestjs/authentication` 1.0.0 skips all credential
+  providers, so `@CurrentUser()` is `null` even with a valid cookie.
+  `@Authenticate({ optional: true })` runs providers, resolves a valid session user and still
+  permits no-credential reads. Verified in
+  `apps/api/node_modules/@nestjs/authentication/dist/guards/authentication.guard.js` and
+  `decorators/current-user.decorator.js`; Context7 `/nestjs/docs.nestjs.com` queried for 1.0.0
+  served current docs with exact-version match UNKNOWN (same semantics).
+- Fix: the four `/web/dataset/call_kw[/model/method]` and
+  `/web/dataset/call_button[/model/method]` handlers in `apps/api/src/web/web.controller.ts` now
+  use `@Authenticate({ optional: true })` with `@Can.Anyone()`; cookies, CSRF protection and
+  security attributes are unchanged. Permanent HTTP regression:
+  `apps/api/src/web/web.controller.http.spec.ts` (9 tests / 30 assertions) boots the real
+  `AuthenticationModule`, `AuthorizationModule`, `SessionModule`, `WebModule`, guards,
+  providers, store, controllers and `callModel` write policy over `NodeAdapter` on loopback
+  with fake Prisma rows; it was red (5 failures: four valid-session write routes and
+  uid/groups propagation) before the decorator change and green after. Successful dispatch
+  POSTs return Nest's default 201, not Odoo's 200.
 
 ## Unknown
 - Record rules and multi-company filtering of menus and ORM reads.

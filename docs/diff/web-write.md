@@ -467,9 +467,13 @@ The frontend `WRITABLE_MODELS` list in `apps/web/src/core/network/routes.ts`
 includes `account.move`, routing its supported write methods to the guarded
 rewrite dispatcher. Direct `account.move.line` writes remain unsupported.
 Routing tests cover the six supported create/write/save/copy/delete methods
-and the direct-line rejection. The HTTP dispatcher session-propagation gap
-still blocks authenticated writes until the next wave; see the database
-smoke evidence and limits in [Account move behavior](account-move.md).
+and the direct-line rejection. The HTTP dispatcher session-propagation gap is
+closed (wave 90): `@Authenticate({ optional: true })` on the four call_kw /
+call_button handlers passes the real session user into `callModel` and
+`authorizeWriteAccess`, while anonymous writes still answer 403. See the
+reproduction, HTTP regression and remaining limits in
+[Web session and login/logout](web-session.md), and the database smoke evidence
+and limits in [Account move behavior](account-move.md).
 
 ## Verified against Odoo 20
 - Values are validated before any SQL: an unknown field, a field that is not
@@ -481,8 +485,10 @@ smoke evidence and limits in [Account move behavior](account-move.md).
   Unsupported x2many commands and fields without relation metadata are
   explicit 400s (see below).
 - Access follows the session access flags: a missing session or the public
-  user is a 403; a `policy: 'admin'` model also needs `is_admin` and a
-  `policy: 'system'` model needs `is_system` (`session.access.ts`).
+  user is a 403 (`'write access requires an authenticated session'`); a
+  `policy: 'admin'` model also needs `is_admin` and a `policy: 'system'` model
+  needs `is_system` (`session.access.ts`, `web.writes.policy.ts`). Verified over
+  real HTTP through `callModel` in `web.controller.http.spec.ts` (wave 90)
 - `afterCreate`/`afterWrite` maintain the stored columns the read surface
   projects: `completeName` (the parent's complete name + ' / ' + name, else
   name) and `commercialPartnerId` (the parent's commercial partner, else the

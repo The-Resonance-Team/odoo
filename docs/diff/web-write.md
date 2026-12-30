@@ -20,6 +20,12 @@ command target and parent-derived defaults) and
 `web.models.stock-move-line.ts` (its minimal comodel read descriptor).
 recomputation) and `web.writes.project-task.ts` (the `project.task` mapping,
 `tag_ids` relation descriptor and stored stage/state defaults).
+command target and parent-derived defaults),
+`web.models.stock-move-line.ts` (its minimal comodel read descriptor),
+`web.writes.policy.ts` (session write policy),
+`web.writes.crm-lead.ts` (the `crm.lead` mapping, stored-data defaults and
+validation), `web.writes.crm-lead.stages.ts` (stored stage lookup) and
+`web.writes.crm-lead.states.ts` (create/write state computations).
 The Odoo 20 sources are `odoo/orm/models.py` (create, write, unlink,
 name_create, default_get, action_archive/action_unarchive),
 `odoo/orm/commands.py` (Command IntEnum),
@@ -34,6 +40,9 @@ One2many.write_batch), `odoo/addons/base/models/res_partner.py`,
 `addons/project/models/project_task_type.py`,
 `addons/project/models/project_project.py` and `addons/web/models/models.py`
 (web_save, web_unlink, onchange); the pinned
+`addons/crm/models/crm_lead.py`, `addons/crm/models/crm_stage.py`,
+`addons/sales_team/models/crm_tag.py`, `addons/utm/models/utm_mixin.py`
+and `addons/web/models/models.py` (web_save, web_unlink, onchange); the pinned
 `addons/stock/models/stock_picking.py`,
 `addons/stock/models/stock_picking_type.py`,
 `addons/stock/models/stock_move_line.py`
@@ -53,6 +62,7 @@ documented in [Web client bootstrap](web-bootstrap.md).
 | `models.py:name_create` | `web.writes.nameCreate` | Served: creates `{name}` and returns `[id, display_name]` |
 | `models.py:copy` (minimal) | `web.writes.copy` | Served: duplicates writable scalar/many2one fields, optional defaults; no x2many/copy_data semantics |
 | `commands.py:Command` + `fields_relational.py:Many2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.category_id` and `project.task.tag_ids`: commands 0-6 applied in the parent write transaction |
+| `commands.py:Command` + `fields_relational.py:Many2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.category_id` and `crm.lead.tag_ids`: commands 0-6 applied in the parent write transaction |
 | `commands.py:Command` + `fields_relational.py:One2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.child_ids`, `sale.order.order_line` and `purchase.order.order_line`: commands 0-6 applied in the parent write transaction |
 | `commands.py:Command` + `fields_relational.py:One2many.write_batch` | `web.writes.relations.ts:applyWriteRelations` | Served on `res.partner.child_ids`, `sale.order.order_line` and `stock.picking.move_line_ids`: commands 0-6 applied in the parent write transaction |
 | `sale_order.py:1457 create`, `:1501 write`, `:1477 copy_data`, `:1487 _unlink_except_draft_or_cancel` | `web.writes.ts` + `web.writes.sale-order.ts` | Served through the generic engine (header values and `order_line` commands); sequence generation, confirmed-order pricelist guard, line duplication on copy and the draft/cancel unlink guard are not ported |
@@ -63,6 +73,7 @@ documented in [Web client bootstrap](web-bootstrap.md).
 | `web/models.py:281 web_save_multi` | - | Not served: 400 |
 | `web/models.py:234 web_save_offline` | - | Not served: 400 |
 | `stock_picking.py:674 create`, `:703 write`, `:754 unlink` | `web.writes.ts` + `web.writes.stock-picking.ts` | Served through the generic engine (header values and `move_line_ids` commands); operation-type sequence names, `_autoconfirm_picking`, move creation/sync, done/cancel guards and workflow buttons are not ported |
+| `crm_lead.py:728 create`, `:760 write`, `:971 unlink`, `:954 copy_data`, `:562 _compute_won_status`, `:257 _check_won_validity` | `web.writes.ts` + `web.writes.crm-lead.ts` | Served through the generic engine (mapped header fields and `tag_ids` commands); stored-data defaults, won-stage forcing, probability CHECK and `won_status` recomputation are ported; see [CRM lead web write](crm-lead-web.md) for scored probability, conversion, partner computes, mail/activity and ACL limits |
 
 The remaining entries (`web_resequence`) stay 400; `action_archive`,
 `action_unarchive`, `copy` and `toggle_active` are served on writable models
@@ -76,9 +87,9 @@ action_unarchive and toggle_active.
 Odoo 20's assertion `No 'active' field on model <model>`
 (`odoo/orm/models.py:5282-5297`); neither model has an `active` column in the
 Prisma schema.
-`product.template`, `sale.order` and `stock.picking` are create, write,
-unlink, web_unlink, name_create, web_save, copy, action_archive,
-action_unarchive and toggle_active.
+`product.template`, `sale.order`, `stock.picking` and `crm.lead` are
+create, write, unlink, web_unlink, name_create, web_save, copy,
+action_archive, action_unarchive and toggle_active.
 `action_archive`/`action_unarchive`/`toggle_active` on `sale.order` fail with a
 400 naming the missing `active` field, matching Odoo 20's assertion
 `No 'active' field on model sale.order` (`odoo/orm/models.py:5282-5297`);
@@ -301,6 +312,33 @@ without DB-derived ids.
 `web.models.project.ts` projects `tag_ids` as a list of numeric tag ids
 (`project_task.py:165`, `fields.Many2many('project.tags', string='Tags')`;
 Odoo's implicit relation table `project_tags_project_task_rel`).
+## CRM lead mapping
+
+`web.writes.crm-lead.ts` maps the `crm.lead` fields of
+`web.models.crm-lead.ts` to the Prisma `CrmLead` table: `name`, `active`,
+`description`, `contact_name`, `partner_name`, `email_from`, `phone`, `city`,
+`expected_revenue`, `probability`, `date_deadline`, `color`, `type` and
+`priority` to their scalar columns, and `state_id`, `country_id`,
+`partner_id`, `company_id`, `user_id`, `stage_id`, `team_id`,
+`lost_reason_id`, `campaign_id`, `medium_id` and `source_id` to their foreign
+keys. `tag_ids` is declared in `ModelWrites.many2many` over `CrmLeadTag`
+(`leadId`, `tagId`) with `CrmTag` as the comodel; its translated `name` uses
+`RelationTargetWrites.translatedColumns` so CREATE(0)/UPDATE(1) write
+`{ en_US: value }`. The read surface in `web.models.crm-lead.ts` projects
+`tag_ids` as a list of numeric tag ids.
+
+Static defaults follow Odoo (`active: true`, `priority: '0'`, `color: 0`,
+`expected_revenue: 0`, `automated_probability: 0`, `date_closed: null`;
+`crm_lead.py:125, 130-132, 141, 143, 155, 221`). `crmLeadDefaultValues`
+derives `user_id` from the session user (`crm_lead.py:107-110`), `type` from
+`crm.group_use_lead` membership (`:126-129`), and on create the first visible
+non-folded `CrmStage` ordered by `sequence, id` with `CrmStageCrmTeam`
+visibility (`:339-343, 1001-1025`; `crm_stage.py:86-103`). No id is invented
+when the corresponding stored row is absent. `beforeWrite`,
+`afterCreate` and `afterWrite` apply the stage/probability/state decisions
+that are directly derivable from stored `CrmStage.isWon` and explicit values,
+using the pure ports of `@odoo/addon-crm`; the documented limits are in
+[CRM lead web write](crm-lead-web.md).
 
 ## Verified against Odoo 20
 - Values are validated before any SQL: an unknown field, a field that is not
@@ -479,8 +517,10 @@ Odoo's implicit relation table `project_tags_project_task_rel`).
 - Default stage, company and folded-stage `state` derivation on `project.task`
   read only stored `ProjectTaskTypeLink`, `ProjectProject.companyId` and
   `ProjectTaskType.fold` rows; no stage id or state transition is invented.
+- `crm.lead` create/write validate `0 <= probability <= 100` (`crm_lead.py:249-252`), enforce the won-stage constraint (`:257-262`), force `active: true` and `probability: 100` on a won-stage write (`:760-784`), stamp/clear `date_open`, `date_last_stage_update` and `date_closed` from stored rows and explicit values (`:345-355, 729-737, 776-811`), and maintain `won_status` (`:562-570`) in the write transaction. `default_get` returns session-derived `user_id`/`type` and stored static defaults, with `stage_id: false`. `tag_ids` accepts commands 0-6 with translated `crm.tag.name` values; validation precedes SQL and failures roll back the parent record. See [CRM lead web write](crm-lead-web.md).
 
 ## Intentional differences (rewrite)
+- `crm.lead` intentionally omits automated probability scoring, lead/opportunity conversion, partner/address/email/phone computes, mail/activity side effects, website cleaning, `copy_data` specifics and detailed sales-team ACLs; see [CRM lead web write](crm-lead-web.md).
 - Translated `product.template.name` writes always replace the JSON column
   with `{ en_US: value }`; Odoo's translate=True write updates only the
   active language entry of the JSON dict and preserves other languages. No

@@ -11,9 +11,7 @@ import type { X2ManyCommand } from './web.x2many';
 
 /** An id list argument: positive integer ids only, deduplicated. */
 export function idList(value: unknown): bigint[] {
-  if (!Array.isArray(value)) {
-    throw new BadRequestException('ids must be a list');
-  }
+  if (!Array.isArray(value)) throw new BadRequestException('ids must be a list');
   const ids = value.map((item): bigint => {
     if (typeof item === 'bigint' && item > 0n) return item;
     if (typeof item === 'number' && Number.isSafeInteger(item) && item > 0) return BigInt(item);
@@ -143,7 +141,10 @@ export function relatedWriteData(
     if (target.requiredColumns?.includes(column) && converted === null) {
       throw new BadRequestException(`${label}.${name} is required`);
     }
-    data[column] = converted;
+    data[column] =
+      translatedColumn !== undefined
+        ? { en_US: scalarValue(label, name, field, value) }
+        : converted;
   }
   return data;
 }

@@ -1,10 +1,9 @@
-import { BadRequestException, ForbiddenException } from '@nestjs/common';
+import { BadRequestException } from '@nestjs/common';
 import type { PrismaService } from '@odoo/pkg-db';
-
-import { accessFlagsOf } from '../session/session.access';
 
 import { webRead } from './web.orm.reads';
 import { copyValues } from './web.writes.copy';
+import { authorizeWriteAccess } from './web.writes.policy';
 import { applyWriteRelations } from './web.writes.relations';
 import {
   checkRequired,
@@ -17,14 +16,18 @@ import {
 import type { ModelDescriptor } from './web.models';
 import type { OrmRecord } from './web.types';
 import type { Many2ManyWrites, One2ManyWrites } from './web.writes.relations';
+import type { WritePolicy } from './web.writes.policy';
+
+export type { WritePolicy } from './web.writes.policy';
 
 /** A Prisma client or transaction client, addressed by delegate name. */
 export type WriteClient = Record<string, unknown>;
 
-/** Who may write a model: any internal user, an admin, or a system user. */
-export type WritePolicy = 'internal' | 'admin' | 'system';
-
-/** One Odoo model's column maps, declarative x2many relations and stored-compute hooks. */
+/**
+ * The write surface of one Odoo model: the Odoo field to Prisma column maps,
+ * the declarative x2many relations, and the hooks that keep stored computed
+ * columns in sync.
+ */
 export interface ModelWrites {
   /** The Prisma delegate name, e.g. 'partner'. */
   readonly prismaModel: string;
@@ -41,6 +44,7 @@ export interface ModelWrites {
     tx: WriteClient,
     values: Record<string, unknown>,
     mode: 'create' | 'default_get',
+    sessionUserId?: bigint,
   ) => Promise<Record<string, unknown>>;
   /** Model-specific value validation, run before any SQL on create and write. */
   readonly validateValues?: (values: Record<string, unknown>) => void;
@@ -48,8 +52,18 @@ export interface ModelWrites {
   readonly many2many?: Readonly<Record<string, Many2ManyWrites>>;
   /** Odoo one2many field -> inverse-FK relation descriptor. */
   readonly one2many?: Readonly<Record<string, One2ManyWrites>>;
+  /** Derived Prisma columns for write, after client values are validated. */
+  readonly beforeWrite?: (
+    tx: WriteClient,
+    ids: readonly bigint[],
+    values: Record<string, unknown>,
+  ) => Promise<Record<string, unknown>>;
   /** Maintains the stored computes of a created record, in its transaction. */
-  readonly afterCreate?: (tx: WriteClient, id: bigint) => Promise<void>;
+  readonly afterCreate?: (
+    tx: WriteClient,
+    id: bigint,
+    values: Record<string, unknown>,
+  ) => Promise<void>;
   /** Maintains the stored computes of written records, in their transaction. */
   readonly afterWrite?: (
     tx: WriteClient,
@@ -103,43 +117,24 @@ function prismaOver(tx: WriteClient): PrismaService {
   return { client: tx } as unknown as PrismaService;
 }
 
-/** Odoo's write access: authenticated non-public session plus the model's group policy. */
-async function authorize(
-  prisma: PrismaService,
-  writes: ModelWrites,
-  sessionUserId?: bigint,
-): Promise<void> {
-  if (sessionUserId === undefined) {
-    throw new ForbiddenException('write access requires an authenticated session');
-  }
-  const access = await accessFlagsOf(prisma, sessionUserId);
-  if (access.is_public) {
-    throw new ForbiddenException('the public user cannot write records');
-  }
-  const policy = writes.policy ?? 'internal';
-  if (policy === 'admin' && !access.is_admin) {
-    throw new ForbiddenException('this write requires the admin group');
-  }
-  if (policy === 'system' && !access.is_system) {
-    throw new ForbiddenException('this write requires the system group');
-  }
-}
-
 async function createIn(
   tx: WriteClient,
   descriptor: ModelDescriptor,
   writes: ModelWrites,
   values: unknown,
+  sessionUserId?: bigint,
 ): Promise<bigint> {
   const raw = createValues(values);
   checkRequired(descriptor, raw);
-  const dynamic = writes.defaultValues ? await writes.defaultValues(tx, raw, 'create') : {};
   const { data, relations } = splitWriteValues(descriptor, writes, raw);
+  const dynamic = writes.defaultValues
+    ? await writes.defaultValues(tx, raw, 'create', sessionUserId)
+    : {};
   const row = await delegateOf(tx, writes).create({
     data: { ...writes.defaults, ...dynamic, ...data },
     select: { id: true },
   });
-  if (writes.afterCreate !== undefined) await writes.afterCreate(tx, row.id);
+  if (writes.afterCreate !== undefined) await writes.afterCreate(tx, row.id, raw);
   await applyWriteRelations(tx, [row.id], descriptor.model, relations);
   return row.id;
 }
@@ -153,9 +148,12 @@ async function writeIn(
 ): Promise<void> {
   const raw = recordValues(values);
   const { data, relations } = splitWriteValues(descriptor, writes, raw);
-  const hasData = Object.keys(data).length > 0;
+  const derived = writes.beforeWrite !== undefined ? await writes.beforeWrite(tx, ids, raw) : {};
+  const updateData = { ...data, ...derived };
+  const hasData = Object.keys(updateData).length > 0;
   if (!hasData && relations.length === 0) return;
-  if (hasData) await delegateOf(tx, writes).updateMany({ where: { id: { in: [...ids] } }, data });
+  if (hasData)
+    await delegateOf(tx, writes).updateMany({ where: { id: { in: [...ids] } }, data: updateData });
   if (writes.afterWrite !== undefined) await writes.afterWrite(tx, ids, raw);
   await applyWriteRelations(tx, ids, descriptor.model, relations);
 }
@@ -171,8 +169,10 @@ export async function create(
   sessionUserId?: bigint,
 ): Promise<number> {
   const writes = writesOf(descriptor);
-  await authorize(prisma, writes, sessionUserId);
-  return Number(await inTransaction(prisma, (tx) => createIn(tx, descriptor, writes, values)));
+  await authorizeWriteAccess(prisma, writes.policy, sessionUserId);
+  return Number(
+    await inTransaction(prisma, (tx) => createIn(tx, descriptor, writes, values, sessionUserId)),
+  );
 }
 
 /** write(ids, values): updates every id with the same values, returns true. */
@@ -184,7 +184,7 @@ export async function write(
   sessionUserId?: bigint,
 ): Promise<true> {
   const writes = writesOf(descriptor);
-  await authorize(prisma, writes, sessionUserId);
+  await authorizeWriteAccess(prisma, writes.policy, sessionUserId);
   const ids = idList(idsValue);
   if (ids.length > 0) {
     await inTransaction(prisma, (tx) => writeIn(tx, descriptor, writes, ids, values));
@@ -200,12 +200,12 @@ export async function unlink(
   sessionUserId?: bigint,
 ): Promise<true> {
   const writes = writesOf(descriptor);
-  await authorize(prisma, writes, sessionUserId);
+  await authorizeWriteAccess(prisma, writes.policy, sessionUserId);
   const ids = idList(idsValue);
   if (ids.length > 0) {
-    await inTransaction(prisma, async (tx) => {
-      await delegateOf(tx, writes).deleteMany({ where: { id: { in: ids } } });
-    });
+    await inTransaction(prisma, (tx) =>
+      delegateOf(tx, writes).deleteMany({ where: { id: { in: ids } } }),
+    );
   }
   return true;
 }
@@ -221,9 +221,9 @@ export async function nameCreate(
     throw new BadRequestException('name_create expects a name string');
   }
   const writes = writesOf(descriptor);
-  await authorize(prisma, writes, sessionUserId);
+  await authorizeWriteAccess(prisma, writes.policy, sessionUserId);
   return inTransaction(prisma, async (tx) => {
-    const id = await createIn(tx, descriptor, writes, { name });
+    const id = await createIn(tx, descriptor, writes, { name }, sessionUserId);
     const records = await descriptor.load(prismaOver(tx), [id]);
     const displayName = records.get(id)?.display_name;
     return [Number(id), typeof displayName === 'string' ? displayName : name];
@@ -239,7 +239,7 @@ export async function copy(
   sessionUserId?: bigint,
 ): Promise<number | number[]> {
   const writes = writesOf(descriptor);
-  await authorize(prisma, writes, sessionUserId);
+  await authorizeWriteAccess(prisma, writes.policy, sessionUserId);
   const ids = idList(idsValue);
   if (ids.length === 0) {
     throw new BadRequestException('copy expects at least one id');
@@ -258,7 +258,7 @@ export async function copy(
         throw new BadRequestException(`${descriptor.model} record ${id} not found`);
       }
       const values = copyValues(descriptor, writes, source, defaults);
-      return createIn(tx, descriptor, writes, values);
+      return createIn(tx, descriptor, writes, values, sessionUserId);
     });
     createdIds.push(Number(createdId));
   }
@@ -281,13 +281,13 @@ export async function webSave(
   _nextId?: unknown,
 ): Promise<OrmRecord[]> {
   const writes = writesOf(descriptor);
-  await authorize(prisma, writes, sessionUserId);
+  await authorizeWriteAccess(prisma, writes.policy, sessionUserId);
   const ids =
     idsValue === undefined || idsValue === null || idsValue === false ? [] : idList(idsValue);
   return inTransaction(prisma, async (tx) => {
     let savedIds: readonly bigint[] = ids;
     if (ids.length === 0) {
-      savedIds = [await createIn(tx, descriptor, writes, values)];
+      savedIds = [await createIn(tx, descriptor, writes, values, sessionUserId)];
     } else {
       await writeIn(tx, descriptor, writes, ids, values);
     }

@@ -3,6 +3,7 @@ import { PrismaService } from '@odoo/pkg-db';
 import { resolveTranslatedText } from '../common/translated-text';
 
 import { formatDate } from './web.records';
+import { crmLeadWrites } from './web.writes.crm-lead';
 
 import type { ModelDescriptor } from './web.models';
 import type { OrmRecord } from './web.types';
@@ -24,7 +25,8 @@ function odooDate(date: Date | null | undefined): string | false {
 
 /**
  * crm.lead (crm/models/crm_lead.py), served from the CrmLead table.
- * Minimal read surface: identity, pipeline, people, contact and revenue.
+ * Read surface: identity, pipeline, people, contact, address, UTM and revenue;
+ * the writable fields are mapped in web.writes.crm-lead.ts.
  */
 export const crmLeadModel: ModelDescriptor = {
   model: 'crm.lead',
@@ -61,6 +63,9 @@ export const crmLeadModel: ModelDescriptor = {
     partner_name: { type: 'char', string: 'Company Name' },
     email_from: { type: 'char', string: 'Email' },
     phone: { type: 'char', string: 'Phone' },
+    city: { type: 'char', string: 'City' },
+    state_id: { type: 'many2one', string: 'State', relation: 'res.country.state' },
+    country_id: { type: 'many2one', string: 'Country', relation: 'res.country' },
     expected_revenue: { type: 'monetary', string: 'Expected Revenue' },
     probability: { type: 'float', string: 'Probability' },
     date_deadline: { type: 'date', string: 'Expected Closing' },
@@ -72,6 +77,9 @@ export const crmLeadModel: ModelDescriptor = {
     lost_reason_id: { type: 'many2one', string: 'Lost Reason', relation: 'crm.lost.reason' },
     color: { type: 'integer', string: 'Color Index' },
     tag_ids: { type: 'many2many', string: 'Tags', relation: 'crm.tag' },
+    campaign_id: { type: 'many2one', string: 'Campaign', relation: 'utm.campaign' },
+    medium_id: { type: 'many2one', string: 'Medium', relation: 'utm.medium' },
+    source_id: { type: 'many2one', string: 'Source', relation: 'utm.source' },
     won_status: {
       type: 'selection',
       string: 'Won/Lost',
@@ -82,6 +90,7 @@ export const crmLeadModel: ModelDescriptor = {
       ],
     },
   },
+  writes: crmLeadWrites,
   async load(prisma: PrismaService, ids?: readonly bigint[]): Promise<Map<bigint, OrmRecord>> {
     const rows = await prisma.client.crmLead.findMany({
       where: ids === undefined ? {} : { id: { in: [...ids] } },
@@ -100,6 +109,9 @@ export const crmLeadModel: ModelDescriptor = {
         partnerName: true,
         emailFrom: true,
         phone: true,
+        city: true,
+        state: { select: { id: true, name: true } },
+        country: { select: { id: true, name: true } },
         expectedRevenue: true,
         probability: true,
         dateDeadline: true,
@@ -111,6 +123,9 @@ export const crmLeadModel: ModelDescriptor = {
         lostReason: { select: { id: true, name: true } },
         color: true,
         crmLeadTags: { select: { tagId: true } },
+        campaign: { select: { id: true, name: true } },
+        medium: { select: { id: true, name: true } },
+        source: { select: { id: true, name: true } },
         wonStatus: true,
       },
       orderBy: [{ priority: 'desc' }, { id: 'desc' }],
@@ -138,6 +153,11 @@ export const crmLeadModel: ModelDescriptor = {
           partner_name: row.partnerName ?? false,
           email_from: row.emailFrom ?? false,
           phone: row.phone ?? false,
+          city: row.city ?? false,
+          state_id: row.state ? [Number(row.state.id), row.state.name] : false,
+          country_id: row.country
+            ? [Number(row.country.id), resolveTranslatedText(row.country.name) ?? '']
+            : false,
           expected_revenue: toNumber(row.expectedRevenue),
           probability: row.probability ?? 0,
           date_deadline: odooDate(row.dateDeadline),
@@ -151,6 +171,9 @@ export const crmLeadModel: ModelDescriptor = {
             : false,
           color: row.color ?? 0,
           tag_ids: row.crmLeadTags.map((r: { tagId: bigint }) => Number(r.tagId)),
+          campaign_id: row.campaign ? [Number(row.campaign.id), row.campaign.name] : false,
+          medium_id: row.medium ? [Number(row.medium.id), row.medium.name] : false,
+          source_id: row.source ? [Number(row.source.id), row.source.name] : false,
           won_status: row.wonStatus ?? false,
         };
         return [row.id, record] as const;

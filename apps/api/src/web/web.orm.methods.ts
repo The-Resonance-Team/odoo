@@ -40,6 +40,7 @@ export async function defaultGet(
   prisma: PrismaService,
   args: readonly unknown[],
   descriptor: ModelDescriptor,
+  sessionUserId?: bigint,
 ): Promise<Record<string, unknown>> {
   const names = Array.isArray(args[0])
     ? args[0].filter((v): v is string => typeof v === 'string')
@@ -47,7 +48,12 @@ export async function defaultGet(
   const out: Record<string, unknown> = {};
   const writes = descriptor.writes;
   const dynamicDefaults = writes?.defaultValues
-    ? await writes.defaultValues(prisma.client as unknown as WriteClient, {}, 'default_get')
+    ? await writes.defaultValues(
+        prisma.client as unknown as WriteClient,
+        {},
+        'default_get',
+        sessionUserId,
+      )
     : {};
   for (const name of names) {
     const field = descriptor.fields[name];

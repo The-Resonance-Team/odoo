@@ -6,7 +6,9 @@ This index points to the canonical, evidence-backed differences and current impl
 
 Wave 106: [manual invoicing](sale-order.md#manual-invoicing-wave-106) adds
 [close and reopen actions](web-write.md#sale-invoicing-actions-wave-106), stored
-status updates and internal notes. Independent verification is pending.
+status updates and internal notes. [Independent checks](sale-order.md#independent-wave-106-verification-2026-12-31)
+passed 55/55 cases on both PostgreSQL and HTTP. Eight pairs of concurrent
+requests produced one note per transition.
 
 Wave 105: [linked invoice quantities](sale-order.md#linked-invoice-quantities-wave-105)
 computes ordinary, posted and at-date quantities from supplied links. Stored

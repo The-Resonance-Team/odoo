@@ -1418,7 +1418,7 @@ product changes. Snapshots of the affected data matched after each refusal.
 
 ## Sale invoicing actions (Wave 106)
 
-**Partially ported; independent verification pending.** Only `sale.order`
+**Partially ported.** Only `sale.order`
 serves `action_close_invoicing` and `action_reopen_order`. Both dataset
 families return `false` on success, including authorized empty lists. Odoo
 `addons/web/controllers/dataset.py:28–41` returns `False` for these buttons
@@ -1452,3 +1452,18 @@ seed). Compared with `addons/mail/models/mail_thread.py:3030–3101`, this omits
 mail threading identifiers, sender and reply addresses, translation, tracking,
 recipients, notifications and delivery. See `web.sale-invoicing*.spec.ts` and
 [status behavior](sale-order.md#manual-invoicing-wave-106).
+
+The [independent run](sale-order.md#independent-wave-106-verification-2026-12-31)
+covered both URL forms of `call_kw` and `call_button`. Of 384 HTTP requests,
+234 returned 201, 130 returned 400 and 20 returned 403. Anonymous actions,
+mixed-company selections with forged context and four requests after logout
+were refused. The two earlier sessions remained intact. The test API exited.
+Sales role inheritance, alternative note subtypes and rollback on note failure
+were exercised with transaction doubles.
+
+Eight PostgreSQL tests sent the same action twice with opposite ID order.
+Before implementation all 16 calls failed. After implementation eight calls
+succeeded and eight reported conflicts. The four orders had exactly 20
+transition notes. The checks found no changes to unrelated fields or lines
+and no remaining fixtures. This covers concurrent calls with the same target
+state. It does not establish isolation from concurrent line or permission edits.

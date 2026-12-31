@@ -73,3 +73,6 @@ export type {
   SaleInvoiceTransaction,
 } from './lib/invoice-header';
 export { prepareSaleInvoiceHeader } from './lib/invoice-header';
+
+export type { SaleInvoicesInput } from './lib/invoice-grouping';
+export { NothingToInvoiceError, prepareSaleInvoices } from './lib/invoice-grouping';

@@ -1641,6 +1641,78 @@ tests, 3,373 API tests and 89 web tests. The workspace test run completed
 all 628 tasks despite remote cache warnings. Live Odoo, browser behavior
 and automatic refresh of stored quantities remain unverified.
 
+## Invoice grouping (Wave 111)
+
+**Base preparation ported (2026-12-31).**
+`prepareSaleInvoices` in `packages/addon-sale/lib/invoice-grouping.ts:114–135`
+prepares the batch once with Wave 109, then joins retained drafts to Wave 110
+headers by order ID. Numeric and text IDs stay distinct. Callers supply unique
+order IDs and line IDs unique within each order. See `addons/sale/models/sale_order.py:1840–1892,2036–2101`.
+When no draft remains, `NothingToInvoiceError` carries the English message from
+`:1950–1962,2102–2103` or a caller translation. `raiseIfNothingToInvoice: false` returns
+an empty list.
+
+`grouped: true` keeps one invoice per retained order in selection order and
+leaves header text intact. By default the stable sort uses company, invoice
+partner, shipping partner, currency, fiscal position, Incoterm, location and
+document tax mode (`sale_order.py:1938–1948,2105–2135`; `invoice-grouping.ts:36–100`).
+The first unequal key decides. Text sorts by Unicode code point. Comparing
+text with a number or false raises `TypeError`. Equal groups retain the first
+header, journal presence and transaction IDs, and append lines in order.
+Only a shared truthy payment reference survives.
+
+**Intentional difference:** Odoo joins unordered sets. We join distinct
+references and origins in first appearance order with `, `. This can change
+which text survives the 2,000-code-point limit on the joined reference.
+The limit applies even to singleton groups. Origins have no such limit.
+
+If fewer invoices remain than original orders, each invoice starts at 1,
+including headings, even when only a skipped order caused the reduction.
+Otherwise lines keep their zero-based batch sequences (`sale_order.py:2137–2167`;
+`sale_order_line.py:2056–2065`).
+
+**Evidence:** `packages/addon-sale/tests/invoice-grouping.test.ts:5,108,143,167`
+covers empty selections, the two-currency example from
+`addons/sale/tests/test_sale_to_invoice.py:1158–1185`, first-header retention,
+repeated values, payments and Unicode truncation. Tests at `:192,212,228,257`
+cover all keys, mixed types, skipped orders, final quantities, combo and down
+payment headings, and fresh tax data.
+
+**Runtime gaps:** No ORM, access checks, company or language context lookup,
+tax totals, invoice creation, refunds or UI. Addon overrides remain outside
+this port, including the Korean issuance key and header in
+`addons/l10n_kr_sale/models/sale_order.py:29–39`.
+
+### Independent Wave 111 verification (2026-12-31)
+
+Before the change, the public import failed and 49 PostgreSQL controls
+confirmed that the existing reads still worked. The source comparison ran
+the pinned Python grouping code with record doubles. It also ran a version
+with insertion-ordered sets for the reference and origin difference above.
+Two runs of 646 batches matched 1,292 results, including 18,862 output lines
+and 86 expected errors. Each run covered 3,204 orders, 380 batches that needed
+resequencing and 30 truncated references. Another 293 batches covered Unicode,
+payment references, large groups, mixed keys and independent tax data.
+
+All 49 cases passed on PostgreSQL and again over HTTP. The harness read 64
+orders and 469 lines, supplied the missing header and line inputs and called
+the export locally. Each run matched 192 grouped or separate results with
+5,952 invoice drafts and 60,480 lines. The snapshots stayed unchanged. Each
+of the four dataset routes served 12 reads and rejected the revoked cookie.
+Both existing sessions survived. The test API exited and all captured
+fixtures were removed.
+
+Across 34 PostgreSQL suites, 12,510 of 12,614 executions passed. All 104
+historical failures had passing replacements: eight for nested reads, 88 for
+ordering and limits, and eight for delivered quantities. All 35 cleanup
+checks and 33 local checks passed, including 64 focused tests, 3,438 API
+tests, 89 web tests and 628 workspace test tasks (617 cached).
+
+A separate combined `bun test --check` run reported five missing `bun:test`
+declarations in the currency tests on both revisions. Both passed with Bun
+types in a temporary test configuration. The repository settings are
+unchanged. Live Odoo, browser behavior and invoice creation remain unverified.
+
 ## Invoice header preparation (Wave 110)
 
 **Base method ported (2026-12-31).** `prepareSaleInvoiceHeader` maps one

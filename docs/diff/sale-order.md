@@ -1641,6 +1641,109 @@ tests, 3,373 API tests and 89 web tests. The workspace test run completed
 all 628 tasks despite remote cache warnings. Live Odoo, browser behavior
 and automatic refresh of stored quantities remain unverified.
 
+## Tax-inclusive invoiced amount compute (Wave 116)
+
+Status: **implemented against pinned source for normalized supplied inputs**.
+**Independent source-comparison and PostgreSQL/HTTP checks are pending for the
+coordinator.** No live Odoo ORM, ACL or browser verification is claimed.
+
+Source: clean Odoo 20 checkout
+`67611077d3eee3553491e6e6a8afe5d538dbeb7b`:
+
+- `addons/sale/models/sale_order_line.py:1354-1361,1489-1505` supplies the
+  base `_get_invoice_lines` cutoff and `_compute_amount_invoiced`. Without a
+  truthy cutoff, supplied lines remain. With one, undated or later invoice
+  dates are excluded, and the cutoff's own date is included. Neither today's
+  date nor an accounting-line date is used for this filter.
+- A posted move or any move with `payment_state == invoicing_legacy`
+  qualifies, including draft, cancelled or other legacy states. Every accepted
+  line converts its signed `price_total` and contributes the converted amount
+  multiplied by **`-invoice.direction_sign`**. Unlike Wave 115's untaxed
+  subtotal compute, there is **no move-type filter**. There is also no sales
+  state, quantity, display, down-payment or affects-quantity gate. Supplied
+  totals already include taxes; no tax engine or subtotal substitution is used.
+- `addons/account/models/account_move.py:1196-1201,7418-7422` defines the
+  source direction sign and outbound classification. The public input has no
+  `moveType`: callers supply the authoritative normalized `directionSign`
+  (`-1 | 1`). This function neither computes nor reclassifies signs. Tests
+  cover supplied signs associated with entry, vendor/customer invoice/refund
+  and receipt cases, including caller overrides of the source-associated sign.
+- `odoo/addons/base/models/res_currency.py:174-216,225-240,289-296,348-378`
+  supplies conversion and rounding. Each accepted `priceTotal` calls existing
+  public `@odoo/pkg-currency` `convert` separately, using invoice currency,
+  target currency, supplied rates, caller-resolved root company,
+  `invoiceDate ?? today` and target rounding. No rate selection or rounding
+  implementation is copied. Root/global priority, strict-before dates,
+  missing/null/zero fallbacks, divide-then-reciprocal operation order,
+  duplicate guards and zero/same-currency short circuits remain owned by that
+  primitive. Same-currency amounts still round separately.
+- Contributions use ordinary binary-number addition in exact supplied relation
+  order. Distinct duplicate-valued lines each contribute. There is no
+  compensated/pythonSum sum, sort, deduplication, negative clamp or final
+  rounding. The return value is **raw, before Monetary cache/storage coercion**:
+  `odoo/orm/fields_numeric.py:271-296` separately rounds and formats cache
+  assignments. For example, `0.1 + 0.2` retains its raw binary-number value,
+  and two same-currency `0.005` totals at `0.01` contribute `0.02`.
+
+The public `computeSaleLineAmountInvoiced` function and readonly
+`SaleLineAmountInvoicedInput` / `SaleInvoiceTotalLine` types are exported from
+`packages/addon-sale/index.ts`. Inputs require a canonical present sales-line
+currency, positive rounding, resolved root company, readonly public `RateRow`
+values, caller-resolved canonical `today`, optional nullable canonical accrual
+cutoff, and invoice lines in exact relation order. Each line supplies move and
+nullable payment states, nullable invoice date, finite signed tax-inclusive
+total, canonical currency identity and normalized direction sign. Callers
+retain canonical identity, positive-rounding and finite-amount/date
+normalization, direction-sign and root-company resolution, and access checks.
+No validation/coercion or full ORM/context resolution is added. These inputs
+grant no access. Cutoff/state-filtered lines do not evaluate conversion or
+unused rates; only existing primitive errors from evaluated conversions
+propagate.
+
+This is pure, deterministic and immutable: no database/client/HTTP/env/time
+access, rate fetch, cache, runtime registration, stored write or schema change.
+All existing stored/stale API reads and writes remain unchanged. No new field
+is exposed and no automatic recomputation is added; the Wave 115 public
+untaxed calculation and all older assertions remain unchanged. Coarse
+anonymous cross-company reads remain, while fine-grained accounting ACLs,
+record rules and cross-company restrictions remain absent. Remaining-amount
+computes, automatic integration, invoice creation/posting, full ORM/context
+behavior and live Odoo/browser parity remain unverified/unported.
+
+Permanent evidence: `packages/addon-sale/tests/line-invoiced-total.test.ts`
+imports `../index` and the public currency entry only. It covers empty input,
+state/legacy overrides, both signs and signed/zero totals, exact bigint
+identities above `Number.MAX_SAFE_INTEGER`, invoice date/today fallback,
+undated/cutoff inclusivity, multiple currencies and root/global rates,
+per-line/same-currency rounding, ordinary ordered cancellation,
+duplicate-valued distinct lines, frozen inputs and lazy duplicate-rate errors.
+
+Development and gate logs are retained at `/tmp/opencode/w116-worker-*.log`.
+The first formatted public-entry regression failed for missing exports and
+an incompatible tuple callback in the local test declarations. After changing
+that new test to individual named cases, the second red run retained missing
+export errors and their downstream inferred-type errors. The implementation
+then passed all 25 focused tests (67 expects) and root lint. No older test,
+currency file, dependency, script, configuration or schema was changed.
+The pre-existing currency test-typecheck failure remains five TS2307
+`bun:test` errors, independently retained by the coordinator; it was not
+rerun, fixed or relabeled. Its approved existing `bun run test` script is
+separate supplemental runtime coverage, not a passing test-typecheck gate.
+
+Local final gate results and the normal-hook commit are recorded in
+`/tmp/opencode/w116-sale-invoiced-total-report.md`. All checks and normal hooks
+use inert loopback port-1 `DATABASE_URL` and `SHADOW_DATABASE_URL`; no database,
+migration or server is used. TypeScript files stay below 300 formatted lines.
+
+The coordinator has sealed 25,790 source-executed reference results across
+eight rate sets, 192 reused read-only PostgreSQL rate contexts and 26,450
+conversions, with 8,152 negative and 9,143 zero results. These exact pinned
+methods execute on record doubles with SQL selection over supplied rows, not
+live Odoo ORM/ACL. The coordinator reports 397/397 exact-parent stored-read
+controls and the prior 12,917-result Wave 115 comparison passed, with both
+existing sessions preserved. Post-change public-function comparison and
+stored-read PostgreSQL/HTTP checks remain **pending for the coordinator**;
+these baseline/reference facts are not worker-run integration verification.
 ## Untaxed invoiced amount compute (Wave 115)
 
 Status: **implemented against pinned source for normalized supplied inputs**.

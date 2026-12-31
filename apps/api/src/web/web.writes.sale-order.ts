@@ -135,6 +135,18 @@ export const saleOrderLineFields: FieldMap = {
   qty_to_invoice: { type: 'float', string: 'Quantity To Invoice', readonly: true },
   invoice_status: { ...saleOrderFields.invoice_status!, readonly: true },
   qty_invoiced: { type: 'float', string: 'Invoiced Quantity', readonly: true },
+  untaxed_amount_invoiced: {
+    type: 'monetary',
+    string: 'Untaxed Invoiced Amount',
+    readonly: true,
+    store: true,
+  },
+  untaxed_amount_to_invoice: {
+    type: 'monetary',
+    string: 'Untaxed Amount To Invoice',
+    readonly: true,
+    store: true,
+  },
   product_uom_readonly: { type: 'boolean', string: 'Product Uom Readonly', readonly: true },
   name: { type: 'char', string: 'Description' },
   product_uom_qty: { type: 'float', string: 'Quantity' },

@@ -15,7 +15,6 @@ interface Seed {
   /** Injected failure inside the transaction, to test rollback after SQL. */
   onLineUpdate?: (args: { where: { id: bigint } }) => void;
 }
-
 export const company = {
   id: 1n,
   name: 'My Company',
@@ -24,7 +23,6 @@ export const company = {
 export const currency = { id: 2n, code: 'USD', rounding: 0.01, decimalPlaces: 2 };
 export const partner = { id: 5n, name: 'Alice' };
 export const product = { id: 30n, template: { name: { en_US: 'Chair' } } };
-
 export const orderRow = (overrides: Row = {}): Row => ({
   id: 10n,
   name: 'S00010',
@@ -79,6 +77,8 @@ export const lineRow = (id: bigint, orderId: bigint | null, overrides: Row = {})
   isDownpayment: null,
   qtyDelivered: null,
   ...invoiceResults,
+  untaxedAmountInvoiced: null,
+  untaxedAmountToInvoice: null,
   saleOrderLineInvoices: [],
   accountAnalyticLineSales: [],
   customerLead: 0,

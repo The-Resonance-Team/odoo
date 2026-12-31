@@ -1641,6 +1641,71 @@ tests, 3,373 API tests and 89 web tests. The workspace test run completed
 all 628 tasks despite remote cache warnings. Live Odoo, browser behavior
 and automatic refresh of stored quantities remain unverified.
 
+## Invoice line preparation (Wave 109)
+
+**Partially ported.** `prepareSaleInvoiceLines` returns one draft per retained
+order before grouping. It calls [the selector](#invoiceable-lines-wave-108)
+once per order and skips empty and display-only selections. Sequence starts at
+zero across the batch and includes one translated heading before each order's
+first down payment (`addons/sale/models/sale_order.py:1968–2018,2036–2105,2523–2544`).
+Callers supply ordered rows with unique IDs per order, quantities, precision,
+product and price values, translated names, linked down-payment accounts and
+tax data. Drafts and ID arrays represent create, link and set operations
+(`odoo/orm/commands.py:44–59,99–105,118–126`).
+
+`sale_order_line.py:2067–2119` prepares ordinary rows with an explicit false
+account for display lines. A down payment with linked lines takes the first
+available account or false. Without links the account is omitted. Combo
+sections use the product name and original quantity and omit ordinary product
+fields. In both modes, every selected down payment uses quantity −1 and a
+reversed copy of its tax data, including on combos. Empty data becomes null.
+Only nonzero quantity, manual excluded totals and nested manual base and tax
+amounts change sign (`addons/account/models/account_tax.py:1487–1510`).
+
+Evidence: `packages/addon-sale/tests/invoice-lines.test.ts` covers draft values
+through the public export. Upstream `addons/sale/tests/test_sale_to_invoice.py:94–166,775–813`
+exercises invoice creation. This port returns an empty list when nothing
+qualifies. Access checks, invoice headers, errors, grouping, resequencing,
+writes, tax computation and refund adjustments remain outside scope. It
+excludes the analytic distribution, POS account and discount
+privilege overrides in `addons/sale_project/models/sale_order_line.py:443`,
+`addons/pos_sale/models/sale_order.py:246` and
+`addons/l10n_ph_sale/models/sale_order_line.py:57` respectively.
+
+### Independent Wave 109 verification (2026-12-31)
+
+The pinned Odoo 20 selection, preparation and tax reversal methods ran on
+record doubles for 1,458 batches with 7,238 orders and 39,323 input lines.
+All 4,374 comparisons matched with `final` omitted, false or true. The
+73,647 output lines include both runs of ordinary mode. Ordinary mode kept
+5,125 drafts with 20,154 lines. Final mode kept 6,571 drafts with 33,339
+lines. Checks included the exact fields, order, sequences, combo labels,
+heading placement, account presence and nested tax amounts.
+
+PostgreSQL rejected the first baseline fixture (`23514`): a section had
+`price_unit = -6.25`. Odoo and the rewrite require zero on display lines
+(`addons/sale/models/sale_order_line.py:28–31` and
+`t10_sale__sales_orders/migration.sql:716`). The harness set 270 display
+prices to zero for storage and reran the source methods. All other expected
+values and ordering stayed the same. The pure comparisons kept the original
+prices. The rejected run left no fixture rows.
+
+Before implementation the export was absent and all 49 corrected PostgreSQL
+controls passed. After implementation all 49 cases passed on PostgreSQL and
+again over HTTP. The harness read 64 orders and 469 lines and passed the
+projected values and supplied context to the pure function locally. Each run
+checked 6,144 selections and 96 batches with 4,800 drafts and 30,240 output
+lines. Order, line and link snapshots stayed unchanged. Each dataset route
+served 12 reads and rejected the revoked cookie after logout. Both existing
+sessions survived. The test API exited and all captured fixtures were removed.
+
+Across 32 PostgreSQL suites, 12,412 of 12,516 executions passed. All 104
+historical failures had passing replacements: eight for nested reads, 88 for
+ordering and limits, and eight for delivered quantities. All 33 cleanup checks
+and 29 local checks passed, including 3,438 API tests, 89 web tests and 628
+workspace test tasks (617 cached). The remote cache returned HTTP 402.
+Live Odoo and browser behavior remain unverified.
+
 ## Invoiceable lines (Wave 108)
 
 **Verified for supplied lines.** `selectSaleInvoiceableLineIds`

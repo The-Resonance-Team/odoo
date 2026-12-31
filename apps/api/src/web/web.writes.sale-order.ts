@@ -97,6 +97,13 @@ export const saleOrderFields: FieldMap = {
 /** Minimal sale.order.line field metadata, shared by its read descriptor and line commands. */
 export const saleOrderLineFields: FieldMap = {
   id: { type: 'integer', string: 'ID' },
+  invoice_lines: {
+    type: 'many2many',
+    relation: 'account.move.line',
+    string: 'Invoice Lines',
+    readonly: true,
+    store: true,
+  },
   order_id: { type: 'many2one', string: 'Order Reference', relation: 'sale.order' },
   product_id: { type: 'many2one', string: 'Product', relation: 'product.product' },
   product_updatable: { type: 'boolean', string: 'Can Edit Product', readonly: true },

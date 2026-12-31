@@ -4,6 +4,7 @@ import { resolveTranslatedText } from '../common/translated-text';
 
 import { deliveryFraction, overageTemplateFields, saleOverage } from './web.sale-delivery';
 import { saleOrderLineFields } from './web.writes.sale-order';
+import { lineInvoiceIds } from './web.sale-line-invoice-links';
 import {
   saleDownpayment,
   saleQuantity,
@@ -36,6 +37,14 @@ export const saleOrderLineModel: ModelDescriptor = {
       where: ids === undefined ? {} : { id: { in: [...ids] } },
       select: {
         id: true,
+        saleOrderLineInvoices: {
+          select: { invoiceLine: { select: { id: true } } },
+          orderBy: [
+            { invoiceLine: { date: 'desc' } },
+            { invoiceLine: { moveName: 'desc' } },
+            { invoiceLine: { id: 'asc' } },
+          ],
+        },
         order: {
           select: {
             id: true,
@@ -77,6 +86,9 @@ export const saleOrderLineModel: ModelDescriptor = {
       rows.map((row: (typeof rows)[number]) => {
         const record: OrmRecord = {
           id: Number(row.id),
+          get invoice_lines() {
+            return lineInvoiceIds(row.saleOrderLineInvoices);
+          },
           order_id: [Number(row.order.id), row.order.name],
           product_id: row.product
             ? [Number(row.product.id), resolveTranslatedText(row.product.template.name) ?? '']

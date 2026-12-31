@@ -1,6 +1,7 @@
 import type { OrmRecord } from './web.types';
 
 import { matchesInvoiceIds } from './web.sale-invoice-links';
+import { matchesLineInvoices } from './web.sale-line-invoice-links';
 
 export function splitXmlid(
   xmlid: string,
@@ -163,7 +164,9 @@ export function matchesDomain(record: OrmRecord, domain: unknown, model?: string
   const compare = (field: string, operator: unknown, value: unknown) =>
     model === 'sale.order' && field === 'invoice_ids'
       ? matchesInvoiceIds(record[field], operator, value)
-      : compareTerm(record[field], operator, value);
+      : model === 'sale.order.line' && field === 'invoice_lines'
+        ? matchesLineInvoices(record[field], operator, value)
+        : compareTerm(record[field], operator, value);
 
   function parse(): boolean {
     const token = terms[index++];

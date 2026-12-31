@@ -66,9 +66,11 @@ function projectSpecification(
     const value = record[name] ?? false;
     const field = descriptor.fields[name];
     result[name] =
-      field?.type === 'many2one' && config.fields !== undefined
-        ? nestedMany2one(value, config, descriptor.model, name)
-        : value;
+      descriptor.model === 'sale.order.line' && name === 'invoice_lines'
+        ? projectInvoiceIds(config, 'sale.order.line.invoice_lines')(value)
+        : field?.type === 'many2one' && config.fields !== undefined
+          ? nestedMany2one(value, config, descriptor.model, name)
+          : value;
   }
   return result;
 }
@@ -111,6 +113,9 @@ export async function projectRecords(
   records: readonly OrmRecord[],
   specification: Record<string, FieldSpec>,
 ): Promise<OrmRecord[]> {
+  if (descriptor.model === 'sale.order.line' && specification.invoice_lines) {
+    projectInvoiceIds(specification.invoice_lines, 'sale.order.line.invoice_lines');
+  }
   const invoiceConfig = descriptor.model === 'sale.order' ? specification.invoice_ids : undefined;
   const invoices = invoiceConfig ? projectInvoiceIds(invoiceConfig) : undefined;
   const values = records.map((record) => {
@@ -132,6 +137,9 @@ export async function projectRecords(
   }
   const nested = Object.hasOwn(config, 'fields') ? validateSpecification(config.fields) : undefined;
   if (nested) checkFields(Object.keys(nested), saleOrderLineModel.fields, saleOrderLineModel.model);
+  if (nested?.invoice_lines) {
+    projectInvoiceIds(nested.invoice_lines, 'sale.order.line.invoice_lines');
+  }
   if (!nested && !order.length) return values;
   const relations = values.map((value) => ({ value, lineIds: toIdList(value.order_line) }));
   const ids = [...new Set(relations.flatMap(({ lineIds }) => lineIds))];

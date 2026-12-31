@@ -4,6 +4,37 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+### Tax-inclusive invoiced amount compute (Wave 116)
+
+[Tax-inclusive invoiced amount compute](sale-order.md#tax-inclusive-invoiced-amount-compute-wave-116)
+adds pure public `computeSaleLineAmountInvoiced` and readonly input/line types.
+Pinned Odoo 20 `67611077d3eee3553491e6e6a8afe5d538dbeb7b`,
+`sale_order_line.py:1354-1361,1489-1505`, uses tax-inclusive `price_total`
+and caller-normalized `-directionSign`, with no move-type filter, unlike
+Wave 115's untaxed subtotal compute. Source sign classification stays outside
+this function (`account_move.py:1196-1201,7418-7422`). Public
+`@odoo/pkg-currency` `convert` is reused separately per eligible line, then
+contributions are added in supplied order without final Monetary coercion.
+Callers retain canonical identity, positive rounding, finite amount/date
+normalization, sign/root-company resolution and access checks. All existing
+stored/stale API reads and writes remain unchanged; there are no new exposed
+fields or automatic recomputation. Coarse anonymous cross-company reads
+remain; fine-grained accounting ACLs, record rules and cross-company
+restrictions remain absent. Remaining-amount computes, automatic integration,
+invoice creation/posting, full ORM/context behavior and live Odoo/browser
+parity remain unverified/unported. Independent source/PostgreSQL/HTTP checks
+**passed**. The known five TS2307 currency-test
+typecheck errors remain unchanged; approved runtime coverage is separate.
+See the focused ledger and worker report for local evidence and limitations.
+
+[Independent checks](sale-order.md#independent-wave-116-verification-2027-01-01)
+matched 25,790 tax-inclusive source results and preserved all 12,917 Wave 115
+untaxed results. All 44 integrated gates passed. Stored-read controls passed
+397/397 on PostgreSQL and 397/397 over HTTP; no stored values were refreshed.
+Historical replays passed 14,255/14,359 assertions, with the same 104 documented
+supersessions covered by passing replacements. All 40 captured-fixture cleanup
+checks passed, and both existing sessions were preserved.
+
 ### Untaxed invoiced amount compute (Wave 115)
 
 [Untaxed invoiced amount compute](sale-order.md#untaxed-invoiced-amount-compute-wave-115)

@@ -82,3 +82,6 @@ export type {
   SaleLineUntaxedInvoicedInput,
 } from './lib/line-invoiced-amount';
 export { computeSaleLineUntaxedInvoiced } from './lib/line-invoiced-amount';
+
+export type { SaleInvoiceTotalLine, SaleLineAmountInvoicedInput } from './lib/line-invoiced-total';
+export { computeSaleLineAmountInvoiced } from './lib/line-invoiced-total';

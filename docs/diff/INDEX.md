@@ -4,6 +4,9 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+Wave 109: [invoice line preparation](sale-order.md#invoice-line-preparation-wave-109)
+returns ordered drafts before grouping or persistence. Independent checks are pending.
+
 Wave 108: [invoiceable lines](sale-order.md#invoiceable-lines-wave-108) selects
 ordered line IDs from supplied quantities and Product Unit precision.
 [Independent checks](sale-order.md#independent-wave-108-verification-2026-12-31)

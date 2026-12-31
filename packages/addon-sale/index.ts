@@ -59,3 +59,10 @@ export {
 
 export type { SaleInvoiceableLine, SaleInvoiceableLinesInput } from './lib/invoiceable-lines';
 export { selectSaleInvoiceableLineIds } from './lib/invoiceable-lines';
+
+export type {
+  SaleInvoiceDraft,
+  SaleInvoiceLinesInput,
+  SaleInvoiceSourceLine,
+} from './lib/invoice-lines';
+export { prepareSaleInvoiceLines } from './lib/invoice-lines';

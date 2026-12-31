@@ -1641,6 +1641,37 @@ tests, 3,373 API tests and 89 web tests. The workspace test run completed
 all 628 tasks despite remote cache warnings. Live Odoo, browser behavior
 and automatic refresh of stored quantities remain unverified.
 
+## Invoice line preparation (Wave 109)
+
+**Partially ported.** `prepareSaleInvoiceLines` returns one draft per retained
+order before grouping. It calls [the selector](#invoiceable-lines-wave-108)
+once per order and skips empty and display-only selections. Sequence starts at
+zero across the batch and includes one translated heading before each order's
+first down payment (`addons/sale/models/sale_order.py:1968–2018,2036–2105,2523–2544`).
+Callers supply ordered rows with unique IDs per order, quantities, precision,
+product and price values, translated names, linked down-payment accounts and
+tax data. Drafts and ID arrays represent create, link and set operations
+(`odoo/orm/commands.py:44–59,99–105,118–126`).
+
+`sale_order_line.py:2067–2119` prepares ordinary rows with an explicit false
+account for display lines. A down payment with linked lines takes the first
+available account or false. Without links the account is omitted. Combo
+sections use the product name and original quantity and omit ordinary product
+fields. In both modes, every selected down payment uses quantity −1 and a
+reversed copy of its tax data, including on combos. Empty data becomes null.
+Only nonzero quantity, manual excluded totals and nested manual base and tax
+amounts change sign (`addons/account/models/account_tax.py:1487–1510`).
+
+Evidence: `packages/addon-sale/tests/invoice-lines.test.ts` covers draft values
+through the public export. Upstream `addons/sale/tests/test_sale_to_invoice.py:94–166,775–813`
+exercises invoice creation. Independent checks are pending. This port returns
+an empty list when nothing qualifies. Access checks, invoice headers, errors,
+grouping, resequencing, writes, tax computation and refund adjustments remain
+outside scope. It excludes the analytic distribution, POS account and discount
+privilege overrides in `addons/sale_project/models/sale_order_line.py:443`,
+`addons/pos_sale/models/sale_order.py:246` and
+`addons/l10n_ph_sale/models/sale_order_line.py:57` respectively.
+
 ## Invoiceable lines (Wave 108)
 
 **Verified for supplied lines.** `selectSaleInvoiceableLineIds`

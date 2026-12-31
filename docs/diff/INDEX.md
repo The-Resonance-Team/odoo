@@ -4,6 +4,10 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+Wave 108: [invoiceable lines](sale-order.md#invoiceable-lines-wave-108) selects
+ordered line IDs from supplied quantities and Product Unit precision. Invoice
+creation remains separate. Independent checks are pending.
+
 Wave 107: [manual order locking](sale-order.md#manual-order-locking-wave-107)
 adds [lock and unlock actions](web-write.md#sale-lock-actions-wave-107) across
 order states. Existing line reads and protected edits use the current lock.

@@ -1,6 +1,6 @@
 // Public entry point: pure ports of Odoo 20 sale order and sale order line
 // computes. Implementation lives in lib/ and is private (packages/README.md).
-// Confirmation, invoicing, delivery and UI onchanges are not ported.
+// Confirmation, invoice creation, delivery and UI onchanges are not ported.
 
 export type {
   SaleOrderAmounts,
@@ -56,3 +56,6 @@ export {
   computeSaleLineQtyInvoicedPosted,
   computeSaleLineQtyInvoicedAtDate,
 } from './lib/line-invoiced-qty';
+
+export type { SaleInvoiceableLine, SaleInvoiceableLinesInput } from './lib/invoiceable-lines';
+export { selectSaleInvoiceableLineIds } from './lib/invoiceable-lines';

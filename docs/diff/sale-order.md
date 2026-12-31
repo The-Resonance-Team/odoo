@@ -1641,6 +1641,32 @@ tests, 3,373 API tests and 89 web tests. The workspace test run completed
 all 628 tasks despite remote cache warnings. Live Odoo, browser behavior
 and automatic refresh of stored quantities remain unverified.
 
+## Invoiceable lines (Wave 108)
+
+**Verified against source; independent checks pending.** `selectSaleInvoiceableLineIds`
+ports `sale.order._get_invoiceable_lines` (`addons/sale/models/sale_order.py:1968–2018`).
+The caller supplies one order's rows in order, finite `qtyToInvoice` values and
+nonnegative integer Product Unit decimal places. The result is a fresh list of
+opaque IDs in place of an ORM recordset. No web action exposes this method.
+
+A section replaces both pending headings and their notes. A subsection replaces
+only the pending subsection and its notes. For other rows, notes bypass the
+zero check. `floatIsZero` uses `precisionDigits` before the signed quantity test
+(`odoo/tools/float_utils.py:38–55,72–155,170–203`). Positive quantities qualify;
+negative quantities qualify only with `final: true`. Notes qualify regardless of
+quantity. Eligible down payments move to the end in their original order without
+releasing pending headings. Other display rows wait with the innermost pending
+heading until an eligible regular line releases both levels. Ungrouped notes
+remain in the result even if there are no regular lines.
+
+Invoice creation is separate: `_create_invoices` (`sale_order.py:2036–2105`)
+skips display-only selections and inserts the down-payment section later.
+The upstream section and note examples (`addons/sale/tests/test_sale_to_invoice.py:775–813,1187–1208`)
+exercise invoice creation. Local evidence covers selection only:
+`packages/addon-sale/tests/invoiceable-lines.test.ts` failed on the missing
+public export, then passed 12 tests with 20 assertions, including signed half
+steps, replaced groups, down payments and frozen inputs.
+
 ## Manual order locking (Wave 107)
 
 **Partially ported.** In pinned Odoo 20 `addons/sale/models/sale_order.py:85–102,1789–1799`,

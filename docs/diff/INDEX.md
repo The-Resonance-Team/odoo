@@ -4,10 +4,11 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
-Wave 110 (2026-12-31): [invoice header preparation](sale-order.md#invoice-header-preparation-wave-110)
-returns base values for one order. Five public tests cover field mapping,
-transaction selection and composition with Wave 109. Independent verification
-is pending.
+Wave 110: [invoice header preparation](sale-order.md#invoice-header-preparation-wave-110)
+maps one order and selects eligible payment transactions.
+[Independent checks](sale-order.md#independent-wave-110-verification-2026-12-31)
+matched 8,192 headers. All 49 projection and snapshot cases passed on
+both PostgreSQL and HTTP.
 
 Wave 109: [invoice line preparation](sale-order.md#invoice-line-preparation-wave-109)
 returns ordered drafts before grouping or persistence.

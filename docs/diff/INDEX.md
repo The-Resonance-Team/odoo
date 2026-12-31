@@ -4,6 +4,34 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+### Tax-inclusive uninvoiced balance compute (Wave 117)
+
+[Tax-inclusive uninvoiced balance compute](sale-order.md#tax-inclusive-uninvoiced-balance-compute-wave-117)
+adds only pure public `computeSaleLineAmountToInvoice` and readonly
+`SaleLineAmountToInvoiceInput`. The normalized boundary supplies ordered
+quantity, posted-invoiced quantity in the same sales-line unit, and the
+supplied tax-inclusive total. Pinned Odoo 20
+`67611077d3eee3553491e6e6a8afe5d538dbeb7b`,
+`addons/sale/models/sale_order_line.py:1585-1596`, subtracts quantity
+first, divides total by ordered quantity, then multiplies; zero ordered
+quantity returns positive zero without reading the other inputs. The
+`amount_to_invoice` field label is **Un-invoiced Balance** (`:361-365`),
+not the separate **Invoiced Amount** field (`:353-357`). Signed negative
+and raw signed-zero results remain, before separate Monetary coercion
+(`odoo/orm/fields_numeric.py:271-296`). No rounding, clamp, tax/currency
+engine, validation, quantity-policy selection or new gates are added.
+All stored/stale reads and writes stay unchanged, with no new API fields or
+automatic recomputation. Coarse anonymous cross-company reads remain;
+fine-grained accounting ACLs, record rules and cross-company restrictions
+remain absent. The complex untaxed remaining compute, automatic integration,
+invoice creation/posting, full ORM/context behavior and live Odoo/browser
+parity remain gaps. Local format/lint/boundaries, 42 focused and 203 addon
+checked tests, 3,653 API checked tests, addon/API typechecks and all 628 fresh
+local-only root checks passed. Approved supplemental currency runtime tests
+passed 1,318 cases; the known five TS2307 currency test-typecheck errors were
+not rerun or relabeled. Exact commands/results are in the focused ledger;
+independent source/PostgreSQL/HTTP checks are **pending for the coordinator**.
+
 ### Tax-inclusive invoiced amount compute (Wave 116)
 
 [Tax-inclusive invoiced amount compute](sale-order.md#tax-inclusive-invoiced-amount-compute-wave-116)

@@ -1641,6 +1641,123 @@ tests, 3,373 API tests and 89 web tests. The workspace test run completed
 all 628 tasks despite remote cache warnings. Live Odoo, browser behavior
 and automatic refresh of stored quantities remain unverified.
 
+## Tax-inclusive uninvoiced balance compute (Wave 117)
+
+Status: **implemented against pinned source for normalized supplied inputs**.
+**Independent source-comparison and PostgreSQL/HTTP checks are pending for
+the coordinator.** No live Odoo ORM, ACL or browser verification is claimed.
+
+Source: clean Odoo 20 checkout
+`67611077d3eee3553491e6e6a8afe5d538dbeb7b`:
+
+- `addons/sale/models/sale_order_line.py:1585-1587` declares dependencies
+  on `discount`, `price_total`, `product_uom_qty` and
+  `qty_invoiced_posted`. The raw `_compute_amount_to_invoice` body is
+  `:1588-1596`. Discount is already reflected in the supplied total; this
+  calculation neither recalculates the sales total nor takes a discount input.
+- `:361-365` declares the separate Monetary `amount_to_invoice` field,
+  labeled **Un-invoiced Balance**, with `compute_sudo=True`. This is not
+  `amount_invoiced`, labeled **Invoiced Amount** at `:353-357`, nor the
+  complex `_compute_untaxed_amount_to_invoice` for the separate stored
+  **Untaxed Amount To Invoice** field at `:358-360`. Source declaration
+  lines were inspected directly before citation. No field or sudo access is
+  exposed by this pure function.
+- For zero ordered quantity, including negative zero, return **positive zero**.
+  Do not divide or read posted quantity or total in that branch. Otherwise
+  first subtract posted quantity from ordered quantity, next divide total by
+  ordered quantity, then multiply the unit total by the earlier difference.
+  These ordinary binary-number operations retain exact order; equivalent
+  algebraic expressions need not return the same binary number. For ordered
+  3, posted 1, total 1, the source returns `0.6666666666666666`, not
+  `1 - 1 / 3`. Underflow and overflow are not repaired or guarded.
+- Negative ordered/posted quantities and totals remain signed. Over-invoicing
+  can return a negative balance; a negative posted refund quantity can increase
+  it. Raw signed-zero results remain. There is no decimal/compensated
+  arithmetic, rounding, negative clamp, currency conversion or tax engine.
+  The return value is **raw, before Monetary cache coercion**:
+  `odoo/orm/fields_numeric.py:271-296` separately coerces, rounds and
+  formats Monetary assignments and normalizes record-read zeros.
+- There are no sales-state, invoice-policy, delivery, display, down-payment,
+  product, move-type, cutoff/date or sign-classification gates. Upstream
+  posted-quantity selection and unit/identity alignment stay outside.
+
+Public `computeSaleLineAmountToInvoice(input): number` and readonly
+`SaleLineAmountToInvoiceInput` are added only through
+`packages/addon-sale/index.ts`. Its three readonly numeric fields are
+`productUomQty` (caller-normalized ordered quantity in the sales line's
+unit), `qtyInvoicedPosted` (caller-resolved posted-invoiced quantity in
+that same unit), and `priceTotal` (caller-normalized supplied tax-inclusive
+sales-line total). Inputs are supplied binary numbers. Normalization,
+identity/unit alignment, upstream posted quantity computation and access
+checks remain with the caller. There is no coercion, new validation,
+finite-result guard or arbitrary arithmetic fallback.
+
+This function is pure, deterministic and immutable: no DB/client/HTTP/env/time
+access, rate fetch, cache, registration, stored write or schema change. It does
+not grant access, recalculate a sales total, refresh stored/stale fields or
+integrate into API reads/writes. All existing stored/stale reads and writes
+stay unchanged; there are no new API fields or automatic recomputations.
+Existing untaxed/invoiced/quantity functions and assertions remain unchanged.
+Coarse anonymous cross-company reads remain, while fine-grained accounting
+ACLs, record rules and cross-company restrictions remain absent. The complex
+untaxed remaining compute, automatic integration, invoice creation/posting,
+full ORM/context behavior and live Odoo/browser parity remain gaps.
+
+Permanent evidence: `packages/addon-sale/tests/line-remaining-total.test.ts`
+imports `../index` only. Exact equality/Object.is assertions cover zero
+and negative-zero ordered quantities, throwing unused-field getters, positive
+and fractional quantities, no/partial/full/excess invoicing, negative
+posted/refund and ordered quantities, negative totals, zero and negative-zero
+totals/results, unrounded currency-looking fractions, small/large finite
+scales and raw underflow/overflow, frozen input and repeat determinism. The
+operation-order witness rejects a mathematically equivalent rearrangement.
+TypeScript files stay below 300 formatted lines.
+
+Local final commands/results (all exit 0):
+
+| Directory | Command | Result |
+| --- | --- | --- |
+| root | `bun fmt` | Passed; 12,147 files, 137 ms. |
+| root | `bun run lint` | Full root lint passed with zero warnings. |
+| root | `bun run lint:boundaries` | No violations; 10,658 modules, 23,043 dependencies. |
+| root | `bun test --check ./packages/addon-sale/tests/line-remaining-total.test.ts` | 42 pass, 0 fail, 49 expects. |
+| `packages/addon-sale` | `bun test --check` | 203 pass, 0 fail, 434 expects across 16 files. |
+| `packages/pkg-currency` | `bun run test` | Supplemental runtime: 1,318 pass, 0 fail, 1,750 expects. |
+| `apps/api` | `bun test --check` | 3,653 pass, 0 fail, 7,393 expects across 151 files. |
+| `packages/addon-sale` | `bun run check` | No type errors in 113 files. |
+| `apps/api` | `bun run check` | No type errors in 2,461 files. |
+| root | `bun run check --cache=local: --cache-dir=/tmp/opencode/w117-worker-root-cache` | 628/628 successful, 0 cached; fresh path, no `--force`, remote caching disabled. |
+
+The full sequence completed once in a background job; its summary is
+`/tmp/opencode/w117-worker-gates.log` and each command's output is in
+`/tmp/opencode/w117-worker-<name>-gate.log`. Only Markdown ledger text
+changed after these gates; no checked TypeScript changed. The single
+implementation commit uses normal hooks, with the exact commit/tree and hook
+outcome retained in `/tmp/opencode/w117-sale-remaining-total-report.md`.
+No remote-cache success is claimed. Every check and
+the normal commit hook uses inert loopback port-1 `DATABASE_URL` and
+`SHADOW_DATABASE_URL` (`postgresql://inert:inert@127.0.0.1:1/inert`).
+No database, migration or server is used. Logs are retained under
+`/tmp/opencode/w117-worker-*.log`. The first formatted public-entry checked
+regression failed with TS2724 for the missing new public export; the minimal
+implementation passed that regression. An initial gate shell had a ten-second
+timeout during boundaries after format and lint; its SIGTERM log is retained,
+and the final gate sequence runs with no shell timeout. The known currency
+test-typecheck failure (five TS2307 `bun:test` errors) is independently
+retained by the coordinator and is not rerun, fixed or relabeled; approved
+currency runtime tests are separate supplemental coverage.
+
+The coordinator sealed 2,756 exact source-executed results: 12 controls,
+2,688 matrix cases, 8 scale cases and 48 operation-order witnesses. They
+include 851 negative, 855 zero and 254 negative-zero results; 338 cases have
+zero ordered quantity. These exact pinned methods execute on supplied record
+doubles, not a live Odoo ORM. The reported exact-parent baseline passed
+397/397 stored-read controls and the prior 12,917 untaxed and 25,790 invoiced
+total comparisons, preserving both existing sessions. These are coordinator
+baseline claims, not this worker's post-change independent verification.
+Independent source/PostgreSQL/HTTP checks remain **pending for the
+coordinator**.
+
 ## Tax-inclusive invoiced amount compute (Wave 116)
 
 Status: **implemented against pinned source for normalized supplied inputs**.

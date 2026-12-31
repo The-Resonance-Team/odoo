@@ -4,6 +4,21 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+### Stored line invoice amounts (Wave 114)
+
+[Stored line invoice amounts](sale-order.md#stored-line-invoice-amounts-wave-114)
+exposes readonly stored untaxed invoiced/remaining Monetary values through
+existing sales-line read, scalar-domain and nested save-response surfaces.
+Null reads as zero; finite signed/fractional values are not rounded on reads.
+These reads do not port the compute methods or refresh stale stored values.
+Public callModel tests cover metadata, real Decimal conversion, lazy validation,
+projection, domains, bounded queries and mutation/snapshot boundaries.
+Local gates passed: 76 focused, 2,479 related and 3,653 full API tests;
+format/lint/boundaries, API typecheck and 628 fresh local-only workspace checks.
+Independent PostgreSQL/HTTP checks are pending; no live Odoo/browser claim is
+made. Coarse anonymous cross-company reads remain; fine-grained accounting
+ACLs, record rules and cross-company restrictions remain absent.
+
 ### Sales line invoice links (Wave 113)
 
 [Sales line invoice links](sale-order.md#sales-line-invoice-links-wave-113)

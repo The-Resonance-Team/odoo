@@ -1641,6 +1641,115 @@ tests, 3,373 API tests and 89 web tests. The workspace test run completed
 all 628 tasks despite remote cache warnings. Live Odoo, browser behavior
 and automatic refresh of stored quantities remain unverified.
 
+## Stored line invoice amounts (Wave 114)
+
+Status: **implemented against pinned source**, for stored reads only.
+Independent PostgreSQL/HTTP checks are **pending** with the coordinator.
+No live Odoo or browser behavior is claimed.
+
+Source: clean Odoo 20 checkout
+`67611077d3eee3553491e6e6a8afe5d538dbeb7b`:
+
+- `addons/sale/models/sale_order_line.py:350-359` declares
+  `untaxed_amount_invoiced` and `untaxed_amount_to_invoice` as stored
+  computed Monetary fields, with strings `Untaxed Invoiced Amount` and
+  `Untaxed Amount To Invoice`. `odoo/orm/fields.py:485-493` supplies their
+  computed-field defaults: readonly (no inverse) and non-copied. Unlike
+  Wave 113's raw relation, readonly is not an invented restriction here.
+- `sale_order_line.py:1454-1486` computes invoiced untaxed amounts from
+  posted or legacy-invoicing customer invoice/refund lines, with signed
+  currency conversion at invoice date. `:1515-1583` computes remaining
+  amounts from state, policy, quantities, reduced price, included taxes,
+  linked invoice discounts and currency conversion. The differing-discount
+  branch clamps to zero; the ordinary branch can be negative. These methods,
+  their dependencies, invoice creation/posting and monetary compute workflows
+  are **not ported by these two stored reads**.
+- `odoo/orm/fields_numeric.py:271-296` separates currency rounding during
+  cache assignment from record/read conversion. SQL null reads as `0.0`;
+  read conversion does not perform display rounding. The rewrite returns
+  the existing stored amount as an API binary number, without conversion,
+  rounding, recomputation, clamping or fallback to prices/quantities/links.
+- `addons/sale/tests/test_sale_refund.py:663-679` expects down-payment
+  amounts of `700` invoiced and `-700` remaining.
+  `addons/sale/tests/test_sale_prices.py:985-1023` tests delivery-policy
+  amounts and currency-rounded assignment (`20156.52`, `17527.41`). Those
+  expectations concern computation/assignment, not a read-time rounding rule.
+
+`apps/api/src/web/web.models.sale-order-line.ts` adds only the two columns
+`SaleOrderLine.untaxedAmountInvoiced` and `untaxedAmountToInvoice` to its
+existing caller-scoped batched query. Explicit IDs bound that query; existing
+searches still load the model before generic scalar domain filtering and
+pagination. No new accounting contents or company/currency queries are added.
+Lazy getters validate only the requested field: null becomes numeric zero,
+finite signed/fractional values and Decimal precision-to-binary conversion
+are retained, while missing, unsupported and non-finite requested values fail
+with 400. Unrequested missing/malformed values in old partial fixtures,
+unselected trailing `{id}` stubs and zero detail limits do not evaluate them.
+Existing quantity/scalar coercion and generic domain semantics are unchanged.
+
+The fields are exposed by `fields_get`, ordinary `read`/`search_read`
+(including existing default selections), explicit `web_read` and
+`web_search_read`, nested `sale.order.order_line.fields`, and nested
+`web_save` responses after allowed updates. Existing line sequence/id ordering,
+limits including zero, empty/missing records, raw IDs for empty relation
+configuration and trailing stubs are retained. Web methods still require an
+explicit specification. Context, forged defaults and company flags cannot
+replace the stored values or trigger their computation.
+
+Both fields remain outside writable, copy and field-default column maps.
+Generic `default_get` continues to return its monetary type default `0` and
+ignores context defaults; this is not Odoo's full default-resolution behavior
+or a stored-value fallback. Direct line mutations remain refused. Parent line
+CREATE/UPDATE commands containing either field fail with 400 and roll back
+captured parent/line/relation changes; header attempts cannot add line-only
+fields. Allowed header/line updates can recompute existing sales totals but
+leave these two stored columns untouched, even when stale. Copy does not map
+these columns. No schema, migration, dependency, route or frontend change is
+included.
+
+**Policy and limits:** the current coarse anonymous cross-company read policy
+also exposes these sales-line stored amounts. Fine-grained accounting ACLs,
+record rules and cross-company restrictions remain absent; no new accounting
+ACL is added. Stored results may be stale or externally supplied. This slice
+does not claim complete/live Odoo parity, automatic stored recomputation,
+accounting-content access, or an end-to-end invoice workflow.
+
+Permanent evidence: public `callModel` regressions in
+`apps/api/src/web/web.reads.sale-line-amounts.spec.ts`. The first formatted
+regression failed with `sale.order.line has no field untaxed_amount_invoiced`
+(`0 pass / 1 fail`). Development failures are retained in
+dedicated worker logs: one wrong-directory format attempt, a test-only BigInt
+JSON serialization assertion, a temporary test-edit syntax error, and
+format-expanded line-count/await-in-loop lint findings were corrected.
+The initial full API run was **3,650 pass / 3 fail**: existing all-fields
+JSON-serialization tests used a shared line fixture without the two columns.
+The coordinator explicitly approved adding only their SQL-null defaults to
+`apps/api/src/web/web.sale-order.spec-support.ts`, before explicit overrides;
+no old assertion changed and no production fallback for missing amounts was
+added. Those defaults initially expanded the fixture to 302 formatted lines,
+so the final lint attempt failed. The coordinator then approved removal of
+exactly two blank separator lines in that file to retain the 300-line ceiling.
+Both failed gate logs are preserved. Final local commands/results follow;
+PostgreSQL/HTTP verification is coordinator-owned.
+
+Local gates (2026-12-31), all exit 0 on the fixture-corrected tree:
+
+- Root `bun fmt`, `bun run lint`, `bun run lint:boundaries`: no findings;
+  10,652 modules and 23,027 dependencies, no boundary violations.
+- From `apps/api`, `bun test --check src/web/web.reads.sale-line-amounts.spec.ts`:
+  **76 pass / 0 fail / 291 expects**.
+- From `apps/api`,
+  `bun test --check src/web/web.reads.sale-line-amounts.spec.ts src/web/web.reads.sale-line-invoice-links.spec.ts src/web/web.reads.sale-invoice-links.spec.ts src/web/web.reads.sale-*.spec.ts src/web/web.writes.sale-order*.spec.ts`:
+  **2,479 pass / 0 fail / 4,110 expects**, 27 files.
+- From `apps/api`, `bun test --check`: **3,653 pass / 0 fail / 7,393 expects**,
+  151 files; `bun check`: no type errors in 2,458 files.
+- Root `bun run check --cache=local:` (no `--force`): **628 successful**,
+  zero cached. Worker checks used inert port-1 loopback `DATABASE_URL` and
+  `SHADOW_DATABASE_URL`; no shared database was used.
+
+The committed TypeScript files retain the 300-formatted-line ceiling. Existing
+Wave 112/113 assertions and helpers and all prior ledger sections are unchanged.
+Independent PostgreSQL/HTTP checks are still pending with the coordinator.
 ## Sales line invoice links (Wave 113)
 
 Status: **implemented against pinned source**, on the existing model read

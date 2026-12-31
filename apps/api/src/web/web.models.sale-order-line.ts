@@ -1,3 +1,4 @@
+import { BadRequestException } from '@nestjs/common';
 import { PrismaService } from '@odoo/pkg-db';
 
 import { resolveTranslatedText } from '../common/translated-text';
@@ -22,11 +23,31 @@ function toNumber(value: unknown): number | false {
   return Number(value);
 }
 
+/** Stored Monetary read: null is zero; no currency rounding or recomputation. */
+function invoiceAmount(value: unknown, field: string): number {
+  if (value === null) return 0;
+  const numeric =
+    typeof value === 'number' ||
+    (typeof value === 'string' && value.trim() !== '') ||
+    (typeof value === 'object' &&
+      !Array.isArray(value) &&
+      typeof (value as { toNumber?: unknown }).toNumber === 'function');
+  if (numeric) {
+    try {
+      const amount = Number(value);
+      if (Number.isFinite(amount)) return amount;
+    } catch {
+      // Malformed Decimal conversion must use the same explicit 400 boundary.
+    }
+  }
+  throw new BadRequestException(`sale.order.line.${field}: invalid stored invoice amount`);
+}
+
 /**
  * sale.order.line (sale/models/sale_order_line.py), minimal read descriptor for
  * the comodel of sale.order.order_line, served from the SaleOrderLine table.
  * Projects command fields, editability flags, delivery and invoicing facts;
- * tax ids and the other stored computes are not exposed here.
+ * tax ids and other stored computes remain outside this bounded read surface.
  */
 export const saleOrderLineModel: ModelDescriptor = {
   model: 'sale.order.line',
@@ -55,6 +76,8 @@ export const saleOrderLineModel: ModelDescriptor = {
           },
         },
         qtyToInvoice: true,
+        untaxedAmountInvoiced: true,
+        untaxedAmountToInvoice: true,
         invoiceStatus: true,
         isDownpayment: true,
         qtyInvoiced: true,
@@ -127,6 +150,12 @@ export const saleOrderLineModel: ModelDescriptor = {
           },
           get qty_invoiced() {
             return saleQuantity(row.qtyInvoiced, 'sale.order.line');
+          },
+          get untaxed_amount_invoiced() {
+            return invoiceAmount(row.untaxedAmountInvoiced, 'untaxed_amount_invoiced');
+          },
+          get untaxed_amount_to_invoice() {
+            return invoiceAmount(row.untaxedAmountToInvoice, 'untaxed_amount_to_invoice');
           },
           get product_updatable() {
             return saleProductUpdatable(

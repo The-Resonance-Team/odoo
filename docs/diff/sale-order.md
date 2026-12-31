@@ -1644,8 +1644,8 @@ and automatic refresh of stored quantities remain unverified.
 ## Sales line invoice links (Wave 113)
 
 Status: **implemented against pinned source**, on the existing model read
-surface only. Independent PostgreSQL/HTTP checks are **pending** with the
-coordinator. No live Odoo or browser verification is claimed.
+surface only. **Independent PostgreSQL/HTTP verification passed.** No live
+Odoo or browser verification is claimed.
 
 Source evidence at `67611077d3eee3553491e6e6a8afe5d538dbeb7b`:
 
@@ -1673,7 +1673,8 @@ Source evidence at `67611077d3eee3553491e6e6a8afe5d538dbeb7b`:
   reads IDs without duplicates in comodel order. One caller-scoped bounded
   batch selects link identity only and delegates ordering to PostgreSQL,
   including default DESC nulls-first behavior. Unit fixtures do not prove
-  database ordering; independent database checks remain pending.
+  database ordering; the independent PostgreSQL checks below compare the
+  returned IDs and ordering against the pinned-source reference.
 - `addons/web/models/models.py:466-504` distinguishes raw IDs from nested
   reads, orders relations and keeps trailing `{id}` stubs after a detail
   limit. The bounded rewrite supports `{}`, id-only `fields` (including `{}`),
@@ -1720,6 +1721,74 @@ other-model domain ordering. These were corrected without changing the old
 assertions or widening production behavior. One boundary run reached its
 120-second command timeout; both completed reruns passed. Existing Wave 112
 evidence and all prior sections remain unchanged.
+
+### Independent Wave 113 verification (2026-12-31)
+
+Verified implementation `d54a8d1e50ce3467ecc280c2107bae79ccaabf64`, tree
+`0d3f0123b03e48eaad53e17584f357654d0d1bb8`, on the exact Wave 112 merge
+`fe70bd224bc368e54396570c183ea9caa48c0f43` (PR #480). The fresh Mini used
+`xingchi/gpt-6.1-sol`. Its successful report, session, process, nine-file scope
+and committed file hashes were checked before fast-forward integration.
+The worker and integrated implementation trees are identical. Only this
+ledger and its index changed after runtime verification.
+
+- **Before:** all 337 PostgreSQL controls passed on the parent, with
+  `invoice_lines` absent. The public dispatcher regression failed before
+  implementation with `sale.order.line has no field invoice_lines`.
+- **Reference:** pinned Odoo source with ORM/SQL doubles, not a live Odoo
+  service, produced the raw relation for 48 orders, 126 sales lines and
+  520 links. Twenty lines are empty; 33 have multiple accounting lines from
+  one move; 92 have links to non-sales moves. Twenty source-derived queries
+  have 1,260 matches. This is the stored field, not `_get_invoice_lines()`.
+- **PostgreSQL and HTTP:** the same 337 cases passed on each transport in the
+  same order. Each run checked eight metadata results, 32 direct reads,
+  96 projections, 16 parent projections, 16,128 line observations,
+  66,560 accounting-line IDs, 160 searches with 10,080 matches and 24
+  expected refusals. Distinct lines from one move, all move types/states,
+  empty links, PostgreSQL ordering and mixed false/ID domains passed.
+  Direct and limited/reordered parent reads preserve full link membership.
+  Read and rejected-write snapshots did not change the captured records.
+- **HTTP:** real login, cookie authorization and revocation were exercised
+  on all four call variants. The 340 recorded model-call requests returned
+  312 expected 201 responses, 24 expected 400 responses and four expected
+  revoked-cookie 403 responses.
+- **Supplemental review:** all 64 subsets of six accounting-line IDs passed
+  through the public dispatcher: 1,300 domains, 48 projections, 30 refusals,
+  12 valid empty-search cases and two unrelated-field controls. A separate
+  Wave 112 regression retained 660 move domains, 48 projections, 17 refusals,
+  eight valid empty-search cases and two controls, including its unchanged
+  mixed false/ID refusals and error labels.
+- **Gates and regressions:** all 37 integrated gates passed, including
+  format, lint, types, focused tests, source comparisons, workspace tests and
+  package boundaries. Independent pre-integration review passed 139 focused
+  tests and 2,518 related tests; all 3,577 API tests passed on the integrated
+  tree. PostgreSQL replay passed 13,064/13,168 executions across 36 suites.
+  The other 104 are exactly the known historical assertions: eight nested
+  raw-ID reads, 88 option refusals and eight stored-quantity refusals.
+  Every replacement passed; no assertion or historical script was removed
+  or weakened. Earlier source comparisons and Wave 112 results are unchanged.
+- **Cleanup:** all 37 captured-fixture checks passed with no remaining owned
+  rows. The owned API PID exited and port 3000 was clear. The final read-only
+  audit deleted no rows, found no session in the HTTP window or Wave 113
+  fixture residue, and preserved both pre-existing sessions.
+
+Raw records are sealed locally in `/tmp/opencode/w113-review-shas.txt`,
+`w113-integration-proof.json`, `w113-runtime-inputs.txt`,
+`w113-gate-logs-shas.txt`, `wave113-independent-proof.json` and
+`w113-publish-proof-shas.txt`. Baseline, source, runtime and historical
+replacement inputs retain their original manifests. The original QA draft
+is preserved; the active matrix corrects a readonly probe's line ownership
+without changing its 337-case total. Global configuration, the completed
+worker checkout and unrelated worktrees were preserved. Worker hooks passed
+with a nonfatal configured remote-cache HTTP 402 warning; the worker's fresh
+local-only workspace typecheck passed all 628 tasks with zero cache hits.
+
+Readonly metadata remains an intentional rewrite restriction, not Odoo
+readonly parity. These results do not establish complete Odoo behavior,
+fine-grained accounting ACLs, record rules, cross-company restrictions,
+browser behavior, live Odoo execution, invoice creation or automatic stored
+recomputation. No writable/copy mapping, schema or frontend changes were made.
+
 ## Sales order invoice links (Wave 112)
 
 **Status: implemented against pinned source with public dispatcher unit evidence;

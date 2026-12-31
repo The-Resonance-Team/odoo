@@ -1,5 +1,5 @@
 import { BadRequestException } from '@nestjs/common';
-import { changeInvoicing } from './web.writes.sale-invoicing';
+import { runSaleAction } from './web.writes.sale-actions';
 import { writeContext } from './web.writes.context';
 import type { PrismaService } from '@odoo/pkg-db';
 
@@ -24,6 +24,8 @@ export const WRITE_METHODS = new Set([
   'name_create',
   'toggle_active',
   'web_resequence',
+  'action_lock',
+  'action_unlock',
   'action_close_invoicing',
   'action_reopen_order',
 ]);
@@ -65,9 +67,12 @@ export async function dispatchWrite(
   }
   if (
     model === 'sale.order' &&
-    (method === 'action_close_invoicing' || method === 'action_reopen_order')
+    (method === 'action_lock' ||
+      method === 'action_unlock' ||
+      method === 'action_close_invoicing' ||
+      method === 'action_reopen_order')
   ) {
-    return changeInvoicing(prisma, sessionUserId, args, method === 'action_close_invoicing');
+    return runSaleAction(prisma, sessionUserId, args, method);
   }
   if (!SERVED_WRITE_METHODS.has(method)) {
     throw new BadRequestException(

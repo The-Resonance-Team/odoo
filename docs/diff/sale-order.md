@@ -1641,6 +1641,63 @@ tests, 3,373 API tests and 89 web tests. The workspace test run completed
 all 628 tasks despite remote cache warnings. Live Odoo, browser behavior
 and automatic refresh of stored quantities remain unverified.
 
+## Manual order locking (Wave 107)
+
+**Partially ported.** In pinned Odoo 20 `addons/sale/models/sale_order.py:85–102,1789–1799`,
+`action_lock` and `action_unlock` assign the Boolean directly. The API accepts
+`draft`, `sent`, `sale` and `cancel` without changing state. It also leaves an
+unset state untouched. An unset lock reads as false; unlocking persists false
+in its place. Repeated requests skip matching Booleans. See also
+`addons/sale/tests/test_sale_order.py:180–194,355–365`.
+
+Only `locked` changes. Manual invoicing closure and stored status survive both
+actions. Closing and reopening invoicing remain possible while locked. Neither
+lock action changes totals, stored line state, invoice links or quantities.
+Odoo stores related line state (`sale_order_line.py:68–70`); direct and nested
+editability reads here use the current owner and still reject invalid owner
+states. For a confirmed order, the lock disables product changes. Unlocking
+leaves other restrictions in force. Protected edits still use the current
+owner guard in every state; successful price edits recalculate totals
+(`sale_order_line.py:1688–1706,1914–1954`). Evidence: `web.sale-lock.spec.ts`,
+`web.reads.sale-editability*.spec.ts` and `web.writes.sale-order.locked.spec.ts`
+in `apps/api/src/web/`.
+
+**Gaps.** Odoo declares `tracking=True` and `copy=False`. These actions provide
+no tracking, invoicing notes or email. Generic copy can still carry the writable
+lock or accept a default override. Raw header writes remain available under
+their existing policy. Odoo's confirmed pricelist guard, automatic locking at
+confirmation and locked cancellation refusal (`sale_order.py:1501–1504,1647–1659,1795–1799`)
+are outside these actions. See [access and concurrency limits](web-write.md#sale-lock-actions-wave-107).
+
+### Independent Wave 107 verification (2026-12-31)
+
+At Odoo `67611077d3eee3553491e6e6a8afe5d538dbeb7b`, the two actions and
+line editability methods ran on record doubles. The 34 scenarios covered
+134 actions, 225 order observations and 1,125 line observations, including
+the initial states. The source lists nine protected line fields.
+
+Before implementation, both actions were unavailable. All 38 PostgreSQL
+controls passed. After implementation the same 38 cases passed on PostgreSQL
+and HTTP. Each run checked 134 actions, 180 order observations after actions
+and 720 nested line observations. Each run removed its 54 orders, 233 lines
+and other fixtures. Neither action created notes. See the
+[request and concurrency results](web-write.md#sale-lock-actions-wave-107).
+
+The first run stopped at 36/38. Two test requests omitted the required
+`web_save` specification (`addons/web/models/models.py:192–209`). A locked
+edit failed before the readback and hid the omission in the baseline. The
+corrected requests ask for `locked` and `amount_total`. Replaying the baseline
+gave the same results. After unlock, both saves returned `false` for `locked`
+and a total of 18, up from 12. The application code stayed unchanged.
+
+Across 30 PostgreSQL suites, 12,314 of 12,418 executions passed. All 104
+older failures had passing replacements: eight for nested reads, 88 for
+ordering and limits, and eight for delivered quantities. All 31 PostgreSQL
+and HTTP cleanup checks passed. All 25 local checks passed, including
+3,438 API tests, 89 web tests and 628 workspace test tasks. The remote cache
+returned HTTP 402; 627 test tasks used cached results. Live Odoo and browser
+behavior remain unverified.
+
 ## Manual invoicing (Wave 106)
 
 **Partially ported.** Odoo 20

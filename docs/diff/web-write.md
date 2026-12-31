@@ -1416,6 +1416,52 @@ quantity into the expanded lines. Those saves also rolled back. The API refused
 96 nested writes (48 anonymous), 20 direct line mutations and four protected
 product changes. Snapshots of the affected data matched after each refusal.
 
+## Sale lock actions (Wave 107)
+
+**Partially ported.** Only `sale.order` serves `action_lock` and `action_unlock`.
+Both `call_kw` and `call_button` return `false`; Odoo passes through `None`
+for `call_kw` and returns `False` for these buttons (`addons/web/controllers/dataset.py:28–41`).
+One positional list of positive IDs is required. Duplicates collapse in request
+order. Malformed arguments and missing records return 400. Empty lists still
+require an authorized session.
+
+The actions use the [Wave 106 sales policy](#sale-invoicing-actions-wave-106)
+inside the transaction (`addons/sale/security/ir.access.csv:29–41`). Managers,
+all-leads salespeople, account invoicing users and verified internal system
+user 1 may act across owners. Personal salespeople may act on their own and
+unassigned orders. Default or additional company membership is mandatory for
+every order. Missing or untrusted actors and denied selections return 403.
+Request identity, groups, sudo, context and order values grant no access.
+Odoo shows Unlock to managers on locked orders and Lock to managers with
+`sale.group_auto_done_setting` on unlocked confirmed orders
+(`addons/sale/views/sale_order_views.xml:354–359,381–390`). These visibility
+rules do not gate the model methods. UI and generic header writes are unchanged;
+the latter can set `locked` without this action policy.
+
+The whole selection is checked before writes. Updates acquire row locks by
+ascending ID and match observed company, owner, state and lock. A lost match
+returns 409 and rolls back the batch. Skipped rows get no update guard.
+Changes restored before the comparison can escape detection. The guards do
+not serialize role or membership changes, concurrent line edits, invoice
+links or invoice status changes. Concurrent behavior against Odoo remains
+unknown. Evidence: `apps/api/src/web/web.sale-lock.spec.ts` with transaction
+doubles. The local database has an internal system administrator but lacks
+the sales role identifiers. Tests with doubles cover the other role paths.
+
+The [independent run](sale-order.md#independent-wave-107-verification-2026-12-31)
+covered both URL forms of `call_kw` and `call_button`. Each route handled 92
+dataset calls and refused one more after logout. Of 372 requests, 280 returned
+201, 72 returned 400 and 20 returned 403. Anonymous actions and mixed-company
+selections with forged context failed. The two earlier sessions remained
+intact and the test API exited.
+
+Eight PostgreSQL tests submitted the same action twice with reversed ID
+order. All 16 calls failed before implementation. After implementation nine
+succeeded and seven returned 409. At least one call per pair succeeded.
+The four orders reached the requested lock state. All 96 direct line
+observations matched. Unrelated fields stayed unchanged, no notes appeared
+and no fixtures remained. Opposing actions were outside these tests.
+
 ## Sale invoicing actions (Wave 106)
 
 **Partially ported.** Only `sale.order`

@@ -15,9 +15,16 @@ Public callModel tests cover metadata, real Decimal conversion, lazy validation,
 projection, domains, bounded queries and mutation/snapshot boundaries.
 Local gates passed: 76 focused, 2,479 related and 3,653 full API tests;
 format/lint/boundaries, API typecheck and 628 fresh local-only workspace checks.
-Independent PostgreSQL/HTTP checks are pending; no live Odoo/browser claim is
+Independent PostgreSQL/HTTP checks passed; no live Odoo/browser claim is
 made. Coarse anonymous cross-company reads remain; fine-grained accounting
 ACLs, record rules and cross-company restrictions remain absent.
+
+[Independent checks](sale-order.md#independent-wave-114-verification-2026-12-31)
+passed 397/397 cases on each transport and all 39 integrated gates. Each run
+checked 6,144 stored amount observations and 128 searches with 3,736 matches.
+Historical replays retain the same 104 superseded assertions with passing
+replacements. All 38 captured-fixture cleanup checks passed; both existing
+sessions were preserved. The source Monetary oracle does not port the computes.
 
 ### Sales line invoice links (Wave 113)
 

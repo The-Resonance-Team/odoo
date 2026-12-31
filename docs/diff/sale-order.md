@@ -1641,6 +1641,85 @@ tests, 3,373 API tests and 89 web tests. The workspace test run completed
 all 628 tasks despite remote cache warnings. Live Odoo, browser behavior
 and automatic refresh of stored quantities remain unverified.
 
+## Sales line invoice links (Wave 113)
+
+Status: **implemented against pinned source**, on the existing model read
+surface only. Independent PostgreSQL/HTTP checks are **pending** with the
+coordinator. No live Odoo or browser verification is claimed.
+
+Source evidence at `67611077d3eee3553491e6e6a8afe5d538dbeb7b`:
+
+- `addons/sale/models/sale_order_line.py:21,330-337` defines the sales line
+  model and stored `invoice_lines` many2many to `account.move.line`, through
+  `sale_order_line_invoice_rel`, with `copy=False`. The declaration does **not**
+  set `readonly`. The rewrite's `readonly: true` metadata is an **intentional
+  restriction**, not Odoo readonly parity; no writable/default/copy mapping
+  is added. Existing generic `default_get` returns `[]` for the field and
+  ignores caller-forged defaults. Direct line mutations/copy remain refused;
+  parent line commands also refuse this readonly field without mutation.
+- `addons/sale/models/account_move_line.py:12-20` declares the inverse
+  `sale_line_ids` on the same table. The result contains linked accounting
+  **line** IDs, not move IDs; distinct lines in one move remain distinct.
+  Refund coverage in `addons/sale/tests/test_sale_refund.py:232-260` expects
+  both invoice and refund lines. The sale form includes the raw field at
+  `addons/sale/views/sale_order_views.xml:642`.
+- `sale_order_line.py:1354-1361` is a different surface:
+  `_get_invoice_lines()` optionally filters on `accrual_entry_date` against
+  the move's invoice date. This read field does not call that helper, follow
+  reversed moves, filter customer documents, or infer membership from names,
+  quantities, display/down-payment status, order state, or move state/type.
+- `addons/account/models/account_move_line.py:32` sets comodel order
+  `date desc, move_name desc, id`. `odoo/orm/fields_relational.py:727-734,1428-1455`
+  reads IDs without duplicates in comodel order. One caller-scoped bounded
+  batch selects link identity only and delegates ordering to PostgreSQL,
+  including default DESC nulls-first behavior. Unit fixtures do not prove
+  database ordering; independent database checks remain pending.
+- `addons/web/models/models.py:466-504` distinguishes raw IDs from nested
+  reads, orders relations and keeps trailing `{id}` stubs after a detail
+  limit. The bounded rewrite supports `{}`, id-only `fields` (including `{}`),
+  case-insensitive `id ASC/DESC`, and nonnegative safe-integer limits, including
+  zero. Membership remains complete. Accounting contents, explicit relation
+  context, other nested fields and other order expressions are refused with
+  400, including empty reads. Parent `order_line` ordering/limits still select
+  which lines expand; trailing line getters are not evaluated.
+- `odoo/orm/domains.py:2014-2032` optimizes direct x2many `in` as emptiness
+  (when false is present) OR intersection, and complements the whole condition
+  for `not in`. This model-scoped implementation supports positive safe numeric
+  IDs/false for `=` and `!=`, numeric/false lists for `in` and `not in`, empty
+  lists, duplicates, mixed lists, and existing prefix/implicit conjunction.
+  Other operands/operators fail explicitly, including on empty searches.
+  Wave 112's move-level mixed-list refusal and generic many2one/other-model
+  behavior are unchanged; arbitrary relation traversal is not implemented.
+
+The field is available in `fields_get`, default field selection, `read`,
+`search_read`, `web_read`, `web_search_read`, and nested `order_line.fields`.
+Unsafe linked IDs fail only when requested. Unrelated selected reads and older
+partial fixtures that omit unrequested links remain supported. The current
+coarse anonymous read policy includes links across companies. Fine-grained
+accounting ACLs, record rules and cross-company limits remain **unimplemented**.
+
+Evidence: permanent public `callModel` regressions in
+`apps/api/src/web/web.reads.sale-line-invoice-links.spec.ts`; initial red call
+failed with `sale.order.line has no field invoice_lines`.
+
+Local gates (2026-12-31), all exit 0 on the final tree:
+
+- Root `bun fmt`, then `bun run lint` and `bun run lint:boundaries`:
+  no lint findings or boundary violations (10,652 modules, 23,027 dependencies).
+- From `apps/api`, `bun test --check src/web/web.reads.sale-line-invoice-links.spec.ts src/web/web.reads.sale-invoice-links.spec.ts src/web/web.reads.sale-*.spec.ts src/web/web.writes.sale-order*.spec.ts`:
+  2,403 tests passed across 26 files, zero failures.
+- From `apps/api`, `bun test --check`: 3,577 tests passed across 150 files,
+  zero failures; `bun check`: no errors in 2,457 files.
+- Root `bun run check --cache=local:` (no `--force`): 628 tasks passed,
+  zero cached. Test/check processes used disabled loopback database URLs;
+  no shared database was used.
+
+The first development runs found formatting/300-line lint issues, a tuple test
+type error and incorrect new test assumptions about generic defaults and
+other-model domain ordering. These were corrected without changing the old
+assertions or widening production behavior. One boundary run reached its
+120-second command timeout; both completed reruns passed. Existing Wave 112
+evidence and all prior sections remain unchanged.
 ## Sales order invoice links (Wave 112)
 
 **Status: implemented against pinned source with public dispatcher unit evidence;

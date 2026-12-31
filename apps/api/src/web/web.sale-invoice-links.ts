@@ -52,15 +52,16 @@ export function matchesInvoiceIds(left: unknown, operator: unknown, right: unkno
 /** Validate options even for empty parents; accounting contents are never expanded. */
 export function projectInvoiceIds(
   config: Readonly<Record<string, unknown>>,
+  relationLabel = 'sale.order.invoice_ids',
 ): (value: unknown) => unknown {
   if (Object.hasOwn(config, 'context')) {
-    throw new BadRequestException(label + ': context is not served');
+    throw new BadRequestException(relationLabel + ': context is not served');
   }
   if (
     Object.hasOwn(config, 'limit') &&
     (typeof config.limit !== 'number' || !Number.isSafeInteger(config.limit) || config.limit < 0)
   ) {
-    throw new BadRequestException(label + ': limit must be a nonnegative safe integer');
+    throw new BadRequestException(relationLabel + ': limit must be a nonnegative safe integer');
   }
   let descending: boolean | undefined;
   if (Object.hasOwn(config, 'order')) {
@@ -68,7 +69,9 @@ export function projectInvoiceIds(
       typeof config.order !== 'string' ||
       !/^id(?:\s+(?:asc|desc))?$/i.test(config.order.trim())
     ) {
-      throw new BadRequestException(label + ': order requires id with optional ASC or DESC');
+      throw new BadRequestException(
+        relationLabel + ': order requires id with optional ASC or DESC',
+      );
     }
     descending = /\sdesc$/i.test(config.order.trim());
   }
@@ -88,7 +91,7 @@ export function projectInvoiceIds(
           Object.keys(value).length > 0,
       )
     ) {
-      throw new BadRequestException(label + ': only nested id fields are served');
+      throw new BadRequestException(relationLabel + ': only nested id fields are served');
     }
   }
   return (value) => {

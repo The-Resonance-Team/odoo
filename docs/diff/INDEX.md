@@ -4,6 +4,19 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+### Sales line invoice links (Wave 113)
+
+[Sales line invoice links](sale-order.md#sales-line-invoice-links-wave-113)
+adds raw stored accounting-line IDs to the existing sales line reads, with
+bounded id-only direct/nested web projection and model-scoped full-set domains.
+Readonly metadata is an intentional rewrite restriction, not Odoo parity.
+Public callModel tests cover identity, raw membership, projection, domains,
+query boundaries and mutation refusals. Local gates passed: 2,403 related
+API tests, all 3,577 API tests, lint/boundaries, API typecheck and 628 fresh
+local-only workspace checks. Independent PostgreSQL/HTTP checks
+remain pending; live Odoo/browser behavior is unverified. Coarse anonymous
+cross-company reads remain; fine-grained accounting ACLs/record rules are gaps.
+
 ### Sales order invoice links (Wave 112)
 
 [Sales order invoice links](sale-order.md#sales-order-invoice-links-wave-112)

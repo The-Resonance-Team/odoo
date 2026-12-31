@@ -76,3 +76,9 @@ export { prepareSaleInvoiceHeader } from './lib/invoice-header';
 
 export type { SaleInvoicesInput } from './lib/invoice-grouping';
 export { NothingToInvoiceError, prepareSaleInvoices } from './lib/invoice-grouping';
+
+export type {
+  SaleInvoiceAmountLine,
+  SaleLineUntaxedInvoicedInput,
+} from './lib/line-invoiced-amount';
+export { computeSaleLineUntaxedInvoiced } from './lib/line-invoiced-amount';

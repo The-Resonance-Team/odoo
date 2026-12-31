@@ -4,6 +4,30 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+### Untaxed invoiced amount compute (Wave 115)
+
+[Untaxed invoiced amount compute](sale-order.md#untaxed-invoiced-amount-compute-wave-115)
+adds a pure public sales-line calculation for caller-normalized linked invoice
+lines, currencies, root-company rates and canonical dates. It reuses public
+`@odoo/pkg-currency` `convert` per accepted subtotal, then adds/subtracts in
+supplied order without final Monetary field coercion. Callers retain identity,
+finite-input/date normalization, company resolution and access checks. The
+source is Odoo 20 `67611077d3eee3553491e6e6a8afe5d538dbeb7b`,
+`sale_order_line.py:1354-1361,1454-1486` and
+`res_currency.py:174-216,225-240,289-296,348-378`.
+Wave 114 stored/stale reads remain unchanged; no automatic stored recomputation,
+remaining-amount compute or invoice creation/posting is added. Coarse anonymous
+cross-company reads remain; fine-grained accounting ACLs, record rules and
+cross-company restrictions remain absent. Local gates passed format/lint,
+boundaries, 23 focused and 136 addon tests, 3,653 API tests, addon/API typechecks
+and 628 fresh local-only root checks. Existing currency test typechecking failed
+with five TS2307 errors; approved supplemental runtime coverage passed 1,318
+tests, without claiming that failed typecheck passed. Independent source
+comparisons and PostgreSQL/HTTP checks are pending for the
+coordinator. The sealed source reference uses record doubles and SQL over
+supplied JSON rows, not live Odoo ORM/ACL verification; no live Odoo/browser
+claim is made. See the focused ledger for exact commands, results and limits.
+
 ### Stored line invoice amounts (Wave 114)
 
 [Stored line invoice amounts](sale-order.md#stored-line-invoice-amounts-wave-114)

@@ -1641,6 +1641,150 @@ tests, 3,373 API tests and 89 web tests. The workspace test run completed
 all 628 tasks despite remote cache warnings. Live Odoo, browser behavior
 and automatic refresh of stored quantities remain unverified.
 
+## Sales order invoice links (Wave 112)
+
+**Status: implemented against pinned source with public dispatcher unit evidence;
+independent PostgreSQL/HTTP verification passed.** No live Odoo parity is asserted. Source:
+the clean Odoo 20 checkout at `67611077d3eee3553491e6e6a8afe5d538dbeb7b`.
+
+### Source and implemented behavior
+
+- `addons/sale/models/sale_order.py:359–366,792–802` declares computed
+  invoice count and many2many IDs, with no copy, and derives them solely from
+  `order_line.invoice_lines.move_id`, keeping `out_invoice`, `out_refund`
+  and `out_receipt`. The nearby comment mentions refunds, but the actual
+  compute does not discover reversed or indirectly named moves; neither do we.
+  Every order/move state, including draft and cancelled, remains eligible.
+- `addons/sale/models/sale_order_line.py:21,330–337` orders all sales lines
+  by sequence/id within their owner and declares the invoice-line relation.
+  Non-product, down-payment and display lines are not filtered out. The rewrite
+  traverses `SaleOrderLineInvoice.invoiceLine.move` in one caller-scoped nested
+  select on the existing sales-line projection. Only move ID/type are selected,
+  never accounting contents. No flow reader or per-order/per-line query is used.
+- `addons/account/models/account_move_line.py:32` orders invoice lines by
+  date DESC, move_name DESC, id ASC. Nested database ordering preserves the
+  PostgreSQL default NULL-first descending order. No JavaScript collation is
+  substituted. `odoo/orm/fields_relational.py:41–72,357–361,727–734,998–1027,1428–1455`
+  and `odoo/tools/misc.py:1181–1194` establish ordered relation traversal
+  and first-occurrence de-duplication. IDs and count share one lazy derived
+  array from the full sales lines, before any nested presentation limit/sort.
+  Access rejects unsafe move IDs; unrelated selected fields do not evaluate
+  the new getters. Empty relations return [] and 0.
+- Fields are readonly/non-stored via `fields_get`, ordinary `read` and
+  `search_read`, plus `web_read` and `web_search_read`. They have no
+  writable/copy mapping. Existing mutation authorization remains unchanged.
+- `addons/web/models/models.py:466–502` informs web projection: empty
+  invoice config returns numeric IDs; fields {} or {id:{}} returns id objects.
+  Optional case-insensitive id ASC/DESC works without nested fields. A limit
+  must be a nonnegative safe integer; with id-only expansion both the detail
+  prefix and remaining stubs contain id, so no links disappear. It coexists
+  with limited/reordered order_line reads. Accounting expansion, relation
+  context, unsupported nested fields and other order expressions return 400
+  mentioning invoice_ids. No accounting record data is expanded.
+- `addons/sale/models/sale_order.py:812–863`,
+  `odoo/orm/domains.py:1041–1109,1348–1385` and
+  `addons/sale/tests/test_sale_to_invoice.py:65–132` inform set search:
+  =/!= accept positive safe numeric IDs or false; in/not in accept homogeneous
+  ID lists, [], or [false]. False tests the entire relation being unset, not
+  an uninvoiced line within a partially invoiced order. Negative operations
+  complement full-set matches, including non-first IDs and prefix domains.
+  Mixed false/ID lists, coercions, equality lists and other operators are
+  explicitly outside this wave and rejected, not generalized from Odoo SQL.
+  Existing many2one comparisons remain unchanged. Coordinator-approved scope
+  amendment: `web.orm.reads.ts` passes optional descriptor.model to domain
+  matching for both empty pre-validation and populated filtering; special
+  semantics activate only for sale.order.invoice_ids.
+- `addons/sale/views/sale_order_views.xml:435–436` uses invoice_count in
+  the stat button. No frontend changes are part of this wave.
+
+### Evidence and limits
+
+`apps/api/src/web/web.reads.sale-invoice-links.spec.ts` tests public
+`callModel` with fake caller-scoped Prisma delegates. Its initial test
+failed with “sale.order has no field invoice_ids” before implementation.
+Coverage includes all seven accounting move types across draft/posted/cancel
+and all four order states; duplicate links across ordered lines; distinct and
+missing orders; non-product lines; plain and nested projections alongside
+limited order lines; metadata and default selection; membership, empty and
+negative domains, partial invoicing and prefix combinations; forged context;
+invalid options/domains on populated and empty searches; unsafe linked IDs;
+read-only mutation/default refusals, copy omission and anonymous write refusal;
+and unaffected many2one/other-model domain behavior. A client-boundary check
+observes the single nested query and delegated PostgreSQL ordering, not live SQL
+or database collation. Existing partial fixtures may omit unrequested links.
+Final evidence: 62 focused cases (125 assertions) and all 3,500 API tests
+(6,860 assertions) passed; the related web/flow suite passed 3,327 cases.
+Format, lint, package boundaries, API typecheck and a fresh local-only
+workspace typecheck passed (628 tasks, zero cached).
+
+The existing allow-listed generic read policy remains coarse and permits
+anonymous reads. Fine-grained accounting ACLs, record rules and cross-company
+restrictions are not implemented here; linked IDs can therefore span companies
+under that policy. This does not claim Odoo security parity. Query count is
+bounded by the existing batched loader, not by a new cap on relation length;
+generic search still loads candidate orders before in-memory filtering.
+The worker used no database connections or live Odoo execution. Independent
+PostgreSQL/HTTP checks are recorded below. No invoice creation,
+wizard, posting, reconciliation, refund discovery, tax totals, recomputation,
+arbitrary relation traversal, schema or new ACL behavior is included.
+
+### Independent Wave 112 verification (2026-12-31)
+
+Verified implementation `b58a226c0e576b1f639f70563841652cc7fa6ee7`, tree
+`adc2ce9e60e3bb8728be57e28757fe82dfccb7e8`, on the exact Wave 111 merge
+`5578238df15c8520b727980bdf52b8b8a15e0215` (PR #479). The retained Mini used
+`xingchi/gpt-6.1-sol`; its successful report, session, process, approved scope
+and all nine committed file hashes were checked before fast-forward integration.
+The implementation and integrated trees are identical. Only this ledger and
+its index changed after runtime verification.
+
+- **Before:** all 217 PostgreSQL controls passed on the parent, with the new
+  fields absent. The public dispatcher regression failed before implementation.
+- **Reference:** pinned Odoo source with ORM/SQL doubles, not a live Odoo
+  service, produced the ordered graph for 48 orders, 126 sales lines, 21 moves,
+  42 accounting lines and 520 links. It contains 167 distinct per-order move
+  IDs, six empty orders, 57 duplicate links, 296 excluded move-type links and
+  171 matches on non-first IDs. Sixteen source-derived queries have 377 matches.
+- **PostgreSQL and HTTP:** the same 217 cases passed on each transport, in the
+  same order. Each run checked eight metadata results, 48 projections, 2,304
+  order observations, 8,016 invoice IDs, 16 nested projections, 128 searches
+  with 3,016 matches and 32 expected refusals. Full versus limited/reordered
+  line reads preserve membership. Order, line, link, move and accounting-line
+  snapshots did not change during reads or rejected writes.
+- **HTTP:** real login, cookie authorization and revocation were exercised on
+  all four call variants. The 220 requests returned 184 expected 201 responses,
+  32 expected 400 responses and four expected revoked-cookie 403 responses.
+- **Supplemental review:** all 64 subsets of six move IDs were checked through
+  the public dispatcher: 660 domain checks, 48 projections, 17 refusals, eight
+  valid empty-search cases and two unrelated-field controls. Non-first IDs,
+  prefix logic, complements, duplicates and mixed false/ID refusals passed.
+- **Gates and regressions:** all 35 integrated gates passed, including format,
+  lint, types, focused tests, source comparisons, workspace tests and package
+  boundaries. Independent pre-integration runs passed 62 focused tests and
+  2,441 related tests. PostgreSQL replay passed 12,727/12,831 executions across
+  35 suites. The other 104 remain exactly the known historical assertions:
+  eight nested raw-ID reads, 88 option refusals and eight stored-quantity
+  refusals. Every replacement passed; no assertion or historical script was
+  removed or weakened. Earlier source comparisons also remained unchanged.
+- **Cleanup:** all 36 captured-fixture checks passed, with no remaining owned
+  rows. The owned API PID exited and port 3000 was clear. The read-only final
+  audit deleted no rows, found no session in the HTTP window or Wave 112 fixture
+  residue, and preserved both pre-existing sessions.
+
+Raw records are sealed locally in `/tmp/opencode/w112-review-shas.txt`,
+`w112-integration-proof.json`, `w112-gate-logs-shas.txt`,
+`wave112-independent-proof.json` and `w112-publish-proof-shas.txt`. Baseline,
+source, runtime and historical-replacement inputs retain their original
+manifests. Global configuration, the worker checkout and unrelated worktrees
+were preserved. Normal hooks passed; their configured remote-cache HTTP 402
+warning was nonfatal. The worker's separate fresh local-only typecheck passed
+all 628 tasks with zero cache hits.
+
+These results do not establish complete Odoo behavior, fine-grained ACL or
+record-rule parity, browser behavior, live Odoo execution, invoice creation or
+automatic stored recomputation. The existing coarse and cross-company read
+limits and the explicit unsupported-domain/projection cases above remain.
+
 ## Invoice grouping (Wave 111)
 
 **Base preparation ported (2026-12-31).**

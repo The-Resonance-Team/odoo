@@ -4,6 +4,7 @@ import type { PrismaService } from '@odoo/pkg-db';
 import { checkFields } from './web.fields';
 import { toIdList } from './web.mappers';
 import { saleOrderLineModel } from './web.models.sale-order-line';
+import { projectInvoiceIds } from './web.sale-invoice-links';
 
 import type { ModelDescriptor } from './web.models';
 import type { OrmRecord } from './web.types';
@@ -110,7 +111,13 @@ export async function projectRecords(
   records: readonly OrmRecord[],
   specification: Record<string, FieldSpec>,
 ): Promise<OrmRecord[]> {
-  const values = records.map((record) => projectSpecification(record, specification, descriptor));
+  const invoiceConfig = descriptor.model === 'sale.order' ? specification.invoice_ids : undefined;
+  const invoices = invoiceConfig ? projectInvoiceIds(invoiceConfig) : undefined;
+  const values = records.map((record) => {
+    const value = projectSpecification(record, specification, descriptor);
+    if (invoices) value.invoice_ids = invoices(record.invoice_ids);
+    return value;
+  });
   const config = specification.order_line;
   if (descriptor.model !== 'sale.order' || !config) return values;
   if (Object.hasOwn(config, 'context')) {

@@ -65,6 +65,14 @@ export const saleOrderFields: FieldMap = {
   incoterm_location: { type: 'char', string: 'Incoterm Location' },
   has_overages: { type: 'boolean', string: 'Has Overages', readonly: true },
   invoice_overages: { type: 'boolean', string: 'Invoice Overages', readonly: true },
+  invoice_count: { type: 'integer', string: 'Invoice Count', readonly: true, store: false },
+  invoice_ids: {
+    type: 'many2many',
+    string: 'Invoices',
+    relation: 'account.move',
+    readonly: true,
+    store: false,
+  },
   invoicing_closed: { type: 'boolean', string: 'Manually Closed For Invoicing', readonly: true },
   invoice_status: {
     type: 'selection',

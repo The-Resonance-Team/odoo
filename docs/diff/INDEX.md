@@ -4,6 +4,22 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+### Sales order invoice links (Wave 112)
+
+[Sales order invoice links](sale-order.md#sales-order-invoice-links-wave-112)
+adds readonly, non-stored invoice IDs and count to the existing model reads,
+with bounded id-only web expansion and sale-only set domains. Public
+`callModel` tests cover linked moves, states, ordering, empty/negative searches
+and mutation refusals. Status: implemented against pinned source; independent
+PostgreSQL/HTTP verification passed. Live Odoo remains unverified. The approved read-dispatch
+scope extension passes model identity to domain matching only. Evidence:
+62 focused and 3,500 API tests passed, with 628 fresh workspace checks.
+
+[Independent checks](sale-order.md#independent-wave-112-verification-2026-12-31)
+passed 217/217 cases on each transport and all 35 integrated gates. Historical
+replays retain 104 superseded assertions with passing replacements. All 36
+captured-fixture cleanup checks passed; two existing sessions were preserved.
+
 Wave 111 (2026-12-31): [invoice grouping](sale-order.md#invoice-grouping-wave-111)
 combines prepared headers and lines, handles empty selections and resequences
 invoices before persistence. References and origins use first appearance.

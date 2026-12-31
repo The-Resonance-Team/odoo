@@ -66,3 +66,10 @@ export type {
   SaleInvoiceSourceLine,
 } from './lib/invoice-lines';
 export { prepareSaleInvoiceLines } from './lib/invoice-lines';
+
+export type {
+  SaleInvoiceHeader,
+  SaleInvoiceHeaderInput,
+  SaleInvoiceTransaction,
+} from './lib/invoice-header';
+export { prepareSaleInvoiceHeader } from './lib/invoice-header';

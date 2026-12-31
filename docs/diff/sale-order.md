@@ -1641,6 +1641,39 @@ tests, 3,373 API tests and 89 web tests. The workspace test run completed
 all 628 tasks despite remote cache warnings. Live Odoo, browser behavior
 and automatic refresh of stored quantities remain unverified.
 
+## Invoice header preparation (Wave 110)
+
+**Base method ported (2026-12-31).** `prepareSaleInvoiceHeader` maps one
+resolved order to the values from `addons/sale/models/sale_order.py:1840–1892`.
+A false or empty customer reference falls back to the order name. The note
+and payment reference pass through unchanged. A UTM record becomes `model,id`.
+The explicit fiscal position takes precedence over the caller's fallback for
+the invoice partner. A missing journal leaves the key absent.
+
+The caller supplies unique transactions in relation order and their payment
+facts. `transactionIds` holds the IDs for `Command.set` (`odoo/orm/commands.py:118–126`).
+Pending and authorized transactions qualify unconditionally. Done transactions
+qualify only with a posted payment move and an unreconciled payment. All other
+states are excluded. See `addons/sale/tests/test_payment_flow.py:399–464` for
+links before and after reconciliation.
+
+Each result has fresh ID and empty line arrays. The caller can append the
+[Wave 109 lines](#invoice-line-preparation-wave-109) for the corresponding order.
+The surrounding workflow (`sale_order.py:2036–2101`) stays separate: no ORM,
+access checks, language or company resolution, grouping, resequencing, tax
+computation, transaction writes or invoice creation.
+
+Excluded overrides in `addons/<module>/models/sale_order.py` are `sale_stock:312`
+(delivery date), `website_sale:1007` (website), `l10n_ec_sale:14` (SRI payment),
+`l10n_in_sale:75` (reseller), `l10n_it_edi_sale:39` (origin document, CIG and CUP),
+`l10n_it_edi_doi:121` (valid declaration of intent), `l10n_kr_sale:34` (issuance
+type) and `l10n_tw_edi_ecpay_sale:84` (ECPay invoice details).
+
+Evidence: five public tests in `packages/addon-sale/tests/invoice-header.test.ts`
+cover both complete field sets, fallbacks, payment combinations, mixed IDs,
+frozen inputs, independent results and draft composition. Independent
+verification is pending.
+
 ## Invoice line preparation (Wave 109)
 
 **Partially ported.** `prepareSaleInvoiceLines` returns one draft per retained

@@ -4,6 +4,11 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+Wave 110 (2026-12-31): [invoice header preparation](sale-order.md#invoice-header-preparation-wave-110)
+returns base values for one order. Five public tests cover field mapping,
+transaction selection and composition with Wave 109. Independent verification
+is pending.
+
 Wave 109: [invoice line preparation](sale-order.md#invoice-line-preparation-wave-109)
 returns ordered drafts before grouping or persistence.
 [Independent checks](sale-order.md#independent-wave-109-verification-2026-12-31)

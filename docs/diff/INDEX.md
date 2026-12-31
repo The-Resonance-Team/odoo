@@ -5,8 +5,10 @@ This index points to the canonical, evidence-backed differences and current impl
 ## Ledger files
 
 Wave 108: [invoiceable lines](sale-order.md#invoiceable-lines-wave-108) selects
-ordered line IDs from supplied quantities and Product Unit precision. Invoice
-creation remains separate. Independent checks are pending.
+ordered line IDs from supplied quantities and Product Unit precision.
+[Independent checks](sale-order.md#independent-wave-108-verification-2026-12-31)
+matched 43,362 selections. All 49 projection and snapshot cases passed on
+both PostgreSQL and HTTP. Invoice creation remains separate.
 
 Wave 107: [manual order locking](sale-order.md#manual-order-locking-wave-107)
 adds [lock and unlock actions](web-write.md#sale-lock-actions-wave-107) across

@@ -1643,7 +1643,7 @@ and automatic refresh of stored quantities remain unverified.
 
 ## Invoiceable lines (Wave 108)
 
-**Verified against source; independent checks pending.** `selectSaleInvoiceableLineIds`
+**Verified for supplied lines.** `selectSaleInvoiceableLineIds`
 ports `sale.order._get_invoiceable_lines` (`addons/sale/models/sale_order.py:1968–2018`).
 The caller supplies one order's rows in order, finite `qtyToInvoice` values and
 nonnegative integer Product Unit decimal places. The result is a fresh list of
@@ -1666,6 +1666,36 @@ exercise invoice creation. Local evidence covers selection only:
 `packages/addon-sale/tests/invoiceable-lines.test.ts` failed on the missing
 public export, then passed 12 tests with 20 assertions, including signed half
 steps, replaced groups, down payments and frozen inputs.
+
+### Independent Wave 108 verification (2026-12-31)
+
+At Odoo `67611077d3eee3553491e6e6a8afe5d538dbeb7b`, the original selector
+and precision helpers ran on record doubles for 7,227 orders with 39,279
+lines. All 43,362 ordered ID lists matched across numeric and mixed IDs
+with `final` omitted, false or true. Final mode changed 4,831 selections.
+In ordinary mode, 527 nonempty selections contained only display lines.
+
+Before implementation, the export was absent and all 49 PostgreSQL controls
+passed. After implementation, all 49 cases passed on PostgreSQL and again
+over HTTP. Each run read 64 orders and 469 lines through direct and nested
+projections. The harness passed the projected rows to the selector locally.
+Across 3,072 order and 22,512 line observations, all 6,144 selections per
+run matched the reference. Snapshots of orders, lines and links stayed
+unchanged. Each of the four dataset routes served 12 reads and rejected
+one request after logout. Both pre-existing sessions survived.
+
+Two QA corrections preserved exact comparisons. A fixture wrote
+`0.0000010000000000000002` as a number and stored `0.000001`. The harness
+now supplies decimal text and checks the stored quantity before reading it.
+The integration typecheck also required a check that `display_type` was
+false or a string before passing the projected value to the selector.
+
+Across 31 PostgreSQL suites, 12,363 of 12,467 executions passed. All 104
+older failures had passing replacements: eight for nested reads, 88 for
+ordering and limits, and eight for delivered quantities. All 32 cleanup
+checks passed. The 27 local checks included 3,438 API tests, 89 web tests
+and 628 workspace test tasks. The remote cache returned HTTP 402; 617 test
+tasks used cached results. Live Odoo and browser behavior remain unverified.
 
 ## Manual order locking (Wave 107)
 

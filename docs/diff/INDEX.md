@@ -23,10 +23,17 @@ boundaries, 23 focused and 136 addon tests, 3,653 API tests, addon/API typecheck
 and 628 fresh local-only root checks. Existing currency test typechecking failed
 with five TS2307 errors; approved supplemental runtime coverage passed 1,318
 tests, without claiming that failed typecheck passed. Independent source
-comparisons and PostgreSQL/HTTP checks are pending for the
-coordinator. The sealed source reference uses record doubles and SQL over
+comparison and PostgreSQL/HTTP checks passed. The sealed source reference
+uses record doubles and SQL over
 supplied JSON rows, not live Odoo ORM/ACL verification; no live Odoo/browser
 claim is made. See the focused ledger for exact commands, results and limits.
+
+[Independent checks](sale-order.md#independent-wave-115-verification-2027-01-01)
+matched all 12,917 source results and passed all 42 integrated gates. Stored-read
+controls passed 397/397 on PostgreSQL and 397/397 over HTTP, without refreshing
+stored values. Historical replays passed 13,858/13,962 assertions; the same
+104 superseded assertions retain passing replacements. All 39 captured-fixture
+cleanup checks passed, and both existing sessions were preserved.
 
 ### Stored line invoice amounts (Wave 114)
 

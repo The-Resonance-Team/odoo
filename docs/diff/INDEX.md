@@ -7,7 +7,9 @@ This index points to the canonical, evidence-backed differences and current impl
 Wave 111 (2026-12-31): [invoice grouping](sale-order.md#invoice-grouping-wave-111)
 combines prepared headers and lines, handles empty selections and resequences
 invoices before persistence. References and origins use first appearance.
-Independent verification is pending.
+[Independent checks](sale-order.md#independent-wave-111-verification-2026-12-31)
+matched 1,292 batch results, including 86 expected errors. All 49 projection
+and snapshot cases passed on both PostgreSQL and HTTP.
 
 Wave 110: [invoice header preparation](sale-order.md#invoice-header-preparation-wave-110)
 maps one order and selects eligible payment transactions.

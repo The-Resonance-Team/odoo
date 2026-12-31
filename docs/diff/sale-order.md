@@ -1643,7 +1643,7 @@ and automatic refresh of stored quantities remain unverified.
 
 ## Invoice grouping (Wave 111)
 
-**Base preparation ported (2026-12-31). Independent verification pending.**
+**Base preparation ported (2026-12-31).**
 `prepareSaleInvoices` in `packages/addon-sale/lib/invoice-grouping.ts:114–135`
 prepares the batch once with Wave 109, then joins retained drafts to Wave 110
 headers by order ID. Numeric and text IDs stay distinct. Callers supply unique
@@ -1682,6 +1682,36 @@ payment headings, and fresh tax data.
 tax totals, invoice creation, refunds or UI. Addon overrides remain outside
 this port, including the Korean issuance key and header in
 `addons/l10n_kr_sale/models/sale_order.py:29–39`.
+
+### Independent Wave 111 verification (2026-12-31)
+
+Before the change, the public import failed and 49 PostgreSQL controls
+confirmed that the existing reads still worked. The source comparison ran
+the pinned Python grouping code with record doubles. It also ran a version
+with insertion-ordered sets for the reference and origin difference above.
+Two runs of 646 batches matched 1,292 results, including 18,862 output lines
+and 86 expected errors. Each run covered 3,204 orders, 380 batches that needed
+resequencing and 30 truncated references. Another 293 batches covered Unicode,
+payment references, large groups, mixed keys and independent tax data.
+
+All 49 cases passed on PostgreSQL and again over HTTP. The harness read 64
+orders and 469 lines, supplied the missing header and line inputs and called
+the export locally. Each run matched 192 grouped or separate results with
+5,952 invoice drafts and 60,480 lines. The snapshots stayed unchanged. Each
+of the four dataset routes served 12 reads and rejected the revoked cookie.
+Both existing sessions survived. The test API exited and all captured
+fixtures were removed.
+
+Across 34 PostgreSQL suites, 12,510 of 12,614 executions passed. All 104
+historical failures had passing replacements: eight for nested reads, 88 for
+ordering and limits, and eight for delivered quantities. All 35 cleanup
+checks and 33 local checks passed, including 64 focused tests, 3,438 API
+tests, 89 web tests and 628 workspace test tasks (617 cached).
+
+A separate combined `bun test --check` run reported five missing `bun:test`
+declarations in the currency tests on both revisions. Both passed with Bun
+types in a temporary test configuration. The repository settings are
+unchanged. Live Odoo, browser behavior and invoice creation remain unverified.
 
 ## Invoice header preparation (Wave 110)
 

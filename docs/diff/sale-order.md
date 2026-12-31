@@ -1644,7 +1644,7 @@ and automatic refresh of stored quantities remain unverified.
 ## Sales order invoice links (Wave 112)
 
 **Status: implemented against pinned source with public dispatcher unit evidence;
-independent verification pending.** No live Odoo parity is asserted. Source:
+independent PostgreSQL/HTTP verification passed.** No live Odoo parity is asserted. Source:
 the clean Odoo 20 checkout at `67611077d3eee3553491e6e6a8afe5d538dbeb7b`.
 
 ### Source and implemented behavior
@@ -1723,10 +1723,67 @@ restrictions are not implemented here; linked IDs can therefore span companies
 under that policy. This does not claim Odoo security parity. Query count is
 bounded by the existing batched loader, not by a new cap on relation length;
 generic search still loads candidate orders before in-memory filtering.
-No database connections, PostgreSQL/HTTP checks or live Odoo execution were
-performed. Independent verification remains pending. No invoice creation,
+The worker used no database connections or live Odoo execution. Independent
+PostgreSQL/HTTP checks are recorded below. No invoice creation,
 wizard, posting, reconciliation, refund discovery, tax totals, recomputation,
 arbitrary relation traversal, schema or new ACL behavior is included.
+
+### Independent Wave 112 verification (2026-12-31)
+
+Verified implementation `b58a226c0e576b1f639f70563841652cc7fa6ee7`, tree
+`adc2ce9e60e3bb8728be57e28757fe82dfccb7e8`, on the exact Wave 111 merge
+`5578238df15c8520b727980bdf52b8b8a15e0215` (PR #479). The retained Mini used
+`xingchi/gpt-6.1-sol`; its successful report, session, process, approved scope
+and all nine committed file hashes were checked before fast-forward integration.
+The implementation and integrated trees are identical. Only this ledger and
+its index changed after runtime verification.
+
+- **Before:** all 217 PostgreSQL controls passed on the parent, with the new
+  fields absent. The public dispatcher regression failed before implementation.
+- **Reference:** pinned Odoo source with ORM/SQL doubles, not a live Odoo
+  service, produced the ordered graph for 48 orders, 126 sales lines, 21 moves,
+  42 accounting lines and 520 links. It contains 167 distinct per-order move
+  IDs, six empty orders, 57 duplicate links, 296 excluded move-type links and
+  171 matches on non-first IDs. Sixteen source-derived queries have 377 matches.
+- **PostgreSQL and HTTP:** the same 217 cases passed on each transport, in the
+  same order. Each run checked eight metadata results, 48 projections, 2,304
+  order observations, 8,016 invoice IDs, 16 nested projections, 128 searches
+  with 3,016 matches and 32 expected refusals. Full versus limited/reordered
+  line reads preserve membership. Order, line, link, move and accounting-line
+  snapshots did not change during reads or rejected writes.
+- **HTTP:** real login, cookie authorization and revocation were exercised on
+  all four call variants. The 220 requests returned 184 expected 201 responses,
+  32 expected 400 responses and four expected revoked-cookie 403 responses.
+- **Supplemental review:** all 64 subsets of six move IDs were checked through
+  the public dispatcher: 660 domain checks, 48 projections, 17 refusals, eight
+  valid empty-search cases and two unrelated-field controls. Non-first IDs,
+  prefix logic, complements, duplicates and mixed false/ID refusals passed.
+- **Gates and regressions:** all 35 integrated gates passed, including format,
+  lint, types, focused tests, source comparisons, workspace tests and package
+  boundaries. Independent pre-integration runs passed 62 focused tests and
+  2,441 related tests. PostgreSQL replay passed 12,727/12,831 executions across
+  35 suites. The other 104 remain exactly the known historical assertions:
+  eight nested raw-ID reads, 88 option refusals and eight stored-quantity
+  refusals. Every replacement passed; no assertion or historical script was
+  removed or weakened. Earlier source comparisons also remained unchanged.
+- **Cleanup:** all 36 captured-fixture checks passed, with no remaining owned
+  rows. The owned API PID exited and port 3000 was clear. The read-only final
+  audit deleted no rows, found no session in the HTTP window or Wave 112 fixture
+  residue, and preserved both pre-existing sessions.
+
+Raw records are sealed locally in `/tmp/opencode/w112-review-shas.txt`,
+`w112-integration-proof.json`, `w112-gate-logs-shas.txt`,
+`wave112-independent-proof.json` and `w112-publish-proof-shas.txt`. Baseline,
+source, runtime and historical-replacement inputs retain their original
+manifests. Global configuration, the worker checkout and unrelated worktrees
+were preserved. Normal hooks passed; their configured remote-cache HTTP 402
+warning was nonfatal. The worker's separate fresh local-only typecheck passed
+all 628 tasks with zero cache hits.
+
+These results do not establish complete Odoo behavior, fine-grained ACL or
+record-rule parity, browser behavior, live Odoo execution, invoice creation or
+automatic stored recomputation. The existing coarse and cross-company read
+limits and the explicit unsupported-domain/projection cases above remain.
 
 ## Invoice grouping (Wave 111)
 

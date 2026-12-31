@@ -1641,6 +1641,71 @@ tests, 3,373 API tests and 89 web tests. The workspace test run completed
 all 628 tasks despite remote cache warnings. Live Odoo, browser behavior
 and automatic refresh of stored quantities remain unverified.
 
+## Invoice header preparation (Wave 110)
+
+**Base method ported (2026-12-31).** `prepareSaleInvoiceHeader` maps one
+resolved order to the values from `addons/sale/models/sale_order.py:1840–1892`.
+A false or empty customer reference falls back to the order name. The note
+and payment reference pass through unchanged. A UTM record becomes `model,id`.
+The explicit fiscal position takes precedence over the caller's fallback for
+the invoice partner. A missing journal leaves the key absent.
+
+The caller supplies unique transactions in relation order and their payment
+facts. `transactionIds` holds the IDs for `Command.set` (`odoo/orm/commands.py:118–126`).
+Pending and authorized transactions qualify unconditionally. Done transactions
+qualify only with a posted payment move and an unreconciled payment. All other
+states are excluded. See `addons/sale/tests/test_payment_flow.py:399–464` for
+links before and after reconciliation.
+
+Each result has fresh ID and empty line arrays. The caller can append the
+[Wave 109 lines](#invoice-line-preparation-wave-109) for the corresponding order.
+The surrounding workflow (`sale_order.py:2036–2101`) stays separate: no ORM,
+access checks, language or company resolution, grouping, resequencing, tax
+computation, transaction writes or invoice creation.
+
+Excluded overrides in `addons/<module>/models/sale_order.py` are `sale_stock:312`
+(delivery date), `website_sale:1007` (website), `l10n_ec_sale:14` (SRI payment),
+`l10n_in_sale:75` (reseller), `l10n_it_edi_sale:39` (origin document, CIG and CUP),
+`l10n_it_edi_doi:121` (valid declaration of intent), `l10n_kr_sale:34` (issuance
+type) and `l10n_tw_edi_ecpay_sale:84` (ECPay invoice details).
+
+Evidence: five public tests in `packages/addon-sale/tests/invoice-header.test.ts`
+cover both complete field sets, fallbacks, payment combinations, mixed IDs,
+frozen inputs, independent results and draft composition.
+
+### Independent Wave 110 verification (2026-12-31)
+
+The pinned Odoo 20 `_prepare_invoice` method ran on record doubles for
+4,096 orders with 24,293 transactions. The cases included 56 combinations
+of transaction state, payment move state and reconciliation. The source
+selected 7,405 transaction IDs. Calling the export twice per case matched
+all 8,192 headers and 14,810 linked IDs in order. The checks included
+1,229 fallback fiscal positions, 683 orders without a fiscal position,
+1,639 explicit journals and 1,024 order names used as references.
+
+Before implementation the export was absent and all 49 PostgreSQL controls
+passed. Once the export was available, the QA typecheck caught unvalidated
+projected fields and a result type that required a dictionary. The harness
+now checks text and required relation IDs and uses the declared result
+fields. Replaying the baseline produced an identical log. The comparison
+still checks every field and its value.
+
+All 49 cases passed on PostgreSQL and again over HTTP. Each run read 64
+orders and 469 lines. The harness combined the projected fields with supplied
+payment, marketing, journal and fiscal data, then called the export locally.
+Each run matched 3,072 headers, 5,568 linked IDs and 1,600 drafts with
+10,080 lines. Order, line and link snapshots stayed unchanged. Each of the
+four dataset routes served 12 reads and rejected the revoked cookie after
+logout. Both existing sessions survived. The test API exited and all captured
+fixtures were removed.
+
+Across 33 PostgreSQL suites, 12,461 of 12,565 executions passed. All 104
+historical failures had passing replacements: eight for nested reads, 88 for
+ordering and limits, and eight for delivered quantities. All 34 cleanup checks
+and 31 local checks passed, including 3,438 API tests, 89 web tests and 628
+workspace test tasks (617 cached). The remote cache returned HTTP 402.
+Live Odoo and browser behavior remain unverified.
+
 ## Invoice line preparation (Wave 109)
 
 **Partially ported.** `prepareSaleInvoiceLines` returns one draft per retained

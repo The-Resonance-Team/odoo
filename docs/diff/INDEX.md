@@ -4,6 +4,12 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+Wave 110: [invoice header preparation](sale-order.md#invoice-header-preparation-wave-110)
+maps one order and selects eligible payment transactions.
+[Independent checks](sale-order.md#independent-wave-110-verification-2026-12-31)
+matched 8,192 headers. All 49 projection and snapshot cases passed on
+both PostgreSQL and HTTP.
+
 Wave 109: [invoice line preparation](sale-order.md#invoice-line-preparation-wave-109)
 returns ordered drafts before grouping or persistence.
 [Independent checks](sale-order.md#independent-wave-109-verification-2026-12-31)

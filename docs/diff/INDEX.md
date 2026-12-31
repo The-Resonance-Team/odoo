@@ -23,9 +23,18 @@ remain; fine-grained accounting ACLs, record rules and cross-company
 restrictions remain absent. Remaining-amount computes, automatic integration,
 invoice creation/posting, full ORM/context behavior and live Odoo/browser
 parity remain unverified/unported. Independent source/PostgreSQL/HTTP checks
-are **pending for the coordinator**. The known five TS2307 currency-test
+**passed**. The known five TS2307 currency-test
 typecheck errors remain unchanged; approved runtime coverage is separate.
 See the focused ledger and worker report for local evidence and limitations.
+
+[Independent checks](sale-order.md#independent-wave-116-verification-2027-01-01)
+matched 25,790 tax-inclusive source results and preserved all 12,917 Wave 115
+untaxed results. All 44 integrated gates passed. Stored-read controls passed
+397/397 on PostgreSQL and 397/397 over HTTP; no stored values were refreshed.
+Historical replays passed 14,255/14,359 assertions, with the same 104 documented
+supersessions covered by passing replacements. All 40 captured-fixture cleanup
+checks passed, and both existing sessions were preserved.
+
 ### Untaxed invoiced amount compute (Wave 115)
 
 [Untaxed invoiced amount compute](sale-order.md#untaxed-invoiced-amount-compute-wave-115)

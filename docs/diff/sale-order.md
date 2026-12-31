@@ -1644,8 +1644,8 @@ and automatic refresh of stored quantities remain unverified.
 ## Tax-inclusive invoiced amount compute (Wave 116)
 
 Status: **implemented against pinned source for normalized supplied inputs**.
-**Independent source-comparison and PostgreSQL/HTTP checks are pending for the
-coordinator.** No live Odoo ORM, ACL or browser verification is claimed.
+**Independent source-comparison and PostgreSQL/HTTP checks passed.**
+No live Odoo ORM, ACL or browser verification is claimed.
 
 Source: clean Odoo 20 checkout
 `67611077d3eee3553491e6e6a8afe5d538dbeb7b`:
@@ -1739,11 +1739,111 @@ The coordinator has sealed 25,790 source-executed reference results across
 eight rate sets, 192 reused read-only PostgreSQL rate contexts and 26,450
 conversions, with 8,152 negative and 9,143 zero results. These exact pinned
 methods execute on record doubles with SQL selection over supplied rows, not
-live Odoo ORM/ACL. The coordinator reports 397/397 exact-parent stored-read
-controls and the prior 12,917-result Wave 115 comparison passed, with both
-existing sessions preserved. Post-change public-function comparison and
-stored-read PostgreSQL/HTTP checks remain **pending for the coordinator**;
-these baseline/reference facts are not worker-run integration verification.
+live Odoo ORM/ACL. The exact-parent baseline passed 397/397 stored-read
+controls and the prior 12,917-result Wave 115 comparison, with both existing
+sessions preserved. After integration, the coordinator independently compared
+the new public function and repeated PostgreSQL/HTTP checks below. These
+results are separate from the worker's local verification.
+
+### Independent Wave 116 verification (2027-01-01)
+
+The coordinator reviewed and fast-forwarded the single worker commit
+`227f5849c2d4f456b2974c61994e6ebc9bbc3b6d` unchanged, on exact Wave 115
+parent `ba17b13d699d442f8705aeacc86c82bc51b00c47`. The implementation tree is
+`3e719c9734d0c72e32024a222019f2642c464035`. The approved
+`xingchi/gpt-6.1-sol` Mini's Task/Dispatch settled, with no remaining worker
+jobs, a clean five-path checkout and matching committed file hashes. This
+evidence is added in a separate documentation commit; implementation bytes
+remain unchanged.
+
+`bun /tmp/opencode/w116-compare.ts` matched all **25,790** source-executed
+tax-inclusive results: 12 controls, 420 eligibility cases, 24,192 rate cases,
+1,050 accrual cases, 20 aggregation cases and 96 mixed cases. The results
+include **8,152 negative** and **9,143 zero** values, with inputs frozen.
+The reference records 26,450 conversions across eight rate sets and 192
+reused read-only PostgreSQL rate contexts. Exact pinned direction-sign
+methods supply the seven source move-type examples; the new public compute
+uses only the caller-supplied normalized sign, not a move-type classification.
+The oracle uses record doubles and SQL over supplied rate rows, not a live
+Odoo accounting/currency environment. The unchanged Wave 115 public function
+also matched all **12,917** source results (2,241 negative and 4,831 zero).
+
+With `WAVE116_EXPECTED_HEAD` fixed to the reviewed commit,
+`bash /tmp/opencode/w116-run-coordinator.sh` passed all **44 integrated
+gates**, followed by the independent PostgreSQL/HTTP run and aggregate proof.
+The gate script is a sealed copy with only the root check's cache directory
+changed to a new `/tmp/opencode/w116-coordinator-check-cache`; the original
+prepared script and one-line diff are retained. No `--force` is used for the
+root workspace check. Results include:
+
+- Root `bun fmt`, `bun run lint`, then
+  `bun run check --cache=local: --cache-dir=/tmp/opencode/w116-coordinator-check-cache`:
+  **628 successful / 628 total, zero cached** for workspace checks.
+- Forced sale, sale-stock and API typechecks passed: 111, 175 and 2,460
+  files. External QA-script typechecking passed for 2,211 files.
+- New public-entry `bun test --check`: **25 pass / 0 fail / 67 expects**.
+  Wave 115's focused checked suite remains **23 pass / 0 fail**; full sale
+  addon execution passed **161 tests / 0 fail / 385 expects** in 15 files.
+- Sales-related API tests passed **2,548/2,548**; all API tests passed
+  **3,653/3,653**, 7,393 expects in 151 files; web tests passed **89/89**.
+- Approved supplemental currency runtime passed **1,318/1,318**. The known
+  five TS2307 `bun:test` test-typecheck errors remain retained from the
+  independently checked parent; no currency file was changed or failure
+  relabeled. Runtime coverage is not a test-typecheck pass.
+- Sale-stock, delivery, loyalty, UoM and India sale suites passed. Root
+  workspace tests completed **628 successful / 628 total**, 617 cached.
+  Final format and boundaries passed with no violations across 10,656
+  modules and 23,039 dependencies. Earlier source comparisons, invoice-link
+  graphs, subset domains, lazy amount edges and composition checks passed.
+
+The worker's separate fresh local-only workspace check also passed 628/628,
+zero cached. Its one normal-hook commit passed staged lint-fix, staged format,
+root lint, boundaries and workspace checks (617 cached). Five remote-cache
+HTTP 402 warnings remain in the hook log; there was no account/configuration
+change or retry, and no remote-cache success claim. The development red runs,
+all original failures and later passing results remain preserved.
+
+`bash /tmp/opencode/wave116-independent-runtime-run.sh` used the guarded
+existing local Docker PostgreSQL database, without a reset. The new-wave
+stored-read controls passed **397/397**; the previous Wave 114/115 amount
+matrices also each passed 397/397. The same 397 new-wave case names and order
+passed through a fresh, owned HTTP API process. Each new-wave run checked
+64 stored lines across 16 orders, eight metadata checks, 96 direct and 96
+parent projections, 6,144 stored-value observations, and 128 searches with
+3,736 matches. It also checked 48 mutation refusals, four save-response echoes
+and captured snapshot preservation. Forged context/cutoff values did not
+replace stored amounts; permitted parent writes left those amounts untouched.
+This is stored/stale read preservation, not automatic compute integration or
+new exposure of tax-inclusive fields.
+
+HTTP recorded **400 requests**: 340 status 201, 56 expected status 400 and
+four expected status 403. Each of four dataset route variants recorded
+85/14/1 of those statuses. A real login issued the owned session without
+logging its cookie; the session was revoked, and the old cookie was rejected
+on all four variants. The owned API exited, and port 3000 was clear.
+
+Across 39 PostgreSQL suites, **14,255/14,359 assertions** passed. The same
+96 historical Wave 98 option assertions and eight Wave 97 raw-ID assertions
+remain superseded, each with explicit passing order/limit/stored-field or
+nested-projection replacements. These **104 historical supersessions** are
+not counted as passes. Original scripts, exact outcome replays and replacement
+maps remain preserved; no old assertion was weakened.
+
+All **40 captured-fixture cleanup checks** passed, with zero captured row
+residue. The final read-only check found no owned-window sessions or Wave 116
+order, line, company or partner residue. Both pre-existing sessions were
+preserved; the read-only check deleted zero rows. No broad deletion occurred.
+
+Sealed proof: `/tmp/opencode/wave116-independent-proof.json`, SHA-256
+`1a7a8509e359d83ecc62178108c2042c9371ff73d21337ff43955cb2bf8e23ac`.
+Logs, script/input hashes, fixture IDs, original failures, guard tests and
+cleanup evidence remain under `/tmp/opencode/w116-*` and
+`/tmp/opencode/wave116-*`. These are local artifacts, not a live Odoo ORM,
+ACL, browser or complete-parity claim. Caller normalization/access,
+remaining-amount computes, automatic stored recomputation, invoice
+creation/posting and fine-grained accounting ACL/record-rule integration
+remain outside this slice.
+
 ## Untaxed invoiced amount compute (Wave 115)
 
 Status: **implemented against pinned source for normalized supplied inputs**.

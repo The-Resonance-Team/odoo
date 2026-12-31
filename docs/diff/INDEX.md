@@ -4,6 +4,11 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+Wave 111 (2026-12-31): [invoice grouping](sale-order.md#invoice-grouping-wave-111)
+combines prepared headers and lines, handles empty selections and resequences
+invoices before persistence. References and origins use first appearance.
+Independent verification is pending.
+
 Wave 110: [invoice header preparation](sale-order.md#invoice-header-preparation-wave-110)
 maps one order and selects eligible payment transactions.
 [Independent checks](sale-order.md#independent-wave-110-verification-2026-12-31)

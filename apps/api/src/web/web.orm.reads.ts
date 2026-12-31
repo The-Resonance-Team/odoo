@@ -59,11 +59,12 @@ export async function matchingRecords(
 ): Promise<OrmRecord[]> {
   // Evaluate the domain once even without records, so an unsupported
   // operator is a 400 instead of a silently empty result.
-  matchesDomain({}, domain);
+  matchesDomain({}, domain, descriptor.model);
   const activeOnly = activeFilterApplies(descriptor, domain, context);
   const records = [...(await descriptor.load(prisma)).values()];
   return records.filter(
-    (record) => matchesDomain(record, domain) && (!activeOnly || record.active !== false),
+    (record) =>
+      matchesDomain(record, domain, descriptor.model) && (!activeOnly || record.active !== false),
   );
 }
 

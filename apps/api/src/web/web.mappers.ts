@@ -1,5 +1,7 @@
 import type { OrmRecord } from './web.types';
 
+import { matchesInvoiceIds } from './web.sale-invoice-links';
+
 export function splitXmlid(
   xmlid: string,
 ): { readonly module: string; readonly name: string } | null {
@@ -153,10 +155,15 @@ function compareTerm(left: unknown, operator: unknown, right: unknown): boolean 
  * webclient's reference reads use; anything else fails loudly instead of
  * silently matching nothing.
  */
-export function matchesDomain(record: OrmRecord, domain: unknown): boolean {
+export function matchesDomain(record: OrmRecord, domain: unknown, model?: string): boolean {
   if (!Array.isArray(domain) || domain.length === 0) return true;
   const terms = domain as readonly unknown[];
   let index = 0;
+
+  const compare = (field: string, operator: unknown, value: unknown) =>
+    model === 'sale.order' && field === 'invoice_ids'
+      ? matchesInvoiceIds(record[field], operator, value)
+      : compareTerm(record[field], operator, value);
 
   function parse(): boolean {
     const token = terms[index++];
@@ -171,11 +178,11 @@ export function matchesDomain(record: OrmRecord, domain: unknown): boolean {
       const [field, operator, value] = token;
       if (typeof field !== 'string')
         throw new UnsupportedDomainError('domain field must be a string');
-      return compareTerm(record[field], operator, value);
+      return compare(field, operator, value);
     }
     if (typeof token !== 'string')
       throw new UnsupportedDomainError('domain field must be a string');
-    return compareTerm(record[token], terms[index++], terms[index++]);
+    return compare(token, terms[index++], terms[index++]);
   }
 
   let result = true;

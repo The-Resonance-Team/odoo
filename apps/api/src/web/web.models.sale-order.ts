@@ -5,6 +5,7 @@ import { resolveTranslatedText } from '../common/translated-text';
 
 import { formatDate, formatDatetime } from './web.records';
 import { overageTemplateFields, saleOverage } from './web.sale-delivery';
+import { invoiceIds } from './web.sale-invoice-links';
 import { saleOrderFields, saleOrderWrites } from './web.writes.sale-order';
 
 import type { ModelDescriptor } from './web.models';
@@ -73,6 +74,16 @@ export const saleOrderModel: ModelDescriptor = {
         saleOrderLines: {
           select: {
             id: true,
+            saleOrderLineInvoices: {
+              select: {
+                invoiceLine: { select: { move: { select: { id: true, moveType: true } } } },
+              },
+              orderBy: [
+                { invoiceLine: { date: 'desc' } },
+                { invoiceLine: { moveName: 'desc' } },
+                { invoiceLine: { id: 'asc' } },
+              ],
+            },
             productUomQty: true,
             qtyDelivered: true,
             product: { select: { template: { select: overageTemplateFields } } },
@@ -85,6 +96,8 @@ export const saleOrderModel: ModelDescriptor = {
     return new Map(
       rows.map((row: (typeof rows)[number]) => {
         const userName = row.user?.partner.name ?? row.user?.login ?? '';
+        let linkedIds: number[] | undefined;
+        const invoices = () => (linkedIds ??= invoiceIds(row.saleOrderLines));
         const record: OrmRecord = {
           id: Number(row.id),
           name: row.name,
@@ -121,6 +134,12 @@ export const saleOrderModel: ModelDescriptor = {
             ? [Number(row.incotermRel.id), resolveTranslatedText(row.incotermRel.name) ?? '']
             : false,
           incoterm_location: row.incotermLocation ?? false,
+          get invoice_ids() {
+            return invoices();
+          },
+          get invoice_count() {
+            return invoices().length;
+          },
           // Use the full relation before nested presentation limits or reordering.
           get has_overages() {
             return row.saleOrderLines.some((line) => saleOverage(line) !== 0);

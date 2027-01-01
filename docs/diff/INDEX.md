@@ -4,6 +4,40 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+### Reduced line unit prices (Wave 120)
+
+[Reduced line unit prices](sale-order.md#reduced-line-unit-prices-wave-120)
+adds two independent pure public functions and two readonly numeric input
+shapes for stored/precomputed Monetary **Price Reduce Tax excl** and
+**Price Reduce Tax incl**. Pinned source fields are at
+`sale_order_line.py:249-260`, source totals at `:240-248`, and independent
+computes/dependencies at `:1091-1103`. Quantity zero lazily returns positive
+zero; otherwise read guard, supplied subtotal/total, then quantity again and
+divide directly. Negative/signed-zero results and raw underflow/overflow stay
+unchanged before Monetary coercion/storage. Callers own discount/tax-resolved
+totals, canonical units, normalization, alignment and access checks. No new API
+field, stored/stale read, recomputation or write change is added. Coarse
+anonymous cross-company reads remain; fine-grained accounting ACLs, record
+rules and cross-company restrictions remain absent. Automatic integration,
+Monetary storage/coercion, full ORM/context behavior and live Odoo/browser
+parity remain gaps. Overall project parity is not complete. Exact final local
+commands/results are in the focused ledger: format, full lint, boundaries,
+69 focused / 382 sale / 5,922 tax / 3,653 API checked tests, 1,318 supplemental
+currency runtime tests, sale/API typechecks and 628 fresh local-only root tasks
+(0 cached) passed. Known currency-test typecheck debt was not rerun or relabeled.
+[Independent verification](sale-order.md#independent-wave-120-verification-2027-01-01)
+matched all 752 exact results, including 66 negative zeros, 16 raw infinities
+and six getter observations, and preserved all five earlier comparisons.
+All 54 integrated gates passed; PostgreSQL and HTTP controls each passed
+397/397. Historical replay passed 15,843/15,947 assertions with the same 104
+verified supersessions. All 44 suite cleanup checks passed; both older
+sessions remain and the owned API exited. The worker used real normal hooks;
+five HTTP 402 cache warnings remain recorded without retry/success claims.
+The coordinator timeout occurred after all 54 gates passed. Its partial
+Wave 96 log is preserved; only captured fixtures were cleaned, followed by
+a separate complete historical replacement and the unfinished suites/HTTP.
+No completed integrated gate was rerun. Full Odoo parity is not claimed.
+
 ### Untaxed remaining amount compute (Wave 119)
 
 [Untaxed remaining amount compute](sale-order.md#untaxed-remaining-amount-compute-wave-119)

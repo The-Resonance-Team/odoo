@@ -29,9 +29,20 @@ finite-negative classification correction; both comparator failures remain
 preserved. Initial test-type and missing-generated-client setup failures,
 bounded recovery and passing replacements are recorded in the focused ledger.
 The retained five currency-test typecheck errors were not rerun or relabeled.
-Independent source/PostgreSQL/HTTP verification remains **pending**; the
-coordinator will add its evidence separately. See the focused ledger for
-commands, scope and durable logs.
+[Independent verification](sale-order.md#independent-wave-122-verification-2027-01-01)
+matched all 4,569 source results/errors, repeated on frozen inputs. All 15
+integrated gates passed, including 628 fresh local-only root checks (0 cached)
+and the same checked-test counts above. PostgreSQL and authenticated HTTP each
+passed 397/397 controls, identical in case order, results and stored projections
+to the exact-parent baseline. Four HTTP variants made 400 calls: 340 expected
+201s, 56 expected 400s and four expected 403s. All three captured-fixture cleanup
+checks passed; both older sessions remain, the owned API exited and port 3000
+is clear. The outer launcher's quoting failure occurred before any gate or
+database call; its preserved replacement ran the sealed runner unchanged.
+Actual normal worker hooks passed 628 checks (617 cached); five HTTP 402 cache
+warnings remain without retry or remote-cache success claims. No new historical
+suite replay or live Odoo parity is claimed. See the focused ledger for exact
+commands, limits and durable logs.
 
 ### Sales line discount compute (Wave 121)
 

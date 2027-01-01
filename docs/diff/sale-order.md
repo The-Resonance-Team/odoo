@@ -132,9 +132,94 @@ remain in that hook log, without retries or account work.
 The read-only sealed reference executes the pinned combo/currency methods on
 normalized record doubles with a documented rate-row adapter; it is not live
 Odoo, SQL/ORM or getter-parity proof. Independent source/PostgreSQL/HTTP
-verification is **pending**, owned by the coordinator in a separate change.
+verification subsequently **passed**; the coordinator evidence is recorded
+below in a separate documentation-only change.
 No worker database, migration or API server operation was run. The explicitly
 approved generation step writes ignored local client artifacts only.
+
+### Independent Wave 122 verification (2027-01-01)
+
+The coordinator reviewed and fast-forwarded the sole worker implementation
+unchanged: `60e3d458ea16796b0c0e05591fc262997133184c`, tree
+`4b25cee0d1adba4b7d04b6ac65a645598731dc62`, exact parent
+`f0c4c2a09263fb4f2cd0234e0cc6ba3d520e1752`. The committed six-file diff
+is byte-identical to the reviewed staged snapshot; its pre-hook staged tree
+equals its committed tree. Actual traced normal worker hooks executed
+lint-staged, staged formatting, full lint, boundaries and 628 root checks
+(617 cached). Five HTTP 402 warnings remain in `worker/commit.log`, without
+retry, account changes or a remote-cache success claim. The original worker
+report remains unchanged; its table drops leading zeroes from log names
+01–09, while the actual files and canonical command/result ledgers retain them.
+
+Durable evidence root is
+`/home/xiro/.local/state/opencode/odoo-wave122-sale-combo/`. Source inputs,
+exact-parent PostgreSQL baseline, worker review and unchanged integration are
+sealed in `source/`, `baseline/`, `coordinator-review/` and `integration/`.
+The baseline passed 397/397 controls before the export existed. The independent
+committed-worker comparison and integrated comparison each matched all 4,569
+sealed source results/errors, including 54 expected `overflow_error`, 73
+expected `value_error`, 900 finite negatives, 1,375 zeros, no negative zeros
+and eight raw infinities (four per sign). Every input was frozen, checked for
+mutation and called twice. Comparisons use `Object.is`, not tolerance.
+The source oracle executes pinned combo/currency methods on normalized record
+doubles with the documented rate-row adapter. It is not a live ORM, SQL,
+getter/read-order or browser differential.
+
+All 15 integrated gates passed on that exact implementation. Commands ran from
+the coordinator checkout; `<evidence>` below means the durable root above.
+
+| Gate / exact command | Independent result / durable `integrated/` log |
+| --- | --- |
+| `bun fmt` | Passed; `gate-fmt.log`; tracked files remained unchanged. |
+| `bun run lint` | Passed full root lint; `gate-lint.log`. |
+| `bun run lint:boundaries` | Passed; `gate-boundaries.log`. |
+| `bun run --cwd packages/addon-sale check` | Passed; `gate-sale-typecheck.log`. |
+| `bun run --cwd apps/api check` | Passed; `gate-api-typecheck.log`. |
+| From `apps/api`: `bun check --no-script --force --rootDir / <evidence>/baseline/stored-matrix.ts <evidence>/baseline/session-check.ts <evidence>/source/compare-finite.ts` | Passed harness/comparator typecheck; `gate-qa-typecheck.log`. |
+| `bun run check --cache=local: --cache-dir=<evidence>/integrated/root-check-cache` | 628/628 successful, 0 cached; absent cache directory before run, local-only flags, no remote-cache success claim; `gate-root-check.log`. |
+| `bun test --check ./packages/addon-sale/tests/line-combo-price.test.ts ./packages/addon-sale/tests/line-combo-price-scale.test.ts` | 44 passed; `gate-focused.log`. |
+| `bun test --check --cwd packages/addon-sale` | 481 passed; `gate-sale.log`. |
+| `bun test --check --cwd packages/pkg-tax` | 5,922 passed; `gate-tax.log`. |
+| `bun run --cwd packages/pkg-currency test` | 1,318 runtime tests passed; `gate-currency-runtime.log`; supplemental only, not currency-test typecheck success. |
+| `bun test --check --cwd apps/api` | 3,653 passed; `gate-api.log`. |
+| `bun run --cwd apps/web test --check` | 89 passed through the canonical vendor-excluding script; `gate-web.log`. |
+| `bun <evidence>/source/compare-finite.ts` | 4,569 matched; byte-identical to the committed-worker comparison; `gate-source.log`. |
+| `bun run format:check` | Passed; `gate-format-check.log`. |
+
+After the gates, guarded `bun <evidence>/baseline/stored-matrix.ts` passed
+397/397 controls on the existing Docker PostgreSQL database. The owned API
+then started from this checkout; the same command with `--http --batch=0`
+passed 397/397 authenticated HTTP controls. Both modes have exactly the same
+case order, results and stored projections as the exact-parent baseline.
+Across `call_kw`, path-qualified `call_kw`, `call_button` and path-qualified
+`call_button`, each variant made 100 calls: 85 expected HTTP 201, 14 expected
+HTTP 400 and one expected HTTP 403. Total: 400 calls, 340/56/4 respectively.
+These are unchanged stored-read/transport controls, not automatic integration
+of the new pure compute or a new historical-suite replay.
+
+Each of the baseline, PostgreSQL and HTTP runs removed only its captured
+fixtures, with zero residue: 16 orders, 64 lines, one unit, five templates,
+four sale sidecars and five variants per run. Both older unrelated sessions
+remain unchanged; owned sessions were revoked. The final session check is
+read-only and deleted zero rows. The owned API process exited and port 3000
+is clear. No database reset or migration ran. Fine-grained ACLs, record rules,
+cross-company restrictions, automatic recomputation, full ORM/context behavior
+and live Odoo/browser parity remain gaps; full feature parity is not claimed.
+
+The first outer launcher failed on a shell `cut` delimiter quoting error before
+the sealed runner, any gate, database call or API process started. Its original
+result and absence proof remain in `integrated/launch-v3-result.json` and
+`launch-v3-failure-proof.json`. The corrected `launch-v4.sh` passed its exact
+manifest check and ran the unchanged `run-focused-v3.sh` once. No completed
+gate was repeated. Earlier worker setup/typecheck and comparator failures remain
+preserved with their passing replacements. The five known currency-test TS2307
+errors were not rerun, fixed or relabeled. Final QA proof, command logs and
+captured-fixture/session/process receipts are in `integrated/proof.json`,
+`gates.log`, `postgresql.log`, `http.log` and `output-shas.txt`. The integrated
+input-manifest SHA-256 is
+`4ddb40b3df94f56cb0e6f0bb7299b445fa5a65bc5da8f82c6ce341af67efa007`;
+the output-manifest SHA-256 is
+`a27704f07d33053b94c3255b9175965c562ee729c90886423db059eb772fd568`.
 
 ## Seams
 

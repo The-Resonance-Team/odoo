@@ -4,6 +4,41 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+### Sales line discount compute (Wave 121)
+
+[Sales line discount compute](sale-order.md#sales-line-discount-compute-wave-121)
+adds only pure public `computeSaleLineDiscount` and its twelve-field required
+readonly input type. Pinned Odoo 20 `67611077d3eee3553491e6e6a8afe5d538dbeb7b`
+`sale_order_line.py:231-238` declares the stored/precomputed editable Float
+**Discount (%)**; exact compute bounds are `:1015-1046` (decorator `:1014`).
+The boundary preserves eager feature/precision resolution, lazy source branch
+reads, retained unrounded/signed-zero values, preliminary reset without early
+return, combo override, rule visibility, price/base read and arithmetic order,
+surcharge suppression and accepted negative/above-100 results. It reuses public
+currency HALF-UP rounding with the source factor-zero branch and propagates
+primitive errors. Callers own normalized facts, canonical precision, feature,
+rule, linked-line and company pricing/context resolution and access checks.
+No API field, stored/stale read, automatic recomputation or write changes.
+Coarse anonymous cross-company reads remain; fine-grained accounting ACLs,
+record rules and cross-company restrictions remain absent. Automatic
+integration, full ORM/context behavior and live Odoo/browser parity remain
+gaps; overall parity is incomplete. Exact local commands/results are recorded
+in the focused ledger. [Independent verification](sale-order.md#independent-wave-121-verification-2027-01-01)
+matched all 4,742 results/errors and normalized read sequences, including
+203 negative zeros and 132 expected overflow errors. All 14 effective
+integrated gates passed, with 628 fresh local-only root checks (0 cached),
+55 focused / 437 sale / 5,922 tax / 3,653 API / 89 web checked tests and
+1,318 supplemental currency runtime tests. PostgreSQL and authenticated HTTP
+each passed 397/397 controls. Three fixture-cleanup checks passed, both older
+sessions remain, and the owned API exited. Temporary evidence loss is recorded:
+the QA manifest and six files were recovered against original hashes, while
+the source reference and exact-parent baseline are explicitly new replacements.
+Full original worker logs were not restored; original excerpts remain in saved
+transcripts. The mistaken web invocation's 14 vendor collection errors and its
+passing canonical-script replacement remain recorded; 11 completed gates were
+not rerun. No new 43-suite historical replay is claimed. Retained currency-test
+typecheck debt is not rerun, fixed or relabeled; full Odoo parity is not claimed.
+
 ### Reduced line unit prices (Wave 120)
 
 [Reduced line unit prices](sale-order.md#reduced-line-unit-prices-wave-120)

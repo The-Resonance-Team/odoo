@@ -50,7 +50,7 @@ Odoo.
 | `_compute_price_unit` | `770-807` | `computeSaleLinePriceUnit` | **Partially ported**: every skip branch (no order, downpayment, global discount, invoiced quantity, cost-reinvoice expense), the manual-price test through pkg-currency `compareCurrencyAmounts`, the forced-recompute branches, the product/UoM zero case, and the display-price reset. Gaps: the tax-included adaptation of `_reset_price_unit` (`:835-850`) is a callback, and the combo item price (`:915-1012`) is not ported. Evidence: `tests/line-pricelist.test.ts`. |
 | `_get_display_price_ignore_combo` | `870-890` | inside `computeSaleLinePriceUnit` | **Partially ported**: the pricelist price, the `_show_discount` test (sale `product_pricelist_item.py:9-14`, plain discount at `product_pricelist_item.py:312-320`) and `max(base_price, pricelist_price)`. Gap: `_compute_price_before_discount` (an `addon-product` gap) is an input. |
 | `_compute_amount` | `1079-1089` | `computeSaleLineAmount` | **Ported**: `price_subtotal`, `price_total` and `price_tax` from pkg-tax's rounded base line. Evidence: `tests/line-amount.test.ts`. |
-| `_compute_discount` | `1015-1048` | none | **Out of scope**: discount derivation is an onchange/UI field, not in this slice. |
+| `_compute_discount` | `1015-1046` | `computeSaleLineDiscount` | **Partially ported** for supplied normalized facts, prices, rule visibility and precision; see [Wave 121](#sales-line-discount-compute-wave-121). Source declares a stored/precomputed editable Float; automatic integration remains a gap. |
 | `_compute_qty_to_invoice`, `_compute_invoice_status` | `1363-1436` | `computeSaleLineQtyToInvoice`, `computeSaleLineBaseInvoiceStatus` | **Ported** for supplied values in [Wave 104](#base-line-invoicing-wave-104). The order compute still accepts line statuses. |
 | `_can_be_invoiced_alone` | `1439-1449` | `canBeInvoicedAlone` input | **Gap**: the caller resolves the discount product. |
 | `_prepare_base_line_for_taxes_computation` | `1063-1095` | none | **Gap**: the caller prepares pkg-tax base lines (tax records, partner, rate, document tax mode, special type). |
@@ -1640,6 +1640,249 @@ All 21 local checks passed, including 32 focused tests, 81 sales tests,
 tests, 3,373 API tests and 89 web tests. The workspace test run completed
 all 628 tasks despite remote cache warnings. Live Odoo, browser behavior
 and automatic refresh of stored quantities remain unverified.
+
+## Sales line discount compute (Wave 121)
+
+Status: **implemented against pinned source for supplied normalized inputs**.
+Independent source/PostgreSQL/HTTP checks **passed**; see
+[independent verification](#independent-wave-121-verification-2027-01-01).
+Automatic integration is not added and overall parity is incomplete.
+
+Source: clean pinned Odoo 20 `67611077d3eee3553491e6e6a8afe5d538dbeb7b`,
+inspected locally. `addons/sale/models/sale_order_line.py:231-238` declares
+Float `discount`, labelled **Discount (%)**, with `compute="_compute_discount"`,
+`min_display_digits="Discount"`, `store=True`, `readonly=False` and
+`precompute=True`. This is a stored compute, not merely an onchange/UI-only
+field. The decorator is at `:1014`; exact function bounds are `:1015-1046`.
+The next method starts at `:1048` and is not part of this compute.
+Sale `product_pricelist_item.py:7-9` resolves the discount feature;
+`:11-16` implements `_show_discount` (empty rule false, otherwise feature
+and plain-discount test). These resolutions remain the caller's responsibility.
+
+The existing public entry point adds only
+`computeSaleLineDiscount(input: SaleLineDiscountInput): number` and its type.
+The type has exactly twelve required readonly fields:
+
+- Booleans: `discountFeatureEnabled`, `hasProduct`, `hasPricelist`,
+  `hasProductUom`, `isComboItem` and `showDiscount`.
+- Numbers: `discountPrecision`, `linkedLineDiscount`, `pricelistPrice`,
+  `pricelistBasePrice` and `discount`.
+- `displayType: string | null`, preserving actual source truthiness.
+
+Both configuration values are read eagerly once: feature first, precision
+second, before any line fact. Product is read next; display type is read only
+with a product. Missing product or truthy display type preliminarily resets
+the discount to **positive zero**, but does not return. Pricelist, captured
+feature flag, then UoM are tested in short-circuit order. A failed gate returns
+the preliminary zero or retains the supplied discount unchanged, including
+negative zero and unrounded values. Retention needs one boundary read of
+`discount`; the original ORM method simply makes no assignment on that path.
+No current-discount read occurs on an overwritten path.
+
+Eligible combo lines return the independently resolved linked-line discount
+unchanged, even after preliminary reset, without show-discount/pricing reads.
+Eligible non-combo lines reset to positive zero and test supplied
+`showDiscount`. False returns zero without pricing reads. Otherwise read
+pricelist price first and base price second, once each, even when base is
+positive or negative zero. A zero base returns positive zero without division.
+Compute exactly `(base - price) / base * 100`, in that operation order.
+Accept only `(discount > 0 && base > 0) || (discount < 0 && base < 0)`;
+all other results, including computed signed zero, return positive zero.
+This suppresses source surcharge cases, not a general 0..100 clamp: negative
+discounts on negative bases and results above 100 remain possible.
+
+Accepted results use existing public `@odoo/pkg-currency` `roundCurrency`
+with `10 ** -discountPrecision` and its default HALF-UP primitive. Original
+`odoo/tools/float_utils.py:38-53,72-153,413-424` supplies the precision helper,
+rounding and inverse. When the factor underflows to zero, return positive
+zero before the positive-factor-only public bridge, as source does. There is
+no precision cap/validation, finite-result guard, catch, clamp or fallback;
+existing primitive exceptions/codes propagate, including finite-input
+arithmetic/normalization overflow. The source-order witness base `0.3`,
+price `1e-12`, precision `15` produces exactly `99.99999999966678`;
+the test verifies that `(1 - price / base) * 100` actually differs, before
+and after rounding.
+
+Callers supply canonical non-negative integer precision, finite monetary and
+discount inputs, normalized record/feature/UoM/combo presence, actual display
+truthiness, independently resolved linked-line discount and rule visibility,
+and company-resolved prices. Real feature/rule resolution, company switching,
+pricing engine/context, normalization/alignment and access checks remain
+outside. No invented ids infer Boolean facts. No separate product/display,
+state, downpayment, quantity, date or tax gate is added.
+
+Permanent evidence: `packages/addon-sale/tests/line-discount.test.ts` imports
+through `../index` (and the public currency entry point for the operation-order
+witness). Checked tests assert the exact readonly shape, eager/lazy read order
+and one-time reads, throwing unused getters, all short-circuit gates, retained
+signed zero, non-returning preliminary resets, combo overrides, hidden rules,
+both zero-base pricing reads, price/base signs, equal/surcharge suppression,
+HALF-UP digits, negative/above-100 results, zero/large/underflow precision,
+primitive overflow propagation and frozen nested/repeated inputs.
+Existing computes, tests/assertions, currency/tax primitives, metadata,
+queries/projections and write behavior are unchanged.
+
+No DB, HTTP, clock/environment access, fetch, cache, registration, persistence,
+schema, recomputation, UI onchange or API field is added. Stored/stale reads
+and current writes are untouched. Coarse anonymous cross-company reads remain;
+fine-grained accounting ACLs, record rules and cross-company restrictions
+remain absent. Automatic stored compute integration, full ORM/context behavior
+and live Odoo/browser parity remain gaps. The independent original-method
+oracle and PostgreSQL/HTTP verification belong to the coordinator; the worker
+did not claim them. The separate independent results and recovery limits are below.
+
+### Local Wave 121 verification
+
+All final commands exited 0, once in the order below, from the repository
+root. Every check used `DATABASE_URL=postgresql://inert:inert@127.0.0.1:1/inert`
+and `SHADOW_DATABASE_URL=postgresql://inert:inert@127.0.0.1:1/inert`.
+
+| Exact command | Result |
+| --- | --- |
+| `bun fmt` | Passed; 12,155 files; implementation 37 lines, tests 238 lines. |
+| `bun run lint` | Passed; full root lint, no warnings/errors. |
+| `bun run lint:boundaries` | Passed; 10,666 modules, 23,065 dependencies; no violations. |
+| `bun test --check ./packages/addon-sale/tests/line-discount.test.ts` | 55 passed, 0 failed; 171 expects. |
+| `bun test --check --cwd packages/addon-sale` | 437 passed, 0 failed; 878 expects. |
+| `bun test --check --cwd packages/pkg-tax` | 5,922 passed, 0 failed; 47,645 expects. |
+| `bun run --cwd packages/pkg-currency test` | 1,318 passed, 0 failed; 1,750 expects; supplemental runtime only. |
+| `bun test --check --cwd apps/api` | 3,653 passed, 0 failed; 7,393 expects. |
+| `bun run --cwd packages/addon-sale check` | No type errors in 121 files. |
+| `bun run --cwd apps/api check` | No type errors in 2,465 files. |
+| `bun run check --cache=local: --cache-dir=/tmp/opencode/w121-worker-root-cache` | 628 successful tasks, 0 cached; fresh local-only root check, no force. |
+
+Development failures are preserved: the initial checked public-entry test
+exited 1 with two TS2724 missing exports, the dependent TS2322 shape check,
+and a TS2339 unsupported `expect.objectContaining` matcher in the test shim.
+After implementation and replacing that matcher with explicit exception
+checks, the next checked run exposed TS2740 on the getter fixture's empty
+object target. A typed default-object target fixed the fixture; the next
+checked development run passed all 55 tests. No old assertion changed.
+One later read-only mechanical-guard command had a shell quoting syntax error
+(exit 2); its corrected guard and `git diff --check` passed. Logs were produced at
+`/tmp/opencode/w121-worker-*.log`; their later loss and recovery limits are recorded
+below. The shell quoting failure remains recorded here and in the recovered
+worker report. The known five TS2307 `bun:test` currency-test
+typecheck errors were not rerun, fixed or relabeled. Currency runtime is not
+a currency-test typecheck pass. No remote-cache success is claimed.
+Independent checks were pending at the worker handoff; the results follow.
+
+### Independent Wave 121 verification (2027-01-01)
+
+The original fresh Sol Mini explicitly reported successful `worker_done`
+(`msg_e770189f9882`) for Task `task_a5e9feada638` and Dispatch
+`ctx_2a84349ea0a7`. Its actual session, `ses_d308e18feffeseiw72Pu6NXdaJ`,
+provider/model `xingchi/gpt-6.1-sol`, PID `3922071`, terminal incarnation,
+checkout, successful settled Task and five committed-file hashes were checked.
+Implementation `e2e0c3866c2f518213e1b47bfe7ceda3f114b771`, tree
+`cad5103a2b4584597455c52b43ed2a5cd72b0814`, was reviewed and fast-forwarded
+unchanged from parent `48d4a758779548c3aff239ca1d41a43740a1ca71`.
+Only the five declared files changed; `apps/web/web/**`, existing computes,
+currency/tax primitives, API/schema/configuration and old assertions did not.
+The worker checkout and Mini remain intact. Independent evidence is added
+separately from the implementation commit.
+
+**Temporary evidence loss and recovery.** Before integration, the original
+`/tmp/opencode/w121-*` files and earlier QA dependencies were found missing.
+Integration and live QA stopped while accessible copies and session records
+were checked. Saved transcripts recovered the 8,710-byte worker report,
+original and corrected oracle programs, comparator, and original failure
+records. The comparator's recorded correction exactly matched a later complete
+captured file read. No worker launch or commit was replayed during recovery.
+
+The recovered Wave 120 source manifest matches its original SHA-256
+`e46d1b797c5d61a2f2de8b1af78721b73b2d1f487d66edcaa14d199d6e6f0925`.
+The first captured-read candidate lacked its terminal newline and failed that
+hash check; it is retained alongside the passing terminal-newline restoration.
+Six recovered files match the original per-file hashes: the reduced-price
+generator/comparator and the stored-read matrix, QA core, support and
+read-only session check. Wave 121 derives that same QA harness with its
+explicit environment guard, durable reference path and a dedicated
+`wave121-recovery-isolated-qa-` fixture prefix; no assertion changed.
+
+The original Wave 121 source reference and baseline manifests were **not**
+restored. The source reference was newly reproduced from the transcript-recovered
+pre-implementation generator against the clean pinned Odoo source; its complete
+summary matches the original recorded distribution. A new, explicitly labelled
+baseline at the exact merged parent passed 397/397 stored-read controls,
+confirmed the new export absent, preserved both older sessions and removed
+only its captured fixtures. Neither replacement is presented as the original
+sealed file. Full original worker gate/hook logs remain missing; the complete
+recovered report and actual hook-output excerpts remain in saved transcripts.
+Those excerpts show normal staged lint/format, full lint, boundaries and
+628 successful root checks (617 cached), plus five HTTP 402 cache warnings.
+No account/cache retry, hook bypass or remote-cache success is claimed.
+
+**New source differential.** All **4,742/4,742** cases matched exactly:
+21 controls, 1,536 gate combinations, 2,592 prices/precisions, 576 finite-scale
+cases and 17 observed arithmetic-order witnesses. These comprise 4,610 numeric
+results and 132 matching `overflow_error` codes, with 209 negative results,
+3,136 zeros, 203 negative zeros and 501 results above 100. Every normalized
+property-read sequence matched, and all 4,742 frozen inputs were repeated.
+The retained-value boundary's extra read remains explicit. This executes the
+original method and rounding on record doubles, not a live ORM. The newly
+reproduced reference retains all 1,428 original rounding-call observations;
+neither currency primitives nor the rounding bridge changed.
+
+**Integrated verification.** Let `R` be
+`/home/xiro/.local/state/opencode/odoo-wave121-evidence-recovery`.
+The first 11 gates passed once, in order: format, full lint, boundaries,
+sale/API typechecks, a fresh local-only root check, focused/sale/tax tests,
+supplemental currency runtime tests and API tests. All used inert loopback
+port-1 database URLs. The next command, `bun test --check --cwd apps/web`,
+was a coordinator collection mistake: 89 application tests passed, while
+14 vendored Hoot files could not resolve `@odoo/hoot`. The unchanged package
+test script already excludes `vendor/**`; no frontend/dependency edit was made.
+The failed command and log remain intact. Only the unfinished web/source/format
+stages resumed. A first resume-verifier derivation stopped on an escaped-newline
+anchor before writing files or running checks; its corrected version is retained.
+The passing replacement and the 11 earlier log hashes establish all **14/14
+effective gates**, without rerunning a completed gate:
+
+| Exact command (repository root unless stated) | New independent result |
+| --- | --- |
+| `bun fmt` | Passed; 12,155 files; clean committed tree unchanged. |
+| `bun run lint` | Passed; full root lint. |
+| `bun run lint:boundaries` | Passed; 10,666 modules / 23,065 dependencies. |
+| `bun run --cwd packages/addon-sale check` | Passed; 121 files. |
+| `bun run --cwd apps/api check` | Passed; 2,465 files. |
+| `bun run check --cache=local: --cache-dir="$R/integrated-verification/root-check-cache"` | 628 successful / 628 total, 0 cached; fresh local-only, no force. |
+| `bun test --check ./packages/addon-sale/tests/line-discount.test.ts` | 55 passed; 171 expects. |
+| `bun test --check --cwd packages/addon-sale` | 437 passed; 878 expects. |
+| `bun test --check --cwd packages/pkg-tax` | 5,922 passed; 47,645 expects. |
+| `bun run --cwd packages/pkg-currency test` | 1,318 passed; 1,750 expects; supplemental runtime only. |
+| `bun test --check --cwd apps/api` | 3,653 passed; 7,393 expects. |
+| `bun run --cwd apps/web test --check` | 89 passed, 0 failed; 1,043 expects; canonical vendor exclusion retained. |
+| `bun "$R/fresh-parent-baseline/compare-parent.ts"` | All 4,742 exact results/errors and reads matched on the integrated tree. |
+| `bun run format:check` | Passed. |
+
+**PostgreSQL and HTTP.** Integrated stored-read controls passed **397/397**
+directly and **397/397** over authenticated HTTP, with identical case names,
+order, results, projections and captured cleanup to the new exact-parent
+baseline. The 64-line projection observed 6,144 values, 128 searches,
+3,736 domain matches, 48 write refusals, four save echoes and one unchanged
+snapshot. HTTP made 400 calls across four route variants: 340 HTTP 201,
+56 HTTP 400 and four HTTP 403. Each variant had 85 successes, 14 refusals
+and one revoked-cookie refusal. A real login session was issued and revoked.
+
+All **three** suite cleanup checks (replacement baseline, integrated PostgreSQL
+and HTTP) passed with zero captured residue. Both existing sessions were
+preserved; the final session check deleted nothing. The owned API's PID/cwd
+was checked before shutdown; it exited and port 3000 was clear. No database
+reset, migration or cleanup beyond captured fixtures occurred. This recovery
+does **not** rerun or claim a new 43-suite historical replay, earlier full
+source/tax-capture replay, or the prior wave's 54-gate pipeline. Those historical
+claims stay in their original sections; the new evidence is scoped above.
+
+Durable recovery records, original transcript snapshots, failed attempts,
+new source/baseline proofs, all integrated logs and checked SHA-256 manifests
+are under `R`; final proof is `integrated-verification/proof.json` with
+`integrated-verification/output-shas.txt`. The known five currency-test
+TS2307 errors remain unrerun/unfixed; runtime coverage is not a test typecheck
+pass. Stored/stale reads and current writes are unchanged. Automatic integration,
+caller-side normalization/context/pricing/access resolution, fine-grained ACLs,
+record rules, company restrictions and full ORM/live Odoo/browser parity
+remain gaps. Overall project parity is incomplete.
 
 ## Reduced line unit prices (Wave 120)
 

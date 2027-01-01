@@ -4,6 +4,29 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+### Sales line discount compute (Wave 121)
+
+[Sales line discount compute](sale-order.md#sales-line-discount-compute-wave-121)
+adds only pure public `computeSaleLineDiscount` and its twelve-field required
+readonly input type. Pinned Odoo 20 `67611077d3eee3553491e6e6a8afe5d538dbeb7b`
+`sale_order_line.py:231-238` declares the stored/precomputed editable Float
+**Discount (%)**; exact compute bounds are `:1015-1046` (decorator `:1014`).
+The boundary preserves eager feature/precision resolution, lazy source branch
+reads, retained unrounded/signed-zero values, preliminary reset without early
+return, combo override, rule visibility, price/base read and arithmetic order,
+surcharge suppression and accepted negative/above-100 results. It reuses public
+currency HALF-UP rounding with the source factor-zero branch and propagates
+primitive errors. Callers own normalized facts, canonical precision, feature,
+rule, linked-line and company pricing/context resolution and access checks.
+No API field, stored/stale read, automatic recomputation or write changes.
+Coarse anonymous cross-company reads remain; fine-grained accounting ACLs,
+record rules and cross-company restrictions remain absent. Automatic
+integration, full ORM/context behavior and live Odoo/browser parity remain
+gaps; overall parity is incomplete. Exact local commands/results are recorded
+in the focused ledger. Independent source/PostgreSQL/HTTP checks remain
+pending with the coordinator; retained currency-test typecheck debt is not
+rerun, fixed or relabeled.
+
 ### Reduced line unit prices (Wave 120)
 
 [Reduced line unit prices](sale-order.md#reduced-line-unit-prices-wave-120)

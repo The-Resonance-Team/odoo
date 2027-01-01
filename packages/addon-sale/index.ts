@@ -107,3 +107,6 @@ export {
   computeSaleLineReducedTaxExcl,
   computeSaleLineReducedTaxIncl,
 } from './lib/line-reduced-price';
+
+export type { SaleLineDiscountInput } from './lib/line-discount';
+export { computeSaleLineDiscount } from './lib/line-discount';

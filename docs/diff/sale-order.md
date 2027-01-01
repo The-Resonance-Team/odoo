@@ -50,7 +50,7 @@ Odoo.
 | `_compute_price_unit` | `770-807` | `computeSaleLinePriceUnit` | **Partially ported**: every skip branch (no order, downpayment, global discount, invoiced quantity, cost-reinvoice expense), the manual-price test through pkg-currency `compareCurrencyAmounts`, the forced-recompute branches, the product/UoM zero case, and the display-price reset. Gaps: the tax-included adaptation of `_reset_price_unit` (`:835-850`) is a callback, and the combo item price (`:915-1012`) is not ported. Evidence: `tests/line-pricelist.test.ts`. |
 | `_get_display_price_ignore_combo` | `870-890` | inside `computeSaleLinePriceUnit` | **Partially ported**: the pricelist price, the `_show_discount` test (sale `product_pricelist_item.py:9-14`, plain discount at `product_pricelist_item.py:312-320`) and `max(base_price, pricelist_price)`. Gap: `_compute_price_before_discount` (an `addon-product` gap) is an input. |
 | `_compute_amount` | `1079-1089` | `computeSaleLineAmount` | **Ported**: `price_subtotal`, `price_total` and `price_tax` from pkg-tax's rounded base line. Evidence: `tests/line-amount.test.ts`. |
-| `_compute_discount` | `1015-1048` | none | **Out of scope**: discount derivation is an onchange/UI field, not in this slice. |
+| `_compute_discount` | `1015-1046` | `computeSaleLineDiscount` | **Partially ported** for supplied normalized facts, prices, rule visibility and precision; see [Wave 121](#sales-line-discount-compute-wave-121). Source declares a stored/precomputed editable Float; automatic integration remains a gap. |
 | `_compute_qty_to_invoice`, `_compute_invoice_status` | `1363-1436` | `computeSaleLineQtyToInvoice`, `computeSaleLineBaseInvoiceStatus` | **Ported** for supplied values in [Wave 104](#base-line-invoicing-wave-104). The order compute still accepts line statuses. |
 | `_can_be_invoiced_alone` | `1439-1449` | `canBeInvoicedAlone` input | **Gap**: the caller resolves the discount product. |
 | `_prepare_base_line_for_taxes_computation` | `1063-1095` | none | **Gap**: the caller prepares pkg-tax base lines (tax records, partner, rate, document tax mode, special type). |
@@ -1640,6 +1640,130 @@ All 21 local checks passed, including 32 focused tests, 81 sales tests,
 tests, 3,373 API tests and 89 web tests. The workspace test run completed
 all 628 tasks despite remote cache warnings. Live Odoo, browser behavior
 and automatic refresh of stored quantities remain unverified.
+
+## Sales line discount compute (Wave 121)
+
+Status: **implemented against pinned source for supplied normalized inputs**.
+Independent source/PostgreSQL/HTTP checks remain **pending with the coordinator**;
+automatic integration is not added and overall parity is incomplete.
+
+Source: clean pinned Odoo 20 `67611077d3eee3553491e6e6a8afe5d538dbeb7b`,
+inspected locally. `addons/sale/models/sale_order_line.py:231-238` declares
+Float `discount`, labelled **Discount (%)**, with `compute="_compute_discount"`,
+`min_display_digits="Discount"`, `store=True`, `readonly=False` and
+`precompute=True`. This is a stored compute, not merely an onchange/UI-only
+field. The decorator is at `:1014`; exact function bounds are `:1015-1046`.
+The next method starts at `:1048` and is not part of this compute.
+Sale `product_pricelist_item.py:7-9` resolves the discount feature;
+`:11-16` implements `_show_discount` (empty rule false, otherwise feature
+and plain-discount test). These resolutions remain the caller's responsibility.
+
+The existing public entry point adds only
+`computeSaleLineDiscount(input: SaleLineDiscountInput): number` and its type.
+The type has exactly twelve required readonly fields:
+
+- Booleans: `discountFeatureEnabled`, `hasProduct`, `hasPricelist`,
+  `hasProductUom`, `isComboItem` and `showDiscount`.
+- Numbers: `discountPrecision`, `linkedLineDiscount`, `pricelistPrice`,
+  `pricelistBasePrice` and `discount`.
+- `displayType: string | null`, preserving actual source truthiness.
+
+Both configuration values are read eagerly once: feature first, precision
+second, before any line fact. Product is read next; display type is read only
+with a product. Missing product or truthy display type preliminarily resets
+the discount to **positive zero**, but does not return. Pricelist, captured
+feature flag, then UoM are tested in short-circuit order. A failed gate returns
+the preliminary zero or retains the supplied discount unchanged, including
+negative zero and unrounded values. Retention needs one boundary read of
+`discount`; the original ORM method simply makes no assignment on that path.
+No current-discount read occurs on an overwritten path.
+
+Eligible combo lines return the independently resolved linked-line discount
+unchanged, even after preliminary reset, without show-discount/pricing reads.
+Eligible non-combo lines reset to positive zero and test supplied
+`showDiscount`. False returns zero without pricing reads. Otherwise read
+pricelist price first and base price second, once each, even when base is
+positive or negative zero. A zero base returns positive zero without division.
+Compute exactly `(base - price) / base * 100`, in that operation order.
+Accept only `(discount > 0 && base > 0) || (discount < 0 && base < 0)`;
+all other results, including computed signed zero, return positive zero.
+This suppresses source surcharge cases, not a general 0..100 clamp: negative
+discounts on negative bases and results above 100 remain possible.
+
+Accepted results use existing public `@odoo/pkg-currency` `roundCurrency`
+with `10 ** -discountPrecision` and its default HALF-UP primitive. Original
+`odoo/tools/float_utils.py:38-53,72-153,413-424` supplies the precision helper,
+rounding and inverse. When the factor underflows to zero, return positive
+zero before the positive-factor-only public bridge, as source does. There is
+no precision cap/validation, finite-result guard, catch, clamp or fallback;
+existing primitive exceptions/codes propagate, including finite-input
+arithmetic/normalization overflow. The source-order witness base `0.3`,
+price `1e-12`, precision `15` produces exactly `99.99999999966678`;
+the test verifies that `(1 - price / base) * 100` actually differs, before
+and after rounding.
+
+Callers supply canonical non-negative integer precision, finite monetary and
+discount inputs, normalized record/feature/UoM/combo presence, actual display
+truthiness, independently resolved linked-line discount and rule visibility,
+and company-resolved prices. Real feature/rule resolution, company switching,
+pricing engine/context, normalization/alignment and access checks remain
+outside. No invented ids infer Boolean facts. No separate product/display,
+state, downpayment, quantity, date or tax gate is added.
+
+Permanent evidence: `packages/addon-sale/tests/line-discount.test.ts` imports
+through `../index` (and the public currency entry point for the operation-order
+witness). Checked tests assert the exact readonly shape, eager/lazy read order
+and one-time reads, throwing unused getters, all short-circuit gates, retained
+signed zero, non-returning preliminary resets, combo overrides, hidden rules,
+both zero-base pricing reads, price/base signs, equal/surcharge suppression,
+HALF-UP digits, negative/above-100 results, zero/large/underflow precision,
+primitive overflow propagation and frozen nested/repeated inputs.
+Existing computes, tests/assertions, currency/tax primitives, metadata,
+queries/projections and write behavior are unchanged.
+
+No DB, HTTP, clock/environment access, fetch, cache, registration, persistence,
+schema, recomputation, UI onchange or API field is added. Stored/stale reads
+and current writes are untouched. Coarse anonymous cross-company reads remain;
+fine-grained accounting ACLs, record rules and cross-company restrictions
+remain absent. Automatic stored compute integration, full ORM/context behavior
+and live Odoo/browser parity remain gaps. The independent original-method
+oracle and PostgreSQL/HTTP verification belong to the coordinator; none is
+claimed here.
+
+### Local Wave 121 verification
+
+All final commands exited 0, once in the order below, from the repository
+root. Every check used `DATABASE_URL=postgresql://inert:inert@127.0.0.1:1/inert`
+and `SHADOW_DATABASE_URL=postgresql://inert:inert@127.0.0.1:1/inert`.
+
+| Exact command | Result |
+| --- | --- |
+| `bun fmt` | Passed; 12,155 files; implementation 37 lines, tests 238 lines. |
+| `bun run lint` | Passed; full root lint, no warnings/errors. |
+| `bun run lint:boundaries` | Passed; 10,666 modules, 23,065 dependencies; no violations. |
+| `bun test --check ./packages/addon-sale/tests/line-discount.test.ts` | 55 passed, 0 failed; 171 expects. |
+| `bun test --check --cwd packages/addon-sale` | 437 passed, 0 failed; 878 expects. |
+| `bun test --check --cwd packages/pkg-tax` | 5,922 passed, 0 failed; 47,645 expects. |
+| `bun run --cwd packages/pkg-currency test` | 1,318 passed, 0 failed; 1,750 expects; supplemental runtime only. |
+| `bun test --check --cwd apps/api` | 3,653 passed, 0 failed; 7,393 expects. |
+| `bun run --cwd packages/addon-sale check` | No type errors in 121 files. |
+| `bun run --cwd apps/api check` | No type errors in 2,465 files. |
+| `bun run check --cache=local: --cache-dir=/tmp/opencode/w121-worker-root-cache` | 628 successful tasks, 0 cached; fresh local-only root check, no force. |
+
+Development failures are preserved: the initial checked public-entry test
+exited 1 with two TS2724 missing exports, the dependent TS2322 shape check,
+and a TS2339 unsupported `expect.objectContaining` matcher in the test shim.
+After implementation and replacing that matcher with explicit exception
+checks, the next checked run exposed TS2740 on the getter fixture's empty
+object target. A typed default-object target fixed the fixture; the next
+checked development run passed all 55 tests. No old assertion changed.
+One later read-only mechanical-guard command had a shell quoting syntax error
+(exit 2); its corrected guard and `git diff --check` passed. Logs remain at
+`/tmp/opencode/w121-worker-*.log`; the shell quoting failure is recorded here
+and in the worker report. The known five TS2307 `bun:test` currency-test
+typecheck errors were not rerun, fixed or relabeled. Currency runtime is not
+a currency-test typecheck pass. No remote-cache success is claimed.
+Independent source/PostgreSQL/HTTP checks remain pending with the coordinator.
 
 ## Reduced line unit prices (Wave 120)
 

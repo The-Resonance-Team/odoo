@@ -25,7 +25,18 @@ commands/results are in the focused ledger: format, full lint, boundaries,
 69 focused / 382 sale / 5,922 tax / 3,653 API checked tests, 1,318 supplemental
 currency runtime tests, sale/API typechecks and 628 fresh local-only root tasks
 (0 cached) passed. Known currency-test typecheck debt was not rerun or relabeled.
-Independent source/PostgreSQL/HTTP checks remain pending for the coordinator.
+[Independent verification](sale-order.md#independent-wave-120-verification-2027-01-01)
+matched all 752 exact results, including 66 negative zeros, 16 raw infinities
+and six getter observations, and preserved all five earlier comparisons.
+All 54 integrated gates passed; PostgreSQL and HTTP controls each passed
+397/397. Historical replay passed 15,843/15,947 assertions with the same 104
+verified supersessions. All 44 suite cleanup checks passed; both older
+sessions remain and the owned API exited. The worker used real normal hooks;
+five HTTP 402 cache warnings remain recorded without retry/success claims.
+The coordinator timeout occurred after all 54 gates passed. Its partial
+Wave 96 log is preserved; only captured fixtures were cleaned, followed by
+a separate complete historical replacement and the unfinished suites/HTTP.
+No completed integrated gate was rerun. Full Odoo parity is not claimed.
 
 ### Untaxed remaining amount compute (Wave 119)
 

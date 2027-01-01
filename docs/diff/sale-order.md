@@ -1644,8 +1644,9 @@ and automatic refresh of stored quantities remain unverified.
 ## Reduced line unit prices (Wave 120)
 
 Status: **implemented against pinned source for supplied inputs**. Independent
-source/PostgreSQL/HTTP checks remain **pending for the coordinator**. Overall
-project parity is not complete.
+source/PostgreSQL/HTTP checks **passed**; see
+[independent verification](#independent-wave-120-verification-2027-01-01).
+Overall project parity is not complete.
 
 Source: clean pinned Odoo 20 `67611077d3eee3553491e6e6a8afe5d538dbeb7b`, inspected before citation.
 `addons/sale/models/sale_order_line.py:249-254` declares stored/precomputed
@@ -1728,6 +1729,124 @@ the existing currency runtime script is not a typecheck pass. There is no
 remote-cache success claim, database/application HTTP test or live ORM check.
 Independent source/PostgreSQL/HTTP verification remains with the coordinator.
 
+### Independent Wave 120 verification (2027-01-01)
+
+The single fresh Sol Mini reported `worker_done` (`msg_94ab066c2553`) for
+Task `task_d9b641be36b0`, Dispatch `ctx_4ee3b7f0edf6`. The coordinator verified
+session `ses_d30c6d7cbffeNmtYOypTBuVvjn`, provider/model
+`xingchi/gpt-6.1-sol`, Mini PID `3516314`, terminal incarnation, checkout
+and the five committed-file hashes against the sealed pre-dispatch identity.
+The clean implementation commit
+`4b27f1a82ebf05380a228532560cf2d9afdcfc65`, tree
+`41b18a993baf493cedb3a5c918121473c46760eb`, was reviewed and fast-forwarded
+unchanged from exact merged Wave 119 parent
+`103fbe1f7613f5005e373ef4941303294a461313`. This independent evidence is a
+separate documentation-only commit; the implementation commit is not amended.
+
+The actual worker commit used the existing executable `.husky/_/pre-commit`
+and its byte-verified shim, without a bypass or hook configuration change.
+`/tmp/opencode/w120-worker-commit.log` proves staged lint-fix for three
+TypeScript files, staged formatting, full lint, boundary checks and 628/628
+root checks (617 cached). Five HTTP 402 remote-cache warnings are preserved;
+there was no account/cache retry, configuration change or remote-cache
+success claim. The separate fresh local-only root check had zero cached tasks.
+
+`python3 -I -B /tmp/opencode/w120-reduced-prices.py` reproduced the sealed
+752-result reference by executing the original pinned methods on record
+doubles. The independent public-entry comparison matched all results with
+`Object.is`: 376 per function, comprising 24 controls, 578 matrix cases,
+128 finite-input scale cases and 22 direct-division witnesses. It retained
+252 finite negative results, 202 zeros, 66 negative zeros and 16 explicitly
+encoded raw infinities. All six original getter observations matched.
+Every input was frozen and every arithmetic result was checked again on a
+repeated call. This is a raw source-method differential on record doubles,
+not live ORM execution, Monetary coercion/storage or browser parity.
+
+All five earlier amount comparisons remain identical: 12,917 untaxed
+invoiced, 25,790 tax-inclusive invoiced, 2,756 remaining-total, 3,536
+accrual-date and 22,092 untaxed-remaining results. Both totals of the 537
+source-compatible captured tax fixtures still match. Their caller-supplied
+record/context limitations remain unchanged.
+
+Independent worker review ran
+`WAVE120_REVIEW_COMMIT=4b27f1a82ebf05380a228532560cf2d9afdcfc65 WAVE120_REVIEW_TREE=41b18a993baf493cedb3a5c918121473c46760eb bash /tmp/opencode/w120-review-commit.sh`.
+It passed formatting, lint, checked QA code, 69 focused and 382 full sales
+checked tests, all six public-source comparisons, and 1,318 supplemental
+currency runtime tests. All checks used inert loopback port-1 database URLs.
+
+The integrated tree passed every gate in `/tmp/opencode/w120-gates.sh`,
+54/54 in order. These include `bun fmt` first, full root lint, sale/stock/API
+and QA typechecks, all focused and full addon/API/web tests, source
+comparisons, workspace tests, final format and deep-module boundaries.
+Key exact commands/results are:
+
+| Exact command, at the repository root unless noted | Result |
+| --- | --- |
+| `bun fmt` then `bun run lint` | Passed; no implementation change. |
+| `bun run check --cache=local: --cache-dir=/tmp/opencode/w120-coordinator-check-cache` | Fresh local-only root check: 628/628 tasks, 0 cached. |
+| `(cd packages/addon-sale && bun test --check ./tests/line-reduced-price.test.ts)` | 69 passed, 0 failed. |
+| `(cd packages/addon-sale && bun test --check)` | 382 passed, 0 failed. |
+| `(cd packages/pkg-tax && bun test --check)` | 5,922 passed, 0 failed. |
+| `(cd packages/pkg-currency && bun run test)` | 1,318 passed, 0 failed; supplemental runtime only. |
+| `(cd apps/api && bun run test)` | 3,653 passed, 0 failed; package script uses `bun test --check`. |
+| `(cd apps/web && bun run test)` | 89 passed, 0 failed. |
+| `bun run test` | 628/628 workspace tasks. |
+| `bun run format:check` then `bun run lint:boundaries` | Passed; 10,664 modules, 23,059 dependencies, no boundary violations. |
+| `bun /tmp/opencode/w120-compare.ts` | All 752 exact raw results and six getter observations matched. |
+| `bun /tmp/opencode/w120-stored-matrix.ts` with the explicit local QA guard | 397/397 PostgreSQL stored-read controls passed. |
+| `bash /tmp/opencode/wave120-http-run.sh`, from `apps/api` through the guarded runtime runner | 397/397 HTTP controls passed using one owned API and real login/logout. |
+| `bun /tmp/opencode/wave120-aggregate-checked.ts` | All source, integrated, historical, transport, cleanup and identity assertions passed. |
+
+PostgreSQL historical replay passed 15,843/15,947 assertions across 43
+suites. The same 104 historical assertions remain intentionally superseded:
+96 in Wave 98 and eight in Wave 97, each checked against its passing
+replacement without editing the original scripts or assertions. Stored
+projection controls remain identical to the exact-parent baseline, including
+6,144 observed values, 3,736 domain matches, 48 write refusals and retained
+stored values after valid parent saves. No new reduced-price API field or
+automatic recomputation is implied.
+
+HTTP exercised all four `call_kw`/`call_button` route forms, with matching
+PostgreSQL case names and order. Its 400 transport requests were 340 HTTP 201,
+56 HTTP 400 and four HTTP 403 responses. The real QA session was logged out;
+its old cookie was rejected on all four route forms. All 44 suite cleanup
+checks passed, no Wave 120 fixture residue remains, both older unrelated
+sessions are preserved and the owned API exited with port 3000 clear. The
+read-only final session check deleted no rows.
+
+The initial coordinator command reached its 600-second shell limit **after
+all 54 integrated gates passed**, during the historical Wave 96 replay.
+Its 1,127 partial passing cases were not counted as a complete suite. The
+original runtime and partial suite logs remain unchanged. After confirming
+the original QA processes were absent and no owned HTTP server had started,
+the coordinator captured the single interrupted prefix
+`wave96-isolated-qa-1798774742754` and exact fixture IDs: 1,129 orders,
+1,129 lines, two variants, two templates and one unit. The existing
+identity-checked cleanup body was reused only for those captured IDs; no
+shared database reset or broad prefix deletion was used. Post-cleanup
+checks proved zero captured residue, unchanged unrelated IDs and both
+existing sessions preserved. Seven unfinished historical suites and HTTP
+then ran through `/tmp/opencode/w120-run-coordinator-resume.sh`, with no
+shell deadline and **no rerun of the 54 completed integrated gates**. The
+complete 1,935/1,935 Wave 96 replacement log is separate from the interrupted
+original. Recovery checks and original/passing replacement scripts are sealed.
+
+Evidence: `/tmp/opencode/wave120-independent-proof.json`,
+`w120-verified-summary.json`, `w120-review-candidate-hashes.txt`,
+`wave120-integrated-gates.log`, `wave120-independent-runtime.log`,
+`wave120-independent-runtime-resume.log`,
+`wave120-independent-runtime-completed.log`,
+`wave120-independent-prior-wave96.log`,
+`wave120-independent-prior-wave96-complete.log`,
+`w120-timeout-fixture-capture.json`, `w120-timeout-cleanup-after.log`,
+`wave120-http-after-0.log`, `w120-runtime-resume-shas.txt` and the sealed
+source/baseline/identity/worker/tool manifests. Original failures and passing
+replacements remain available. Five pre-existing TS2307 `bun:test`
+currency-test errors were not rerun or relabeled; supplemental currency
+runtime coverage is not a currency-test typecheck pass. Automatic
+integration, Monetary coercion/storage, full ORM/context behavior,
+fine-grained accounting ACLs, record rules, cross-company restrictions and
+live Odoo/browser parity remain gaps. Overall project parity is not complete.
 ## Untaxed remaining amount compute (Wave 119)
 
 Status: **implemented against pinned source for normalized supplied inputs**.

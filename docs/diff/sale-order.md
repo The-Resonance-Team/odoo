@@ -1641,6 +1641,93 @@ tests, 3,373 API tests and 89 web tests. The workspace test run completed
 all 628 tasks despite remote cache warnings. Live Odoo, browser behavior
 and automatic refresh of stored quantities remain unverified.
 
+## Reduced line unit prices (Wave 120)
+
+Status: **implemented against pinned source for supplied inputs**. Independent
+source/PostgreSQL/HTTP checks remain **pending for the coordinator**. Overall
+project parity is not complete.
+
+Source: clean pinned Odoo 20 `67611077d3eee3553491e6e6a8afe5d538dbeb7b`, inspected before citation.
+`addons/sale/models/sale_order_line.py:249-254` declares stored/precomputed
+Monetary `price_reduce_taxexcl`, label **Price Reduce Tax excl**; `:255-260`
+declares stored/precomputed Monetary `price_reduce_taxinc`, label
+**Price Reduce Tax incl**. Their source totals are Monetary `price_subtotal`
+(**Subtotal**, `:240-242`) and `price_total` (**Total**, `:246-248`).
+Dependencies and independent raw computes are `:1091-1096`
+(`_compute_price_reduce_taxexcl`) and `:1098-1103`
+(`_compute_price_reduce_taxinc`). These are reduced unit prices, not unit
+price derivation, totals, invoiced, remaining or accrual amounts.
+
+The existing public `packages/addon-sale/index.ts` adds only:
+
+- `computeSaleLineReducedTaxExcl(input: SaleLineReducedTaxExclInput): number`;
+  its shape has only readonly numeric `productUomQty` and `priceSubtotal`.
+- `computeSaleLineReducedTaxIncl(input: SaleLineReducedTaxInclInput): number`;
+  its shape has only readonly numeric `productUomQty` and `priceTotal`.
+
+Each first reads the quantity guard. Positive or negative zero returns
+**positive zero** without reading a monetary total or quantity again.
+Otherwise the read order is quantity guard, appropriate monetary total,
+quantity divisor (a second quantity read). Ordinary direct binary-number
+division preserves negative results, signed-zero totals, raw finite-input
+underflow and both overflow signs. No reciprocal multiplication, rounding,
+clamping, sign normalization, amount fallback or finite-result guard is added.
+For quantity `0.1` and total `0.3`, the exact result is
+`2.9999999999999996`, not reciprocal multiplication's `3`.
+
+Callers supply already discount/tax-resolved totals and ordered quantity in
+its canonical unit. Normalization, amount/quantity alignment and access checks
+stay outside. The functions return raw arithmetic **before Monetary coercion,
+currency rounding or storage**. They do not derive totals, apply discounts,
+invoke tax/currency engines or convert quantities. No state, invoice policy,
+product, display/downpayment, invoice status/type or date gate is introduced.
+There is no DB, HTTP, clock/environment, dynamic fetch, cache, registration,
+stored write, schema change or automatic recomputation. Existing computes,
+exports, assertions, API fields, metadata, queries/projections, stored/stale
+reads and write behavior are unchanged.
+
+Coarse anonymous cross-company reads remain; fine-grained accounting ACLs,
+record rules and cross-company restrictions remain absent. Automatic
+integration, Monetary field storage/coercion, full ORM/context behavior and
+live Odoo/browser parity remain gaps.
+
+Permanent evidence: `packages/addon-sale/tests/line-reduced-price.test.ts`
+imports only `bun:test` and `../index`. Exact equality/Object.is checks cover
+readonly shapes, lazy zero guards, throwing unused getters, two quantity
+reads and their order, independent totals, signed/fractional cases, unrounded
+currency-looking results, finite scales/underflow/overflow, frozen nested
+inputs, repeated calls, direct-division witnesses and absence of extra gates.
+No old assertion or configuration is changed.
+
+Local verification (all final commands exited 0, in this order): every command
+used `DATABASE_URL=postgresql://inert:inert@127.0.0.1:1/inert` and
+`SHADOW_DATABASE_URL=postgresql://inert:inert@127.0.0.1:1/inert`. Commands without
+an explicit directory ran at the repository root.
+
+| Exact command | Result |
+| --- | --- |
+| `bun fmt` | Passed; 12,153 files; new implementation 23 lines, tests 181 lines. |
+| `bun run lint` | Passed, full root lint. |
+| `bun run lint:boundaries` | Passed; 10,664 modules, 23,059 dependencies; no violations. |
+| `bun test --check ./packages/addon-sale/tests/line-reduced-price.test.ts` | 69 passed, 0 failed; 146 expects. |
+| `(cd packages/addon-sale && bun test --check)` | 382 passed, 0 failed; 707 expects. |
+| `(cd packages/pkg-tax && bun test --check)` | 5,922 passed, 0 failed; 47,645 expects. |
+| `(cd packages/pkg-currency && bun run test)` | 1,318 passed, 0 failed; 1,750 expects; supplemental runtime only. |
+| `(cd apps/api && bun test --check)` | 3,653 passed, 0 failed; 7,393 expects. |
+| `(cd packages/addon-sale && bun run check)` | No type errors in 119 files. |
+| `(cd apps/api && bun run check)` | No type errors in 2,464 files. |
+| `bun run check --cache=local: --cache-dir=/tmp/opencode/w120-worker-root-cache` | 628 successful tasks, 0 cached; fresh local-only root check. |
+
+Development evidence: the initial checked public-entry regression used the same
+focused command before implementation and exited 1: four TS2305 missing-export
+errors and two TS2322 dependent shape-check errors. The first implementation
+passed every final gate without an intervening development failure. Logs are
+preserved at `/tmp/opencode/w120-worker-*.log`. The known five TS2307
+`bun:test` currency-test typecheck errors were not rerun, fixed or relabeled;
+the existing currency runtime script is not a typecheck pass. There is no
+remote-cache success claim, database/application HTTP test or live ORM check.
+Independent source/PostgreSQL/HTTP verification remains with the coordinator.
+
 ## Untaxed remaining amount compute (Wave 119)
 
 Status: **implemented against pinned source for normalized supplied inputs**.

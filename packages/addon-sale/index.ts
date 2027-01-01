@@ -98,3 +98,12 @@ export type {
   SaleLineUntaxedToInvoiceInput,
 } from './lib/line-untaxed-remaining';
 export { computeSaleLineUntaxedToInvoice } from './lib/line-untaxed-remaining';
+
+export type {
+  SaleLineReducedTaxExclInput,
+  SaleLineReducedTaxInclInput,
+} from './lib/line-reduced-price';
+export {
+  computeSaleLineReducedTaxExcl,
+  computeSaleLineReducedTaxIncl,
+} from './lib/line-reduced-price';

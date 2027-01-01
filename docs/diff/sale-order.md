@@ -11,6 +11,131 @@ Odoo references are to the pinned `odoo-old` 20.0 checkout at commit
 derived from the cited source; it is not a differential claim against a running
 Odoo.
 
+## Normalized combo-item display price (Wave 122)
+
+**Partially ported: normalized pure allocation only.** Public
+`computeSaleLineComboItemPrice`, `SaleComboBasePrice` and
+`SaleLineComboItemPriceInput` implement the raw arithmetic of pinned Odoo 20
+`67611077d3eee3553491e6e6a8afe5d538dbeb7b`,
+`addons/sale/models/sale_order_line.py:954-1012`. The unchanged caller routing
+is at `:856-871`; the linked line's `_get_display_price_ignore_combo` is
+`:873-890`. This is not the selected item's own pricelist price.
+
+Callers supply the linked combo product's already-resolved display price,
+the unique nonempty combo relation in source order, a selected member's
+canonical bigint identity, each base amount/currency, and the item's extra
+plus the product helper's already-resolved no-variant extra in the item
+currency. Callers own finite supplied-number normalization, positive finite
+rounding, canonical dates/rate rows/root company, linked product/template/item
+membership, currency/company/date context and access checks. No sorting,
+deduplication, identity coercion, runtime validation or ORM lookup is added.
+Missing relations and invalid inputs are outside this normalized contract;
+arbitrary getter/read parity is not promised.
+
+Every base is converted separately, including same-currency rounding, through
+public `@odoo/pkg-currency` `convert`. Public
+`@odoo/pkg-tax/python-sum` `pythonSum` preserves Python 3.12+ compensated
+sums for both bases and rounded shares. A nonzero total allocates
+`convertedBase * comboProductPrice / totalBase`, in that order, then rounds
+with public `roundCurrency`. A zero total, including signed cancellation,
+rounds one equal share and uses it for every combo. The unrounded delta is
+added only to the last source combo. Both total and delta use Python-truthy
+`!== 0` guards, including intermediate NaN. Extras are added together before
+one conversion, even at zero product price or for a non-last selection. The
+selected adjusted share plus converted extra has no final rounding, clamp or
+Monetary coercion. Intermediate primitive errors and raw non-finite results
+are not caught, translated or sanitized.
+
+Currency source is `odoo/addons/base/models/res_currency.py:174-216,225-241`
+(rate selection and quotient/inverse), `:289-296` (round) and `:359-378`
+(convert). The worker read the requested surrounding `:168-216` bounds.
+The source minimum is Python 3.12; the sealed reference uses Python 3.13.1.
+Focused entrypoint-only tests are `line-combo-price.test.ts` and
+`line-combo-price-scale.test.ts` (split for the 300-line rule). They cover
+ordered allocation/residuals, signed cancellation and compensated sums,
+combined extras, currency contexts/rounding, exact binary operation order,
+finite-scale errors, intermediate non-finite guards, raw final non-finite
+results, and frozen/repeated inputs.
+
+**Unchanged and gaps:** stored/stale reads, API fields, writes, onchanges and
+automatic recomputation are unchanged. Coarse anonymous cross-company reads
+remain; fine-grained accounting ACLs, record rules and cross-company
+restrictions remain absent. Automatic integration, linked-record/pricelist/
+no-variant resolution, full ORM/context behavior and live Odoo/browser parity
+remain gaps. This wave does not establish full feature or project parity.
+
+### Worker verification (Wave 122)
+
+Worker identity: `xingchi/gpt-6.1-sol`, session
+`ses_d2f06a408ffeOWO31NTJyv0q6e`, terminal
+`term_9f8ee756-d5a5-49da-8686-e54efe376f31`, checkout
+`/home/xiro/orca/workspaces/odoo/wave122-sale-combo-price`, exact parent
+`f0c4c2a09263fb4f2cd0234e0cc6ba3d520e1752`.
+Durable worker scripts/logs are under
+`/home/xiro/.local/state/opencode/odoo-wave122-sale-combo/worker/`.
+Effective local gates passed under Bun `1.5.0 (9749a871a)` (installed toolchain;
+manifest package-manager declaration remains unchanged):
+
+| Command | Result / durable log |
+| --- | --- |
+| `bun install --frozen-lockfile` | Passed; 581 packages, unchanged lockfile, Husky prepare restored the initially absent configured hook entry; one blocked postinstall retained. `install.log`. |
+| `bun fmt` | Passed, 12,158 files; `01b-fmt.log`. |
+| `bun run lint` | Passed, full root lint; `02b-lint.log`. |
+| `bun run lint:boundaries` | Passed, 10,669 modules / 23,076 dependencies; `03b-boundaries.log`. |
+| `bun run --cwd packages/addon-sale check` | Passed, 124 files; `04b-sale-check.log`. |
+| `bun run --cwd apps/api check` | Passed, 2,466 files; `05b-api-check.log`. |
+| `bun run check --cache=local: --cache-dir=<worker>/root-cache-fresh-01` | 628/628 successful, 0 cached; directory absent before run, remote caching disabled by flags, tool warned no caches enabled; `06-root-check.log`, `fresh-cache-proof.txt`. No remote-cache success claim. |
+| `bun test --check ./packages/addon-sale/tests/line-combo-price.test.ts ./packages/addon-sale/tests/line-combo-price-scale.test.ts` | 44 passed / 112 assertions; `07-focused.log`. |
+| `bun test --check --cwd packages/addon-sale` | 481 passed / 990 assertions; `08-sale-tests.log`. |
+| `bun test --check --cwd packages/pkg-tax` | 5,922 passed / 47,645 assertions; `09-tax-tests.log`. |
+| `bun run --cwd packages/pkg-currency test` | 1,318 runtime tests / 1,750 assertions; `10-currency-runtime.log`. Supplemental only; the retained five TS2307 currency-test typecheck errors were not rerun, fixed or relabeled. |
+| `bun test --check --cwd apps/api` | 3,653 passed / 7,393 assertions; `11-api-tests.log`. |
+| `bun run --cwd apps/web test --check` | 89 passed / 1,043 assertions via canonical vendor-excluding script; `12-web-tests.log`. |
+| `bun run format:check` | Passed, 12,158 files; `13-format-check.log`; repeated after ledger edits before commit. |
+| `bun <evidence>/source/compare-worker-finite.ts` | 4,569 exact source results/errors matched, repeated with frozen inputs and mutation checks; `14c-worker-compare.log`. |
+
+`<worker>` is the durable worker directory above; `<evidence>` is its parent.
+Preserved failures and bounded recovery:
+
+- Initial sale typecheck rejected the test shim's unsupported
+  `toHaveProperty` matcher (one TS2339, `04-sale-check.log`). The assertion
+  now inspects the error code with an existing matcher. Format/lint/boundaries
+  and sale typecheck were rerun because the test source changed; the original
+  passing logs and checked scripts `gates-01.sh` / `gates-02.sh` remain.
+- Initial API typecheck found 206 errors in 70 files because generated client
+  types were absent (`05-api-check.log`). With explicit coordinator approval,
+  the existing `bun run --cwd packages/pkg-db generate` ran once using inert
+  `DATABASE_URL`, `DIRECT_URL` and `SHADOW_DATABASE_URL` on port 1. It
+  generated Prisma Client 7.10.1 into `src/generated/prisma`; the checked-in
+  API/pkg-db TypeScript path mappings already resolve `@prisma/client` there.
+  No shim/import/schema/provider/config change was needed. Generation and
+  before/after unchanged tracked-file status are in `generate.log`,
+  `generate-and-api.sh` and `generate-*-status.txt`. The API replacement
+  passed, then only unfinished gates ran (`gates-03.sh`).
+- The original read-only comparator matched every case twice but failed its
+  final distribution assertion: it counted four negative infinities as
+  negative, while the sealed summary counts only 900 finite negatives.
+  `14-worker-compare.log` and the print-only diagnostic
+  `14b-distribution-diagnostic.log` preserve both failures. The coordinator
+  supplied `compare-worker-finite.ts`, changing only finite-negative
+  classification. That replacement passed all 4,569 cases, including 54
+  `overflow_error`, 73 `value_error`, 1,375 zeros, 0 negative zeros and 8
+  raw infinities (four per sign). The sealed reference was not changed.
+  No allocation change or repeat of passed suites was made for this tool bug.
+
+Normal hooks use the unchanged `.husky/_` configuration and installed
+`.husky/_/pre-commit` entry. Actual normal-commit hook output is retained in
+`worker/commit.log` and reported with the final commit, not inferred merely
+from hook-file presence. No hook bypass or hooksPath change is permitted.
+The fresh gate ran without remote caching; any commit-time cache warnings
+remain in that hook log, without retries or account work.
+The read-only sealed reference executes the pinned combo/currency methods on
+normalized record doubles with a documented rate-row adapter; it is not live
+Odoo, SQL/ORM or getter-parity proof. Independent source/PostgreSQL/HTTP
+verification is **pending**, owned by the coordinator in a separate change.
+No worker database, migration or API server operation was run. The explicitly
+approved generation step writes ignored local client artifacts only.
+
 ## Seams
 
 - **`pkg-tax`** (`packages/pkg-tax`): every monetary amount is its
@@ -47,8 +172,9 @@ Odoo.
 | `_compute_product_uom_id` | `692-701` | `computeSaleLineProductUomId` | **Ported**. Gap: `product.template._default_uom_id()` needs the `uom` data record (an `addon-product` gap), so the caller passes the unit UoM. Evidence: `tests/line-uom.test.ts`. |
 | `_compute_tax_ids` | `716-752` | `computeSaleLineTaxIds` | **Partially ported**: combo lines get none, product taxes or the company sale tax are selected, and the fiscal position maps them through pkg-tax `mapTax`. Gaps: the per-company grouping and tax cache (`:718-743`) are ORM state, and the `recompute_unit_price_on_tax_change` trigger (`:745-749`) is a context side effect. Evidence: `tests/line-taxes.test.ts`. |
 | `_compute_pricelist_item_id` | `758-768` | `computeSaleLinePricelistItemId` | **Partially ported**: the no-product/display/no-pricelist guards and the `_get_pricelist_kwargs` (`:906-913`, quantity or 1.0). Gap: `product.pricelist._get_product_rule` is not ported in `addon-product`; the caller resolves the rule. Evidence: `tests/line-pricelist.test.ts`. |
-| `_compute_price_unit` | `770-807` | `computeSaleLinePriceUnit` | **Partially ported**: every skip branch (no order, downpayment, global discount, invoiced quantity, cost-reinvoice expense), the manual-price test through pkg-currency `compareCurrencyAmounts`, the forced-recompute branches, the product/UoM zero case, and the display-price reset. Gaps: the tax-included adaptation of `_reset_price_unit` (`:835-850`) is a callback, and the combo item price (`:915-1012`) is not ported. Evidence: `tests/line-pricelist.test.ts`. |
-| `_get_display_price_ignore_combo` | `870-890` | inside `computeSaleLinePriceUnit` | **Partially ported**: the pricelist price, the `_show_discount` test (sale `product_pricelist_item.py:9-14`, plain discount at `product_pricelist_item.py:312-320`) and `max(base_price, pricelist_price)`. Gap: `_compute_price_before_discount` (an `addon-product` gap) is an input. |
+| `_compute_price_unit` | `770-807` | `computeSaleLinePriceUnit` | **Partially ported**: every skip branch (no order, downpayment, global discount, invoiced quantity, cost-reinvoice expense), the manual-price test through pkg-currency `compareCurrencyAmounts`, the forced-recompute branches, the product/UoM zero case, and the display-price reset. Gaps: the tax-included adaptation of `_reset_price_unit` (`:835-850`) is a callback, and automatic combo item display-price integration remains a gap (normalized pure helper: `:954-1012`, Wave 122). Evidence: `tests/line-pricelist.test.ts`. |
+| `_get_display_price_ignore_combo` | `873-890` | inside `computeSaleLinePriceUnit` | **Partially ported**: the pricelist price, the `_show_discount` test (sale `product_pricelist_item.py:9-14`, plain discount at `product_pricelist_item.py:312-320`) and `max(base_price, pricelist_price)`. Gap: `_compute_price_before_discount` (an `addon-product` gap) is an input. |
+| `_get_combo_item_display_price` | `954-1012` | `computeSaleLineComboItemPrice` | **Partially ported** for normalized supplied linked combo price, ordered base amounts and combined extras; see [Wave 122](#normalized-combo-item-display-price-wave-122). Caller routing and ORM/context integration remain gaps. |
 | `_compute_amount` | `1079-1089` | `computeSaleLineAmount` | **Ported**: `price_subtotal`, `price_total` and `price_tax` from pkg-tax's rounded base line. Evidence: `tests/line-amount.test.ts`. |
 | `_compute_discount` | `1015-1046` | `computeSaleLineDiscount` | **Partially ported** for supplied normalized facts, prices, rule visibility and precision; see [Wave 121](#sales-line-discount-compute-wave-121). Source declares a stored/precomputed editable Float; automatic integration remains a gap. |
 | `_compute_qty_to_invoice`, `_compute_invoice_status` | `1363-1436` | `computeSaleLineQtyToInvoice`, `computeSaleLineBaseInvoiceStatus` | **Ported** for supplied values in [Wave 104](#base-line-invoicing-wave-104). The order compute still accepts line statuses. |

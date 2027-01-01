@@ -91,3 +91,10 @@ export { computeSaleLineAmountToInvoice } from './lib/line-remaining-total';
 
 export type { SaleLineAmountAtDateInput } from './lib/line-amount-at-date';
 export { computeSaleLineAmountAtDate } from './lib/line-amount-at-date';
+
+export type {
+  SaleUntaxedTaxContext,
+  SaleUntaxedInvoiceLine,
+  SaleLineUntaxedToInvoiceInput,
+} from './lib/line-untaxed-remaining';
+export { computeSaleLineUntaxedToInvoice } from './lib/line-untaxed-remaining';

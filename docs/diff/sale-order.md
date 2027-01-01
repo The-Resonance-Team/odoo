@@ -1644,8 +1644,9 @@ and automatic refresh of stored quantities remain unverified.
 ## Sales line discount compute (Wave 121)
 
 Status: **implemented against pinned source for supplied normalized inputs**.
-Independent source/PostgreSQL/HTTP checks remain **pending with the coordinator**;
-automatic integration is not added and overall parity is incomplete.
+Independent source/PostgreSQL/HTTP checks **passed**; see
+[independent verification](#independent-wave-121-verification-2027-01-01).
+Automatic integration is not added and overall parity is incomplete.
 
 Source: clean pinned Odoo 20 `67611077d3eee3553491e6e6a8afe5d538dbeb7b`,
 inspected locally. `addons/sale/models/sale_order_line.py:231-238` declares
@@ -1727,8 +1728,8 @@ and current writes are untouched. Coarse anonymous cross-company reads remain;
 fine-grained accounting ACLs, record rules and cross-company restrictions
 remain absent. Automatic stored compute integration, full ORM/context behavior
 and live Odoo/browser parity remain gaps. The independent original-method
-oracle and PostgreSQL/HTTP verification belong to the coordinator; none is
-claimed here.
+oracle and PostgreSQL/HTTP verification belong to the coordinator; the worker
+did not claim them. The separate independent results and recovery limits are below.
 
 ### Local Wave 121 verification
 
@@ -1758,12 +1759,130 @@ checks, the next checked run exposed TS2740 on the getter fixture's empty
 object target. A typed default-object target fixed the fixture; the next
 checked development run passed all 55 tests. No old assertion changed.
 One later read-only mechanical-guard command had a shell quoting syntax error
-(exit 2); its corrected guard and `git diff --check` passed. Logs remain at
-`/tmp/opencode/w121-worker-*.log`; the shell quoting failure is recorded here
-and in the worker report. The known five TS2307 `bun:test` currency-test
+(exit 2); its corrected guard and `git diff --check` passed. Logs were produced at
+`/tmp/opencode/w121-worker-*.log`; their later loss and recovery limits are recorded
+below. The shell quoting failure remains recorded here and in the recovered
+worker report. The known five TS2307 `bun:test` currency-test
 typecheck errors were not rerun, fixed or relabeled. Currency runtime is not
 a currency-test typecheck pass. No remote-cache success is claimed.
-Independent source/PostgreSQL/HTTP checks remain pending with the coordinator.
+Independent checks were pending at the worker handoff; the results follow.
+
+### Independent Wave 121 verification (2027-01-01)
+
+The original fresh Sol Mini explicitly reported successful `worker_done`
+(`msg_e770189f9882`) for Task `task_a5e9feada638` and Dispatch
+`ctx_2a84349ea0a7`. Its actual session, `ses_d308e18feffeseiw72Pu6NXdaJ`,
+provider/model `xingchi/gpt-6.1-sol`, PID `3922071`, terminal incarnation,
+checkout, successful settled Task and five committed-file hashes were checked.
+Implementation `e2e0c3866c2f518213e1b47bfe7ceda3f114b771`, tree
+`cad5103a2b4584597455c52b43ed2a5cd72b0814`, was reviewed and fast-forwarded
+unchanged from parent `48d4a758779548c3aff239ca1d41a43740a1ca71`.
+Only the five declared files changed; `apps/web/web/**`, existing computes,
+currency/tax primitives, API/schema/configuration and old assertions did not.
+The worker checkout and Mini remain intact. Independent evidence is added
+separately from the implementation commit.
+
+**Temporary evidence loss and recovery.** Before integration, the original
+`/tmp/opencode/w121-*` files and earlier QA dependencies were found missing.
+Integration and live QA stopped while accessible copies and session records
+were checked. Saved transcripts recovered the 8,710-byte worker report,
+original and corrected oracle programs, comparator, and original failure
+records. The comparator's recorded correction exactly matched a later complete
+captured file read. No worker launch or commit was replayed during recovery.
+
+The recovered Wave 120 source manifest matches its original SHA-256
+`e46d1b797c5d61a2f2de8b1af78721b73b2d1f487d66edcaa14d199d6e6f0925`.
+The first captured-read candidate lacked its terminal newline and failed that
+hash check; it is retained alongside the passing terminal-newline restoration.
+Six recovered files match the original per-file hashes: the reduced-price
+generator/comparator and the stored-read matrix, QA core, support and
+read-only session check. Wave 121 derives that same QA harness with its
+explicit environment guard, durable reference path and a dedicated
+`wave121-recovery-isolated-qa-` fixture prefix; no assertion changed.
+
+The original Wave 121 source reference and baseline manifests were **not**
+restored. The source reference was newly reproduced from the transcript-recovered
+pre-implementation generator against the clean pinned Odoo source; its complete
+summary matches the original recorded distribution. A new, explicitly labelled
+baseline at the exact merged parent passed 397/397 stored-read controls,
+confirmed the new export absent, preserved both older sessions and removed
+only its captured fixtures. Neither replacement is presented as the original
+sealed file. Full original worker gate/hook logs remain missing; the complete
+recovered report and actual hook-output excerpts remain in saved transcripts.
+Those excerpts show normal staged lint/format, full lint, boundaries and
+628 successful root checks (617 cached), plus five HTTP 402 cache warnings.
+No account/cache retry, hook bypass or remote-cache success is claimed.
+
+**New source differential.** All **4,742/4,742** cases matched exactly:
+21 controls, 1,536 gate combinations, 2,592 prices/precisions, 576 finite-scale
+cases and 17 observed arithmetic-order witnesses. These comprise 4,610 numeric
+results and 132 matching `overflow_error` codes, with 209 negative results,
+3,136 zeros, 203 negative zeros and 501 results above 100. Every normalized
+property-read sequence matched, and all 4,742 frozen inputs were repeated.
+The retained-value boundary's extra read remains explicit. This executes the
+original method and rounding on record doubles, not a live ORM. The newly
+reproduced reference retains all 1,428 original rounding-call observations;
+neither currency primitives nor the rounding bridge changed.
+
+**Integrated verification.** Let `R` be
+`/home/xiro/.local/state/opencode/odoo-wave121-evidence-recovery`.
+The first 11 gates passed once, in order: format, full lint, boundaries,
+sale/API typechecks, a fresh local-only root check, focused/sale/tax tests,
+supplemental currency runtime tests and API tests. All used inert loopback
+port-1 database URLs. The next command, `bun test --check --cwd apps/web`,
+was a coordinator collection mistake: 89 application tests passed, while
+14 vendored Hoot files could not resolve `@odoo/hoot`. The unchanged package
+test script already excludes `vendor/**`; no frontend/dependency edit was made.
+The failed command and log remain intact. Only the unfinished web/source/format
+stages resumed. A first resume-verifier derivation stopped on an escaped-newline
+anchor before writing files or running checks; its corrected version is retained.
+The passing replacement and the 11 earlier log hashes establish all **14/14
+effective gates**, without rerunning a completed gate:
+
+| Exact command (repository root unless stated) | New independent result |
+| --- | --- |
+| `bun fmt` | Passed; 12,155 files; clean committed tree unchanged. |
+| `bun run lint` | Passed; full root lint. |
+| `bun run lint:boundaries` | Passed; 10,666 modules / 23,065 dependencies. |
+| `bun run --cwd packages/addon-sale check` | Passed; 121 files. |
+| `bun run --cwd apps/api check` | Passed; 2,465 files. |
+| `bun run check --cache=local: --cache-dir="$R/integrated-verification/root-check-cache"` | 628 successful / 628 total, 0 cached; fresh local-only, no force. |
+| `bun test --check ./packages/addon-sale/tests/line-discount.test.ts` | 55 passed; 171 expects. |
+| `bun test --check --cwd packages/addon-sale` | 437 passed; 878 expects. |
+| `bun test --check --cwd packages/pkg-tax` | 5,922 passed; 47,645 expects. |
+| `bun run --cwd packages/pkg-currency test` | 1,318 passed; 1,750 expects; supplemental runtime only. |
+| `bun test --check --cwd apps/api` | 3,653 passed; 7,393 expects. |
+| `bun run --cwd apps/web test --check` | 89 passed, 0 failed; 1,043 expects; canonical vendor exclusion retained. |
+| `bun "$R/fresh-parent-baseline/compare-parent.ts"` | All 4,742 exact results/errors and reads matched on the integrated tree. |
+| `bun run format:check` | Passed. |
+
+**PostgreSQL and HTTP.** Integrated stored-read controls passed **397/397**
+directly and **397/397** over authenticated HTTP, with identical case names,
+order, results, projections and captured cleanup to the new exact-parent
+baseline. The 64-line projection observed 6,144 values, 128 searches,
+3,736 domain matches, 48 write refusals, four save echoes and one unchanged
+snapshot. HTTP made 400 calls across four route variants: 340 HTTP 201,
+56 HTTP 400 and four HTTP 403. Each variant had 85 successes, 14 refusals
+and one revoked-cookie refusal. A real login session was issued and revoked.
+
+All **three** suite cleanup checks (replacement baseline, integrated PostgreSQL
+and HTTP) passed with zero captured residue. Both existing sessions were
+preserved; the final session check deleted nothing. The owned API's PID/cwd
+was checked before shutdown; it exited and port 3000 was clear. No database
+reset, migration or cleanup beyond captured fixtures occurred. This recovery
+does **not** rerun or claim a new 43-suite historical replay, earlier full
+source/tax-capture replay, or the prior wave's 54-gate pipeline. Those historical
+claims stay in their original sections; the new evidence is scoped above.
+
+Durable recovery records, original transcript snapshots, failed attempts,
+new source/baseline proofs, all integrated logs and checked SHA-256 manifests
+are under `R`; final proof is `integrated-verification/proof.json` with
+`integrated-verification/output-shas.txt`. The known five currency-test
+TS2307 errors remain unrerun/unfixed; runtime coverage is not a test typecheck
+pass. Stored/stale reads and current writes are unchanged. Automatic integration,
+caller-side normalization/context/pricing/access resolution, fine-grained ACLs,
+record rules, company restrictions and full ORM/live Odoo/browser parity
+remain gaps. Overall project parity is incomplete.
 
 ## Reduced line unit prices (Wave 120)
 

@@ -23,9 +23,21 @@ Coarse anonymous cross-company reads remain; fine-grained accounting ACLs,
 record rules and cross-company restrictions remain absent. Automatic
 integration, full ORM/context behavior and live Odoo/browser parity remain
 gaps; overall parity is incomplete. Exact local commands/results are recorded
-in the focused ledger. Independent source/PostgreSQL/HTTP checks remain
-pending with the coordinator; retained currency-test typecheck debt is not
-rerun, fixed or relabeled.
+in the focused ledger. [Independent verification](sale-order.md#independent-wave-121-verification-2027-01-01)
+matched all 4,742 results/errors and normalized read sequences, including
+203 negative zeros and 132 expected overflow errors. All 14 effective
+integrated gates passed, with 628 fresh local-only root checks (0 cached),
+55 focused / 437 sale / 5,922 tax / 3,653 API / 89 web checked tests and
+1,318 supplemental currency runtime tests. PostgreSQL and authenticated HTTP
+each passed 397/397 controls. Three fixture-cleanup checks passed, both older
+sessions remain, and the owned API exited. Temporary evidence loss is recorded:
+the QA manifest and six files were recovered against original hashes, while
+the source reference and exact-parent baseline are explicitly new replacements.
+Full original worker logs were not restored; original excerpts remain in saved
+transcripts. The mistaken web invocation's 14 vendor collection errors and its
+passing canonical-script replacement remain recorded; 11 completed gates were
+not rerun. No new 43-suite historical replay is claimed. Retained currency-test
+typecheck debt is not rerun, fixed or relabeled; full Odoo parity is not claimed.
 
 ### Reduced line unit prices (Wave 120)
 

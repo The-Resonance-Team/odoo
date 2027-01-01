@@ -29,7 +29,18 @@ Odoo/browser parity remain gaps. Exact local commands/results are in the
 focused ledger: all local gates passed, including 62 focused, 313 sale,
 5,922 tax and 3,653 API checked tests, 1,318 supplemental currency runtime
 tests, sale/API typechecks and 628 fresh local-only root checks (0 cached).
-Independent source/PostgreSQL/HTTP checks remain pending with the coordinator.
+[Independent checks](sale-order.md#independent-wave-119-verification-2027-01-01)
+passed all 22,092 exact source-composed results (222 negative zeros), both
+totals of 537 source-compatible retained tax captures and all 52 integrated
+gates. Earlier four amount comparisons remain unchanged. Stored-read controls
+passed 397/397 on PostgreSQL and 397/397 over HTTP; historical replays passed
+15,446/15,550 assertions with the same 104 verified supersessions. All 43
+cleanup checks passed; both unrelated sessions remain and the owned API exited.
+The worker commit used no bypass, but its configured hook entry was absent:
+commit-time hooks did not execute. Later clean-index hook-body validation
+passed and is supplemental, not a normal-hook-commit claim. The independent
+evidence commit remains separate and uses the coordinator's existing hooks.
+Five HTTP 402 cache warnings remain recorded without retry/success claims.
 The known five currency-test TS2307 errors were not rerun or relabeled.
 No remaining-project parity completion is claimed.
 

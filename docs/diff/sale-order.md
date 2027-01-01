@@ -1644,7 +1644,7 @@ and automatic refresh of stored quantities remain unverified.
 ## Accrual-date uninvoiced amount compute (Wave 118)
 
 Status: **implemented against pinned source for normalized supplied inputs**.
-**Independent source/PostgreSQL/HTTP checks are pending for the coordinator.**
+**Independent source/PostgreSQL/HTTP checks passed.**
 No live Odoo ORM, ACL or browser parity is claimed.
 
 Source: clean pinned Odoo 20 checkout
@@ -1751,7 +1751,105 @@ untaxed, 25,790 invoiced-total and 2,756 remaining-total comparisons still
 pass. These are coordinator baseline claims, not this worker's post-change
 verification. The failed integer-double oracle and checked floating-point
 replacement remain retained. Independent post-change source/PostgreSQL/HTTP
-checks remain **pending for the coordinator**.
+checks subsequently **passed**, as recorded below. The original worker
+report retains its pending status.
+
+### Independent Wave 118 verification (2027-01-01)
+
+The coordinator reviewed and fast-forwarded the worker's single normal-hook
+commit `ff61cc34552eff5c6b4d5a6afd36183b18bed78a` unchanged, on exact
+Wave 117 parent `26e654aee8cf338c63de003d78a64b9880f19a71`. Its tree is
+`e6ed1119eea63ecc0e6164dccf96f86f0b8b93ce`. All five committed blobs
+match the worker report's SHA-256 values. No existing assertion, API,
+schema, currency primitive or `apps/web/web/**` file changed. The new
+implementation and tests contain 11 and 124 formatted lines respectively.
+This evidence is added in a separate documentation-only commit.
+
+The fresh OpenCode Mini was verified before dispatch as
+`xingchi/gpt-6.1-sol`, session `ses_d31391095ffeEXbHTNg5ax20BY`, PID
+2782711, with zero initial usage, the exact checkout and actual command.
+Task `task_9f0259475775` and Dispatch `ctx_9dcf00de5249` settled
+successfully through explicit `worker_done` message `msg_ba3eb1e373ed`.
+The final session outcome is `succeeded`. Both tracked background jobs
+(local gates and normal-hook commit) have independent completion events
+with exit 0. Orca recorded retained, live resources at settlement; the same
+Mini process command and directory were independently checked. No worker
+was replaced or duplicated when Orca reported an idle turn during the
+background gate job.
+
+The checked source oracle and exact-parent baseline were sealed before
+dispatch. `_compute_amount_to_invoice_at_date` at
+`sale_order_line.py:1600-1604` executes from clean pinned Odoo 20
+`67611077d3eee3553491e6e6a8afe5d538dbeb7b` on supplied floating-point
+record doubles, not a live Odoo ORM. The independent public-entry comparison
+matches all **3,536** results with `Object.is`, not a tolerance: 12 controls,
+3,468 matrix cases, 8 scale cases and 48 operation-order witnesses. These
+include 1,379 negative, 775 zero and 371 negative-zero results; 234 cases
+have zero quantity difference. Source getter observation confirms that
+price is still read after both quantities at zero difference. Inputs are
+frozen during comparison. The earlier **12,917** untaxed invoiced,
+**25,790** tax-inclusive invoiced and **2,756** remaining-total results
+remain identical. Permanent checked tests also cover getter order, a
+throwing price getter at zero difference and raw underflow/overflow/NaN
+outside the finite reference matrix.
+
+Independent commands and retained evidence:
+
+| Command | Result |
+| --- | --- |
+| `bash /tmp/opencode/w118-review-commit-checked.sh` | Passed format first, lint, QA typecheck, 48 focused checked tests, four source comparisons, 251 addon checked tests and 1,318 supplemental currency runtime tests; committed bytes stayed unchanged. |
+| `WAVE118_INTEGRATE=<sealed tools> bash /tmp/opencode/w118-integrate.sh` | Fast-forwarded the reviewed commit unchanged; parent, tree, all five paths and committed hashes matched. |
+| `bash /tmp/opencode/w118-run-coordinator.sh` | Passed all 48 integrated gates, PostgreSQL/HTTP execution and independent aggregation. |
+| `bun run check --cache=local: --cache-dir=/tmp/opencode/w118-coordinator-check-cache` | 628/628 tasks successful, 0 cached; fresh local-only cache path, no `--force`. |
+| `bun /tmp/opencode/w118-stored-matrix.ts` | 397/397 PostgreSQL controls passed. |
+| `bun /tmp/opencode/w118-stored-matrix.ts --http --batch=0` | 397/397 HTTP controls passed through the owned local API. |
+| `bun /tmp/opencode/wave118-aggregate.ts` | Verified case names/order, every historical replacement, exact source results, transport totals, fixture cleanup and existing sessions. |
+
+The 48 gates include format first, full lint, addon/API/QA typechecks,
+deep-module boundaries, four public amount source comparisons, earlier
+invoice graph, selection, preparation, header and grouping checks, 48 focused
+tests, 251 sales tests, 3,653 API tests and 89 web tests. Full workspace tests
+completed 628/628 tasks (617 cached), separately from the fresh zero-cache
+root typecheck. The known currency test-typecheck failure remains five
+TS2307 `bun:test` errors, independently retained in
+`/tmp/opencode/w115-reviewed-currency-parent.log`. The 1,318 existing
+currency runtime tests passed as supplemental coverage, not a typecheck pass.
+
+PostgreSQL and HTTP controls preserve the stored/stale amounts: 64 lines
+across 16 orders, all four dataset route variants, metadata, direct/default
+and nested projections, scalar domains, readonly refusals, save responses
+and snapshots. Each matrix checks 6,144 projected values and 3,736 domain
+matches, with 48 rejected writes and no stored amount refresh. HTTP makes
+400 dataset requests: 340 status 201, 56 status 400 and four status 403 after
+logout. Each route family has 85, 14 and one of those statuses respectively.
+A real local login creates one session; it is revoked, and the old cookie
+is rejected on all four route variants.
+
+Across 41 PostgreSQL suites, **15,049 of 15,153** historical assertions pass.
+The same eight Wave 97 and 96 Wave 98 assertions expect superseded behavior;
+each has a verified passing replacement, and the originals remain unchanged.
+All **42** captured-fixture cleanup checks pass with zero captured residue.
+The owned API PID is absent and port 3000 is clear. Both existing sessions
+are preserved. The final read-only cleanup deletes no rows. No database
+reset or broad cleanup was used.
+
+The failed integer-record-double oracle remains beside its checked
+floating-point replacement. Pre-dispatch scope/witness and branch/parent
+identity checks, the concise-inbox receipt guard failure, checked
+replacements, the worker's first missing-export regression, normal-hook log
+and five remote-cache HTTP 402 warnings remain retained. No remote-cache
+success is claimed. Independent artifacts are under `/tmp/opencode/w118-*`
+and `/tmp/opencode/wave118-*`; the aggregate proof is
+`/tmp/opencode/wave118-independent-proof.json`. Wrong-head and missing
+database-opt-in refusals passed before their guarded executions.
+
+This verifies only the normalized pure compute and unchanged stored-read
+surfaces. It adds no active recomputation, tax/discount calculation,
+accrual-domain or accrual-entry creation, invoice creation/posting or access
+control. Coarse anonymous cross-company reads remain; fine-grained
+accounting ACLs, record rules and cross-company restrictions remain absent.
+The complex untaxed remaining compute, full ORM/context behavior and live
+Odoo/browser parity remain gaps.
 
 ## Tax-inclusive uninvoiced balance compute (Wave 117)
 

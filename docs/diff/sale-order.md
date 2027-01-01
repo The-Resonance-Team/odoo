@@ -11,6 +11,133 @@ Odoo references are to the pinned `odoo-old` 20.0 checkout at commit
 derived from the cited source; it is not a differential claim against a running
 Odoo.
 
+## Normalized line delivery-method selection (Wave 123)
+
+**Partially ported: normalized pure selection only.** Public
+`computeSaleLineQtyDeliveredMethod(input: SaleLineQtyDeliveredMethodInput): string | false`
+ports pinned Odoo 20 `67611077d3eee3553491e6e6a8afe5d538dbeb7b`
+`addons/sale/models/sale_order_line.py:1111-1138` (decorator `:1110`).
+The stored/precomputed Selection field is at `:272-284`. The base consumable
+hook at `:1140-1141` returns `manual`; the `sale_stock` override at
+`addons/sale_stock/models/sale_order_line.py:178-179` returns `stock_move`.
+Supporting product fields are at `addons/sale/models/product_template.py:15-21,29-38`.
+These references do not establish installed-addon integration.
+
+All six input fields are required and readonly: `isExpense` and `hasProduct`
+are Boolean; `productType`, `serviceType`, `consuDeliveryMethod` and
+`reinvoicePolicy` are `string | false`. False selections are literal false,
+not null or undefined. `hasProduct` means source product-record truthiness.
+Callers supply normalized product/expense facts, resolve product service
+tracking and the consumable hook, determine installed addons/overrides and
+perform access checks. Codes are open strings, not a closed enum. No
+validation, coercion, defaults, lookup, callbacks or dependencies are added.
+
+Each call starts with `manual`, with no stored/prior method input. Expense
+selects `analytic` without reading product type, service type or hook.
+Otherwise the first product-type read selects `serviceType` for service;
+only a second product-type read can select `consuDeliveryMethod` for consu.
+Other product types keep `manual`. Only an exactly manual candidate reads
+`hasProduct`; only a present product then reads `reinvoicePolicy`. Any policy
+other than literal `no`, including false or an unknown code, promotes that
+candidate to `analytic`. Non-manual candidates, extension codes and false
+results pass through unchanged. Evaluated getter errors propagate with their
+original identity. Skipped getters stay skipped. Inputs are not mutated.
+
+Focused public-entrypoint tests in
+`packages/addon-sale/tests/line-delivery-method.test.ts` cover branch/policy
+matrices, missing products, open service/hook codes, literal false, exact lazy
+and repeated normalized reads, Error identity, frozen inputs, mutation checks
+and repeated calls. Read traces concern only the six normalized properties;
+they do not establish live ORM relation/getter, recordset batch initialization,
+stored-selection coercion or arbitrary invalid-input parity.
+
+**Unchanged and gaps:** Wave 101 stored delivery-method reads remain as-is.
+No API recompute, quantity computation, writes, schema changes or automatic
+integration are added. Full delivery/stock/analytic workflows, selection
+storage/coercion, fine-grained ACLs/record rules, cross-company restrictions,
+ORM/context and live Odoo/browser parity remain gaps. Independent coordinator
+PostgreSQL/HTTP verification is pending. Overall Odoo feature parity is incomplete.
+
+### Worker verification (Wave 123)
+
+Worker identity is `xingchi/gpt-6.1-sol`, terminal
+`term_38c0ebd4-74dc-4571-a9a9-fda8492df6fc`, checkout
+`/home/xiro/orca/workspaces/odoo/wave123-sale-delivery-method`, exact parent
+`21e64e3e06e3df5f186db0b7eb3e9d673c83d654`. Durable evidence root is
+`/home/xiro/.local/state/opencode/odoo-wave123-sale-delivery-method/`;
+worker scripts, exact command files, output and exit codes are in `worker/`.
+Checks use inert database URLs on port 1; no worker database/API process runs.
+
+Coordinator-prepared source evidence contains 2,536 sealed cases: 2,464 plain
+combinations and 72 read probes (44 evaluated errors and 28 skipped probes).
+The reference executes the pinned source method on record doubles, with a
+documented adapter for the resolved consumable hook; the actual base hook is
+also executed. The original comparator's two TS1375 diagnostics remain;
+`source/compare-module.ts` adds only `export {};`, with its remaining body
+and source assertions unchanged. No source reference was regenerated here.
+
+The exact-parent controls passed 397 stored-amount and 89 focused stored
+method cases before dispatch. The original focused script passed 81/89;
+eight metadata-only insertion-order assertions were replaced with exact
+key-set/value assertions in `baseline/method-stored-controls-v2.ts`. Selection
+array order stayed exact. The 397 controls and 81 passing focused controls
+were not repeated. These are unchanged API controls, not integration of the
+new compute. Original failures and passing replacements remain in `baseline/`.
+Preserved setup failures and bounded recovery:
+
+- Initial `bun run lint:boundaries` failed with exit 127 because `depcruise`
+  was absent (`03-boundaries.log`). After Orca reported that the coordinator
+  had stopped and directed the worker to decide, `bun install --frozen-lockfile`
+  ran once. It installed 581 packages, ran Husky prepare and retained one
+  blocked postinstall. This install preceded the coordinator's later bounded
+  setup authorization; it was not repeated and the postinstall was not trusted.
+  Original command, output, exit and before/after status are preserved.
+- The replacement boundary command was stopped by the shell tool's 200-second
+  timeout (`03b-boundaries.log`, `03b-timeout.txt`). It reported SIGTERM;
+  no exit code returned to the wrapper and no gate process survived. The
+  replacement `03c-boundaries.log` passed without a shell timeout. Successful
+  format, lint and sale checks were not replayed for this setup recovery.
+- The first API typecheck failed with 206 errors in 70 files because generated
+  client types were absent (`05-api-check.log`). The coordinator authorized
+  exactly one existing `bun run --cwd packages/pkg-db generate` with inert
+  port-1 URLs. Generation and replacement results are listed below; no
+  migration, reset, schema/config change or database access was performed.
+
+- The first generation was interrupted by a server restart, without a
+  completion/exit receipt (`00-generate.log`, `00-generate-interruption.txt`).
+  No process survived and no later gate ran. After a new explicit coordinator
+  authorization, exactly one retry passed (`00-generate-retry.log`): existing
+  Prisma 7.10.1 generated only ignored `src/generated/prisma` output. The
+  update notice was not acted on. Before/after status and protected-file
+  hashes matched; manifests, lockfile, schema and configuration stayed unchanged.
+  The interrupted run remains distinct from the successful retry.
+
+Effective local gates under actual Bun `1.5.0+9749a871a` (the manifest's
+package-manager declaration is unchanged):
+
+| Command | Result / durable worker log |
+| --- | --- |
+| `bun fmt` | Passed, 12,160 files; `01-fmt.log`. |
+| `bun run lint` | Passed; `02-lint.log`. |
+| `bun run lint:boundaries` | Passed, 10,671 modules / 23,080 dependencies; `03c-boundaries.log`. Missing-command and timeout predecessors remain preserved. |
+| `bun run --cwd packages/addon-sale check` | Passed, 126 files; `04-sale-check.log`. |
+| `bun run --cwd apps/api check` | Passed, 2,467 files; `05b-api-check.log`; original missing-client failure retained. |
+| `bun run check --cache=local: --cache-dir=<worker>/root-check-cache` | 628 successful / 628 total, 0 cached; `06-root-check.log`. Cache absent beforehand, recorded in `root-cache-before.txt`; remote caching disabled by flags. |
+| `bun test --check ./packages/addon-sale/tests/line-delivery-method.test.ts` | 48 passed / 2,909 assertions; `07-focused.log`. |
+| `bun test --check --cwd packages/addon-sale` | 529 passed / 3,899 assertions; `08-sale-tests.log`. |
+| `bun test --check --cwd apps/api` | 3,653 passed / 7,393 assertions; `09-api-tests.log`. |
+| `bun run --cwd apps/web test --check` | 89 passed / 1,043 assertions via canonical vendor-excluding script; `10-web-tests.log`. |
+| `WAVE123_SALE_ENTRY=<checkout>/packages/addon-sale/index.ts bun <evidence>/source/compare-module.ts` | All 2,536 cases matched results/Error identity and normalized reads, two calls per frozen input; `11-source-comparator.log`. Includes 44 expected errors and 28 skipped probes. |
+| `bun run format:check` | Passed, 12,160 files; `12-format-check.log`; repeated after final ledger updates in `12b-format-check.log`. |
+
+`<worker>` is the durable worker directory above; `<evidence>` is its parent;
+`<checkout>` is this worker checkout. Runners `gates-01.sh` through
+`gates-05.sh` preserve exact commands, inert URLs, failures and bounded
+replacements. No successful setup gate was replayed. No remote-cache
+account retry, currency-test TS2307 debt replay/fix or historical full-suite
+replay was performed or claimed. Independent coordinator PostgreSQL/HTTP
+verification remains pending; these local controls do not establish integration.
+
 ## Normalized combo-item display price (Wave 122)
 
 **Partially ported: normalized pure allocation only.** Public

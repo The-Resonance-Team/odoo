@@ -4,6 +4,31 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+### Normalized line delivery-method selection (Wave 123)
+
+[Normalized line delivery-method selection](sale-order.md#normalized-line-delivery-method-selection-wave-123)
+adds only pure public `computeSaleLineQtyDeliveredMethod` and its required
+six-field readonly input interface. Pinned `sale_order_line.py:1111-1138`
+starts with manual, gives expenses precedence, selects already-resolved
+service/consumable methods and promotes only manual candidates for present
+products with a policy other than literal no. Unknown codes and false pass
+through. The boundary preserves lazy/repeated normalized reads and Error
+identity, not ORM relation or stored-selection behavior. Callers own product
+truthiness, normalized facts, service tracking, hook/addon resolution and
+access checks. No stored/API read, quantity compute, write, schema or automatic
+recomputation changes are added; Wave 101 remains unchanged. Full delivery,
+stock and analytic workflows, selection storage/coercion, fine-grained ACLs,
+record rules, cross-company restrictions, ORM/context and live Odoo/browser
+parity remain gaps. Independent coordinator PostgreSQL/HTTP verification is
+pending; overall feature parity is incomplete. The focused ledger records
+exact source bounds, sealed-reference/baseline limits and worker evidence.
+Local gates passed with 628 fresh root checks (0 cached), 48 focused / 529
+sale / 3,653 API / 89 web checked tests and all 2,536 sealed source cases,
+including exact normalized reads and repeated frozen inputs. Missing-command,
+boundary-timeout, missing-client and server-restart generation failures remain
+preserved with bounded passing replacements; the install retained one blocked
+postinstall. No currency-test debt or historical suite replay is claimed.
+
 ### Normalized combo-item display price (Wave 122)
 
 [Normalized combo-item display price](sale-order.md#normalized-combo-item-display-price-wave-122)

@@ -4,6 +4,47 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+### Accrual-date uninvoiced amount compute (Wave 118)
+
+[Accrual-date uninvoiced amount compute](sale-order.md#accrual-date-uninvoiced-amount-compute-wave-118)
+adds only pure public `computeSaleLineAmountAtDate` and readonly
+`SaleLineAmountAtDateInput`. The three readonly numeric inputs are
+caller-resolved `qtyDeliveredAtDate` and `qtyInvoicedAtDate` at the
+same accrual date and sales-line unit, plus supplied `priceUnit`.
+Pinned Odoo 20 `67611077d3eee3553491e6e6a8afe5d538dbeb7b`,
+`addons/sale/models/sale_order_line.py:366-368`, declares Float
+**Amount**, not Monetary **Un-invoiced Balance**. Dependencies/context
+are at `:1598-1599` and the raw compute at `:1600-1604`.
+Subtract invoiced from delivered first, then multiply by price; always read
+price even at zero difference. Negative and signed-zero results, raw binary
+operation order and finite-input underflow/overflow remain unchanged.
+Date/context handling, quantity resolution, normalization, unit/identity
+alignment and access checks stay with the caller. No rounding, coercion,
+clamp, tax/currency engine, validation or extra gates are added. Stored/stale
+reads and writes remain unchanged, with no new API fields or automatic
+recomputation. Coarse anonymous cross-company reads remain; fine-grained
+accounting ACLs, record rules and cross-company restrictions remain absent.
+The complex untaxed remaining compute, automatic integration, accrual
+domain/entry creation, invoice creation/posting, full ORM/context behavior
+and live Odoo/browser parity remain gaps. Local format/lint/boundaries, 48
+focused and 251 addon checked tests, 3,653 API checked tests, addon/API
+typechecks and 628 fresh local-only root checks passed. Supplemental currency
+runtime tests passed 1,318 cases. Exact commands/results are recorded in the
+focused ledger. The known five TS2307 currency-test errors
+are not rerun or relabeled; runtime coverage is supplemental. Independent
+source/PostgreSQL/HTTP checks **passed**.
+
+[Independent checks](sale-order.md#independent-wave-118-verification-2027-01-01)
+matched all 3,536 raw source results, including 371 negative-zero results,
+234 zero-difference cases and 48 operation-order witnesses. The earlier
+12,917 untaxed, 25,790 tax-inclusive invoiced and 2,756 remaining-total
+results remain unchanged. All 48 integrated gates passed. Stored-read
+controls passed 397/397 on PostgreSQL and 397/397 over HTTP, without
+refreshing stored values. Historical replays passed 15,049/15,153 assertions;
+the same 104 superseded assertions retain verified passing replacements.
+All 42 captured-fixture cleanup checks passed; both existing sessions were
+preserved. No live Odoo/browser parity is claimed.
+
 ### Tax-inclusive uninvoiced balance compute (Wave 117)
 
 [Tax-inclusive uninvoiced balance compute](sale-order.md#tax-inclusive-uninvoiced-balance-compute-wave-117)

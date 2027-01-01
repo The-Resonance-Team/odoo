@@ -88,3 +88,6 @@ export { computeSaleLineAmountInvoiced } from './lib/line-invoiced-total';
 
 export type { SaleLineAmountToInvoiceInput } from './lib/line-remaining-total';
 export { computeSaleLineAmountToInvoice } from './lib/line-remaining-total';
+
+export type { SaleLineAmountAtDateInput } from './lib/line-amount-at-date';
+export { computeSaleLineAmountAtDate } from './lib/line-amount-at-date';

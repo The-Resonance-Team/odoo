@@ -4,6 +4,46 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+### Normalized combo-item display price (Wave 122)
+
+[Normalized combo-item display price](sale-order.md#normalized-combo-item-display-price-wave-122)
+adds only pure public `computeSaleLineComboItemPrice` and its required readonly
+input/base types. Pinned `sale_order_line.py:954-1012` allocates the supplied
+linked combo product's resolved display price, not the item's own pricelist
+price. Every ordered base is converted/rounded separately; both sums use
+public Python-compensated summation. Zero totals share evenly; only the last
+source combo absorbs the unrounded delta. Extras combine before conversion;
+the final sum is unrounded. Python-truthy intermediate guards, signed values,
+primitive errors and raw non-finite outcomes remain unchanged. Callers own
+normalization, unique nonempty source relation/member identities, linked
+records/pricing/no-variant resolution, currencies/root company/date and access.
+Stored/stale API reads, writes and automatic recomputation are unchanged.
+Coarse anonymous cross-company reads remain; fine-grained accounting ACLs,
+record rules and cross-company restrictions remain absent. Automatic
+integration, full ORM/context behavior and live Odoo/browser parity remain
+gaps; full feature parity is not claimed. Local gates passed with 628 fresh
+root checks (0 cached), 44 focused / 481 sale / 5,922 tax / 3,653 API / 89 web
+checked tests and 1,318 supplemental currency runtime tests. Worker comparison
+matched all 4,569 exact source results/errors after a coordinator-owned
+finite-negative classification correction; both comparator failures remain
+preserved. Initial test-type and missing-generated-client setup failures,
+bounded recovery and passing replacements are recorded in the focused ledger.
+The retained five currency-test typecheck errors were not rerun or relabeled.
+[Independent verification](sale-order.md#independent-wave-122-verification-2027-01-01)
+matched all 4,569 source results/errors, repeated on frozen inputs. All 15
+integrated gates passed, including 628 fresh local-only root checks (0 cached)
+and the same checked-test counts above. PostgreSQL and authenticated HTTP each
+passed 397/397 controls, identical in case order, results and stored projections
+to the exact-parent baseline. Four HTTP variants made 400 calls: 340 expected
+201s, 56 expected 400s and four expected 403s. All three captured-fixture cleanup
+checks passed; both older sessions remain, the owned API exited and port 3000
+is clear. The outer launcher's quoting failure occurred before any gate or
+database call; its preserved replacement ran the sealed runner unchanged.
+Actual normal worker hooks passed 628 checks (617 cached); five HTTP 402 cache
+warnings remain without retry or remote-cache success claims. No new historical
+suite replay or live Odoo parity is claimed. See the focused ledger for exact
+commands, limits and durable logs.
+
 ### Sales line discount compute (Wave 121)
 
 [Sales line discount compute](sale-order.md#sales-line-discount-compute-wave-121)

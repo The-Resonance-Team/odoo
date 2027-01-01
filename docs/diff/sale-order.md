@@ -1641,6 +1641,118 @@ tests, 3,373 API tests and 89 web tests. The workspace test run completed
 all 628 tasks despite remote cache warnings. Live Odoo, browser behavior
 and automatic refresh of stored quantities remain unverified.
 
+## Accrual-date uninvoiced amount compute (Wave 118)
+
+Status: **implemented against pinned source for normalized supplied inputs**.
+**Independent source/PostgreSQL/HTTP checks are pending for the coordinator.**
+No live Odoo ORM, ACL or browser parity is claimed.
+
+Source: clean pinned Odoo 20 checkout
+`67611077d3eee3553491e6e6a8afe5d538dbeb7b`, directly inspected before citation:
+
+- `addons/sale/models/sale_order_line.py:366-368` declares
+  `amount_to_invoice_at_date` as **Float**, string **Amount**.
+  It is not the separate Monetary **Un-invoiced Balance** at `:361-365`.
+- `:1598` declares dependencies on `price_unit`,
+  `qty_invoiced_at_date` and `qty_delivered_at_date`;
+  `:1599` declares the `accrual_entry_date` context dependency.
+  The raw `_compute_amount_to_invoice_at_date` body is `:1600-1604`.
+  It first subtracts invoiced quantity from delivered quantity, then
+  multiplies that difference by the supplied unit price.
+- All three fields are read once in expression order: delivered quantity,
+  invoiced quantity, price. Even at zero quantity difference, price must be
+  read; a throwing price getter still throws. Delivered 4, invoiced 4 and
+  price -12 return negative zero. There is no zero-quantity shortcut.
+- Ordinary binary-number operation order is retained. Delivered 0.1,
+  invoiced 1 and price 0.1 return -0.09000000000000001, not the distributed
+  expression `delivered * price - invoiced * price`. Negative delivered,
+  invoiced/refund quantities and prices, over-invoiced balances, positive and
+  negative zeros, raw finite-input underflow/overflow and resulting NaN remain
+  as computed. No decimal/compensated arithmetic, rounding, negative clamp,
+  currency conversion, discount/tax engine or Monetary coercion is applied.
+
+Public `computeSaleLineAmountAtDate(input): number` and readonly
+`SaleLineAmountAtDateInput` are exported only through the existing
+`packages/addon-sale/index.ts`. The fixed three readonly number fields are
+`qtyDeliveredAtDate` (caller-resolved delivered quantity at the selected
+accrual date in the sales line's unit), `qtyInvoicedAtDate`
+(caller-resolved invoiced quantity at that same date and unit), and
+`priceUnit` (caller-normalized supplied sales-line unit price). Inputs
+are supplied binary numbers. Normalization, identity/unit alignment,
+date/context handling, upstream quantity resolution and access checks remain
+with the caller. The function neither selects a date nor computes delivery
+quantities nor applies context. There is no coercion, validation,
+finite-result guard or arbitrary arithmetic fallback.
+
+There are no sales-state, invoice-policy, product, delivery-method, display,
+down-payment, move-state/type or sign-classification gates. This pure,
+deterministic, immutable function has no DB/client/HTTP/env/time access, rate
+fetch, cache, registration, stored write or schema change. It grants no access,
+does not recalculate sales totals, refresh stored/stale fields or integrate
+itself into API reads/writes. All existing stored/stale reads and writes,
+prior exports, functions and assertions remain unchanged. No new API fields
+or automatic recomputation are added. Coarse anonymous cross-company reads
+remain; fine-grained accounting ACLs, record rules and cross-company
+restrictions remain absent. The complex untaxed remaining compute, automatic
+integration, accrual domain/entry creation, invoice creation/posting, full
+ORM/context behavior and live Odoo/browser parity remain gaps.
+
+Permanent public-entry regression:
+`packages/addon-sale/tests/line-amount-at-date.test.ts` imports
+`../index`. Exact equality/Object.is checks cover positive/negative
+zeros, partial/full/excess invoicing, negative quantities/refunds/prices,
+fractional and unrounded currency-looking values, small/large finite scales,
+raw underflow/overflow, exact getter order, mandatory price read at zero
+difference, frozen input, repeated-call determinism and the operation-order
+witness. All TypeScript files remain below 300 formatted lines.
+
+Local final commands/results (all exit 0):
+
+| Directory | Command | Result |
+| --- | --- | --- |
+| root | `bun fmt` | Passed; 12,149 files, 145 ms. |
+| root | `bun run lint` | Full root lint passed with zero warnings. |
+| root | `bun run lint:boundaries` | No violations; 10,660 modules, 23,047 dependencies. |
+| root | `bun test --check ./packages/addon-sale/tests/line-amount-at-date.test.ts` | 48 pass, 0 fail, 57 expects. |
+| `packages/addon-sale` | `bun test --check` | 251 pass, 0 fail, 491 expects across 17 files. |
+| `packages/pkg-currency` | `bun run test` | Supplemental runtime: 1,318 pass, 0 fail, 1,750 expects. |
+| `apps/api` | `bun test --check` | 3,653 pass, 0 fail, 7,393 expects across 151 files. |
+| `packages/addon-sale` | `bun run check` | No type errors in 115 files. |
+| `apps/api` | `bun run check` | No type errors in 2,462 files. |
+| root | `bun run check --cache=local: --cache-dir=/tmp/opencode/w118-worker-root-cache` | 628/628 successful, 0 cached; fresh local-only path, no `--force`. |
+
+The final sequence ran once in a background job and completed successfully.
+Summary: `/tmp/opencode/w118-worker-gates.log`; individual outputs:
+`/tmp/opencode/w118-worker-<name>-gate.log`. Only Markdown ledger text
+changed after these gates; no checked TypeScript changed. The first formatted
+public-entry regression failed with two TS2724 errors for the missing new
+function/type exports. The minimal implementation then passed all 48 tests.
+All red/green format/test logs remain retained. There were no other development
+failures before the normal commit hook. The single implementation commit uses
+normal hooks; its outcome, exact commit/tree and all five committed file hashes
+are retained in `/tmp/opencode/w118-sale-amount-at-date-report.md`.
+No remote-cache success is claimed.
+
+Every check and the normal commit hook uses inert loopback port-1
+`DATABASE_URL` and `SHADOW_DATABASE_URL`
+(`postgresql://inert:inert@127.0.0.1:1/inert`). No database, migration
+or server is used. The known five TS2307 currency-test typecheck errors are
+independently retained by the coordinator and are not rerun, fixed or
+relabeled; existing currency runtime tests are separate supplemental coverage.
+
+The coordinator reports a sealed baseline of 3,536 exact source-executed
+results (12 controls, 3,468 matrix, 8 scale, 48 operation-order witnesses),
+including 1,379 negative, 775 zero and 371 negative-zero results, with 234
+zero-difference cases. Source getter observation includes all three reads at
+zero difference. Exact pinned source executes on supplied record doubles,
+not a live Odoo ORM. The reported exact-parent baseline passed 397/397
+stored-read controls and preserved both existing sessions; earlier 12,917
+untaxed, 25,790 invoiced-total and 2,756 remaining-total comparisons still
+pass. These are coordinator baseline claims, not this worker's post-change
+verification. The failed integer-double oracle and checked floating-point
+replacement remain retained. Independent post-change source/PostgreSQL/HTTP
+checks remain **pending for the coordinator**.
+
 ## Tax-inclusive uninvoiced balance compute (Wave 117)
 
 Status: **implemented against pinned source for normalized supplied inputs**.

@@ -30,7 +30,17 @@ checked tests, 3,653 API checked tests, addon/API typechecks and all 628 fresh
 local-only root checks passed. Approved supplemental currency runtime tests
 passed 1,318 cases; the known five TS2307 currency test-typecheck errors were
 not rerun or relabeled. Exact commands/results are in the focused ledger;
-independent source/PostgreSQL/HTTP checks are **pending for the coordinator**.
+independent source/PostgreSQL/HTTP checks **passed**.
+
+[Independent checks](sale-order.md#independent-wave-117-verification-2027-01-01)
+matched all 2,756 raw source results, including 254 negative-zero results and
+48 operation-order witnesses. The earlier 12,917 untaxed and 25,790
+tax-inclusive invoiced results remain unchanged. All 46 integrated gates
+passed. Stored-read controls passed 397/397 on PostgreSQL and 397/397 over
+HTTP without refreshing stored values. Historical replays passed
+14,652/14,756 assertions; the same 104 superseded assertions retain passing
+replacements. All 41 captured-fixture cleanup checks passed, and both
+existing sessions were preserved. No live Odoo/browser parity is claimed.
 
 ### Tax-inclusive invoiced amount compute (Wave 116)
 

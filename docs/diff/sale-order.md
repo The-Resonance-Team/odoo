@@ -1641,6 +1641,266 @@ tests, 3,373 API tests and 89 web tests. The workspace test run completed
 all 628 tasks despite remote cache warnings. Live Odoo, browser behavior
 and automatic refresh of stored quantities remain unverified.
 
+## Untaxed remaining amount compute (Wave 119)
+
+Status: **implemented against pinned source for normalized supplied inputs**.
+Independent source-composed comparison and PostgreSQL/HTTP stored-read
+checks **passed**; see [independent verification](#independent-wave-119-verification-2027-01-01).
+No live Odoo ORM, ACL or browser parity is claimed.
+
+Source: clean pinned Odoo 20 checkout
+`67611077d3eee3553491e6e6a8afe5d538dbeb7b`, inspected directly before citation:
+
+- `addons/sale/models/sale_order_line.py:358-360` declares stored Monetary
+  `untaxed_amount_to_invoice`, label **Untaxed Amount To Invoice**. Dependencies
+  at `:1507-1514` are state, product, untaxed invoiced amount, delivered and
+  ordered quantities, and unit price. The raw compute is
+  `_compute_untaxed_amount_to_invoice` at `:1515-1583`. It is not the untaxed
+  invoiced compute, tax-inclusive remaining compute or accrual-date quantity
+  amount. This port returns raw arithmetic before Monetary coercion/storage.
+- Non-`sale` state returns positive zero without unrelated input reads. Only
+  policy `delivery` selects delivered quantity; all other policies select
+  ordered quantity, without reading the unused quantity. Calculate
+  `priceUnit * (1 - (discount || 0) / 100)` first, then multiply by quantity.
+  No subtotal reuse, discount range restriction or extra product/display/
+  down-payment/payment/move-state/type/sign gates are introduced.
+- The sale tax predicate is **ANY top-level source tax's raw `price_include`**.
+  It is supplied as `hasPriceIncluded`, not derived from contextual
+  `isPriceIncluded`, children, document mode or negative factors. True invokes
+  public `computeAll` with reduced unit price and selected quantity; false
+  leaves the raw unrounded product and does not read the tax computation.
+  Reverse-charge negative factors can make contextual inclusion false while
+  the raw flag still causes the tax engine and its rounding to run.
+- `_get_invoice_lines` at `:1354-1361` alone supplies the cutoff: a truthy
+  `accrualEntryDate` retains non-null parent invoice dates through the exact
+  cutoff day. Without it, all links remain, including undated links. Accounting
+  date and status/type do not filter links. Both mismatch detection and
+  aggregation use this same retained set.
+- If no retained linked discount differs strictly from the sale discount,
+  return subtotal minus supplied `untaxedAmountInvoiced`, **without a clamp**.
+  Negative balances and signed zero remain. Linked unit prices, taxes, dates
+  and currencies are not evaluated for aggregation or conversion in this branch.
+- Any retained mismatch ignores `untaxedAmountInvoiced` and aggregates **all**
+  retained links in original order, starting from positive zero. Public
+  `convertUnrounded` converts each linked unit price first; only then is it
+  multiplied by linked quantity. No invoice discount is applied. The linked
+  accounting `date`, not parent `invoiceDate`, chooses the rate; null uses
+  supplied `today`. Source `_convert` at
+  `odoo/addons/base/models/res_currency.py:359-378` uses `round=False` here,
+  with zero normalization before same-currency conversion. Existing public
+  currency rate selection and bigint identities are reused unchanged.
+- For a linked raw include flag, call public `computeAll` on that converted,
+  extended amount as `priceUnit` with **quantity 1**, the source default.
+  `addons/account/models/account_tax.py:4872-4989` declares that default at
+  `:4872`, resolves the tax company's accessible branch/default company at
+  `:4919-4925`, applies force-price-include context at `:4926-4931`, and rounds
+  returned totals at `:4979-4981`. The sale call explicitly passes sale currency;
+  the invoice-link call passes **no currency**. Its caller-resolved precision
+  must therefore be the tax company's accessible-branch/default company
+  currency, not assumed invoice or sale currency. Contexts stay independent.
+- Finally use Python-style `max(balance, 0)`: only a strictly negative balance
+  becomes positive zero; negative zero remains negative zero. `Math.max` would
+  lose that distinction. There is no extra amount rounding, finite guard,
+  decimal/compensated sum, unit conversion or sign normalization.
+
+Public boundary: `computeSaleLineUntaxedToInvoice(input): number` and three
+readonly types, `SaleUntaxedTaxContext`, `SaleUntaxedInvoiceLine` and
+`SaleLineUntaxedToInvoiceInput`, are exported through the existing public
+`packages/addon-sale/index.ts`. Tax computation is the public `ComputeAllInput`
+minus `priceUnit`, `quantity`, `documentTaxMode`, `isRefund`, `includeCabaTags`,
+`enabledOptions` and `calculateWithholdingTaxes`. The implementation adds none
+of those excluded policy flags. Callers supply source taxes, applicable company
+rounding method, effective currency and company precision, force context as
+`specialMode`, and relevant source product facts. The normalized function does
+not select tax records/companies, force context consistency or fetch partner/
+product facts. Currency rates use public `RateRow` values. Canonical bigint
+identities, root company, ISO day strings and date fallback, units, source field
+values, source tax/company contexts, normalization and access rights remain
+caller responsibilities; no lookup, validation, coercion or ACL layer is added.
+
+No new API field, schema, migration, metadata, query/projection, stored/stale
+recomputation or read/write change is added. All historical exports, computes
+and assertions remain unchanged. This pure immutable calculation has no DB,
+HTTP, environment/clock, dynamic rate fetch, cache, registration or stored write.
+Coarse anonymous cross-company reads remain; fine-grained accounting ACLs,
+record rules and cross-company restrictions remain absent. Automatic
+integration, tax record/context selection, accrual domain/entries, invoice
+creation/posting, full ORM/context behavior and live Odoo/browser parity remain
+gaps. Remaining project parity is not complete.
+
+Permanent self-contained public-entry evidence:
+`packages/addon-sale/tests/line-untaxed-remaining.test.ts` imports `../index`
+and existing public tax/currency entries only. Exact equality/Object.is tables
+cover inactive and unused getters, policies, signed/fractional values and
+unrestricted discounts, binary operation order, raw inclusion and reverse
+charge, included percent/fixed/group supplies, both discount branches,
+ordered sums, bigint currencies, unit-first unrounded conversion, accounting
+versus invoice dates, today fallback, inclusive/undated cutoffs, removed
+mismatches, default tax quantity and independent precision, nested frozen
+inputs and repeated-call determinism. All new TypeScript files are at most
+300 formatted lines.
+
+Development evidence is retained under `/tmp/opencode/w119-worker-*.log`.
+The first formatted public-entry checked test failed with TS2724 (missing
+export); the first implementation passed that test. Expanded coverage exposed
+one incorrect expected literal (0.3999999999999999 instead of exact 0.4), which
+was corrected without changing the compute. Development formats showed the
+single test file above 300 lines; compact table fixtures brought it within the
+ceiling. No historical assertion was changed. The known currency-test check
+failure remains five TS2307 `bun:test` errors: it was not rerun, fixed or
+relabeled. Currency runtime coverage is supplemental only.
+
+Local final commands/results (all exit 0), run once in the required order:
+
+| Directory | Command | Result |
+| --- | --- | --- |
+| root | `bun fmt` | Passed; 12,151 files, 158 ms. |
+| root | `bun run lint` | Full root lint passed with zero warnings. |
+| root | `bun run lint:boundaries` | No violations; 10,662 modules, 23,055 dependencies. |
+| root | `bun test --check ./packages/addon-sale/tests/line-untaxed-remaining.test.ts` | 62 pass, 0 fail, 70 expects. |
+| root | `bun --cwd packages/addon-sale test --check` | 313 pass, 0 fail, 561 expects across 18 files. |
+| root | `bun --cwd packages/pkg-tax test --check` | 5,922 pass, 0 fail, 47,645 expects across 63 files. |
+| root | `bun run --cwd packages/pkg-currency test` | Supplemental runtime only: 1,318 pass, 0 fail, 1,750 expects. |
+| root | `bun --cwd apps/api test --check` | 3,653 pass, 0 fail, 7,393 expects across 151 files; existing script expands to `bun test --check --check`. |
+| root | `bun run --cwd packages/addon-sale check` | No type errors in 117 files. |
+| root | `bun run --cwd apps/api check` | No type errors in 2,463 files. |
+| root | `bun run check --cache=local: --cache-dir=/tmp/opencode/w119-worker-root-cache` | 628/628 successful, 0 cached; fresh local-only path, no `--force`. |
+
+Every check and the ordinary commit used inert loopback port-1 `DATABASE_URL`
+and `SHADOW_DATABASE_URL`. The prepared worker checkout lacked its configured
+hook entry, so commit-time hooks did not execute despite no bypass/amend.
+A later approved clean-index hook-body run is supplemental only; see the
+explicit limitation in the independent evidence below. The ordered background
+gate job exited 0; summary log:
+`/tmp/opencode/w119-worker-gates.log`. Individual logs use the same prefix
+with `format`, `lint`, `boundaries`, `focused`, `sale`, `tax`,
+`currency-runtime`, `api`, `sale-check`, `api-check` and `root-check` suffixes.
+The root run retains `WARNING no caches are enabled` and
+`Remote caching disabled (by flags)`; local-only `--cache=local:` deliberately
+has no cache reads. This is not evidence of remote-cache success.
+Final formatted line counts: public entry 100, new implementation 87,
+new tests 298. `git diff --check` and new-source suppression/cast guards passed.
+All pre-existing test files remain unchanged. A guarded ledger text replacement
+initially found no exact placeholder (a blank-line mismatch); it failed before
+writing and was corrected without changing any code or rerunning gates.
+
+The worker did not read or run the sealed coordinator corpus and made no
+independent differential claim. The coordinator subsequently completed the
+source-composed and PostgreSQL/HTTP checks documented below.
+
+### Independent Wave 119 verification (2027-01-01)
+
+The coordinator reviewed and fast-forwarded worker commit
+`1d16d09606d61044f9f9af34a16eba9c2825f04b` unchanged onto exact merged
+Wave 118 parent `c3ed3c1d2f928d03b4626382039bb9b10c8e2010` (PR #486).
+The implementation tree remained `6a8da79a138b5049407567b7abdf7cbd9933a0a7`.
+Only the five authorized paths changed. No old compute, public export or
+historical test assertion changed; independent evidence is a separate
+coordinator documentation commit, not an amendment of the worker commit.
+
+The one fresh OpenCode Mini used session `ses_d30f8099fffe2lO72y7Dd0KFy5`,
+PID `3195541`, provider/model `xingchi/gpt-6.1-sol`, terminal
+`term_7f4b94d2-84fe-44d0-9698-9c0d3348d1d4`, Task
+`task_56861f0a0c62` and Dispatch `ctx_57a26f660205`. Actual process argv,
+executable, cwd, idle readiness and clean exact-parent checkout were verified
+before its single dispatch. Explicit successful `worker_done`
+`msg_f140e1657cce` settled that Task. Its original terminal/checkout remain
+retained with exact/live liveness. The idle escalations were background-gate
+waits, not authorization to replace the worker or rerun its jobs.
+
+**Commit-time hook limitation:** the worker's ordinary Git commit used no
+bypass, but the prepared checkout lacked the configured `.husky/_` hook
+entry, so commit-time hooks did not run. The unchanged commit, its original
+short output and read-only missing-hook evidence remain preserved. An approved
+single `sh .husky/pre-commit` run later exited 0 with inert port-1 URLs.
+It had a clean index: no staged files were linted/formatted. Full lint,
+boundaries and 628 root checks passed there (617 cached), but this is only
+supplemental hook-body validation, **not** a normal-hook-commit claim.
+The separately recorded fresh local-only worker and coordinator checks each
+passed 628/628 with zero cached. Five HTTP 402 remote-cache warnings in the
+supplemental hook log remain retained; there was no account/configuration
+retry or claim of remote-cache success. The coordinator's existing working
+hook entry is used for the separate publication evidence commit; it cannot
+retroactively change the worker commit's missing-hook limitation.
+
+Source/capture checks:
+
+- The final oracle executes the original pinned sale compute, invoice-date
+  filter and currency methods on floating-point record doubles. Currency
+  selection reuses the sealed Wave 115 rate plan and 192 read-only PostgreSQL
+  rate-selection contexts. Tax calls are exact-argument lookups into retained
+  same-pin real-Odoo captures, with explicit/default currency, source-default
+  flags and force-price-include context checks. This composed evidence is
+  **not a live Odoo ORM differential**.
+- The provisional tax adapter matched 1,171/1,171 captures for both
+  `totalExcluded` and `totalIncluded`, including two negative-zero excluded
+  totals. The final corpus uses only 537 captures compatible with the source
+  call defaults; both totals again match exactly. Of 1,600 captures, 429 lack
+  raw top-level inclusion facts and 634 require document-mode/refund/CABA
+  arguments the source call does not supply. Those cases are skipped, not
+  inferred. Eight invoice-price and five conversion variants are also skipped
+  because the exact signed argument does not survive source currency zero
+  normalization. Both provisional and failing scripts remain beside their
+  checked replacements; none was overwritten to hide a failure.
+- `python3 -I -B /tmp/opencode/w119-untaxed-remaining-checked-v2.py` reproduces
+  the sealed reference byte for byte. The final 22,092 cases include 1,751
+  negative results, 6,384 zeros and 222 negative zeros; 1,546 cases use a
+  discounted captured-tax argument. Source traces contain 2,014 tax calls
+  (1,781 explicit sale-currency and 233 default-currency invoice calls) and
+  11,932 currency calls.
+- `bun /tmp/opencode/w119-compare.ts` matches all 22,092 results with
+  `Object.is`, including signed zero, on recursively frozen inputs and two
+  calls per case. `w115-compare.ts`, `w116-compare.ts`, `w117-compare.ts` and
+  `w118-compare-checked.ts` preserve all earlier 12,917 untaxed-invoiced,
+  25,790 invoiced-total, 2,756 remaining-total and 3,536 accrual-date results.
+
+Independent integrated commands/results on the unchanged implementation:
+
+| Gate | Result |
+| --- | --- |
+| `bash /tmp/opencode/w119-gates.sh` | All 52 named integrated gates passed, beginning with format, lint and fresh root checks. |
+| `bun fmt`; `bun run format:check`; `bun run lint`; `bun run lint:boundaries` | Passed; zero dependency violations across 10,662 modules / 23,055 dependencies. |
+| `bun run check --cache=local: --cache-dir=/tmp/opencode/w119-coordinator-check-cache` | 628/628 successful, 0 cached; a new local-only cache path. |
+| Focused public-entry `bun test --check` | 62 pass, 0 fail, 70 expects. |
+| Full sale and tax `bun test --check` | 313 sale and 5,922 tax tests passed. |
+| API `bun run test`; web `bun run test` | 3,653 checked API and 89 web tests passed. |
+| Currency `bun run test` | 1,318 supplemental runtime tests passed; no currency-test typecheck success is asserted. |
+| Workspace `bun run test` | All 628 workspace tasks succeeded; 617 cached. |
+| Sale/stock/API and QA-tool typechecks | Passed. |
+| `bash /tmp/opencode/wave119-independent-runtime-run-checked.sh` | PostgreSQL historical controls, current stored-read matrix and owned HTTP server checks passed. |
+| `bun /tmp/opencode/wave119-aggregate.ts` | Sealed aggregate proof passed all identity, exact-result, historical replacement and cleanup guards. |
+
+The exact-parent baseline and post-integration PostgreSQL stored-read controls
+each passed **397/397**; the same named/order HTTP cases passed **397/397**.
+Existing stored Monetary values remain authoritative, including stale,
+negative and null-coerced values. The pure new function does not refresh them.
+The matrix includes 6,144 projected stored-value observations, numeric domains,
+metadata/defaults/nested reads, 48 readonly write refusals, four allowed parent
+save echoes and unchanged snapshots. There were 400 HTTP calls: 340 status
+201, 56 status 400 and four revoked-session status 403 responses across all
+four existing `call_kw`/`call_button` route forms. The real QA session was
+logged out and its cookie refused on every form.
+
+Historical PostgreSQL replay passed **15,446/15,550** assertions across 42
+suites. The same 104 historical assertions remain superseded: eight Wave 97
+raw-id projections and 96 Wave 98 ordering/field refusals, each matched to an
+executed passing replacement. No new historical failure or waiver was added.
+All **43** suite/HTTP captured-fixture cleanup checks passed. Both unrelated
+sessions remain unchanged, no session remains in the owned HTTP window and
+no Wave 119 prefix fixture remains. The read-only final check deleted zero
+rows. The owned API process exited and port 3000 is clear. No database reset
+or deletion outside captured fixtures was performed. Wrong-head and disallowed
+DB guards were tested and refused execution before live work.
+
+Proof and retained logs are under `/tmp/opencode/`: `w119-source-shas.txt`,
+`w119-baseline-shas.txt`, `w119-completed-worker-shas.txt`,
+`w119-coordinator-tools-shas.txt`, `wave119-integrated-gates.log`,
+`wave119-independent-runtime.log` and `wave119-independent-proof.json`.
+The known five TS2307 currency-test errors remain preserved and are not
+relabeled by runtime coverage. All automatic-integration, access-control,
+source ORM/context, invoice/accrual creation and live Odoo/browser gaps above
+remain; this wave does not complete overall project parity.
+
 ## Accrual-date uninvoiced amount compute (Wave 118)
 
 Status: **implemented against pinned source for normalized supplied inputs**.

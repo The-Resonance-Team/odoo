@@ -24,8 +24,15 @@ coordinator-approved exception to retain the tested two-file split, not
 required by final formatted line counts. No stored/API quantity, query, schema,
 write or automatic recomputation changes are added. The coordinator-approved
 486-control-per-transport exact-parent baseline is unchanged regression evidence,
-not helper integration. Independent coordinator integrated QA and exact-head CI
-remain pending. Historical Wave 123 session preservation remains false/unresolved;
+not helper integration. Independent QA was pending at the implementation-commit
+stage; the [later coordinator verification](sale-order.md#independent-wave-124-verification-2027-01-02)
+completed 13 logical local gates, 2,403 source comparisons and fresh 486-control
+PostgreSQL and HTTP runs with 492 dataset calls. Original harness-context failure
+and its cwd-only replacement remain separate; no successful gate was repeated.
+All four captured-fixture cleanups passed, 36 count fields stayed unchanged and
+isolated sessions stayed zero. Owned services were removed; their volume remains.
+Exact-head CI and publication are separate later gates, not attested by these
+local results. Historical Wave 123 session preservation remains false/unresolved;
 full delivery/workflow, ACL/record-rule/cross-company, ORM/context and live
 Odoo/browser parity remain incomplete.
 

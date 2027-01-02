@@ -4,6 +4,62 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+### Normalized delivery preparation and quantity state (Wave 125)
+
+[Normalized delivery state](sale-order.md#normalized-delivery-preparation-and-quantity-state-wave-125)
+adds only three public pure functions and four exact required readonly interfaces.
+Preparation filters all supplied canonical line handles before one source-map
+read, preserves analytic/reinvoice short circuits and lazy saved/origin lookup,
+and distinguishes absent values from signed zero/NaN. Current state retains
+truthy unprepared quantities without assignment; other current and all past
+assignments expose final local default insertion. Nonpast skips preparation and
+returns current assignments with prepared null. Object-key identity, order,
+frozen facts and independent results are part of the normalized contract.
+The focused ledger records pinned source bounds, approved reference/adapter
+limits and local evidence paths. The sealed corpus has 384 cases / 1,536 source
+operations and 24 separate adapter probes, including 17 errors; these are not
+live ORM proof. Assignment maps intentionally replace setters. Actual Bun is
+1.5.0; no manifests, stored/API quantities, schema, query, automatic integration
+or existing exports change. All 12 ordered local gates passed once without
+failure or retry: 628 fresh root checks (zero cached), 77 focused / 642 sale /
+3,653 API / 89 web checked tests, and 3,072 sealed implementation invocations
+plus 18 separate normalized probes. The required test split is 227 + 279
+formatted lines. Evidence is under
+`/home/xiro/.local/state/opencode/odoo-wave125-sale-delivered-state/worker/`.
+The separately approved NEW exact-parent coordinator baseline passed 397 stored
+plus 89 method controls per PostgreSQL/HTTP transport, 492 dataset calls, four
+captured-only zero-residue cleanups, unchanged 36-count snapshots and zero
+isolated sessions; separate APIs exited with unchanged throttling. This is not
+helper integration. Exact staged-tree/commit approval, independent implementation
+QA and exact-head CI were separate pending gates at the worker handoff.
+A separate staging-evidence detector exited 1 before `git add`: `.strip()`
+removed the first porcelain-status space. Its original script, traceback,
+exit and preliminary receipts remain preserved. Coordinator reply
+`msg_ca1327106bfa` approved only a new `stage-owned-v2.py` replacing that call
+with `.rstrip(chr(10))`, with every other byte unchanged; this is not a local
+gate failure or gate replay. The focused ledger records the approved hash,
+review paths and preserved preliminary copies. No implementation or test bytes
+changed after the gates; commit authorization was separate from this correction.
+
+The [independent Wave 125 verification](sale-order.md#independent-wave-125-verification-2027-01-02)
+records unchanged implementation commit `e83abcf546f9eb0fbc5d558ed7651241cf6e5183`,
+its normal-hook exit 0 and all five mandatory phases, and a separate 13-gate
+coordinator run. That run passed 628 fresh root checks (zero cached), the same
+77/642/3,653/89 checked tests, 3,072 comparator invocations and 18 probes; the
+derived harness typechecked 2,138 files from `apps/api` on its first execution.
+Fresh independent PostgreSQL/HTTP results matched the exact-parent baseline:
+486 controls per transport, 492 dataset calls, four captured-only cleanups
+with all 23 residue classes zero, seven unchanged 36-count snapshots and zero
+isolated sessions. Separate fresh APIs actually exited on SIGTERM. The owned
+database container was stopped and removed; its named volume is preserved.
+Original setup/review failures and bounded corrections remain separate evidence.
+No successful gate or source expectation was replayed or regenerated. Exact-head
+eight-check CI and publication remain separate later gates.
+
+Historical Wave 123 session preservation stays false/unresolved. Full workflow,
+ACL/record-rule/cross-company, ORM/context and live Odoo/browser parity remain
+incomplete.
+
 ### Normalized analytic delivered-quantity aggregation (Wave 124)
 
 [Normalized analytic delivered quantities](sale-order.md#normalized-analytic-delivered-quantity-aggregation-wave-124)

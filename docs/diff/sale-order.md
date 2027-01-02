@@ -11,6 +11,303 @@ Odoo references are to the pinned `odoo-old` 20.0 checkout at commit
 derived from the cited source; it is not a differential claim against a running
 Odoo.
 
+## Normalized delivery preparation and quantity state (Wave 125)
+
+**Partially ported: supplied normalized facts only.** Public
+`prepareSaleLineDeliveredQty`, `computeSaleLineQtyDelivered` and
+`computeSaleLineQtyDeliveredAtDate` in `packages/addon-sale/lib/line-delivered.ts`
+port pinned Odoo 20 `67611077d3eee3553491e6e6a8afe5d538dbeb7b`,
+`addons/sale/models/sale_order_line.py:1151-1156,1173-1193,2374-2380`.
+`_date_in_the_past` at `:2280-2284` is context only; callers resolve `isPast`.
+The only added types are the exact required readonly `SaleDeliveredLine`,
+`SaleDeliveredInput`, `SaleDeliveredAtDateInput` and `SaleDeliveredState`.
+Line facts are bigint-or-false `id` and `originId`, string-or-false
+`qtyDeliveredMethod` and `reinvoicePolicy`, boolean `isExpense` and numeric
+`qtyDelivered`. Preparation returns `ReadonlyMap<SaleDeliveredLine, number>`;
+both computes return `SaleDeliveredState`, whose two maps have that same type
+(with the historical null case below). Inputs carry ordered readonly `lines`
+and `analyticQtyById: ReadonlyMap<bigint | false, number>`; historical input
+also requires `isPast`. State exposes final object-keyed `prepared` and
+`assignments` maps, with `prepared: null` only for nonpast historical selection.
+No validation, coercion, rounding, optional fields, defaults on inputs,
+callbacks, dependencies or extra public predicate are added.
+
+Callers intern ORM-equivalent records as canonical singleton object handles
+and supply duplicate-free ordered selections. Keys are those actual objects,
+not lookup IDs; distinct handles may share saved/origin IDs or both use false.
+IDs are positive nonzero canonical bigints or false, with no added validation.
+Preparation filters all lines first: literal analytic OR not expense, policy
+not literal no and method not literal manual. It keeps source short circuits
+and the second method read when reached. There is no product-presence gate.
+It then obtains the source map once even for an empty selection. Lookup uses
+saved ID OR lazily read origin ID. Absent quantities give positive zero;
+present positive zero, negative zero, NaN and other numeric values survive.
+No analytic arithmetic or aggregation is added.
+
+Current compute always prepares. Python numeric truthiness treats both zeros
+as false and NaN as true. Truthy current values absent from preparation are
+retained without assignment or inserted defaults. Other lines receive an
+assignment even if unchanged; missing indexed values insert positive zero
+into the local prepared map. Past historical selection prepares once and
+assigns every line without reading current quantities. Nonpast reads `isPast`
+first, skips preparation and all its facts, and assigns every current value
+unchanged, including negative zero. Selection order precedes appended defaults
+in final preparation; assignment order follows traversal. Each invocation owns
+fresh maps and leaves frozen inputs, source mapping and prior results unchanged.
+Readonly typing is not a claim that freezing a Map prevents its mutation.
+
+**Source, contract and adapter evidence.** The immutable reference is
+`/home/xiro/.local/state/opencode/odoo-wave125-sale-delivered-state/reference-preparation/`.
+Its 153-artifact `output-shas.txt` SHA-256 is
+`4218a7e58566b37756ea2bac9b0cac641f3b056e3aa968132467f8032e40b7be`;
+coordinator bundle approval manifest SHA-256 is
+`2eadcd355d8efc428ee270a6a75d6e466967812a85729cd432402bc089c27b2d`.
+`CONTRACT-PROPOSED.md` SHA-256 is
+`804acef20753d3571331e3c0e4a7e11eca9874870e4f483766984e2d558281b2`;
+`CONTRACT-APPROVED.md` records the exact approved seam and clarifications.
+Actual method bodies produced 384 sealed cases and 1,536 source operations,
+plus 24 separate source adapter probes, including 17 adapter errors. These
+are record/query/setter doubles, not a live ORM. Assignment maps intentionally
+replace source setters; they do not prove live setter/cache effects. Explicit
+false-key source injection is a normalized probe, not claimed SQL/group output.
+NaN/infinity are numeric-boundary probes, not valid stored-value claims.
+Normalized lazy/Error tests are separate from source-observed outputs;
+evaluated Error identity survives, without claiming live descriptor/read traces.
+No oracle, corpus, seal or completed reference gate was regenerated or replayed.
+Original derivation/finalizer failures, approved corrections and the parent
+comparator exit 1 (three missing exports, not success) remain preserved.
+The original 2,142-file harness check preceded the approved two-edit historical
+wrapper identity correction; its separate corrected-only check covered 4 files.
+Sibling caller searches found no existing caller of the added public contract.
+
+**Local evidence.** Worker GPT-6.1 Sol (`xingchi/gpt-6.1-sol`), session
+`ses_d29caf89dffe0fd1Jgf0gblrtP`, starts at exact merged Wave 124 parent
+`5b9c24051cd4e1ab13252afa32d92be269e45bd7`. Evidence is under
+`/home/xiro/.local/state/opencode/odoo-wave125-sale-delivered-state/worker/`.
+Coordinator dependency setup receipts report a frozen install, existing client
+generation with inert URLs and one retained blocked postinstall; the worker
+repeated none of that setup. Actual Bun is 1.5.0, not the declared
+`1.4.6-canary.1`; manifests, lockfile and tool versions are unchanged.
+Public-entrypoint tests are split into `line-delivered.test.ts` and
+`line-delivered-lazy.test.ts`: combined unformatted coverage was 329 lines,
+already over the mandatory 300-line single-file limit.
+
+Final formatted sizes are 227 lines for state/types and 279 lines for normalized
+lazy/Error probes (506 combined); the split is required by the 300-line limit.
+The two owned files contain all shared test fixtures and import only public
+package entrypoints, not implementation internals.
+
+All 12 required local gates passed in order once, with no local gate failures,
+corrections or retries. Exact argv/cwd/exits, raw output, durations and extracted
+counts are in `worker/run-gates.py`, `worker/gate-plan.json`,
+`worker/gate-results.json`, and `worker/gate-01` through `worker/gate-12`
+command/receipt/exit/log files under the evidence root above. Execution used an
+explicit environment allowlist with inert database URLs and no dotenv files.
+No remote-cache retry, currency checked-test debt replay or historical all-suite
+replay ran. The local-only root cache was absent before this run.
+
+| Ordered gate | Result |
+| --- | --- |
+| `bun fmt` | exit 0; 12,166 files |
+| `bun run lint` | exit 0; 10,618 files; no problems |
+| `bun run lint:boundaries` | exit 0; 10,677 modules, 23,096 dependencies |
+| `bun run --cwd packages/addon-sale check` | exit 0; 132 files |
+| `bun run --cwd apps/api check` | exit 0; 2,469 files |
+| `bun run check --cache=local: --cache-dir=R/worker/root-check-cache` | exit 0; 628 fresh checks, zero cached |
+| `bun test --check ./packages/addon-sale/tests/line-delivered.test.ts ./packages/addon-sale/tests/line-delivered-lazy.test.ts` | exit 0; 77 pass, zero fail, 206 assertions |
+| `bun test --check --cwd packages/addon-sale` | exit 0; 642 pass, zero fail, 4,312 assertions |
+| `bun test --check --cwd apps/api` | exit 0; 3,653 pass, zero fail, 7,393 assertions |
+| `bun run --cwd apps/web test --check` | exit 0; 89 pass, zero fail, 1,043 assertions; canonical vendor-excluding script |
+| Sealed `compare-public.ts` against this checkout | exit 0; 384 cases, four operations, two calls each: 3,072 invocations; 18 separate normalized lazy/Error probes |
+| `bun run format:check` | exit 0; 12,166 files |
+
+Here `R` is `/home/xiro/.local/state/opencode/odoo-wave125-sale-delivered-state`.
+Comparator output confirms ordered canonical object identities, IEEE values,
+final prepared/default membership, assignments, frozen input immutability,
+repeat-call independence, same frozen historical wrappers and earlier-result
+stability. It also verifies source bytes and sealed inputs. The original full
+reference harness check and corrected-only check remain separate evidence, not
+worker reruns. Only these scoped Markdown evidence sections changed after the
+final local gate; Markdown is excluded from automatic formatting.
+
+**Separately approved coordinator baseline.** Coordinator notice
+`msg_dc2e7357b104` and `R/baseline-coordinator-review.json` approve the NEW
+exact-parent baseline, not an implementation comparison. Its review manifest
+is `R/baseline-review/output-shas.txt`. The isolated PostgreSQL 19.0 target at
+`127.0.0.1:55425/odoo_wave125_isolated` verified all 515 committed migration
+names/checksums and unchanged bootstrap. Each PostgreSQL/HTTP transport passed
+397 stored plus 89 method controls. HTTP made 492 dataset calls using separate
+fresh stored/method APIs with unchanged throttling. Four captured-only cleanups
+each left zero rows across 23 residue classes; 36-count snapshots were unchanged
+and isolated sessions stayed zero. Both owned APIs actually exited on SIGTERM,
+and port 3000 was clear. The worker only read the saved approval and did not
+access the target. This baseline does not establish helper integration;
+independent coordinator implementation QA and exact-head CI were pending at
+this worker handoff. The later independent verification is recorded below.
+Exact staged-tree review and explicit normal-hook commit approval are separate
+requirements; baseline approval alone is not commit authorization.
+
+**Separate staging-detector failure and approved correction.** After all twelve
+local gates passed, `worker/stage-owned.py` exited 1 before `git add`. Its output
+helper used `.strip()` on porcelain status, removing the first leading status
+space; parsing `line[3:]` then incorrectly shortened the first path. The raw
+status listed exactly the six owned files. The original script, traceback in
+`stage-owned.failure.log`, exit receipt, and preliminary logs/receipts are
+preserved; preliminary copies also remain in `worker/staging-original/`.
+Coordinator reply `msg_ca1327106bfa` approved only a separately named
+`stage-owned-v2.py` with `.strip()` replaced by `.rstrip(chr(10))`; every other
+byte is unchanged. Approved v2 SHA-256 is
+`a5da1859325ccf3a4279e6333ef4663753db2dd9e5ef8d9bcda57f413087efff`.
+Coordinator review and approval are in
+`R/implementation/staging-helper-review/correction-approved.json`.
+This is a bounded evidence-parser correction, not a failed local gate,
+implementation change, assertion weakening or permission to repeat a gate.
+Coordinator independently reviewed the original successful gates in
+`R/implementation/gate-review-001/gates-reviewed.json`; its separate process
+observation race is not a worker local-gate failure. At this staging snapshot,
+exact staged bytes still required independent review and explicit normal-hook
+commit authorization; the later independent verification records their outcome.
+
+**Unchanged and gaps.** No API/web code, stored reads/writes, schema, migrations,
+query/domain/grouping, primitive, existing computation, installed-addon dispatch
+or automatic integration changes. Date parsing/today/timezone, persistence,
+recomputation/onchange, duplicate traversal, stock/timesheet/milestone workflows,
+fine-grained ACLs, record rules, cross-company restrictions, full ORM/context
+and live Odoo/browser parity remain gaps. Full feature parity is incomplete.
+The approved exact-parent baseline above and independent verification below
+are separate coordinator regression evidence, not automatic helper integration.
+Historical Wave 123 session preservation remains false/unresolved; this isolated
+continuation does not repair it. The original worker ran no live service or
+DB/API harness; the coordinator's separate live run is recorded below.
+
+### Independent Wave 125 verification (2027-01-02)
+
+**Fresh isolated regression verification; no automatic helper integration.**
+The coordinator created a separate clean integration checkout directly at
+unchanged implementation `e83abcf546f9eb0fbc5d558ed7651241cf6e5183`, parent
+`5b9c24051cd4e1ab13252afa32d92be269e45bd7`, approved tree
+`ae9ddee449f460bbba074a071773d406b34cfee3`. No cherry-pick, replacement commit,
+helper change or test change was used. This independent evidence is added in
+a separate documentation-only commit.
+
+The implementation's original normal-hook commit and driver both exited 0.
+All five mandatory phases ran: lint-staged, staged formatting, full lint,
+boundaries and the root check. The hook check passed 628 tasks with 617 cached;
+it is not the fresh independent check below. There was no hook bypass,
+configuration change, gate retry or commit retry. The final worker bundle has
+159 verified artifacts; `worker/final-output-shas.txt` SHA-256 is
+`66ff7b9e4af49275d69ad40f28b01d96839d6abd5b006ddea52a8362dba37b9b`.
+`implementation/commit-review-001/commit-reviewed.json` and
+`integration/worker-final-bundle-reviewed.json` retain the independent reviews.
+
+#### Independent local gates and preserved evidence-only failures
+
+All **13 independent local gates passed once**, in order, under observed
+Bun 1.5.0 with inert database URLs and no dotenv files. Formatting, lint,
+boundaries, sale/API checks and the fresh root check passed. The root check
+reported **628 successful / zero cached**, using a separate absent local cache
+with remote caching disabled. Checked tests passed 77 focused / 642 sale /
+3,653 API / 89 canonical web tests. The unchanged sealed comparator passed
+3,072 frozen-input invocations over 384 cases and four operations, plus 18
+separate normalized probes. Its ORM-read and live-setter parity flags remain
+false. The derived regression harness typechecked **2,138 files** from the
+integration checkout's `apps/api` on its first execution. Final format-check
+passed. No worker gate was reclassified as independent evidence.
+
+The integration dependency setup's first attempt stopped at its initial seal
+guard because its evidence path still named `implementation/dependency-setup`.
+No install, client generation or old-evidence write occurred. A separately
+named replacement changed only that evidence path. Frozen install and existing
+Prisma 7.10.1 client generation then exited 0 with tracked files unchanged;
+one blocked postinstall stayed blocked. Original script, failure and correction
+receipts remain in `integration-preparation/dependency-setup/`.
+
+The first saved-evidence review exited 1 because its broad `403` text check
+matched two hexadecimal cache keys. The actual log states remote caching
+disabled, 628 successful and zero cached. Its separately named replacement
+changed only that predicate to match actual remote-cache messages. The original
+review script, traceback and exit remain in `integration-review/`, alongside
+`local-review-correction.json`, its byte-reversal proof and the successful
+replacement receipt. No gate or expectation was changed or rerun. A separate
+read-only metadata command also ended at a relative-manifest cwd error; the
+approval verifier resolved all 19 entries against their manifest directory.
+That observation remains in
+`integration-review/prelive-inspection-001-observations.json`.
+
+Exact independent local argv/cwd/exits and all 28 artifacts remain in
+`integrated/local-001/`; approval is `integration-review/local-reviewed.json`.
+`integrated/local-001/output-shas.txt` SHA-256 is
+`492d2865213d09d241c4c2fcf33a91dfc715ce900883d501da6815c06bb06799`.
+The immutable source corpus, original failures, approved comparator correction
+and earlier reference typechecks were not regenerated or replayed.
+
+#### Fresh exact-parent and integrated PostgreSQL/HTTP controls
+
+Both runs used only the fresh owned PostgreSQL 19.0 target
+`127.0.0.1:55425/odoo_wave125_isolated`. Before baseline execution, independent
+review verified all 515 committed migration names/checksums, unchanged minimal
+bootstrap, owned container/volume and zero initial sessions. No shared data,
+credentials or sessions were copied or accessed. No reset, restore, recreation,
+additional seed or session-expiry change occurred between baseline and
+integrated execution. Wave 124's retained volume was not reused.
+
+The 19-file integration harness is a path-only derivation of the sealed
+same-wave baseline harness. Independent reconstruction and reverse-byte checks
+preserve callbacks, assertions, source expectations and captured-only cleanup.
+The runner retains the baseline lifecycle and adds exact implementation/local
+approval guards, baseline-final snapshot equality before controls, and a
+saved-evidence comparison after controls. It ran once. The baseline and all
+successful local gates were not replayed.
+
+| Suite | PostgreSQL controls | Logical HTTP controls | HTTP dataset calls |
+| --- | --- | --- | --- |
+| Stored untaxed amounts | 397/397 | 397/397 | 400 |
+| Stored delivery method | 89/89 | 89/89 | 92 |
+| Total per run | 486/486 | 486/486 | 492 |
+
+The ordered named results, projected-value assertions, coverage, transport
+counts and cleanup records matched the exact-parent baseline. These controls
+exercise unchanged stored/API behavior; they do **not** call the new helper
+or prove automatic delivery recomputation.
+
+HTTP suites used separate fresh API processes and unchanged throttling. Each
+of the four dataset handler variants returned 85x201 / 14x400 / 1x403 for stored
+amounts and 15x201 / 6x400 / 2x403 for delivery methods. The totals include all
+four revoked-cookie rejections after each suite's real login/logout. No 429,
+throttle edit, alternate IP, retry, wait workaround or mock was accepted.
+
+All four captured-fixture cleanups left zero residue across all 23 checked
+resource classes. All seven 36-count snapshots equalled the baseline-final
+snapshot. Isolated sessions stayed exactly zero before and after. Read-only
+checks deleted no rows; only captured fixtures and normal QA logout were used.
+Stored API PID 2394305 / start tick 69974482 and method API PID 2396123 /
+start tick 69975617 each ran this integration checkout's `apps/api/src/main.ts`.
+Exclusive listener identity preceded one readiness request. Both actual child
+exits were SIGTERM, not exit code 0; port 3000 was clear after each exit.
+
+The owned database container was then stopped and removed with exact ownership
+guards and exit-0 receipts. Ports 3000/55425 are clear. Named volume
+`odoo-wave125-isolated-data` remains preserved with unchanged metadata; it is
+not claimed as a backup. No shared resource or historical session was touched.
+
+Evidence paths in this verification section are relative to
+`/home/xiro/.local/state/opencode/odoo-wave125-sale-delivered-state/` unless
+absolute. `integrated/run-001/` retains 44 verified artifacts and 18 successful
+command receipts. Its `output-shas.txt` SHA-256 is
+`89d92386ec32f988ec1a0ec10cd3abb5e7092d5d51dcb765f9b4f1a895e967a1`.
+`integrated/run-001/baseline-equivalence.json` retains the saved comparison;
+independent approval is `integration-review/integrated-reviewed.json`. Its review
+manifest
+`integration-review/live-review-output-shas.txt` SHA-256 is
+`6405bdc3d843ecfb1e3fc55226405f88bcc660c33182ac1feaa95143872cdf37`.
+`integration-shutdown/proof.json` records service teardown and volume retention;
+its output manifest SHA-256 is
+`a1d82f9f9cef648a65a7793b2dcfe3d04c7086156521dc9631531c43eb4e48aa`.
+Exact-head eight-check CI and publication are separate later gates, not attested
+by this local proof. Full workflow, ACL/record-rule/cross-company, ORM/context
+and live Odoo/browser parity remain incomplete. Historical Wave 123 session
+preservation stays false/unresolved; this continuation does not repair it.
+
 ## Normalized analytic delivered-quantity aggregation (Wave 124)
 
 **Partially ported: normalized pure aggregation only.** Public

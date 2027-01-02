@@ -58,6 +58,96 @@ storage/coercion, fine-grained ACLs/record rules, cross-company restrictions,
 ORM/context and live Odoo/browser parity remain gaps. Independent coordinator
 PostgreSQL/HTTP verification is pending. Overall Odoo feature parity is incomplete.
 
+### Interrupted independent QA and continuation (Wave 123)
+
+**Blocked, not a passing integrated QA result.** Independent saved-evidence
+review at exact commit `dde8db1056c9528d8afdab38d04c3957de6c553e`
+(parent `21e64e3e06e3df5f186db0b7eb3e9d673c83d654`, reviewed tree
+`1cf559c93b0841ffb0360098ed663ad92f08f4db`) confirmed the following:
+
+- All 13 integrated gates passed, including 628 fresh local-only root checks
+  (zero cached), 48 focused / 529 sale / 3,653 API / 89 canonical web checked
+  tests. All 2,536 source results/errors and normalized read sequences matched,
+  with frozen inputs and repeated calls. These are saved results, not reruns.
+- PostgreSQL stored-amount controls passed 397/397; PostgreSQL delivery-method
+  controls passed 89/89; stored-amount HTTP controls passed 397/397. Exact parent
+  projections and named results matched, with the eight previously documented
+  metadata replacements retained. Stored HTTP used 400 dataset calls: each of
+  four handlers returned 85×201, 14×400 and 1×403. Its four post-logout calls
+  are already included in those totals.
+- Method HTTP recorded one passing snapshot control and 88 failures, all
+  unexpected 429 / `ThrottlerException`. Its captured-fixture cleanup passed.
+  Cleanup reached old-cookie verification after a successful logout status
+  check, but the first route returned 429 instead of 403; the other three
+  checks were not reached. The exception prevented the original
+  `SUMMARY` / `RESULTS` / `TRANSPORTS` emission. The reconstructed named
+  observations match the original log and all 89 parent names; they are not
+  an original successful summary.
+- All four captured-fixture cleanup records report zero residue. This does
+  **not** establish unrelated-session preservation. The run exited 1, with no
+  final proof, final session-cleanup result or successful output manifest.
+  API exit and clear port 3000 are saved coordinator observations, not a new
+  live check by this reviewer.
+
+**Rate-limit incident.** `apps/api/src/app.module.ts:59,76` applies the global
+100-request / 60-second guard. The four dataset handlers are separate
+(`apps/api/src/web/web.controller.ts:108–148`). Sealed `http-v2.sh` runs both
+HTTP suites in the same API process. The first suite consumed 100 requests
+per handler; the second began before that window could end. This supports
+shared throttle exhaustion, not method behavior failures. The previously
+fetched [throttler 6.8.0 documentation](https://github.com/nestjs/throttler/blob/v6.8.0/README.md)
+describes default per-IP/per-endpoint accounting and process-local storage.
+No throttle or application change is proposed.
+
+**Session-preservation incident.** Before and after PostgreSQL, and before
+HTTP, the createdAt list was `[1797606012287,1797883236713]`. The saved check
+after failed HTTP found only `[1797883236713]`, zero Wave 123 prefix residue
+and no remaining newly created QA session. The check compares createdAt only,
+not session identity or all columns. Unchanged pre-existing
+`apps/api/src/session/session.store.ts:69–76` prunes every row with
+`expiresAt < record.createdAt` at login-time session creation; its existing
+test at `session.store.spec.ts:79–105` requires that behavior. With absolute
+14-day / idle 3-day configuration, the missing row's creation on
+2026-12-18T15:00:12.287Z and HTTP start on 2027-01-01T18:10:24.897Z support
+expiration pruning as a diagnosis. They do not prove its actual expiry or
+which statement removed it. Original snapshots omit expiresAt. Reported
+disabled statement logging does not supply deletion evidence. No restore,
+synthetic session, expiry change or user waiver is established here.
+
+**Remaining-only plan; later authorization required.** Preserve every prior
+success and failure. Do not rerun gates, source comparisons, PostgreSQL or
+stored HTTP suites, or the one successful method snapshot case. Authorize
+and review a separate name-selected recovery harness first: the sealed helper
+currently rejects filters and requires complete runs. Select exactly the 88
+failed names in parent order, preserve assertions and fixture setup, and audit
+that no successful named case runs. Use a fresh exclusively owned API process
+with unchanged throttle limits, after approved fixture/session preflight.
+Then prove logout and all four old-cookie 403 rejections, captured-fixture and
+owned-session cleanup, process exit and port release. A new proof must combine
+one original success with 88 separately attributed replacement results, reject
+duplicate/missing names and retain the failed originals. It must keep the
+historical session-preservation failure separate, never turn it green.
+
+**Hard stop.** Publication and further live QA remain held pending the user's
+session-loss decision and a separately approved recovery scope. Seek trusted
+pre-deletion expiry/audit or backup evidence and an authorized recovery review;
+a backup marker alone proves neither database coverage nor restorability.
+Before any shared-database login, require non-secret expiry-aware preflight
+that protects the remaining unrelated session throughout the run; never change
+its expiry or recreate it. An isolated disposable QA database is an option
+only with explicit later authorization and does not repair historical loss.
+No full/live Odoo, browser or original-two-session preservation claim is made.
+
+Evidence remains under
+`/home/xiro/.local/state/opencode/odoo-wave123-sale-delivery-method/`:
+`integrated/failure-v3/partial-output-shas.txt`,
+`integrated/recovery-v4/blocked-output-shas.txt` and the original logs.
+Independent review output is `independent-recovery/worker/`, including the
+complete `continuation.md`, `verdict.json`, exact remaining case list,
+hash checks and separate `output-shas.txt`. All 27 existing hash manifests
+matched at review. This addition leaves the original worker evidence below
+unchanged.
+
 ### Worker verification (Wave 123)
 
 Worker identity is `xingchi/gpt-6.1-sol`, terminal

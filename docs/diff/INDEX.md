@@ -29,6 +29,13 @@ boundary-timeout, missing-client and server-restart generation failures remain
 preserved with bounded passing replacements; the install retained one blocked
 postinstall. No currency-test debt or historical suite replay is claimed.
 
+[Interrupted independent QA and continuation](sale-order.md#interrupted-independent-qa-and-continuation-wave-123)
+records the later partial integrated run at `dde8db1056c9528d8afdab38d04c3957de6c553e`:
+13 gates and three control suites passed, but method HTTP had one pass and 88
+throttled failures, and the older-session timestamp check fell from two to one.
+Final proof is absent. Publication and live QA remain held; the saved-evidence
+review and remaining-only plan do not waive or repair that session loss.
+
 ### Normalized combo-item display price (Wave 122)
 
 [Normalized combo-item display price](sale-order.md#normalized-combo-item-display-price-wave-122)

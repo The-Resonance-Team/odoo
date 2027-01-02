@@ -11,6 +11,262 @@ Odoo references are to the pinned `odoo-old` 20.0 checkout at commit
 derived from the cited source; it is not a differential claim against a running
 Odoo.
 
+## Normalized analytic delivered-quantity aggregation (Wave 124)
+
+**Partially ported: normalized pure aggregation only.** Public
+`computeSaleLineAnalyticDeliveredQty(input: SaleLineAnalyticDeliveredInput): ReadonlyMap<bigint, number>`
+ports the grouped arithmetic of pinned Odoo 20
+`67611077d3eee3553491e6e6a8afe5d538dbeb7b`,
+`addons/sale/models/sale_order_line.py:1215-1249` (arithmetic `:1236-1249`).
+It reuses public `UnitOfMeasure` and `computeQuantity` from `@odoo/addon-uom`,
+corresponding to `addons/uom/models/uom_uom.py:142-172` and the real
+`odoo/tools/float_utils.py`. Existing conversion primitives remain unchanged.
+
+The only new public types are the required readonly `SaleLineAnalyticGroup`
+and `SaleLineAnalyticDeliveredInput`. The latter has ordered readonly `groups`
+and numeric `digits`. Each group has canonical bigint `lineId`, nullable
+`sourceUom` and `lineUom`, numeric `unitAmountSum`, `moveLineCountDistinct` and
+`count`. Groups are normalized query facts, not raw database/ORM rows. SQL
+counts satisfy `count >= 1` and distinct count in `[0, count]`. Callers resolve
+finite factors and Product Unit precision, normalize numeric values and source
+recordset truthiness/emptiness, and own eligibility, domain/additional filters,
+query grouping/execution, installed-addon overrides, company/access checks and
+missing-result `.get(id) ?? 0` lookup. No validation, defaults, coercion,
+callback, dependency or automatic integration is added.
+
+Empty groups return a fresh empty map without reading digits. A null source
+unit skips the row, unrelated properties and digits, without inserting a key.
+Exactly one distinct move line with `count > 1` divides the sum by count before
+conversion; all other groups retain the entire sum, including distinct zero.
+Each retained row converts separately with caller digits and explicit HALF-UP.
+Zero, same-unit, absent-target and primitive-error branches remain unchanged.
+Each line starts at positive zero and adds converted rows in supplied order
+with ordinary `+=`, not compensated/Python summation or final rounding. Key
+order is first-retained order. Bigint identity, deeply frozen inputs, repeated
+calls and prior returned maps are preserved. Evaluated Error objects propagate
+unchanged. Only empty/null-source laziness and evaluated Error identity are
+explicit normalized read contracts; other property-read order/multiplicity and
+live tuple/descriptor/recordset traces are not promised.
+
+**Source evidence and limits.** The immutable reference at
+`/home/xiro/.local/state/opencode/odoo-wave124-sale-analytic-delivered/reference-preparation/`
+contains 2,403 actual pinned-source outputs, including 16 raw source errors,
+sealed before implementation in 134 artifacts (`output-shas.txt` SHA-256
+`6640c92e2d19d968b54b6391dd49504a54ef8e312734e5e89a4382486cc166b4`).
+The adapter supplies pre-grouped tuples, canonical unit doubles and resolved
+precision. It executes the actual sale/UoM method bodies and real float module,
+not live domains, ORM queries, access rules or installed addons. Raw nonfinite
+or zero-factor cases probe the existing primitive boundary, not valid stored
+factors. Python error classes differ at that existing boundary; this helper
+adds no translation. Supporting upstream tests are
+`sale/tests/test_analytic_to_sale_to_invoice.py:377-398` and
+`sale_timesheet/tests/test_analytic_to_sale_timesheet.py:58-94`, under `addons/`;
+they were read, not run, and do not prove full workflows. The existing
+sale-timesheet aggregate is separate and unchanged. Sibling caller searches
+found no caller of this new export.
+
+**Unchanged and gaps.** No new stored/API quantity, writes, schema, migrations,
+query/domain/override resolver or automatic recomputation. The caller at
+`:1183-1199`, `_prepare_qty_delivered`, full stock/timesheet/milestone workflows,
+fine-grained accounting ACLs, record rules, cross-company restrictions,
+ORM/context and full/live Odoo/browser parity remain out of scope. Overall
+parity stays incomplete. Independent QA and exact-head CI were pending at the
+implementation-commit stage. The later coordinator results below are separate;
+local pure tests do not establish automatic integration.
+
+### Wave 124 local evidence
+
+Worker evidence is under
+`/home/xiro/.local/state/opencode/odoo-wave124-sale-analytic-delivered/worker/`.
+The worker is GPT-6.1 Sol (`xingchi/gpt-6.1-sol`), fresh session
+`ses_d2a43822dffexFCdfbxgztC4B0`, exact parent
+`41af18d1dff8f8adfdbd7222ee1ddaacebb3b559`. Focused tests use only public
+entrypoints, literal selected sealed-source results and separate normalized
+lazy/Error probes. The tests occupy two files (162 and 121 formatted lines).
+The initial split estimated greater formatting expansion; it was not required
+by the final line count. Coordinator approval `msg_adb2c938c08d` explicitly
+retained this already-tested organization as an exception to the original
+split-only-if-required condition. The same 36 tests and helper are unchanged;
+no successful local gate was replayed.
+The installed runtime is Bun 1.5.0, not declared
+`1.4.6-canary.1`; manifests and lockfile remain unchanged.
+
+All 12 ordered local gates passed once; no local gate failed or needed a
+replacement. Every command ran from the assigned checkout with an explicit
+environment allowlist and inert database URLs. Exact commands, cwd, runtime,
+exit codes, durations and full output are in `worker/run-gates.py`,
+`worker/gate-results.json` and `worker/gate-01.log` through
+`worker/gate-12.log` under the external evidence root above:
+
+| Gate | Command | Result (exit 0 each) |
+| --- | --- | --- |
+| 01 | `bun fmt` | 12,163 files |
+| 02 | `bun run lint` | 10,615 files; no problems |
+| 03 | `bun run lint:boundaries` | 10,674 modules / 23,089 dependencies; no violations |
+| 04 | `bun run --cwd packages/addon-sale check` | 129 files; no type errors |
+| 05 | `bun run --cwd apps/api check` | 2,468 files; no type errors |
+| 06 | `bun run check --cache=local: --cache-dir=/home/xiro/.local/state/opencode/odoo-wave124-sale-analytic-delivered/worker/root-check-cache` | 628 successful checks; zero cached; fresh absent cache path; remote cache disabled |
+| 07 | `bun test --check ./packages/addon-sale/tests/line-analytic-delivered.test.ts ./packages/addon-sale/tests/line-analytic-delivered-contract.test.ts` | 36 tests / 207 assertions; no failures |
+| 08 | `bun test --check --cwd packages/addon-sale` | 565 tests / 4,106 assertions; no failures |
+| 09 | `bun test --check --cwd apps/api` | 3,653 tests / 7,393 assertions; no failures |
+| 10 | `bun run --cwd apps/web test --check` | Canonical vendor-excluding script; 89 tests / 1,043 assertions; no failures |
+| 11 | `bun --no-env-file /home/xiro/.local/state/opencode/odoo-wave124-sale-analytic-delivered/reference-preparation/compare-public.ts /home/xiro/orca/workspaces/odoo/wave124-sale-analytic-delivered` | 2,403 sealed cases, 4,806 invocations; frozen inputs, prior maps and four separate normalized contract probes pass |
+| 12 | `bun run format:check` | 12,163 files; correct format |
+
+Gate 06 preserved Turbo 2.11.14's `WARNING no caches are enabled` and
+`Remote caching disabled`: every check was force-executed, with no remote-cache
+request or cache-success claim. The explicit cache directory was absent before
+the run.
+
+The source comparator reports `ormReadSequenceParity: false`; its four
+normalized probes do not establish ORM descriptor/tuple trace parity. The
+unrelated pkg-currency TS2307 checked-test debt was not rerun, repaired or
+relabeled, and no historical full suite was replayed. These gates do not
+replace the declared runtime or independent exact-head CI.
+Preparation failures (unavailable crypto/subtle, missing definitions and nine
+getter inference errors) remain preserved. The approved nine `: never`
+annotations changed no runtime expression; preparation typecheck subsequently
+passed 2,140 files. Parent `ABSENT_EXPORT` is an expected negative, not an
+implementation comparison. No preparation corpus or manifest was regenerated.
+
+The coordinator-approved fresh exact-parent baseline is separate unchanged
+stored/API regression evidence: 397 stored-amount plus 89 delivery-method
+controls passed on PostgreSQL and HTTP (486 logical controls each, 492 dataset
+calls: 400 stored and 92 method). Four captured-only cleanups left all 23
+residue classes zero; 36-count snapshots were unchanged and sessions zero.
+Separate fresh owned HTTP APIs exited on actual SIGTERM and port 3000 was clear.
+The worker did not rerun or access that QA. See external
+`baseline-coordinator-review.json` and `baseline/run-001/`. These controls do
+not call/integrate the helper. Historical Wave 123 session preservation stays
+false/unresolved; isolated continuation does not repair it.
+
+### Independent Wave 124 verification (2027-01-02)
+
+**Fresh isolated regression verification; no automatic helper integration.**
+The coordinator used a separate integration checkout of unchanged implementation
+`8c473287c39a73f126d8be64ddd1c96d3f27133d`, parent
+`41af18d1dff8f8adfdbd7222ee1ddaacebb3b559`, approved tree
+`a6d95fbb9771566be87e18f3670f51c0e131c863`. The six committed paths and all
+reviewed helper, entrypoint and test blobs matched the approved staged bytes.
+This independent evidence is added separately in a documentation-only commit.
+
+The real implementation commit's Git trace records the normal pre-commit
+entry and `.husky/pre-commit` body, with exit 0. Lint-staged, staged formatting,
+lint, boundaries and the root check ran. That required hook check passed 628
+tasks with 617 cached; it is not the fresh coordinator check below. `HUSKY=2`
+enabled dispatch diagnostics, not a bypass. The optional commit-msg body was
+absent; no hook configuration was changed. Worker evidence is sealed by
+`worker/output-shas-final.txt`, SHA-256
+`e90f4a90ac4859cae6d30c94f617ad25604259ee6f4de78046103f0e871929b1`.
+
+#### Independent local gates and bounded continuation
+
+The coordinator completed **13 logical gates** under observed Bun 1.5.0,
+not the declared `1.4.6-canary.1`. The first 11 passed in order: formatting,
+lint, boundaries, sale/API typechecks, 628 fresh root checks with zero cached,
+36 focused / 565 sale / 3,653 API / 89 canonical web checked tests, and the
+sealed public-entrypoint comparator. The comparator matched all 2,403 cases
+over 4,806 frozen-input invocations, with immutable inputs, stable prior maps
+and four separate normalized lazy/Error probes. Sixteen raw source errors
+retain the documented existing primitive translation boundary. No source
+expectation, oracle, runtime assertion or implementation was regenerated.
+
+Gate 12, the external regression-harness typecheck, failed from the repository
+root with 169 diagnostics in 56 files (350 files checked), including missing
+`PrismaClient` exports. The original log and failed run remain in
+`integrated/local-001/`. The prior preparation command had used `apps/api`,
+whose existing tsconfig maps `@prisma/client` to the generated client. A
+controlled replacement used **identical argv and unchanged files**, changing
+only cwd to that integration checkout's `apps/api`. It passed with no type
+errors in 2,137 files. The previously unrun gate 13, final format-check, then
+passed on 12,163 files. Gates 1-11 were not repeated. The final proof combines
+their retained results with these two separately attributed executions; it
+does not turn the original failed attempt green.
+
+Exact argv, cwd, output and exits are retained in
+`integration-preparation/local-gates-once.py`,
+`integration-preparation/bounded-local-replacement-once.py`,
+`integrated/local-001/`, `integrated/local-replacement-002/` and
+`integrated/local-final/proof.json`. The combined local manifest is
+`integrated/local-final/output-shas.txt`, SHA-256
+`75649aa9b27fcd49dcffa7f4344593b847977bb47580d4b594c565b3d9849d0b`.
+The source comparator still reports `ormReadSequenceParity: false`.
+Known unrelated pkg-currency checked-test TS2307 debt was not replayed or
+repaired. No historical full-suite replay or declared-runtime result is claimed.
+
+Integration setup also preserves its original output-redirection failure:
+an over-broad path substitution changed the evidence directory. It stopped
+before install or client generation. A separate replacement corrected only
+that path; frozen install and Prisma 7.10.1 generation then passed with inert
+URLs and tracked files unchanged. One blocked postinstall stayed blocked and
+was not retried. See `integration/dependency-setup/`. Earlier source-preparation
+failures and coordinator review-guard mistakes remain in their original folders.
+No assertion or business callback was weakened to obtain a pass.
+
+#### Fresh exact-parent and integrated PostgreSQL/HTTP controls
+
+Both runs used only the new owned PostgreSQL 19 target
+`127.0.0.1:55424/odoo_wave124_isolated`, provisioned from all 515 committed
+migrations and the unchanged minimal bootstrap. Migration names/checksums,
+container/volume ownership and empty initial sessions were independently
+reviewed before the parent baseline. No shared data, credentials or sessions
+were copied or accessed; no reset, schema change or additional seed was used
+between the parent and integrated runs.
+
+The integrated harness is a path-only derivation of the sealed parent harness.
+Reverse-byte checks preserve its callbacks, assertions, fixture setup and
+captured-resource cleanup. Ordered named results, projected-value assertions,
+coverage summaries, transport counts and cleanup records matched the exact
+parent baseline. These controls exercise unchanged stored/API behavior; they
+do **not** call the new pure helper or establish automatic recomputation.
+
+| Suite | PostgreSQL controls | Logical HTTP controls | HTTP dataset calls |
+| --- | --- | --- | --- |
+| Stored untaxed amounts | 397/397 | 397/397 | 400 |
+| Stored delivery method | 89/89 | 89/89 | 92 |
+| Total per run | 486/486 | 486/486 | 492 |
+
+Stored and method HTTP used **separate fresh owned API processes** with the
+unchanged 100-request / 60-second guard. For each of the four dataset handlers,
+stored HTTP returned 85x201, 14x400 and 1x403; method HTTP returned 15x201,
+6x400 and 2x403. Revoked-cookie calls are already included in these totals.
+Each suite performed real login/logout and verified all four old-cookie
+rejections. No 429, throttle edit, retry, wait workaround, alternate IP or mock
+was accepted. Inert S3 settings were used; application configuration was unchanged.
+
+All four integrated captured-fixture cleanups reported zero residue in all
+23 checked resource classes. Every phase's 36-count snapshot matched the
+parent final snapshot and the integrated before/after snapshots. Isolated
+sessions were exactly zero before and after. Read-only checks deleted no rows;
+cleanup remained limited to captured fixtures and normal QA logout.
+
+The stored API was PID 1566039 / start tick 69169108; method API was PID
+1567291 / start tick 69170383. Each ran the exact integration checkout's
+`apps/api/src/main.ts`. Exclusive port ownership was checked before one
+readiness request, and actual child `SIGTERM` exits were observed after each
+suite. Port 3000 was clear after both exits. The owned PostgreSQL container
+and its exclusive network were then removed with ownership guards; ports
+3000/55424 are clear. Named volume `odoo-wave124-isolated-data` is preserved,
+not claimed as a backup. No shared container or data was touched.
+
+The durable evidence root is
+`/home/xiro/.local/state/opencode/odoo-wave124-sale-analytic-delivered/`.
+`baseline/run-001/` and `integrated/run-001/` retain original suite/process logs,
+snapshots, exits and manifests. `integrated/run-001/baseline-equivalence.json`
+records the saved-evidence comparison; `final-review/qa-approved.json` records
+the independent review. Its manifest `final-review/qa-output-shas.txt` has
+SHA-256 `18dd52c358e8a10e66855c88360cd76a5de0781698379dbe24c2c6ddb65f3ecc`.
+`final-review/isolation-shutdown-proof.json` and `shutdown-output-shas.txt`
+record the guarded service teardown and retained volume. Exact-head eight-check
+CI and publication are separate later gates, not attested by this local proof.
+
+**Limits remain:** original Wave 123 session preservation is false/unresolved;
+actual historical deletion attribution and expiry remain unknown. Isolated
+continuation does not repair that loss. No automatic helper integration,
+query/domain/addon dispatch, full delivery workflow, fine-grained ACL/record-rule
+or cross-company enforcement, ORM/context or full/live Odoo/browser parity is
+established. Overall Odoo parity remains incomplete.
+
 ## Normalized line delivery-method selection (Wave 123)
 
 **Partially ported: normalized pure selection only.** Public

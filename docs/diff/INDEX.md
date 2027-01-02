@@ -4,6 +4,38 @@ This index points to the canonical, evidence-backed differences and current impl
 
 ## Ledger files
 
+### Normalized analytic delivered-quantity aggregation (Wave 124)
+
+[Normalized analytic delivered quantities](sale-order.md#normalized-analytic-delivered-quantity-aggregation-wave-124)
+adds only public pure `computeSaleLineAnalyticDeliveredQty` and two required
+readonly types for ordered normalized query groups. Pinned sale arithmetic
+`:1215-1249` skips null source units, divides only one-distinct-move duplicate
+groups before per-row public UoM HALF-UP conversion, and accumulates in supplied
+order from positive zero without compensated summation or final rounding.
+Callers own normalization, domain/query/eligibility, precision/factors, addon
+resolution and company/access checks. Empty/null-source laziness and evaluated
+Error identity are explicit normalized contracts, not live ORM read traces.
+The focused ledger records source/adapter bounds, sealed 2,403-case evidence,
+local gates and actual Bun 1.5.0 runtime. All 12 worker gates passed once:
+628 fresh root checks (zero cached), 36 focused / 565 sale / 3,653 API / 89 web
+checked tests, and 2,403 sealed source cases repeated on frozen inputs plus
+four separate normalized lazy/Error probes. The focused ledger records the
+coordinator-approved exception to retain the tested two-file split, not
+required by final formatted line counts. No stored/API quantity, query, schema,
+write or automatic recomputation changes are added. The coordinator-approved
+486-control-per-transport exact-parent baseline is unchanged regression evidence,
+not helper integration. Independent QA was pending at the implementation-commit
+stage; the [later coordinator verification](sale-order.md#independent-wave-124-verification-2027-01-02)
+completed 13 logical local gates, 2,403 source comparisons and fresh 486-control
+PostgreSQL and HTTP runs with 492 dataset calls. Original harness-context failure
+and its cwd-only replacement remain separate; no successful gate was repeated.
+All four captured-fixture cleanups passed, 36 count fields stayed unchanged and
+isolated sessions stayed zero. Owned services were removed; their volume remains.
+Exact-head CI and publication are separate later gates, not attested by these
+local results. Historical Wave 123 session preservation remains false/unresolved;
+full delivery/workflow, ACL/record-rule/cross-company, ORM/context and live
+Odoo/browser parity remain incomplete.
+
 ### Normalized line delivery-method selection (Wave 123)
 
 [Normalized line delivery-method selection](sale-order.md#normalized-line-delivery-method-selection-wave-123)

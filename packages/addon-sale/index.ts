@@ -122,3 +122,15 @@ export type {
   SaleLineAnalyticDeliveredInput,
 } from './lib/line-analytic-delivered';
 export { computeSaleLineAnalyticDeliveredQty } from './lib/line-analytic-delivered';
+
+export type {
+  SaleDeliveredLine,
+  SaleDeliveredInput,
+  SaleDeliveredAtDateInput,
+  SaleDeliveredState,
+} from './lib/line-delivered';
+export {
+  prepareSaleLineDeliveredQty,
+  computeSaleLineQtyDelivered,
+  computeSaleLineQtyDeliveredAtDate,
+} from './lib/line-delivered';

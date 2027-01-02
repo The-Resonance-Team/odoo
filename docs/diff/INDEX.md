@@ -19,8 +19,9 @@ access checks. No stored/API read, quantity compute, write, schema or automatic
 recomputation changes are added; Wave 101 remains unchanged. Full delivery,
 stock and analytic workflows, selection storage/coercion, fine-grained ACLs,
 record rules, cross-company restrictions, ORM/context and live Odoo/browser
-parity remain gaps. Independent coordinator PostgreSQL/HTTP verification is
-pending; overall feature parity is incomplete. The focused ledger records
+parity remain gaps. Independent coordinator regression evidence is complete
+under the later approved mixed-target disposition; overall feature parity is
+incomplete. The focused ledger records
 exact source bounds, sealed-reference/baseline limits and worker evidence.
 Local gates passed with 628 fresh root checks (0 cached), 48 focused / 529
 sale / 3,653 API / 89 web checked tests and all 2,536 sealed source cases,
@@ -33,8 +34,26 @@ postinstall. No currency-test debt or historical suite replay is claimed.
 records the later partial integrated run at `dde8db1056c9528d8afdab38d04c3957de6c553e`:
 13 gates and three control suites passed, but method HTTP had one pass and 88
 throttled failures, and the older-session timestamp check fell from two to one.
-Final proof is absent. Publication and live QA remain held; the saved-evidence
-review and remaining-only plan do not waive or repair that session loss.
+At that incident-time point final proof was absent and publication/live QA were
+held. The saved-evidence review and remaining-only plan did not waive or repair
+that session loss; the original failure remains preserved.
+
+[Approved isolated recovery](sale-order.md#approved-isolated-recovery-and-independent-evidence-2027-01-02)
+records the user's later approval to continue without restoring/recreating the
+missing session. All 13 original gates and 486 PostgreSQL controls remain retained.
+Exactly 88 failed method controls passed on a new owned PostgreSQL 19 target,
+using 92 dataset calls, with four real revoked-cookie 403 checks and a fifth
+zero-residue fixture cleanup. Isolated sessions began/ended empty and all 26
+bootstrap/business counts were unchanged. Combined HTTP coverage is 397 original
+stored controls plus one original method snapshot plus 88 isolated replacements:
+486 logical controls and 492 dataset calls, explicitly mixed-target, not a fresh
+486-control run. The first readiness failure and short/full-ID shutdown-guard
+failure remain preserved. The owned API exited on SIGTERM; the isolated container
+and network were removed, its volume preserved, and ports 3000/55423 are clear.
+The final offline review rechecked 15 manifests without replaying completed QA.
+Historical session preservation remains false, deletion attribution remains
+unknown, and recovery made no shared-database access. The original blocked proof
+is not relabeled; publication and exact-head eight-check CI use separate guards.
 
 ### Normalized combo-item display price (Wave 122)
 

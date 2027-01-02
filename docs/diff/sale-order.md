@@ -56,9 +56,14 @@ No API recompute, quantity computation, writes, schema changes or automatic
 integration are added. Full delivery/stock/analytic workflows, selection
 storage/coercion, fine-grained ACLs/record rules, cross-company restrictions,
 ORM/context and live Odoo/browser parity remain gaps. Independent coordinator
-PostgreSQL/HTTP verification is pending. Overall Odoo feature parity is incomplete.
+regression evidence is complete under the later approved mixed-target disposition
+below, not as automatic integration. Overall Odoo feature parity is incomplete.
 
 ### Interrupted independent QA and continuation (Wave 123)
+
+This subsection preserves the incident-time record. Its pending authorization
+and hard-stop statements are historical; the later approved isolated disposition
+is recorded in the next subsection. The original failure is not reclassified.
 
 **Blocked, not a passing integrated QA result.** Independent saved-evidence
 review at exact commit `dde8db1056c9528d8afdab38d04c3957de6c553e`
@@ -148,6 +153,86 @@ hash checks and separate `output-shas.txt`. All 27 existing hash manifests
 matched at review. This addition leaves the original worker evidence below
 unchanged.
 
+### Approved isolated recovery and independent evidence (2027-01-02)
+
+**User-approved continuation; historical session loss remains unresolved.** The
+user answered `Approve` to continuing in an isolated QA database without restoring
+or recreating the missing pre-existing session. The approval covers only the 88
+failed method HTTP controls and the unproved four-route revocation/final cleanup
+checks. It does not authorize shared-database access, a preservation claim, or a
+CI bypass. `isolated-recovery/user-approval.md` retains the question and answer.
+
+The implementation commit `dde8db1056c9528d8afdab38d04c3957de6c553e` remains
+unchanged. Recovery ran at `472437a9fa58e6cb419799782014973791abd95f`, whose
+only later changes were the two incident ledgers. A fresh verified Mini worker
+prepared the external harness; its 82 pure tests, typecheck through 1,800
+dependency files, deterministic callback rewrite checks and syntax checks passed.
+The coordinator reviewed the exact 88-name selection, original callback/setup/
+cleanup bodies, exclusion of the original successful snapshot, target guards and
+fail-closed missing opt-in. Only the coordinator made live QA requests.
+
+The owned PostgreSQL 19 target was `127.0.0.1:55423/odoo_wave123_isolated`,
+Compose project `odoo-wave123-isolated`, with a separately owned volume and pinned
+image digest `sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e`.
+All 515 committed migration names/checksums matched. The unchanged bootstrap seed
+created only its minimal prerequisites; sessions and business fixtures began
+empty. No shared data, session or credential was copied, restored or modified.
+
+| Evidence | Preserved result or approved remaining-only result |
+| --- | --- |
+| Original 13 integrated gates | Retained, not rerun: 628 fresh root checks / zero cached; 48 focused / 529 sale / 3,653 API / 89 canonical web checked tests; all 2,536 source comparisons. |
+| Original PostgreSQL | Retained 397 stored-amount and 89 delivery-method controls, with exact-parent results/projections and the documented eight metadata replacements. |
+| Original HTTP | Retained 397 stored-amount controls and one successful named method snapshot; all original 88 throttled failures and missing final outputs remain preserved. |
+| `run-approved-002/method-recovery.log` | Exactly 88/88 failed-name replacements passed in parent order; no duplicate/missing names and zero invocations of the original successful named snapshot. |
+| Recovery transport | Exactly 92 dataset calls: each of four handlers returned 15 expected 201s, six expected 400s and two expected 403s. All four real revoked-cookie calls returned 403. |
+| Cleanup and sessions | Fifth captured-fixture cleanup passed with zero residue. Isolated sessions were zero before/after; all 26 bootstrap/business counts were unchanged. The read-only checks deleted no rows and inspected no shared sessions. |
+| Combined coverage | 486 logical HTTP controls across mixed targets, not a fresh 486-control run. The 492 retained-plus-replacement dataset calls contain 400 expected 201s, 80 expected 400s and 12 expected 403s. Failed original method attempts are retained separately, not counted as passing replacements. |
+
+**Preserved launch and shutdown failures.** `run-approved-001` exited 1 in the
+readiness command before any control or session check. Its original stderr/exit
+detail was not retained; a possible startup-log/listen race remains unproved.
+Owned API PID `112078` was stopped with observed returncode `-15`. The corrected
+coordinator runner captures bounded command stderr and puts the required read-only
+session precheck before one readiness request. The sealed harness was unchanged;
+no completed control was repeated. `run-approved-002` and its offline combined
+verifier both exited 0. No throttle change, retry of 429s, status substitution,
+mock, alternate client IP or shared-database login was used.
+
+Successful-run API PID `125755`, start tick `67874204`, received coordinator
+SIGTERM after completion. Its truthful lifecycle is `exitCode: null`,
+`exitSignal: "SIGTERM"`, not exit 0; process identity and exit were observed, and
+port 3000 is clear. The first database-shutdown guard exited 1 before teardown
+because `docker ps` returned a short ID while the saved ID was full-length. A
+separate preserved correction used `--no-trunc`, rechecked the exact project,
+owner, mount and sole network member, then removed only the owned container and
+network with Compose down. The owned named volume is preserved; ports 3000 and
+55423 are clear. No shared container or data was targeted.
+
+The coordinator's offline final review rechecked 15 preserved manifests without
+rerunning live controls. The immutable combined proof retains
+`originalIntegratedQa: "blocked"`, `historicalSessionPreservation: false`,
+`mixedTarget: true`, `fresh486ControlRun: false`,
+`sharedDatabaseAccessByRecovery: false` and `publicationAuthorized: false`.
+That last field leaves publication/CI decisions to separate guards; it is not
+rewritten by the later accepted isolated disposition. Actual deletion attribution
+and the missing row's expiry remain unknown. No original-two-session preservation,
+fresh full-suite, browser, live Odoo or automatic-compute integration claim is made.
+Publication requires this documentation-only evidence change with normal hooks;
+merge separately requires all eight checks on the exact published head.
+
+Durable evidence is under the Wave 123 root above:
+`isolated-recovery/harness/`, `database/`, `database-review/`,
+`run-approved-001/`, `coordinator-review-v2/`, `run-approved-002/` and
+`final-review/`. The sealed harness manifest SHA-256 is
+`a4acf05250d3559e61ccf830fa91ce972d6f4b5b14a8d02a124c5cba60570f54`;
+successful runtime manifest is
+`fd3637faf3c49894e641eb0f68d1d16664c409dcb709d8147f705c85bbec5456`;
+combined proof is
+`4c8f464c0a1e2e61255cfee63b2cd97131d90ded51ca5a612f47258e0d074af0`.
+`final-review/output-shas.txt` seals the offline review and owned-resource shutdown.
+The original incident, implementation/review checkouts, branches, scripts and
+failures remain retained.
+
 ### Worker verification (Wave 123)
 
 Worker identity is `xingchi/gpt-6.1-sol`, terminal
@@ -225,8 +310,9 @@ package-manager declaration is unchanged):
 `gates-05.sh` preserve exact commands, inert URLs, failures and bounded
 replacements. No successful setup gate was replayed. No remote-cache
 account retry, currency-test TS2307 debt replay/fix or historical full-suite
-replay was performed or claimed. Independent coordinator PostgreSQL/HTTP
-verification remains pending; these local controls do not establish integration.
+replay was performed or claimed. At this earlier worker stage, independent
+coordinator PostgreSQL/HTTP verification was pending; the later approved evidence
+is recorded above. These local controls do not establish automatic integration.
 
 ## Normalized combo-item display price (Wave 122)
 

@@ -31,7 +31,7 @@ plus 89 method controls per PostgreSQL/HTTP transport, 492 dataset calls, four
 captured-only zero-residue cleanups, unchanged 36-count snapshots and zero
 isolated sessions; separate APIs exited with unchanged throttling. This is not
 helper integration. Exact staged-tree/commit approval, independent implementation
-QA and exact-head CI remain separate gates.
+QA and exact-head CI were separate pending gates at the worker handoff.
 A separate staging-evidence detector exited 1 before `git add`: `.strip()`
 removed the first porcelain-status space. Its original script, traceback,
 exit and preliminary receipts remain preserved. Coordinator reply
@@ -39,7 +39,24 @@ exit and preliminary receipts remain preserved. Coordinator reply
 with `.rstrip(chr(10))`, with every other byte unchanged; this is not a local
 gate failure or gate replay. The focused ledger records the approved hash,
 review paths and preserved preliminary copies. No implementation or test bytes
-changed after the gates, and commit authorization is still a separate gate.Historical Wave 123 session preservation stays false/unresolved. Full workflow,
+changed after the gates; commit authorization was separate from this correction.
+
+The [independent Wave 125 verification](sale-order.md#independent-wave-125-verification-2027-01-02)
+records unchanged implementation commit `e83abcf546f9eb0fbc5d558ed7651241cf6e5183`,
+its normal-hook exit 0 and all five mandatory phases, and a separate 13-gate
+coordinator run. That run passed 628 fresh root checks (zero cached), the same
+77/642/3,653/89 checked tests, 3,072 comparator invocations and 18 probes; the
+derived harness typechecked 2,138 files from `apps/api` on its first execution.
+Fresh independent PostgreSQL/HTTP results matched the exact-parent baseline:
+486 controls per transport, 492 dataset calls, four captured-only cleanups
+with all 23 residue classes zero, seven unchanged 36-count snapshots and zero
+isolated sessions. Separate fresh APIs actually exited on SIGTERM. The owned
+database container was stopped and removed; its named volume is preserved.
+Original setup/review failures and bounded corrections remain separate evidence.
+No successful gate or source expectation was replayed or regenerated. Exact-head
+eight-check CI and publication remain separate later gates.
+
+Historical Wave 123 session preservation stays false/unresolved. Full workflow,
 ACL/record-rule/cross-company, ORM/context and live Odoo/browser parity remain
 incomplete.
 

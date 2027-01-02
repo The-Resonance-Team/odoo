@@ -113,3 +113,6 @@ export { computeSaleLineDiscount } from './lib/line-discount';
 
 export type { SaleComboBasePrice, SaleLineComboItemPriceInput } from './lib/line-combo-price';
 export { computeSaleLineComboItemPrice } from './lib/line-combo-price';
+
+export type { SaleLineQtyDeliveredMethodInput } from './lib/line-delivery-method';
+export { computeSaleLineQtyDeliveredMethod } from './lib/line-delivery-method';

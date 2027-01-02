@@ -11,6 +11,309 @@ Odoo references are to the pinned `odoo-old` 20.0 checkout at commit
 derived from the cited source; it is not a differential claim against a running
 Odoo.
 
+## Normalized line delivery-method selection (Wave 123)
+
+**Partially ported: normalized pure selection only.** Public
+`computeSaleLineQtyDeliveredMethod(input: SaleLineQtyDeliveredMethodInput): string | false`
+ports pinned Odoo 20 `67611077d3eee3553491e6e6a8afe5d538dbeb7b`
+`addons/sale/models/sale_order_line.py:1111-1138` (decorator `:1110`).
+The stored/precomputed Selection field is at `:272-284`. The base consumable
+hook at `:1140-1141` returns `manual`; the `sale_stock` override at
+`addons/sale_stock/models/sale_order_line.py:178-179` returns `stock_move`.
+Supporting product fields are at `addons/sale/models/product_template.py:15-21,29-38`.
+These references do not establish installed-addon integration.
+
+All six input fields are required and readonly: `isExpense` and `hasProduct`
+are Boolean; `productType`, `serviceType`, `consuDeliveryMethod` and
+`reinvoicePolicy` are `string | false`. False selections are literal false,
+not null or undefined. `hasProduct` means source product-record truthiness.
+Callers supply normalized product/expense facts, resolve product service
+tracking and the consumable hook, determine installed addons/overrides and
+perform access checks. Codes are open strings, not a closed enum. No
+validation, coercion, defaults, lookup, callbacks or dependencies are added.
+
+Each call starts with `manual`, with no stored/prior method input. Expense
+selects `analytic` without reading product type, service type or hook.
+Otherwise the first product-type read selects `serviceType` for service;
+only a second product-type read can select `consuDeliveryMethod` for consu.
+Other product types keep `manual`. Only an exactly manual candidate reads
+`hasProduct`; only a present product then reads `reinvoicePolicy`. Any policy
+other than literal `no`, including false or an unknown code, promotes that
+candidate to `analytic`. Non-manual candidates, extension codes and false
+results pass through unchanged. Evaluated getter errors propagate with their
+original identity. Skipped getters stay skipped. Inputs are not mutated.
+
+Focused public-entrypoint tests in
+`packages/addon-sale/tests/line-delivery-method.test.ts` cover branch/policy
+matrices, missing products, open service/hook codes, literal false, exact lazy
+and repeated normalized reads, Error identity, frozen inputs, mutation checks
+and repeated calls. Read traces concern only the six normalized properties;
+they do not establish live ORM relation/getter, recordset batch initialization,
+stored-selection coercion or arbitrary invalid-input parity.
+
+**Unchanged and gaps:** Wave 101 stored delivery-method reads remain as-is.
+No API recompute, quantity computation, writes, schema changes or automatic
+integration are added. Full delivery/stock/analytic workflows, selection
+storage/coercion, fine-grained ACLs/record rules, cross-company restrictions,
+ORM/context and live Odoo/browser parity remain gaps. Independent coordinator
+regression evidence is complete under the later approved mixed-target disposition
+below, not as automatic integration. Overall Odoo feature parity is incomplete.
+
+### Interrupted independent QA and continuation (Wave 123)
+
+This subsection preserves the incident-time record. Its pending authorization
+and hard-stop statements are historical; the later approved isolated disposition
+is recorded in the next subsection. The original failure is not reclassified.
+
+**Blocked, not a passing integrated QA result.** Independent saved-evidence
+review at exact commit `dde8db1056c9528d8afdab38d04c3957de6c553e`
+(parent `21e64e3e06e3df5f186db0b7eb3e9d673c83d654`, reviewed tree
+`1cf559c93b0841ffb0360098ed663ad92f08f4db`) confirmed the following:
+
+- All 13 integrated gates passed, including 628 fresh local-only root checks
+  (zero cached), 48 focused / 529 sale / 3,653 API / 89 canonical web checked
+  tests. All 2,536 source results/errors and normalized read sequences matched,
+  with frozen inputs and repeated calls. These are saved results, not reruns.
+- PostgreSQL stored-amount controls passed 397/397; PostgreSQL delivery-method
+  controls passed 89/89; stored-amount HTTP controls passed 397/397. Exact parent
+  projections and named results matched, with the eight previously documented
+  metadata replacements retained. Stored HTTP used 400 dataset calls: each of
+  four handlers returned 85×201, 14×400 and 1×403. Its four post-logout calls
+  are already included in those totals.
+- Method HTTP recorded one passing snapshot control and 88 failures, all
+  unexpected 429 / `ThrottlerException`. Its captured-fixture cleanup passed.
+  Cleanup reached old-cookie verification after a successful logout status
+  check, but the first route returned 429 instead of 403; the other three
+  checks were not reached. The exception prevented the original
+  `SUMMARY` / `RESULTS` / `TRANSPORTS` emission. The reconstructed named
+  observations match the original log and all 89 parent names; they are not
+  an original successful summary.
+- All four captured-fixture cleanup records report zero residue. This does
+  **not** establish unrelated-session preservation. The run exited 1, with no
+  final proof, final session-cleanup result or successful output manifest.
+  API exit and clear port 3000 are saved coordinator observations, not a new
+  live check by this reviewer.
+
+**Rate-limit incident.** `apps/api/src/app.module.ts:59,76` applies the global
+100-request / 60-second guard. The four dataset handlers are separate
+(`apps/api/src/web/web.controller.ts:108–148`). Sealed `http-v2.sh` runs both
+HTTP suites in the same API process. The first suite consumed 100 requests
+per handler; the second began before that window could end. This supports
+shared throttle exhaustion, not method behavior failures. The previously
+fetched [throttler 6.8.0 documentation](https://github.com/nestjs/throttler/blob/v6.8.0/README.md)
+describes default per-IP/per-endpoint accounting and process-local storage.
+No throttle or application change is proposed.
+
+**Session-preservation incident.** Before and after PostgreSQL, and before
+HTTP, the createdAt list was `[1797606012287,1797883236713]`. The saved check
+after failed HTTP found only `[1797883236713]`, zero Wave 123 prefix residue
+and no remaining newly created QA session. The check compares createdAt only,
+not session identity or all columns. Unchanged pre-existing
+`apps/api/src/session/session.store.ts:69–76` prunes every row with
+`expiresAt < record.createdAt` at login-time session creation; its existing
+test at `session.store.spec.ts:79–105` requires that behavior. With absolute
+14-day / idle 3-day configuration, the missing row's creation on
+2026-12-18T15:00:12.287Z and HTTP start on 2027-01-01T18:10:24.897Z support
+expiration pruning as a diagnosis. They do not prove its actual expiry or
+which statement removed it. Original snapshots omit expiresAt. Reported
+disabled statement logging does not supply deletion evidence. No restore,
+synthetic session, expiry change or user waiver is established here.
+
+**Remaining-only plan; later authorization required.** Preserve every prior
+success and failure. Do not rerun gates, source comparisons, PostgreSQL or
+stored HTTP suites, or the one successful method snapshot case. Authorize
+and review a separate name-selected recovery harness first: the sealed helper
+currently rejects filters and requires complete runs. Select exactly the 88
+failed names in parent order, preserve assertions and fixture setup, and audit
+that no successful named case runs. Use a fresh exclusively owned API process
+with unchanged throttle limits, after approved fixture/session preflight.
+Then prove logout and all four old-cookie 403 rejections, captured-fixture and
+owned-session cleanup, process exit and port release. A new proof must combine
+one original success with 88 separately attributed replacement results, reject
+duplicate/missing names and retain the failed originals. It must keep the
+historical session-preservation failure separate, never turn it green.
+
+**Hard stop.** Publication and further live QA remain held pending the user's
+session-loss decision and a separately approved recovery scope. Seek trusted
+pre-deletion expiry/audit or backup evidence and an authorized recovery review;
+a backup marker alone proves neither database coverage nor restorability.
+Before any shared-database login, require non-secret expiry-aware preflight
+that protects the remaining unrelated session throughout the run; never change
+its expiry or recreate it. An isolated disposable QA database is an option
+only with explicit later authorization and does not repair historical loss.
+No full/live Odoo, browser or original-two-session preservation claim is made.
+
+Evidence remains under
+`/home/xiro/.local/state/opencode/odoo-wave123-sale-delivery-method/`:
+`integrated/failure-v3/partial-output-shas.txt`,
+`integrated/recovery-v4/blocked-output-shas.txt` and the original logs.
+Independent review output is `independent-recovery/worker/`, including the
+complete `continuation.md`, `verdict.json`, exact remaining case list,
+hash checks and separate `output-shas.txt`. All 27 existing hash manifests
+matched at review. This addition leaves the original worker evidence below
+unchanged.
+
+### Approved isolated recovery and independent evidence (2027-01-02)
+
+**User-approved continuation; historical session loss remains unresolved.** The
+user answered `Approve` to continuing in an isolated QA database without restoring
+or recreating the missing pre-existing session. The approval covers only the 88
+failed method HTTP controls and the unproved four-route revocation/final cleanup
+checks. It does not authorize shared-database access, a preservation claim, or a
+CI bypass. `isolated-recovery/user-approval.md` retains the question and answer.
+
+The implementation commit `dde8db1056c9528d8afdab38d04c3957de6c553e` remains
+unchanged. Recovery ran at `472437a9fa58e6cb419799782014973791abd95f`, whose
+only later changes were the two incident ledgers. A fresh verified Mini worker
+prepared the external harness; its 82 pure tests, typecheck through 1,800
+dependency files, deterministic callback rewrite checks and syntax checks passed.
+The coordinator reviewed the exact 88-name selection, original callback/setup/
+cleanup bodies, exclusion of the original successful snapshot, target guards and
+fail-closed missing opt-in. Only the coordinator made live QA requests.
+
+The owned PostgreSQL 19 target was `127.0.0.1:55423/odoo_wave123_isolated`,
+Compose project `odoo-wave123-isolated`, with a separately owned volume and pinned
+image digest `sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e`.
+All 515 committed migration names/checksums matched. The unchanged bootstrap seed
+created only its minimal prerequisites; sessions and business fixtures began
+empty. No shared data, session or credential was copied, restored or modified.
+
+| Evidence | Preserved result or approved remaining-only result |
+| --- | --- |
+| Original 13 integrated gates | Retained, not rerun: 628 fresh root checks / zero cached; 48 focused / 529 sale / 3,653 API / 89 canonical web checked tests; all 2,536 source comparisons. |
+| Original PostgreSQL | Retained 397 stored-amount and 89 delivery-method controls, with exact-parent results/projections and the documented eight metadata replacements. |
+| Original HTTP | Retained 397 stored-amount controls and one successful named method snapshot; all original 88 throttled failures and missing final outputs remain preserved. |
+| `run-approved-002/method-recovery.log` | Exactly 88/88 failed-name replacements passed in parent order; no duplicate/missing names and zero invocations of the original successful named snapshot. |
+| Recovery transport | Exactly 92 dataset calls: each of four handlers returned 15 expected 201s, six expected 400s and two expected 403s. All four real revoked-cookie calls returned 403. |
+| Cleanup and sessions | Fifth captured-fixture cleanup passed with zero residue. Isolated sessions were zero before/after; all 26 bootstrap/business counts were unchanged. The read-only checks deleted no rows and inspected no shared sessions. |
+| Combined coverage | 486 logical HTTP controls across mixed targets, not a fresh 486-control run. The 492 retained-plus-replacement dataset calls contain 400 expected 201s, 80 expected 400s and 12 expected 403s. Failed original method attempts are retained separately, not counted as passing replacements. |
+
+**Preserved launch and shutdown failures.** `run-approved-001` exited 1 in the
+readiness command before any control or session check. Its original stderr/exit
+detail was not retained; a possible startup-log/listen race remains unproved.
+Owned API PID `112078` was stopped with observed returncode `-15`. The corrected
+coordinator runner captures bounded command stderr and puts the required read-only
+session precheck before one readiness request. The sealed harness was unchanged;
+no completed control was repeated. `run-approved-002` and its offline combined
+verifier both exited 0. No throttle change, retry of 429s, status substitution,
+mock, alternate client IP or shared-database login was used.
+
+Successful-run API PID `125755`, start tick `67874204`, received coordinator
+SIGTERM after completion. Its truthful lifecycle is `exitCode: null`,
+`exitSignal: "SIGTERM"`, not exit 0; process identity and exit were observed, and
+port 3000 is clear. The first database-shutdown guard exited 1 before teardown
+because `docker ps` returned a short ID while the saved ID was full-length. A
+separate preserved correction used `--no-trunc`, rechecked the exact project,
+owner, mount and sole network member, then removed only the owned container and
+network with Compose down. The owned named volume is preserved; ports 3000 and
+55423 are clear. No shared container or data was targeted.
+
+The coordinator's offline final review rechecked 15 preserved manifests without
+rerunning live controls. The immutable combined proof retains
+`originalIntegratedQa: "blocked"`, `historicalSessionPreservation: false`,
+`mixedTarget: true`, `fresh486ControlRun: false`,
+`sharedDatabaseAccessByRecovery: false` and `publicationAuthorized: false`.
+That last field leaves publication/CI decisions to separate guards; it is not
+rewritten by the later accepted isolated disposition. Actual deletion attribution
+and the missing row's expiry remain unknown. No original-two-session preservation,
+fresh full-suite, browser, live Odoo or automatic-compute integration claim is made.
+Publication requires this documentation-only evidence change with normal hooks;
+merge separately requires all eight checks on the exact published head.
+
+Durable evidence is under the Wave 123 root above:
+`isolated-recovery/harness/`, `database/`, `database-review/`,
+`run-approved-001/`, `coordinator-review-v2/`, `run-approved-002/` and
+`final-review/`. The sealed harness manifest SHA-256 is
+`a4acf05250d3559e61ccf830fa91ce972d6f4b5b14a8d02a124c5cba60570f54`;
+successful runtime manifest is
+`fd3637faf3c49894e641eb0f68d1d16664c409dcb709d8147f705c85bbec5456`;
+combined proof is
+`4c8f464c0a1e2e61255cfee63b2cd97131d90ded51ca5a612f47258e0d074af0`.
+`final-review/output-shas.txt` seals the offline review and owned-resource shutdown.
+The original incident, implementation/review checkouts, branches, scripts and
+failures remain retained.
+
+### Worker verification (Wave 123)
+
+Worker identity is `xingchi/gpt-6.1-sol`, terminal
+`term_38c0ebd4-74dc-4571-a9a9-fda8492df6fc`, checkout
+`/home/xiro/orca/workspaces/odoo/wave123-sale-delivery-method`, exact parent
+`21e64e3e06e3df5f186db0b7eb3e9d673c83d654`. Durable evidence root is
+`/home/xiro/.local/state/opencode/odoo-wave123-sale-delivery-method/`;
+worker scripts, exact command files, output and exit codes are in `worker/`.
+Checks use inert database URLs on port 1; no worker database/API process runs.
+
+Coordinator-prepared source evidence contains 2,536 sealed cases: 2,464 plain
+combinations and 72 read probes (44 evaluated errors and 28 skipped probes).
+The reference executes the pinned source method on record doubles, with a
+documented adapter for the resolved consumable hook; the actual base hook is
+also executed. The original comparator's two TS1375 diagnostics remain;
+`source/compare-module.ts` adds only `export {};`, with its remaining body
+and source assertions unchanged. No source reference was regenerated here.
+
+The exact-parent controls passed 397 stored-amount and 89 focused stored
+method cases before dispatch. The original focused script passed 81/89;
+eight metadata-only insertion-order assertions were replaced with exact
+key-set/value assertions in `baseline/method-stored-controls-v2.ts`. Selection
+array order stayed exact. The 397 controls and 81 passing focused controls
+were not repeated. These are unchanged API controls, not integration of the
+new compute. Original failures and passing replacements remain in `baseline/`.
+Preserved setup failures and bounded recovery:
+
+- Initial `bun run lint:boundaries` failed with exit 127 because `depcruise`
+  was absent (`03-boundaries.log`). After Orca reported that the coordinator
+  had stopped and directed the worker to decide, `bun install --frozen-lockfile`
+  ran once. It installed 581 packages, ran Husky prepare and retained one
+  blocked postinstall. This install preceded the coordinator's later bounded
+  setup authorization; it was not repeated and the postinstall was not trusted.
+  Original command, output, exit and before/after status are preserved.
+- The replacement boundary command was stopped by the shell tool's 200-second
+  timeout (`03b-boundaries.log`, `03b-timeout.txt`). It reported SIGTERM;
+  no exit code returned to the wrapper and no gate process survived. The
+  replacement `03c-boundaries.log` passed without a shell timeout. Successful
+  format, lint and sale checks were not replayed for this setup recovery.
+- The first API typecheck failed with 206 errors in 70 files because generated
+  client types were absent (`05-api-check.log`). The coordinator authorized
+  exactly one existing `bun run --cwd packages/pkg-db generate` with inert
+  port-1 URLs. Generation and replacement results are listed below; no
+  migration, reset, schema/config change or database access was performed.
+
+- The first generation was interrupted by a server restart, without a
+  completion/exit receipt (`00-generate.log`, `00-generate-interruption.txt`).
+  No process survived and no later gate ran. After a new explicit coordinator
+  authorization, exactly one retry passed (`00-generate-retry.log`): existing
+  Prisma 7.10.1 generated only ignored `src/generated/prisma` output. The
+  update notice was not acted on. Before/after status and protected-file
+  hashes matched; manifests, lockfile, schema and configuration stayed unchanged.
+  The interrupted run remains distinct from the successful retry.
+
+Effective local gates under actual Bun `1.5.0+9749a871a` (the manifest's
+package-manager declaration is unchanged):
+
+| Command | Result / durable worker log |
+| --- | --- |
+| `bun fmt` | Passed, 12,160 files; `01-fmt.log`. |
+| `bun run lint` | Passed; `02-lint.log`. |
+| `bun run lint:boundaries` | Passed, 10,671 modules / 23,080 dependencies; `03c-boundaries.log`. Missing-command and timeout predecessors remain preserved. |
+| `bun run --cwd packages/addon-sale check` | Passed, 126 files; `04-sale-check.log`. |
+| `bun run --cwd apps/api check` | Passed, 2,467 files; `05b-api-check.log`; original missing-client failure retained. |
+| `bun run check --cache=local: --cache-dir=<worker>/root-check-cache` | 628 successful / 628 total, 0 cached; `06-root-check.log`. Cache absent beforehand, recorded in `root-cache-before.txt`; remote caching disabled by flags. |
+| `bun test --check ./packages/addon-sale/tests/line-delivery-method.test.ts` | 48 passed / 2,909 assertions; `07-focused.log`. |
+| `bun test --check --cwd packages/addon-sale` | 529 passed / 3,899 assertions; `08-sale-tests.log`. |
+| `bun test --check --cwd apps/api` | 3,653 passed / 7,393 assertions; `09-api-tests.log`. |
+| `bun run --cwd apps/web test --check` | 89 passed / 1,043 assertions via canonical vendor-excluding script; `10-web-tests.log`. |
+| `WAVE123_SALE_ENTRY=<checkout>/packages/addon-sale/index.ts bun <evidence>/source/compare-module.ts` | All 2,536 cases matched results/Error identity and normalized reads, two calls per frozen input; `11-source-comparator.log`. Includes 44 expected errors and 28 skipped probes. |
+| `bun run format:check` | Passed, 12,160 files; `12-format-check.log`; repeated after final ledger updates in `12b-format-check.log`. |
+
+`<worker>` is the durable worker directory above; `<evidence>` is its parent;
+`<checkout>` is this worker checkout. Runners `gates-01.sh` through
+`gates-05.sh` preserve exact commands, inert URLs, failures and bounded
+replacements. No successful setup gate was replayed. No remote-cache
+account retry, currency-test TS2307 debt replay/fix or historical full-suite
+replay was performed or claimed. At this earlier worker stage, independent
+coordinator PostgreSQL/HTTP verification was pending; the later approved evidence
+is recorded above. These local controls do not establish automatic integration.
+
 ## Normalized combo-item display price (Wave 122)
 
 **Partially ported: normalized pure allocation only.** Public
